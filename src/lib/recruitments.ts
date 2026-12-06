@@ -46,6 +46,12 @@ export interface Recruitment {
   applyUrl?: string;
   /** This site's own last-date page for the recruitment, if one exists. */
   pageUrl?: string;
+  /** Short post name for compact lists (calendar, boards), when the full post is long. */
+  shortPost?: string;
+  /** Date on which the notice judges age and eligibility (YYYY-MM-DD), taken from the notice. */
+  eligibilityOn?: string;
+  /** Short qualifier when the notice uses more than one cut-off. */
+  eligibilityNote?: string;
   /** Post name in Hindi, when aspirants commonly search for it that way. */
   hindiName?: string;
   /** The official page where the row was checked. */
@@ -94,6 +100,7 @@ export const RECRUITMENTS: Recruitment[] = [
     pageUrl: '/sbi-rajbhasha-adhikari-last-date-2026/',
     hindiName: 'राजभाषा अधिकारी',
     sourcePage: 'https://sbi.bank.in/web/careers/current-openings',
+    eligibilityOn: '2026-10-31',
     checkedOn: '2026-12-03',
     notes: [
       'Registration, fee payment and editing of application details all close on the same day.',
@@ -139,6 +146,8 @@ export const RECRUITMENTS: Recruitment[] = [
     applyUrl: 'https://ibpsreg.ibps.in/iebmtmnov26/',
     pageUrl: '/exim-bank-mt-manager-last-date-2026/',
     sourcePage: 'https://www.eximbankindia.in/careers',
+    eligibilityOn: '2026-11-01',
+    shortPost: 'Management Trainee and Manager',
     checkedOn: '2026-12-03',
     notes: [
       'Last day for applying and paying the exam fee is the same day.',
@@ -178,6 +187,7 @@ export const RECRUITMENTS: Recruitment[] = [
     applyUrl: 'https://onlineappl.ucoonline.bank.in/CRO_RCER/',
     pageUrl: '/uco-bank-cro-recruitment-last-date-2026/',
     sourcePage: 'https://www.uco.bank.in/job-opportunities',
+    eligibilityOn: '2026-12-01',
     checkedOn: '2026-12-05',
     notes: [
       'Online registration and fee payment run 03-12-2026 to 24-12-2026; the application form gives 11:59 PM as the closing time.',
@@ -221,6 +231,8 @@ export const RECRUITMENTS: Recruitment[] = [
     applyUrl: 'https://ibpsreg.ibps.in/rbiocsgaug26/',
     pageUrl: '/rbi-grade-a-recruitment-last-date-2026/',
     sourcePage: 'https://opportunities.rbi.org.in/scripts/bs_viewcontent.aspx?Id=5241',
+    eligibilityOn: '2026-12-01',
+    shortPost: 'Grade A Officers',
     checkedOn: '2026-12-04',
     notes: [
       'Registration and fee payment close at 6:00 PM IST on 24 Dec 2026, not at midnight.',
@@ -252,6 +264,7 @@ export const RECRUITMENTS: Recruitment[] = [
       'https://sbi.bank.in/documents/77530/57941334/20112026_Final_ADV_CRPD_SCO_2026-27_31.pdf/30ed8874-9669-c1eb-17bd-e8e4dfe534bb?t=1795161793708',
     applyUrl: 'https://ibpsreg.ibps.in/sbifteoct26/',
     sourcePage: 'https://sbi.bank.in/web/careers/current-openings',
+    shortPost: 'Data Scientist posts',
     checkedOn: '2026-12-03',
     notes: [
       'Registration and fee payment close together.',
@@ -281,6 +294,8 @@ export const RECRUITMENTS: Recruitment[] = [
     applyUrl: 'https://ibpsreg.ibps.in/psbltoct26/',
     pageUrl: '/punjab-sind-bank-so-recruitment-last-date-2026/',
     sourcePage: 'https://punjabandsind.bank.in/content/recruitment',
+    eligibilityOn: '2026-12-01',
+    eligibilityNote: 'Age on 1 Dec; experience counted to 15 Dec',
     checkedOn: '2026-12-04',
     notes: [
       'Online application, edits and fee payment all close on 15.12.2026; no closing hour is printed.',
@@ -313,6 +328,8 @@ export const RECRUITMENTS: Recruitment[] = [
     noticeUrl: 'https://www.indiaseeds.com/career/2026Rec/RecAdv2026.pdf',
     pageUrl: '/national-seeds-corporation-trainee-last-date-2026/',
     sourcePage: 'https://www.indiaseeds.com/current-vacancy',
+    eligibilityOn: '2027-01-08',
+    eligibilityNote: 'The last date itself',
     checkedOn: '2026-12-05',
     notes: [
       'Online application and fee payment run 09.12.2026 to 08.01.2027; no closing hour is printed.',
@@ -342,6 +359,7 @@ export const RECRUITMENTS: Recruitment[] = [
     noticeUrl: 'https://www.upsc.gov.in/uploads/2026/11/AdvtNo-13-2026-Engl-131126_0.pdf',
     applyUrl: 'https://upsconline.nic.in/',
     sourcePage: 'https://www.upsc.gov.in/advertisements/',
+    shortPost: 'Dental Surgeon, Physician, Scientist B',
     checkedOn: '2026-12-03',
     notes: [
       'The advertisement gives a closing time: 6 PM (1800 hrs) on the last date, not midnight.',
@@ -373,6 +391,7 @@ export const RECRUITMENTS: Recruitment[] = [
     applyUrl: 'https://ekam.unionbankofindia.bank.in/career/',
     pageUrl: '/union-bank-of-india-cro-recruitment-last-date-2026/',
     sourcePage: 'https://www.unionbankofindia.bank.in/en/common/recruitment',
+    eligibilityOn: '2026-12-01',
     checkedOn: '2026-12-04',
     notes: [
       'Applications and fee payment close at 23:59:59 hrs on 21.12.2026.',
@@ -412,6 +431,7 @@ export const RECRUITMENTS: Recruitment[] = [
     applyUrl: 'https://ibpsreg.ibps.in/ippbcsenov26/',
     pageUrl: '/ippb-cyber-security-expert-recruitment-last-date-2026/',
     sourcePage: 'https://ippbonline.bank.in/web/ippb/current-openings',
+    eligibilityOn: '2026-10-01',
     checkedOn: '2026-12-05',
     notes: [
       'Online registration and fee payment close at 11:59 PM on 25.12.2026, Christmas Day.',
@@ -472,6 +492,9 @@ export const RECRUITMENTS: Recruitment[] = [
     applyUrl: 'https://web.nlcindia.in/rec092026/index.php',
     pageUrl: '/nlc-nurse-paramedics-recruitment-last-date-2026/',
     sourcePage: 'https://www.nlcindia.in/website/en/careers/jobs/currentopenings.html',
+    eligibilityOn: '2026-12-01',
+    eligibilityNote: 'Also qualification and council registration',
+    shortPost: 'Nurse and Paramedics',
     checkedOn: '2026-12-05',
     notes: [
       'Online registration closes at 17:00 hrs on 04.01.2027; fee payment closes at 23:45 hrs the same day.',

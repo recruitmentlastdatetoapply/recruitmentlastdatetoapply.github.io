@@ -34,6 +34,7 @@ const STATUS_CHIP: Record<Status, { label: string; cls: string }> = {
 
 const RECENT_DAYS = 14;
 const SOON_DAYS = 7;
+const FIRST_SHOWN = 5;
 const byDeadline = (a: Recruitment, b: Recruitment) => deadlineMs(a) - deadlineMs(b);
 const checkedAt = `${formatDate(SITE_CHECKED_AT)}, ${formatTime(SITE_CHECKED_AT.slice(11))} IST`;
 
@@ -192,6 +193,7 @@ export default function HomeDeadlines() {
   const [place, setPlace] = useState('');
   const [thisWeek, setThisWeek] = useState(false);
   const [moreFilters, setMoreFilters] = useState(false);
+  const [showAll, setShowAll] = useState(false);
 
   const orgTypes = useMemo(() => [...new Set(RECRUITMENTS.map((r) => r.orgType))].sort(), []);
   const quals = useMemo(() => [...new Set(RECRUITMENTS.flatMap((r) => r.qualifications))].sort(), []);
@@ -228,27 +230,50 @@ export default function HomeDeadlines() {
   }, [groups.live, q, orgType, qual, place, thisWeek, now]);
 
   const anyFilter = q || orgType || qual || place || thisWeek;
+  const next = groups.live[0];
   const extended = RECRUITMENTS.filter((r) => r.extendedFrom);
   const select = 'min-h-[44px] w-full rounded-xl border border-gray-300 bg-white px-3 text-sm text-gray-900';
 
   return (
     <>
-      {/* 2. Summary line */}
-      <p className="rounded-2xl bg-gray-900 text-white px-4 py-2.5 text-sm sm:text-base" aria-live="polite">
-        {isSnapshot && <span className="block text-xs text-gray-300">As of our last check:</span>}
-        {(
-          <>
-            <strong className="text-orange-300">{groups.today} closing today</strong> ·{' '}
-            <strong>{groups.week} in the next 7 days</strong> · {groups.open} open now · sources checked {checkedAt}
-            {daysBetween(SITE_CHECKED_AT.slice(0, 10), istToday(now)) >= 3 && (
-              <span className="block text-orange-200 mt-1">
-                Our last check was {daysBetween(SITE_CHECKED_AT.slice(0, 10), istToday(now))} days ago. Confirm on the official notice
-                before you apply.
-              </span>
-            )}
-          </>
+      {/* 2. Live counts and the next deadline */}
+      <section aria-label="Deadline summary" aria-live="polite" className="grid gap-3 lg:grid-cols-[1fr_1.1fr]">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-2">
+          {[
+            { n: groups.today, t: 'closing today', cls: groups.today ? 'bg-orange-600 text-white' : 'bg-white text-gray-900 border border-gray-200', sub: groups.today ? 'text-orange-100' : 'text-gray-500' },
+            { n: groups.week, t: 'in the next 7 days', cls: 'bg-white text-gray-900 border border-orange-200', sub: 'text-gray-500' },
+            { n: groups.open, t: 'open now', cls: 'bg-white text-gray-900 border border-gray-200', sub: 'text-gray-500' },
+            { n: groups.opening.length, t: 'opening soon', cls: 'bg-white text-gray-900 border border-gray-200', sub: 'text-gray-500' },
+          ].map((x) => (
+            <div key={x.t} className={`rounded-2xl px-4 py-3 ${x.cls}`}>
+              <p className="text-3xl font-black leading-none">{x.n}</p>
+              <p className={`mt-1 text-xs font-semibold ${x.sub}`}>{x.t}</p>
+            </div>
+          ))}
+        </div>
+        {next ? (
+          <div className="rounded-2xl bg-gray-900 p-4 text-white">
+            <p className="text-xs font-bold uppercase tracking-wide text-orange-300">
+              {isSnapshot ? 'Next last date, as of our last check' : 'Next last date'}
+            </p>
+            <a href={next.pageUrl ?? next.noticeUrl} className="mt-1 block text-lg font-black leading-snug hover:underline">
+              {next.orgShort} {next.post}
+            </a>
+            <p className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <span className="text-2xl font-black text-orange-300">{daysLeftText(next, now)}</span>
+              <span className="text-sm text-gray-300">{lastDateText(next)}</span>
+            </p>
+            <p className="mt-2 text-xs text-gray-400">
+              Sources checked {checkedAt}
+              {daysBetween(SITE_CHECKED_AT.slice(0, 10), istToday(now)) >= 3 &&
+                `; that was ${daysBetween(SITE_CHECKED_AT.slice(0, 10), istToday(now))} days ago, so confirm on the official notice before you apply`}
+              .
+            </p>
+          </div>
+        ) : (
+          <p className="rounded-2xl bg-gray-900 p-4 text-sm text-gray-200">No tracked form is open right now. Sources checked {checkedAt}.</p>
         )}
-      </p>
+      </section>
 
       {/* 3. Search and filters */}
       <section aria-label="Filter recruitments" className="mt-3 rounded-2xl border border-gray-200 bg-white p-3 sm:p-4">
@@ -347,11 +372,23 @@ export default function HomeDeadlines() {
           <p className="text-sm text-gray-500">Nearest last date first</p>
         </div>
         {filtered.length > 0 ? (
-          <ol className="space-y-3">
-            {filtered.map((r) => (
-              <Row key={r.id} r={r} now={now} />
-            ))}
-          </ol>
+          <>
+            <ol className="space-y-3">
+              {(showAll || anyFilter ? filtered : filtered.slice(0, FIRST_SHOWN)).map((r) => (
+                <Row key={r.id} r={r} now={now} />
+              ))}
+            </ol>
+            {!anyFilter && filtered.length > FIRST_SHOWN && (
+              <button
+                type="button"
+                aria-expanded={showAll}
+                onClick={() => setShowAll((v) => !v)}
+                className="mt-3 w-full min-h-[48px] rounded-2xl border-2 border-dashed border-orange-300 bg-orange-50 text-sm font-bold text-orange-800 hover:bg-orange-100"
+              >
+                {showAll ? 'Show fewer' : `Show all ${filtered.length} open recruitments`}
+              </button>
+            )}
+          </>
         ) : (
           <p className="rounded-2xl border border-dashed border-gray-300 bg-white p-6 text-center text-gray-600">
             {anyFilter
