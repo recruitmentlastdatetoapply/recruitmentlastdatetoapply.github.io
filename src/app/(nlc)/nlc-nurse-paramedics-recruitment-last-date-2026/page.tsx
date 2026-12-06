@@ -200,7 +200,7 @@ export default function NlcNurseParamedicsLastDatePage() {
               two.
             </li>
           </ul>
-          <h3 className="text-lg font-black text-gray-900 mt-6 mb-3">NLC registration, payment and submission timeline</h3>
+          <h2 className="text-2xl font-black text-gray-900 mt-8 mb-3">NLC registration, payment and submission timeline</h2>
           <KeyDatesTimeline recruitmentId={ID} />
         </section>
 
