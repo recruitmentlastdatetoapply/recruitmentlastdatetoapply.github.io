@@ -226,9 +226,8 @@ export default function SbiRajbhashaAdhikariLastDatePage() {
             Saturday or Sunday; the window opens on a {weekday(R.start)} and closes on a {END_DAY}. After it, a {PRINT_TAIL}-day
             print-only tail runs to {PRINT}.
           </p>
-          <div className="mt-4">
-            <ApplicationWindowBar recruitmentId={ID} />
-          </div>
+          <h3 className="text-lg font-black text-gray-900 mt-6 mb-3">SBI Rajbhasha Adhikari window in calendar days</h3>
+          <ApplicationWindowBar recruitmentId={ID} />
           <ul className="mt-4 space-y-2 text-gray-700 list-disc pl-5">
             <li>
               <strong>Your age, degree and experience are judged on 31 Oct 2026</strong>, a month before the window opened.

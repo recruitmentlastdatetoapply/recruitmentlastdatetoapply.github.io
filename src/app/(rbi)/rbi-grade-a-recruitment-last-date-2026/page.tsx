@@ -209,9 +209,8 @@ export default function RbiGradeALastDatePage() {
             ends at {CLOSE_AT}: anyone planning to finish after work that evening has missed it. The countdown above counts to
             {' '}{CLOSE_AT}.
           </p>
-          <div className="mt-4">
-            <ApplicationWindowBar recruitmentId={ID} />
-          </div>
+          <h3 className="text-lg font-black text-gray-900 mt-6 mb-3">RBI Grade A form calendar: open days and print days</h3>
+          <ApplicationWindowBar recruitmentId={ID} />
           <p className="text-sm text-gray-700 mt-3">
             The fee is part of the same deadline. ₹850 + 18% GST for General, OBC and EWS; ₹100 + 18% GST intimation charges for
             SC, ST and PwBD; nil for eligible RBI staff. An application without it is “summarily rejected”, and nothing is
@@ -394,9 +393,8 @@ export default function RbiGradeALastDatePage() {
             “Up to”: the Board sets cut-offs “to the extent of” these multiples, subject to enough candidates qualifying. PwBD
             seats (one each in categories B and C) sit inside these numbers. <a href={AP2} target="_blank" rel="noopener noreferrer" className="underline">Appendix II</a>.
           </p>
-          <div className="mt-4">
-            <KeyDatesTimeline recruitmentId={ID} />
-          </div>
+          <h3 className="text-lg font-black text-gray-900 mt-6 mb-3">Where each RBI Grade A date stands today</h3>
+          <KeyDatesTimeline recruitmentId={ID} />
         </section>
 
         {/* 8 */}

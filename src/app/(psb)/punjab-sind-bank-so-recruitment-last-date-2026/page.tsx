@@ -153,9 +153,8 @@ export default function PsbSoLastDatePage() {
             The advertisement is dated 30 November and the form opened the next day, with no gap between notice and window.
             It lasts {DAYS_OPEN} days including {WEEKEND_DAYS} weekend days, and ends on a {weekday(R.end)}.
           </p>
-          <div className="mt-4">
-            <ApplicationWindowBar recruitmentId={ID} />
-          </div>
+          <h3 className="text-lg font-black text-gray-900 mt-6 mb-3">Day-by-day view of the Punjab & Sind Bank window</h3>
+          <ApplicationWindowBar recruitmentId={ID} />
           <div className="mt-4 rounded-2xl border border-gray-200 bg-white overflow-hidden">
             <table className="w-full text-sm">
               <thead className="bg-gray-50 text-left text-gray-600">
@@ -357,9 +356,8 @@ export default function PsbSoLastDatePage() {
             the gaps as history, not a schedule. They do say the process runs for months: keep the email ID and phone number in
             the form working throughout, since neither can be changed.
           </p>
-          <div className="mt-4">
-            <KeyDatesTimeline recruitmentId={ID} />
-          </div>
+          <h3 className="text-lg font-black text-gray-900 mt-6 mb-3">Punjab & Sind Bank SO deadlines, counted down</h3>
+          <KeyDatesTimeline recruitmentId={ID} />
         </section>
 
         {/* 7 */}

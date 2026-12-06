@@ -186,9 +186,8 @@ export default function NscTraineeLastDatePage() {
             closing hour, a print deadline or an edit window. The How to Apply section says nothing can be changed after
             COMPLETE REGISTRATION.
           </p>
-          <div className="mt-4">
-            <ApplicationWindowBar recruitmentId={ID} />
-          </div>
+          <h3 className="text-lg font-black text-gray-900 mt-6 mb-3">The NSC application window, day by day</h3>
+          <ApplicationWindowBar recruitmentId={ID} />
         </section>
 
         {/* 2 */}
@@ -396,9 +395,8 @@ export default function NscTraineeLastDatePage() {
             about a year and a half. The 2026 advertisement gives a tentative test date; whatever follows it, keep
             the registered email and mobile working, and the printed application, until NSC closes the process.
           </p>
-          <div className="mt-4">
-            <KeyDatesTimeline recruitmentId={ID} />
-          </div>
+          <h3 className="text-lg font-black text-gray-900 mt-6 mb-3">NSC Trainee dates: registration, fee and the CBT</h3>
+          <KeyDatesTimeline recruitmentId={ID} />
         </section>
 
         {/* 9 */}

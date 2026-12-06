@@ -200,9 +200,8 @@ export default function NlcNurseParamedicsLastDatePage() {
               two.
             </li>
           </ul>
-          <div className="mt-6">
-            <KeyDatesTimeline recruitmentId={ID} />
-          </div>
+          <h3 className="text-lg font-black text-gray-900 mt-6 mb-3">NLC registration, payment and submission timeline</h3>
+          <KeyDatesTimeline recruitmentId={ID} />
         </section>
 
         {/* 2 */}

@@ -185,9 +185,8 @@ export default function IppbCyberSecurityLastDatePage() {
             </li>
             <li>The only query route the advertisement gives is email, careers@ippbonline.in. On a holiday evening, do not count on a reply.</li>
           </ul>
-          <div className="mt-4">
-            <ApplicationWindowBar recruitmentId={ID} />
-          </div>
+          <h3 className="text-lg font-black text-gray-900 mt-6 mb-3">IPPB form days, from opening to the print deadline</h3>
+          <ApplicationWindowBar recruitmentId={ID} />
         </section>
 
         {/* 2 */}
@@ -367,9 +366,8 @@ export default function IppbCyberSecurityLastDatePage() {
             Both lists were published by registration number only, so keep yours. These are past gaps, not a schedule; IPPB has given no
             dates for this drive. Your email and mobile need to stay valid for at least a year. <Cl>10.xiv</Cl>
           </p>
-          <div className="mt-4">
-            <KeyDatesTimeline recruitmentId={ID} />
-          </div>
+          <h3 className="text-lg font-black text-gray-900 mt-6 mb-3">IPPB application milestones and days remaining</h3>
+          <KeyDatesTimeline recruitmentId={ID} />
         </section>
 
         {/* 8 */}
