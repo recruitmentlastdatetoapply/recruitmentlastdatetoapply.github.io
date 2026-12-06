@@ -45,7 +45,7 @@ const TOOLS = [
 ];
 
 const PAGES = [
-  { path: '/', sources: ['src/app/page.tsx', 'src/components/home/HomeDeadlines.tsx', DATA], changefreq: 'daily', priority: '1.0' },
+  { path: '/', sources: ['src/app/page.tsx', 'src/components/home/HomeDeadlines.tsx', 'src/components/home/HomeInsights.tsx', DATA], changefreq: 'daily', priority: '1.0' },
   {
     path: '/sbi-rajbhasha-adhikari-last-date-2026/',
     sources: [

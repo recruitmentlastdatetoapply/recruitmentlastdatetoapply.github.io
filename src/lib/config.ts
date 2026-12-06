@@ -7,7 +7,7 @@ import { SiteConfig, Author } from './types';
 export const siteConfig: SiteConfig = {
   name: 'Recruitment Last Date To Apply',
   title: 'Recruitment Last Date To Apply: Government Job Last Dates, Days Left and Official Links',
-  description: 'Last dates to apply for Indian government recruitments, with days left and the official notice for each. Every date is checked against the official notice.',
+  description: 'Recruitment last date to apply for Indian government jobs, with days left, the closing time and the official notice for each, checked against the notice.',
   url: 'https://recruitmentlastdatetoapply.github.io',
   language: 'en-IN',
   logo: '/images/logos/logo.svg',
