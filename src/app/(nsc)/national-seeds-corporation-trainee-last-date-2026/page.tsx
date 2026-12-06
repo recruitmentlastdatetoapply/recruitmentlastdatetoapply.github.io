@@ -26,7 +26,7 @@ const CHECKED = formatDate(R.checkedOn);
 const CHECK_TIME = '1:40 PM IST';
 // Whether the online application link was on the NSC page at the last check. Update after every re-check.
 const FORM_LIVE = false;
-const H1 = 'National Seeds Corporation Trainee Recruitment 2026: Last Date to Apply Online, 8 January 2027';
+const H1 = 'NSC Trainee Recruitment 2026: Last Date to Apply Online, 8 January 2027';
 const TITLE = `NSC Trainee Recruitment 2026 Last Date: ${LAST} – Age, 60% Rule, 2024 Applications`;
 const CBT = '2027-02-21';
 const UPLOADED = '2026-12-04';
