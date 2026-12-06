@@ -224,7 +224,7 @@ export default function EximBankLastDatePage() {
             From {START} the form stays open for {OPEN_DAYS} days, the first and last included; {OPEN_WEEKENDS} of those are a
             Saturday or Sunday. Then the form goes print-only for another {PRINT_ONLY_DAYS} days.
           </p>
-          <h3 className="text-lg font-black text-gray-900 mt-6 mb-3">Exim window and print-only days, one cell per day</h3>
+          <h2 className="text-2xl font-black text-gray-900 mt-8 mb-3">Exim window and print-only days, one cell per day</h2>
           <ApplicationWindowBar recruitmentId={ID} />
           <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
             <div className="rounded-xl border border-red-200 bg-red-50 p-4">
@@ -528,7 +528,7 @@ export default function EximBankLastDatePage() {
             wait is for the written test call letter, which you download yourself from Exim’s website; an email or SMS alert
             may also come, so check junk folders. <Ref>Important Points 6 and 8</Ref>
           </p>
-          <h3 className="text-lg font-black text-gray-900 mt-6 mb-3">Exim Bank form dates and the days left on each</h3>
+          <h2 className="text-2xl font-black text-gray-900 mt-8 mb-3">Exim Bank form dates and the days left on each</h2>
           <KeyDatesTimeline recruitmentId={ID} />
           <h3 className="text-lg font-black text-gray-900 mt-6">What happened last time</h3>
           <p className="text-gray-700 mt-1">
