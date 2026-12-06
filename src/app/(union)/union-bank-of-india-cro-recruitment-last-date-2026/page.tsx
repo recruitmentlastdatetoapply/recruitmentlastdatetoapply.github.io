@@ -149,9 +149,8 @@ export default function UnionBankCroLastDatePage() {
             The schedule of events gives exact times at both ends, 00:00:00 hrs on {START} and 23:59:59 hrs on {LAST}. That
             makes {SPAN} days, {WEEKEND} of them weekend days, and the last is a {weekday(R.end)}.
           </p>
-          <div className="mt-4">
-            <ApplicationWindowBar recruitmentId={ID} />
-          </div>
+          <h3 className="text-lg font-black text-gray-900 mt-6 mb-3">Every day of the Union Bank CRO window</h3>
+          <ApplicationWindowBar recruitmentId={ID} />
           <p className="text-gray-700 mt-4">
             <strong>Trust the date, not the portal’s counter.</strong> On the afternoon of {short(R.checkedOn)} the opportunity
             card on ekam read “{PORTAL_CARD}”, while {DAYS_LEFT_AT_CHECK} calendar days remained to {short(R.end)} and the job
@@ -318,9 +317,8 @@ export default function UnionBankCroLastDatePage() {
               the 2022 notice.
             </li>
           </ul>
-          <div className="mt-4">
-            <KeyDatesTimeline recruitmentId={ID} />
-          </div>
+          <h3 className="text-lg font-black text-gray-900 mt-6 mb-3">Union Bank CRO key dates, with days left</h3>
+          <KeyDatesTimeline recruitmentId={ID} />
         </section>
 
         {/* 7 */}

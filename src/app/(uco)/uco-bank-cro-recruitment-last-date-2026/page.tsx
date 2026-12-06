@@ -310,9 +310,8 @@ export default function UcoCroLastDatePage() {
             {short(DAY_AFTER)} is Christmas, a bank holiday, followed by a weekend. Plan as if {short(addDays(R.end, -2))} were the
             real end.
           </p>
-          <div className="mt-4">
-            <ApplicationWindowBar recruitmentId={ID} />
-          </div>
+          <h3 className="text-lg font-black text-gray-900 mt-6 mb-3">UCO CRO application days on a calendar strip</h3>
+          <ApplicationWindowBar recruitmentId={ID} />
           <p className="text-sm text-gray-700 mt-3">
             Payment is online only, by debit or credit card, internet banking or UPI, through the gateway built into the form.
             Bank charges are yours, and the advertisement says the fee cannot be refunded or held over for another selection.{' '}
@@ -622,9 +621,8 @@ export default function UcoCroLastDatePage() {
             chosen few by email. Shortlisting is provisional; documents are verified later, and anyone found ineligible at the
             interview is not allowed to sit it. <Pg>page 1 points 4–5; part G</Pg>
           </p>
-          <div className="mt-4">
-            <KeyDatesTimeline recruitmentId={ID} />
-          </div>
+          <h3 className="text-lg font-black text-gray-900 mt-6 mb-3">UCO Bank CRO application dates at a glance</h3>
+          <KeyDatesTimeline recruitmentId={ID} />
           <p className="text-gray-700 mt-4">
             For timing, the only complete pair on record is COM-02: it closed on 2 Sep 2025 and its outcome notice is dated
             15 Oct 2025, {LAST_GAP} days later. That is one drive, not a promise for this one. Keep the registration email
