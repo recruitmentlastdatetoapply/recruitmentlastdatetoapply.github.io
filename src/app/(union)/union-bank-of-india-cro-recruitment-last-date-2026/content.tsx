@@ -80,7 +80,7 @@ export const FAQ = [
 export const CHECKLIST: TrackerGroup[] = [
   {
     by: addDays(R.end, -10),
-    label: 'Eligible on 1 Dec 2026?',
+    label: 'Union Bank’s single cut-off: 1 Dec 2026',
     items: [
       { id: 'age', text: 'Born on or after 2 Dec 1970 and on or before 1 Dec 1991' },
       { id: 'cert', text: 'FRM or PRM certificate dated on or before 1 Dec 2026, or two years as a CRO completed by then' },

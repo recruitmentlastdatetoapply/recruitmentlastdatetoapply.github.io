@@ -26,7 +26,7 @@ const CHECKED = formatDate(R.checkedOn);
 const CHECK_TIME = '1:40 PM IST';
 // Whether the online application link was on the NSC page at the last check. Update after every re-check.
 const FORM_LIVE = false;
-const H1 = 'NSC Trainee Recruitment 2026: Last Date to Apply Online, 8 January 2027';
+const H1 = 'NSC Trainee Recruitment 2026: Last Date to Apply Online Is 8 January 2027, and Eligibility Is Counted That Day';
 const TITLE = `NSC Trainee Recruitment 2026 Last Date: ${LAST} – Age, 60% Rule, 2024 Applications`;
 const CBT = '2027-02-21';
 const UPLOADED = '2026-12-04';
@@ -130,11 +130,11 @@ export default function NscTraineeLastDatePage() {
       </header>
 
       <div className="rounded-2xl bg-gray-900 text-white p-4 sm:p-5 mb-5">
-        <p className="text-xs font-bold uppercase tracking-wide text-orange-300">NSC Trainee last date to apply</p>
+        <p className="text-xs font-bold uppercase tracking-wide text-orange-300">Closing day for NSC’s 2026 Trainee form</p>
         <p className="text-2xl sm:text-3xl font-black mt-1">
           {weekday(R.end)}, {LAST}
         </p>
-        <p className="text-xs text-gray-400 mt-1">Source: NSC current-vacancy page and the advertisement’s Important Dates (clause 19)</p>
+        <p className="text-xs text-gray-400 mt-1">From the advertisement’s clause 19, matching the NSC current-vacancy row</p>
         <ul className="mt-3 space-y-1 text-gray-100 text-base leading-relaxed">
           <li>
             The form opens on {weekday(R.start)} {START}.{' '}
@@ -144,7 +144,7 @@ export default function NscTraineeLastDatePage() {
           <li>
             {TRAINEE_SEATS} Trainee and Diploma Trainee seats; computer-based test tentatively {weekday(CBT)} {formatDate(CBT)}.
           </li>
-          <li>No closing hour is printed. No extension or change as of {CHECKED}, {CHECK_TIME}.</li>
+          <li>NSC prints the day but no hour for the close. Nothing had moved by {CHECKED}, {CHECK_TIME}.</li>
         </ul>
       </div>
 
@@ -182,7 +182,7 @@ export default function NscTraineeLastDatePage() {
             </table>
           </div>
           <p className="text-gray-700 mt-4">
-            The window is {WINDOW} days and crosses New Year. The CBT is {TO_CBT} days after it closes. Not given anywhere: a
+            Registration spans New Year: {WINDOW} days from 9 December. The CBT is {TO_CBT} days after it closes. Not given anywhere: a
             closing hour, a print deadline or an edit window. The How to Apply section says nothing can be changed after
             COMPLETE REGISTRATION.
           </p>
@@ -402,11 +402,11 @@ export default function NscTraineeLastDatePage() {
         {/* 9 */}
         <section id="date-check" className="mt-10 scroll-mt-6" aria-labelledby="check-title">
           <h2 id="check-title" className={H2}>
-            Has the NSC Trainee last date changed? Check the vacancy page
+            NSC’s past date changes surfaced on the vacancy row: here is that row now
           </h2>
           <p className="mt-2 rounded-xl border border-green-200 bg-green-50 p-3 text-green-900">
-            <strong>No change.</strong> At {CHECK_TIME} on {CHECKED} the row still read 09 Dec 2026 to 08 Jan 2027, with no
-            notice beside it.
+            <strong>09 Dec 2026 to 08 Jan 2027, unchanged.</strong> That is how the current-vacancy row read on {CHECKED}
+            ({CHECK_TIME}), with no notice next to it.
           </p>
           <p className="text-gray-700 mt-3">
             NSC says all information on this recruitment will appear on indiaseeds.com only. In past drives the change showed up in
@@ -433,7 +433,7 @@ export default function NscTraineeLastDatePage() {
               {CHECKED}. 1: uploaded 04.12.2026 · 2: the window · 3: where the apply link and any notices will appear.
             </figcaption>
           </figure>
-          <h3 className="text-lg font-black text-gray-900 mt-6">Checks</h3>
+          <h3 className="text-lg font-black text-gray-900 mt-6">NSC rows opened for this page</h3>
           <ul className="mt-2 space-y-2 text-sm">
             {[...R.changes].reverse().map((c) => (
               <li key={c.text} className="rounded-lg border border-gray-200 bg-white p-3">
@@ -449,7 +449,7 @@ export default function NscTraineeLastDatePage() {
           <h2 id="checklist-title" className={H2}>
             NSC Trainee checklist, starting before the form opens
           </h2>
-          <p className="text-gray-700 mt-2 mb-4">Kept in this browser. The plan is to be paid a week before {short(R.end)}.</p>
+          <p className="text-gray-700 mt-2 mb-4">Paying a week before {short(R.end)} keeps the New Year holidays out of the way.</p>
           <PriorityTracker groups={CHECKLIST} storageKey="nsc-trainee-2026-checklist" />
         </section>
 

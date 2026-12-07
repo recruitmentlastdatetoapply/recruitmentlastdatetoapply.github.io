@@ -48,7 +48,7 @@ export const STEPS = [
     screen: 'A printout of the e-Receipt and of the application form showing the fee details.',
     status: 'Your evidence',
     tone: 'blue',
-    note: `If neither can be generated, the advertisement itself warns the transaction may have failed. Printing stays open to ${PRINT}.`,
+    note: `If neither can be generated, the advertisement itself warns the transaction may have failed. Re-print works until ${PRINT}.`,
     src: 'How to Apply B.6',
   },
 ];
@@ -66,8 +66,8 @@ export const MISMATCHES = [
     src: 'How to Apply B.3; Important Points 4',
   },
   {
-    s: 'The screen went blank or the connection dropped after I filled the form',
-    r: 'Open Re-Print of Application / e-Receipt. A printout there means it was saved; no printout means it was not, and IBPS says to apply again.',
+    s: 'Blank screen or a dropped connection right after filling the form',
+    r: 'Open Re-Print of Application / e-Receipt. A printout there means it was saved; if nothing prints, the IBPS instruction is to fill the form again from the start.',
     src: 'FAQ 4 and 7',
   },
   {

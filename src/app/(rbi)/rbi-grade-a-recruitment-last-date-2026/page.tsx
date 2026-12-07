@@ -26,7 +26,7 @@ const PRINT = formatDate(R.printEnd!);
 const CLOSE_AT = formatTime(R.endTime!);
 const CHECKED = formatDate(R.checkedOn);
 const CHECK_TIME = '3:15 PM IST';
-const H1 = 'RBI Grade A Recruitment 2026: Last Date to Apply';
+const H1 = 'RBI Grade A Recruitment 2026: Last Date to Apply Closes at 6 PM, Not Midnight';
 const TITLE = `RBI Grade A Last Date 2026: ${LAST.replace(/ \d{4}$/, '')} by ${CLOSE_AT}, Certificates and Edit Window`;
 const ELIGIBILITY_ON = '2026-12-01';
 const EXAM = '2027-01-18';
@@ -149,9 +149,9 @@ export default function RbiGradeALastDatePage() {
           <li>Registration and fee payment both stop at {CLOSE_AT}, not midnight.</li>
           <li>SC, ST, OBC, EWS and PwBD certificates must already be in your hands by then.</li>
           <li>
-            A paid two-day edit window follows; printing runs to {PRINT}; the exam is on Monday {formatDate(EXAM)}.
+            A paid two-day edit window follows, then the form can be printed until {PRINT}; the exam is on Monday {formatDate(EXAM)}.
           </li>
-          <li>{TOTAL_SEATS} posts. No date change as of {CHECKED}, {CHECK_TIME}.</li>
+          <li>{TOTAL_SEATS} posts. RBI had issued no corrigendum by {CHECKED}, {CHECK_TIME}.</li>
         </ul>
       </div>
 
@@ -205,7 +205,7 @@ export default function RbiGradeALastDatePage() {
             {CLOSE_AT} on {short(R.end)}, not the end of the day
           </h2>
           <p className="text-gray-700 mt-2">
-            The window is {OPEN_DAYS} days long and {SAT_SUN} of them fall on a weekend. The last one is a {weekday(R.end)} that
+            {SAT_SUN} of the {OPEN_DAYS} registration days fall on a Saturday or Sunday. The last one is a {weekday(R.end)} that
             ends at {CLOSE_AT}: anyone planning to finish after work that evening has missed it. The countdown above counts to
             {' '}{CLOSE_AT}.
           </p>
@@ -247,7 +247,7 @@ export default function RbiGradeALastDatePage() {
         {/* 4 */}
         <section id="eligible" className="mt-10 scroll-mt-6" aria-labelledby="eligible-title">
           <h2 id="eligible-title" className={H2}>
-            Eligible on {formatDate(ELIGIBILITY_ON)}: age, degree marks, attempts
+            Age, degree marks and attempts are all judged on {formatDate(ELIGIBILITY_ON)}
           </h2>
           <p className="text-gray-700 mt-2">
             The Board admits everyone who pays to the exam and checks eligibility only at the final stage. A wrong guess here
@@ -424,11 +424,11 @@ export default function RbiGradeALastDatePage() {
         {/* 9 */}
         <section id="date-check" className="mt-10 scroll-mt-6" aria-labelledby="check-title">
           <h2 id="check-title" className={H2}>
-            Has the RBI Grade A last date changed? How to tell
+            Any change to 24 December would appear on rbi.org.in only
           </h2>
           <p className="mt-2 rounded-xl border border-green-200 bg-green-50 p-3 text-green-900">
-            <strong>No change.</strong> At {CHECK_TIME} on {CHECKED} the form still showed {short(R.end)}, {CLOSE_AT}, for
-            registration, editing and payment, and the RBI vacancies list had no corrigendum.
+            <strong>Still {short(R.end)}, {CLOSE_AT}.</strong> Registration, editing and payment carried that close on the form
+            ({CHECKED}, {CHECK_TIME}); RBI’s vacancies list showed no corrigendum.
           </p>
           <p className="text-gray-700 mt-3">
             The notice says twice that any corrigendum or addendum appears only on rbi.org.in. RBI’s own vacancies page carries a
@@ -473,7 +473,7 @@ export default function RbiGradeALastDatePage() {
               </a>
             </div>
             <figcaption className="mt-1 text-xs text-gray-500">
-              The form’s Important Events, {CHECKED}. 1: post title · 2: registration closes · 3: editing closes · 4: print
+              The form’s Important Events, {CHECKED}. 1: Grade A (General) title · 2: 6 PM registration close · 3: last edit · 4: print
               until 10/01/2027 · 5: payment window.
             </figcaption>
           </figure>

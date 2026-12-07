@@ -70,7 +70,7 @@ export const FAQ = [
     a: 'The bank may capture photos, thumb impressions or iris scans at several stages, and asks candidates not to apply mehndi, ink or chemicals on their hands. (Para 8(c))',
   },
   {
-    q: 'Can I change my email or phone number after applying?',
+    q: 'After submitting, can the email or mobile on a Punjab & Sind Bank application be corrected?',
     a: 'No. Requests to change address, email ID or phone number will not be entertained. (General instructions xviii)',
   },
   {
