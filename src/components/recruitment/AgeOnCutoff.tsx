@@ -91,7 +91,7 @@ export default function AgeOnCutoff({
       kind: nearEdge ? ('warn' as const) : ('ok' as const),
       age: ageText,
       text: nearEdge
-        ? `Within the ${range}, but only just. Confirm with the notice before you pay the fee.`
+        ? `Within the ${range}, but only just. Confirm with the notice before you apply.`
         : `Within the ${range} for ${CATEGORY_LABEL[cat]}.`,
     };
   }, [dob, cat, post, cutoff]);
