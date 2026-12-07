@@ -114,6 +114,12 @@ const PAGES = [
     changefreq: 'daily',
     priority: '0.9',
   },
+  {
+    path: '/rcf-technician-trainee-equipment-attendant-recruitment-last-date-2026/',
+    sources: ['src/app/(rcf)/rcf-technician-trainee-equipment-attendant-recruitment-last-date-2026/page.tsx', 'src/app/(rcf)/rcf-technician-trainee-equipment-attendant-recruitment-last-date-2026/content.tsx', 'public/images/how-to-check/rcf-unionised-56-posts-card.jpg', 'public/images/how-to-check/rcf-unionised-81-posts-card.jpg', 'public/images/how-to-check/rcf-unionised-ibps-dates.jpg', ...TOOLS, DATA],
+    changefreq: 'daily',
+    priority: '0.9',
+  },
   { path: '/about/', sources: ['src/app/about/page.tsx'], changefreq: 'monthly', priority: '0.6' },
   { path: '/author/supraja/', sources: ['src/app/author/[slug]/page.tsx', 'src/lib/config.ts', DATA], changefreq: 'weekly', priority: '0.6' },
   { path: '/privacy-policy/', sources: ['src/app/privacy-policy/page.tsx'], changefreq: 'yearly', priority: '0.3' },
