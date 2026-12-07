@@ -24,7 +24,7 @@ const START = formatDate(R.start);
 const PRINT = formatDate(R.printEnd!);
 const CHECKED = formatDate(R.checkedOn);
 const CHECK_TIME = '3:30 PM IST';
-const H1 = 'Punjab & Sind Bank SO Recruitment Last Date to Apply 2026 (15 December)';
+const H1 = 'Punjab & Sind Bank SO Recruitment Last Date to Apply 2026: 15 December, With Two Cut-off Dates';
 const TITLE = `Punjab & Sind Bank SO Last Date 2026: ${LAST.replace(/ \d{4}$/, '')} for 171 Posts – Cut-offs, PDFs, Test`;
 const AGE_ON = '2026-12-01';
 
@@ -135,7 +135,7 @@ export default function PsbSoLastDatePage() {
           <li>Applying, editing and paying the fee all end that day. No closing hour is given.</li>
           <li>Age is checked on {formatDate(AGE_ON)}; qualifications and experience on {LAST}.</li>
           <li>
-            {TOTAL} posts across {POSTS.length} roles. Printing stays open to {PRINT}.
+            {TOTAL} posts across {POSTS.length} roles; the IBPS form allows a printout until {PRINT}.
           </li>
           <li>No corrigendum or extension as of {CHECKED}, {CHECK_TIME}.</li>
         </ul>
@@ -216,7 +216,7 @@ export default function PsbSoLastDatePage() {
               Where a certification is mandatory (CIPP, DCPP or CDPSE for Data Privacy, for example), it must be valid on the
               cut-off date. An expired one leaves you ineligible, however long the experience.
             </li>
-            <li>The date of passing a degree is the one printed on the marksheet or provisional certificate.</li>
+            <li>Punjab &amp; Sind Bank takes the passing date from your marksheet or provisional certificate.</li>
           </ul>
         </section>
 
@@ -390,11 +390,11 @@ export default function PsbSoLastDatePage() {
         {/* 8 */}
         <section id="date-check" className="mt-10 scroll-mt-6" aria-labelledby="check-title">
           <h2 id="check-title" className={H2}>
-            Has the Punjab &amp; Sind Bank SO last date changed? Check here
+            Where a Punjab &amp; Sind Bank revision would appear: the recruitment list itself
           </h2>
           <p className="mt-2 rounded-xl border border-green-200 bg-green-50 p-3 text-green-900">
-            <strong>Unchanged.</strong> At {CHECK_TIME} on {CHECKED} the form still read 15/12/2026 for registration, editing and
-            payment, and the recruitment page had no corrigendum for this advertisement.
+            <strong>15/12/2026 stands.</strong> Registration, editing and payment all carried that date on the IBPS form
+            ({CHECKED}, {CHECK_TIME}), and no corrigendum sat under this advertisement on the bank’s list.
           </p>
           <p className="text-gray-700 mt-3">
             The advertisement says revisions go on the bank’s website only. That page does post them: an extension notice for
@@ -435,7 +435,7 @@ export default function PsbSoLastDatePage() {
               </a>
             </div>
             <figcaption className="mt-1 text-xs text-gray-500">
-              Form dates, {CHECKED}. 1: title · 2: registration closes · 3: editing closes · 4: printing · 5: payment window.
+              Form dates, {CHECKED}. 1: SO advertisement name · 2 and 3: registration and edits both end 15/12 · 4: printout possible to 30/12 · 5: fee dates.
             </figcaption>
           </figure>
           <h3 className="text-lg font-black text-gray-900 mt-6">Checks so far</h3>
@@ -452,7 +452,7 @@ export default function PsbSoLastDatePage() {
         {/* 9 */}
         <section id="checklist" className="mt-10 scroll-mt-6" aria-labelledby="checklist-title">
           <h2 id="checklist-title" className={H2}>
-            Punjab &amp; Sind Bank SO checklist by date
+            Before 15 December: what a Punjab &amp; Sind Bank SO applicant must have ready
           </h2>
           <p className="text-gray-700 mt-2 mb-4">
             Ticks are kept in this browser. Paying by {short(addDays(R.end, -2))} leaves two days for a failed payment or a

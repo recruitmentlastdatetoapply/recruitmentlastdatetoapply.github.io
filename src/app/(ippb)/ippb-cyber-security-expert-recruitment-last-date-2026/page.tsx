@@ -25,7 +25,7 @@ const START = formatDate(R.start);
 const CHECKED = formatDate(R.checkedOn);
 const CHECK_TIME = '3:49 PM IST';
 const CUTOFF = '2026-10-01';
-const H1 = 'IPPB Cyber Security Expert Recruitment 2026: Apply by 25 December, 11:59 PM';
+const H1 = 'IPPB Cyber Security Expert Recruitment 2026: Apply by 25 December (Christmas Day), 11:59 PM';
 const TITLE = `IPPB Cyber Security Expert Last Date 2026: ${LAST}, 11:59 PM – 7 Posts, Eligibility on 1 Oct`;
 
 const WEEKDAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -128,13 +128,13 @@ export default function IppbCyberSecurityLastDatePage() {
       </header>
 
       <div className="rounded-2xl bg-gray-900 text-white p-4 sm:p-5 mb-5">
-        <p className="text-xs font-bold uppercase tracking-wide text-orange-300">IPPB Cyber Security Expert last date to apply</p>
+        <p className="text-xs font-bold uppercase tracking-wide text-orange-300">IBPS form for IPPB shuts</p>
         <p className="text-2xl sm:text-3xl font-black mt-1">
           {weekday(R.end)}, {LAST}, 11:59 PM
         </p>
-        <p className="text-xs text-gray-400 mt-1">Source: advertisement clause 1 and the IBPS form’s Important Events</p>
+        <p className="text-xs text-gray-400 mt-1">Printed in clause 1 and repeated in the Important Events table on the IBPS form</p>
         <ul className="mt-3 space-y-1 text-gray-100 text-base leading-relaxed">
-          <li>It is Christmas Day, a holiday. Registration, edits and the fee all close at that minute; printing runs to 9 Jan 2027.</li>
+          <li>It is Christmas Day, a holiday. Registration, edits and the fee all close at that minute; the print option lasts to 9 Jan 2027.</li>
           <li>Age (25 to 45) and the six years of cyber security experience are counted on 1 Oct 2026, not on the last date.</li>
           <li>{TOTAL} contract posts: 5 unreserved, 1 OBC, 1 SC. No written test; screening, interview, then pay is negotiated.</li>
           <li>
@@ -176,7 +176,7 @@ export default function IppbCyberSecurityLastDatePage() {
           </div>
           <ul className="mt-4 space-y-2 text-gray-700 list-disc pl-5">
             <li>
-              The window is {WINDOW} days. The form is run by IBPS for IPPB; the link is on IPPB’s current-openings page and at the end
+              IBPS runs the form for IPPB, {WINDOW} days in all; the link is on IPPB’s current-openings page and at the end
               of the advertisement.
             </li>
             <li>
@@ -299,7 +299,7 @@ export default function IppbCyberSecurityLastDatePage() {
         {/* 6 */}
         <section id="extensions" className="mt-10 scroll-mt-6" aria-labelledby="ext-title">
           <h2 id="ext-title" className={H2}>
-            Will IPPB extend 25 December? {EXTENDED} of its last {DRIVES.length} officer drives were extended
+            IPPB’s extension record: {EXTENDED} of {DRIVES.length} officer drives since January 2025
           </h2>
           <p className="text-gray-700 mt-2">
             Every officer-level drive on IPPB’s current and archived openings pages since January 2025, from the Bank’s own notices.
@@ -328,7 +328,7 @@ export default function IppbCyberSecurityLastDatePage() {
           </div>
           <p className="text-gray-700 mt-3">
             Two things stand out. The extensions came late: two notices were dated the last day itself, and one was issued four days
-            after it. The other three show no extension notice at all. Nothing says this drive will be extended; plan for{' '}
+            after it. The other three show no extension notice at all. Nothing in advertisement 2026-27/02 points to an extension; work to{' '}
             {short(R.end)}.
           </p>
         </section>
@@ -363,8 +363,8 @@ export default function IppbCyberSecurityLastDatePage() {
             </li>
           </ul>
           <p className="text-gray-700 mt-3">
-            Both lists were published by registration number only, so keep yours. These are past gaps, not a schedule; IPPB has given no
-            dates for this drive. Your email and mobile need to stay valid for at least a year. <Cl>10.xiv</Cl>
+            Both lists were published by registration number only, so keep yours. IPPB has set no interview date for advertisement
+            2026-27/02; the COO and CXO gaps describe those drives only. Your email and mobile need to stay valid for at least a year. <Cl>10.xiv</Cl>
           </p>
           <h2 className="text-2xl font-black text-gray-900 mt-8 mb-3">IPPB application milestones and days remaining</h2>
           <KeyDatesTimeline recruitmentId={ID} />
@@ -393,18 +393,18 @@ export default function IppbCyberSecurityLastDatePage() {
               application invalid.
             </li>
             <li>Fee: ₹1,000 for UR, OBC and EWS; ₹250 for SC and ST; GST extra. Card, net banking or UPI. Not refunded or carried to another drive. <Cl>6</Cl></li>
-            <li>No e-Receipt means the payment failed. Log in again with your provisional registration number and pay again.</li>
+            <li>Without an e-Receipt the payment has not gone through; pay again after logging back in with the provisional number.</li>
           </ul>
         </section>
 
         {/* 9 */}
         <section id="date-check" className="mt-10 scroll-mt-6" aria-labelledby="check-title">
           <h2 id="check-title" className={H2}>
-            Has the IPPB Cyber Security Expert last date changed?
+            IPPB puts extension notices inside the drive’s own row
           </h2>
           <p className="mt-2 rounded-xl border border-green-200 bg-green-50 p-3 text-green-900">
-            <strong>No change.</strong> At {CHECK_TIME} on {CHECKED} the IBPS form read closure of registration 25/12/2026 at 11:59 PM, and
-            the IPPB row had only the apply link and the advertisement.
+            <strong>25/12/2026, 11:59 PM, as advertised.</strong> The IBPS form showed it as closure of registration on {CHECKED}
+            ({CHECK_TIME}); IPPB’s row carried just the apply link and the advertisement.
           </p>
           <p className="text-gray-700 mt-3">
             When IPPB extended the COO drive, the notices appeared as “Extension Notice” and “Extension Notice 2” inside that drive’s row
@@ -439,10 +439,10 @@ export default function IppbCyberSecurityLastDatePage() {
               </a>
             </div>
             <figcaption className="mt-1 text-xs text-gray-500">
-              {CHECKED}, {CHECK_TIME}. 1: opening · 2: registration closes · 3: editing closes · 4: printing · 5: fee window.
+              {CHECKED}, {CHECK_TIME}. 1: opens 5 Dec, 10 AM · 2 and 3: registration and edits stop together · 4: print-only period · 5: payment window.
             </figcaption>
           </figure>
-          <h3 className="text-lg font-black text-gray-900 mt-6">Checks</h3>
+          <h3 className="text-lg font-black text-gray-900 mt-6">What each IPPB check found</h3>
           <ul className="mt-2 space-y-2 text-sm">
             {[...R.changes].reverse().map((c) => (
               <li key={c.text} className="rounded-lg border border-gray-200 bg-white p-3">
@@ -458,7 +458,7 @@ export default function IppbCyberSecurityLastDatePage() {
           <h2 id="checklist-title" className={H2}>
             IPPB Cyber Security Expert checklist
           </h2>
-          <p className="text-gray-700 mt-2 mb-4">Kept in this browser. The plan is to be paid by {short(addDays(R.end, -5))}, well clear of Christmas.</p>
+          <p className="text-gray-700 mt-2 mb-4">Paying by {short(addDays(R.end, -5))} keeps Christmas Eve and Christmas Day free of form trouble.</p>
           <PriorityTracker groups={CHECKLIST} storageKey="ippb-cyber-security-2026-checklist" />
         </section>
 

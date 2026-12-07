@@ -25,7 +25,7 @@ const START = formatDate(R.start);
 const PRINT = formatDate(R.printEnd!);
 const CHECKED = formatDate(R.checkedOn);
 const CHECK_TIME = '9:40 PM IST';
-const H1 = 'Exim Bank MT and Manager Last Date 2026';
+const H1 = 'Exim Bank MT and Manager Last Date 2026: 11 December, With the Exam in the Same Month';
 const END_LONG = new Date(`${R.end}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
 const TITLE = `${H1}: What Must Be Complete by ${END_LONG}`;
 const ADDENDUM = 'https://www.eximbankindia.in/sites/default/files/2026-11/Addendum%20-%20Final_0.pdf';
@@ -445,11 +445,11 @@ export default function EximBankLastDatePage() {
         {/* 8 */}
         <section id="date-change" className="mt-10 scroll-mt-6" aria-labelledby="change-title">
           <h2 id="change-title" className={H2}>
-            Has the Exim Bank last date changed? How to check
+            Exim’s 20 November addendum changed a post, not 11 December
           </h2>
           <p className="mt-2 rounded-xl border border-green-200 bg-green-50 p-3 text-green-900">
-            <strong>Not changed.</strong> At {CHECK_TIME} on {CHECKED} the IBPS table still read 11/12/2026 for registration and
-            editing and 26/12/2026 for printing. The only notice under this advertisement on the Exim careers page is the
+            <strong>11/12/2026 holds.</strong> The IBPS Important Events table, opened {CHECKED} at {CHECK_TIME}, gives that date for
+            registration and editing, and 26/12/2026 for printing. The only notice under this advertisement on the Exim careers page is the
             20 November addendum, which changes a post, not a date.
           </p>
 
@@ -555,7 +555,7 @@ export default function EximBankLastDatePage() {
         {/* 10 */}
         <section id="checklist" className="mt-10 scroll-mt-6" aria-labelledby="checklist-title">
           <h2 id="checklist-title" className={H2}>
-            Exim Bank deadline checklist, by do-by date
+            Exim Bank to-do, ending with the 26 December printout
           </h2>
           <p className="text-gray-700 mt-2 mb-4">
             Ticks are saved in this browser only. The dates leave {END_DAY} {short(R.end)} free for problems, since the bank

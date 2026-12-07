@@ -23,7 +23,7 @@ const PATH = R.pageUrl!;
 const LAST = formatDate(R.end);
 const START = formatDate(R.start);
 const CHECKED = formatDate(R.checkedOn);
-const H1 = 'UCO Bank CRO Recruitment Last Date to Apply 2026';
+const H1 = 'UCO Bank CRO Recruitment Last Date to Apply 2026: 24 December, on a Form That Opened After a 404';
 const TITLE = `UCO Bank CRO Recruitment Last Date 2026: ${formatDate(R.end).replace(/ \d{4}$/, '')}, and What 5 Past Drives Show`;
 
 // State of the official "Click Here to Apply Online" link at the last check. Update after every re-check.
@@ -328,7 +328,7 @@ export default function UcoCroLastDatePage() {
             {[
               {
                 t: 'New registration',
-                d: '“Click here for new registration” with your basic details. A provisional registration number and password appear on screen and come by SMS.',
+                d: '“Click here for new registration” with your basic details. You get a provisional registration number and password, shown on screen and sent by SMS.',
               },
               {
                 t: 'Uploads gate the form',
@@ -340,7 +340,7 @@ export default function UcoCroLastDatePage() {
               },
               {
                 t: 'Fee paid',
-                d: `Registration is complete only when the fee reaches the Bank online by ${short(R.end)}. An unpaid or failed payment leaves the application invalid.`,
+                d: `UCO treats an application as registered once its online fee is received, and that must happen by ${short(R.end)}. An unpaid or failed payment leaves the application invalid.`,
               },
               {
                 t: 'Printout kept',
@@ -366,7 +366,7 @@ export default function UcoCroLastDatePage() {
         {/* 5 */}
         <section id="eligible" className="mt-10 scroll-mt-6" aria-labelledby="eligible-title">
           <h2 id="eligible-title" className={H2}>
-            Eligible on {formatDate(ELIGIBILITY_ON)}?
+            What UCO measures on {formatDate(ELIGIBILITY_ON)}
           </h2>
           <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-2 text-sm">
             <div className="rounded-xl border border-gray-200 bg-white p-4">
@@ -552,11 +552,11 @@ export default function UcoCroLastDatePage() {
         {/* 10 */}
         <section id="date-check" className="mt-10 scroll-mt-6" aria-labelledby="check-title">
           <h2 id="check-title" className={H2}>
-            Has the UCO Bank CRO last date changed? Check it yourself
+            UCO hosts revisions on its own website, whatever newspapers carry
           </h2>
           <p className="mt-2 rounded-xl border border-green-200 bg-green-50 p-3 text-green-900">
-            <strong>No change.</strong> At {ROW_CHECK} the careers row still showed the 03 December 2026 advertisement
-            with no corrigendum beside it.
+            <strong>Nothing new in the row.</strong> When checked ({ROW_CHECK}), the careers entry held the 03 December 2026
+            advertisement alone, with no corrigendum beside it.
           </p>
           <p className="text-gray-700 mt-3">
             UCO’s earlier CRO outcome notices mention “window advertisements” in leading newspapers as well as the website.
@@ -596,7 +596,7 @@ export default function UcoCroLastDatePage() {
               <p className="font-bold text-red-900">Doubt it if</p>
               <ul className="mt-2 space-y-1 list-disc pl-5 text-red-900">
                 <li>it gives 12 Aug – 2 Sep 2025, which were COM-02’s dates</li>
-                <li>it arrives as a forward or video with no uco.bank.in link</li>
+                <li>it reaches you on WhatsApp or as a clip, and nothing in it points to uco.bank.in</li>
               </ul>
             </div>
           </div>

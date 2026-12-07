@@ -108,7 +108,7 @@ export const RECRUITMENTS: Recruitment[] = [
       'Neither the notice nor the application page gives a closing time.',
     ],
     changes: [
-      { date: '2026-12-02', text: 'Added from the official advertisement.' },
+      { date: '2026-12-02', text: 'Listed after reading the official advertisement.' },
       { date: '2026-12-02', text: 'Re-checked the SBI careers page at 5:30 PM IST: no corrigendum or extension listed.' },
       {
         date: '2026-12-02',
@@ -155,7 +155,7 @@ export const RECRUITMENTS: Recruitment[] = [
       'An addendum dated 20 Nov 2026 changes the Management Trainee (Banking Operations) posts. Read it with the advertisement.',
     ],
     changes: [
-      { date: '2026-12-02', text: 'Added from the official advertisement and application page.' },
+      { date: '2026-12-02', text: 'Entered from Exim’s advertisement and the IBPS application page.' },
       {
         date: '2026-12-03',
         text: 'Morning check, 8:15 AM IST, of the Exim careers list and the IBPS form: no date moved. The 20 Nov 2026 addendum is still the only notice for this drive and leaves every date as printed.',
@@ -197,7 +197,7 @@ export const RECRUITMENTS: Recruitment[] = [
     changes: [
       {
         date: '2026-12-04',
-        text: 'Added from the advertisement dated 03-12-2026 and the UCO Bank careers list. At 2:45 PM IST the careers row’s “Click Here to Apply Online” link (onlineappl.ucoonline.bank.in/CRO_RCER/) returned “HTTP Status 404 – Not Found”, while other UCO forms on the same server loaded. Still the same at 2:50 PM IST.',
+        text: 'Taken from the 03-12-2026 advertisement and the UCO Bank careers list. At 2:45 PM IST the careers row’s “Click Here to Apply Online” link (onlineappl.ucoonline.bank.in/CRO_RCER/) returned “HTTP Status 404 – Not Found”, while other UCO forms on the same server loaded. Still the same at 2:50 PM IST.',
       },
       {
         date: '2026-12-04',
@@ -242,7 +242,7 @@ export const RECRUITMENTS: Recruitment[] = [
     changes: [
       {
         date: '2026-12-04',
-        text: 'Added from the RBI notice dated Dec 04, 2026 (Advt. No. RBISB/DA/03/2026-27), Appendix I and II, and the IBPS-hosted form, which lists printing until 10/01/2027.',
+        text: 'Dates come from the RBI notice dated Dec 04, 2026 (Advt. No. RBISB/DA/03/2026-27), Appendix I and II, and the IBPS-hosted form, which lists printing until 10/01/2027.',
       },
     ],
   },
@@ -270,7 +270,7 @@ export const RECRUITMENTS: Recruitment[] = [
       'Registration and fee payment close together.',
       'On the SBI careers page this card has the same title as the Rajbhasha Adhikari card. Match the advertisement number.',
     ],
-    changes: [{ date: '2026-12-03', text: 'Added from the official advertisement and the SBI careers page.' }],
+    changes: [{ date: '2026-12-03', text: 'Row created from the advertisement on the SBI careers page.' }],
   },
   {
     id: 'psb-so-lateral-2026',
@@ -305,7 +305,7 @@ export const RECRUITMENTS: Recruitment[] = [
     changes: [
       {
         date: '2026-12-04',
-        text: 'Added from the advertisement dated 30.11.2026 (46 pages) and the IBPS-hosted form, which lists printing until 30/12/2026. No corrigendum on the recruitment page at 3:30 PM IST.',
+        text: 'Source documents: the 46-page advertisement of 30.11.2026, plus the IBPS-hosted form, where a printout is allowed up to 30/12/2026. No corrigendum on the recruitment page at 3:30 PM IST.',
       },
     ],
   },
@@ -339,7 +339,7 @@ export const RECRUITMENTS: Recruitment[] = [
     changes: [
       {
         date: '2026-12-05',
-        text: 'Added from the 29-page advertisement (uploaded 04.12.2026) and the NSC current-vacancy page, read at 1:40 PM IST. The page says the online application link “will be Provided soon”.',
+        text: 'Read for this page at 1:40 PM IST: the 29-page advertisement (uploaded 04.12.2026) and the NSC current-vacancy page. The page says the online application link “will be Provided soon”.',
       },
     ],
   },
@@ -401,7 +401,7 @@ export const RECRUITMENTS: Recruitment[] = [
     changes: [
       {
         date: '2026-12-04',
-        text: 'Added from the notification dated 30.11.2026 and the Union Bank recruitment page. At 3:40 PM IST the ekam career portal listed the post with “Last date to apply 21/12/2026”; its opportunity card read “16 days to apply”.',
+        text: 'Built from the notification dated 30.11.2026 and the Union Bank recruitment page. At 3:40 PM IST the ekam career portal listed the post with “Last date to apply 21/12/2026”; its opportunity card read “16 days to apply”.',
       },
       {
         date: '2026-12-04',
@@ -441,7 +441,7 @@ export const RECRUITMENTS: Recruitment[] = [
     changes: [
       {
         date: '2026-12-05',
-        text: 'Added from the 20-page advertisement dated 01.12.2026, the IPPB current-openings page and the IBPS form page, read at 3:49 PM IST. The form was open and its dates match the advertisement.',
+        text: 'IPPB’s scanned advertisement (20 pages, dated 01.12.2026), its current-openings row and the IBPS form, all opened at 3:49 PM IST. Registration was live and the form’s Important Events agree with clause 1.',
       },
     ],
   },
@@ -504,7 +504,7 @@ export const RECRUITMENTS: Recruitment[] = [
     changes: [
       {
         date: '2026-12-05',
-        text: 'Added from the 17-page detailed advertisement (04-12-2026), the corrigendum to the press advertisement (03-12-2026) and the application portal, read at 3:04 PM IST. The portal was open, and its Important Dates table matches clause 19 of the advertisement.',
+        text: 'Sources opened at 3:04 PM IST: the 17-page detailed advertisement (04-12-2026), the corrigendum to the press advertisement (03-12-2026) and the application portal. The portal was open, and its Important Dates table matches clause 19 of the advertisement.',
       },
     ],
   },

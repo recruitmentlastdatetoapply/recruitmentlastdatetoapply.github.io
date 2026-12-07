@@ -132,18 +132,17 @@ export default function NlcNurseParamedicsLastDatePage() {
       </header>
 
       <div className="rounded-2xl bg-gray-900 text-white p-4 sm:p-5 mb-5">
-        <p className="text-xs font-bold uppercase tracking-wide text-orange-300">NLC Nurse and Paramedics last date to apply</p>
+        <p className="text-xs font-bold uppercase tracking-wide text-orange-300">Registration deadline, Advt 09/2026</p>
         <p className="text-2xl sm:text-3xl font-black mt-1">
           {weekday(R.end)}, {LAST}, 5 PM
         </p>
-        <p className="text-xs text-gray-400 mt-1">That is when online registration closes. Source: advertisement clause 19 and the portal’s Important Dates</p>
+        <p className="text-xs text-gray-400 mt-1">Clause 19 of the advertisement; the portal’s Important Dates table says the same</p>
         <ul className="mt-3 space-y-1 text-gray-100 text-base leading-relaxed">
           <li>The fee can be paid until 11:45 PM that night. Registered and paid by then? You have until {weekday(SUBMIT_END)} 6 Jan, 5 PM, to submit.</li>
           <li>Age, qualification and council registration are judged on {short(CRUCIAL)} 2026, {OPEN_BEFORE_OPENING} days before the form opened.</li>
           <li>{SEATS} posts at NLC’s 350-bed General Hospital in Neyveli, for three years. You must have studied Tamil.</li>
           <li>
-            The form has been open since {START}, 10 AM. At {CHECK_TIME} on {CHECKED} the portal’s dates matched the advertisement;
-            no extension or change.
+            Registration opened {START}, 10 AM, and NLC had issued nothing new by {CHECKED}, {CHECK_TIME}.
           </li>
         </ul>
         <div className="mt-3">
@@ -192,8 +191,7 @@ export default function NlcNurseParamedicsLastDatePage() {
             </li>
             <li>Payment is through SBI Collect from inside the portal. Bank charges are extra and nothing is refunded. <Cl>13</Cl></li>
             <li>
-              The {short(SUBMIT_END)} time is for finishing uploads and pressing submit, not for starting. The window is {WINDOW} days
-              in all.
+              The {short(SUBMIT_END)} time is for finishing uploads and pressing submit, not for starting; registration itself runs {WINDOW} days from {short(R.start)}.
             </li>
             <li>
               NLC used the same three steps in 2023, when final submission was one day after registration closed. This time it is
@@ -446,7 +444,7 @@ export default function NlcNurseParamedicsLastDatePage() {
             </table>
           </div>
           <p className="text-gray-700 mt-3">
-            These are past gaps, not a schedule for this drive. The portal asks you to keep your email and mobile number working for
+            Advt 09/2026 itself sets no CBT date, so treat those figures as NLC’s record, nothing more. The portal asks you to keep your email and mobile number working for
             at least a year, since every call letter and update goes there.
           </p>
         </section>
@@ -507,10 +505,10 @@ export default function NlcNurseParamedicsLastDatePage() {
         {/* 8 */}
         <section id="date-check" className="mt-10 scroll-mt-6" aria-labelledby="check-title">
           <h2 id="check-title" className={H2}>
-            Has the NLC Nurse and Paramedics last date changed?
+            Corrigenda for Advt 09/2026 would sit under its own careers row
           </h2>
           <p className="mt-2 rounded-xl border border-green-200 bg-green-50 p-3 text-green-900">
-            <strong>No change.</strong> At {CHECK_TIME} on {CHECKED} the portal’s Important Dates read registration till 04-JAN-27,
+            <strong>Portal and advertisement agree.</strong> Its Important Dates table, read {CHECKED} at {CHECK_TIME}, gave registration till 04-JAN-27,
             17.00 hours, fees till 23.45 hours, and submission till 06-JAN-27, 17.00 hours.
           </p>
           <p className="text-gray-700 mt-3">
@@ -551,10 +549,10 @@ export default function NlcNurseParamedicsLastDatePage() {
               <span data-shared="hint" className="sm:hidden">
                 Swipe sideways or tap to open full size.{' '}
               </span>
-              {CHECKED}, {CHECK_TIME}. 1: opening · 2: registration closes · 3: fee payment ends · 4: final submission.
+              {CHECKED}, {CHECK_TIME}. 1: 05-DEC-26 start · 2: new registrations end at 17.00 · 3: fee cut-off at 23.45 · 4: the 6 January submission time.
             </figcaption>
           </figure>
-          <h3 className="text-lg font-black text-gray-900 mt-6">Checks</h3>
+          <h3 className="text-lg font-black text-gray-900 mt-6">Dates NLC’s portal showed on each visit</h3>
           <ul className="mt-2 space-y-2 text-sm">
             {[...R.changes].reverse().map((c) => (
               <li key={c.text} className="rounded-lg border border-gray-200 bg-white p-3">
@@ -568,9 +566,9 @@ export default function NlcNurseParamedicsLastDatePage() {
         {/* 9 */}
         <section id="checklist" className="mt-10 scroll-mt-6" aria-labelledby="checklist-title">
           <h2 id="checklist-title" className={H2}>
-            NLC Nurse and Paramedics checklist by do-by date
+            From Tamil proof to the printout: NLC 09/2026 to-do list
           </h2>
-          <p className="text-gray-700 mt-2 mb-4">Kept in this browser. The plan is to be registered and activated a week before {short(R.end)}.</p>
+          <p className="text-gray-700 mt-2 mb-4">Aim to have the account activated by {short(addDays(R.end, -7))}: the activation email is the step people leave late.</p>
           <PriorityTracker groups={CHECKLIST} storageKey="nlc-nurse-paramedics-2026-checklist" />
         </section>
 

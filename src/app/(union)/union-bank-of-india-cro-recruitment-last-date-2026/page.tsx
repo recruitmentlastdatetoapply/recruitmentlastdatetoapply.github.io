@@ -24,7 +24,7 @@ const LAST = formatDate(R.end);
 const START = formatDate(R.start);
 const CHECKED = formatDate(R.checkedOn);
 const CHECK_TIME = '6:25 PM IST';
-const H1 = 'Union Bank of India Chief Risk Officer Recruitment: Last Date to Apply 2026 Is 21 December';
+const H1 = 'Union Bank of India Chief Risk Officer Recruitment: Last Date to Apply 2026 Is 21 December, for One Unreserved Post';
 const TITLE = `Union Bank of India CRO Recruitment 2026: Apply by ${LAST.replace(/ \d{4}$/, '')}, 11:59 PM – Cut-off, Portal, Past Drives`;
 const CUT_OFF = '2026-12-01';
 const MIN_AGE = 35;
@@ -173,21 +173,21 @@ export default function UnionBankCroLastDatePage() {
           </p>
           <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-2 text-sm">
             <div className="rounded-xl border border-gray-200 bg-white p-4">
-              <p className="font-bold text-gray-900">Age</p>
+              <p className="font-bold text-gray-900">How old on the cut-off</p>
               <p className="text-gray-700 mt-1">
-                {MIN_AGE} to {MAX_AGE}: born on or after {BORN_FROM} and on or before {BORN_TO}. The one post is unreserved and
+                {MIN_AGE} to {MAX_AGE}, which means a birth date from {BORN_FROM} to {BORN_TO}, both days included. The one post is unreserved and
                 the notification prints no relaxation.
               </p>
             </div>
             <div className="rounded-xl border border-gray-200 bg-white p-4">
               <p className="font-bold text-gray-900">Certification</p>
               <p className="text-gray-700 mt-1">
-                The date of passing is the date on the certificate, or the date the result was posted online if the institute
-                certifies it. An FRM or PRM awarded after {short(CUT_OFF)} does not qualify. <Cl>11 iv</Cl>
+                Union Bank counts an FRM or PRM from its certificate date, or from the online result date where the institute
+                certifies that. An FRM or PRM awarded after {short(CUT_OFF)} does not qualify. <Cl>11 iv</Cl>
               </p>
             </div>
             <div className="rounded-xl border border-gray-200 bg-white p-4">
-              <p className="font-bold text-gray-900">Experience</p>
+              <p className="font-bold text-gray-900">Risk-role years</p>
               <p className="text-gray-700 mt-1">
                 Five years at AGM level or higher handling corporate credit and risk management, with a minimum of one year
                 on each side, completed by {short(CUT_OFF)}.
@@ -235,8 +235,8 @@ export default function UnionBankCroLastDatePage() {
             What decides it: the selection committee and one interview score
           </h2>
           <p className="text-gray-700 mt-2">
-            Eligibility needs a graduate degree plus GARP’s FRM, PRMIA’s PRM, or two years as CRO of a regulated lender that
-            must appoint one with Board approval. CFA, CA or CMA is desirable. The experience clause carries a qualifier worth
+            Eligibility needs a graduate degree plus GARP’s FRM, PRMIA’s PRM, or at least two years in the CRO chair at a
+            lender that must appoint one with Board approval. CFA, CA or CMA is desirable. The experience clause carries a qualifier worth
             reading twice: “similar roles” in a regulated lending entity count only “in the opinion of the CRO recruiting PSB and
             its CRO Selection Committee”.
           </p>
@@ -309,7 +309,7 @@ export default function UnionBankCroLastDatePage() {
           <ul className="mt-4 space-y-2 text-gray-700 list-disc pl-5">
             <li>
               In 2022 the interviews came {GAP_INTERVIEW} days after applications closed, and the selection was announced{' '}
-              {GAP_RESULT} days after. That is one drive, not a timetable for this one.
+              {GAP_RESULT} days after. The 2026 notice gives no interview date, so that gap says nothing firm about this round.
             </li>
             <li>The only extension notice on the page is the 2020 one, which cited the lockdown.</li>
             <li>
@@ -368,11 +368,11 @@ export default function UnionBankCroLastDatePage() {
         {/* 8 */}
         <section id="date-check" className="mt-10 scroll-mt-6" aria-labelledby="check-title">
           <h2 id="check-title" className={H2}>
-            Has the Union Bank CRO last date changed? Where to look
+            Union Bank’s Recruitments page is where an addendum would go
           </h2>
           <p className="mt-2 rounded-xl border border-green-200 bg-green-50 p-3 text-green-900">
-            <strong>Same date.</strong> At {CHECK_TIME} on {CHECKED} the portal’s job page said 21/12/2026, and the recruitment
-            page listed only the notification and the apply link.
+            <strong>21/12/2026 on both.</strong> The ekam job page gave that date when checked ({CHECKED}, {CHECK_TIME}), and the
+            recruitment page held only the notification and the apply link.
           </p>
           <p className="text-gray-700 mt-3">
             Addenda and corrigenda will appear only on unionbankofindia.bank.in under Recruitments, and the bank says it will
