@@ -30,7 +30,7 @@ const PC = COURSES.filter((c) => !c.academy.startsWith('OTA')).reduce((a, c) => 
 const MOVED = CYCLES.filter((c) => c.differs);
 const CLOSE_TO_EXAM = daysBetween(R.end, EXAM);
 
-const H1 = `UPSC CDS (I) 2027 Last Date: ${wd(R.end)} 22 December, 6 PM, and No Corrections After`;
+const H1 = `UPSC CDS (I) 2027 Last Date: ${wd(R.end)} 22 December`;
 const TITLE = `CDS 1 2027 Last Date: 22 Dec 2026, 6 PM – ${TOTAL} Vacancies, Preference Rules, Birth-Date Ranges`;
 const DESCRIPTION = `UPSC CDS (I) 2027 form closes ${wd(R.end)} ${formatDate(R.end)} at 6:00 PM and cannot be corrected afterwards. ${TOTAL} vacancies (IMA 100, INA 26, AFA 32, OTA 293), how preferences are read, birth-date checker, degree-proof deadlines.`;
 

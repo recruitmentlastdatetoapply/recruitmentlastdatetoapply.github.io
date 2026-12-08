@@ -31,7 +31,7 @@ const PCM_SEATS = WINGS.filter((w) => w.pcm).reduce((a, w) => a + w.men + w.wome
 const FIRST = CYCLES[0];
 const NOW = CYCLES[CYCLES.length - 1];
 
-const H1 = `UPSC NDA (I) 2027 Last Date: 22 December 2026 by 6 PM, for Those Born 1 July 2008 to 1 July 2011`;
+const H1 = `UPSC NDA (I) 2027 Last Date: 22 December 2026, a ${wd(R.end)}`;
 const TITLE = `NDA 1 2027 Last Date: 22 Dec 2026, 6 PM – ${TOTAL} Seats (${WOMEN} Women), DOB 1 Jul 2008–1 Jul 2011`;
 const DESCRIPTION = `UPSC NDA & NA (I) 2027 applications shut ${wd(R.end)} ${formatDate(R.end)} at 6:00 PM. ${TOTAL} seats by wing, the birth range checker, how the range has moved since 2025, PCM rules, fee waivers and the 24 Dec 2027 Class 12 proof date.`;
 
