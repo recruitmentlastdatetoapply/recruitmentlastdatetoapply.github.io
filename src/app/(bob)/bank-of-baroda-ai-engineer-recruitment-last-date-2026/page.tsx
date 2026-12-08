@@ -53,7 +53,7 @@ const WINDOW = daysBetween(R.start, R.end) + 1;
 const MOVED = REGULAR_2026.filter((r) => r.addendum);
 const EARLIER = REGULAR_2026.length;
 
-const H1 = `Bank of Baroda AI Engineer Recruitment 2026 Last Date: ${dm(R.end)}, and ${CARRIED} of the ${AI_TOTAL} Seats Are Carried Over`;
+const H1 = `Bank of Baroda AI Engineer Recruitment 2026 Last Date: ${wd(R.end)}, ${dm(R.end)}`;
 const TITLE = `Bank of Baroda AI Engineer Last Date 2026: ${dm(R.end)} – ${AI_TOTAL} Manager Seats + 2 Company Secretariat (Advt 22)`;
 const DESCRIPTION = `BOB Advt 2026/22 closes ${wd(R.end)} ${formatDate(R.end)} for form and fee. ${AI_TOTAL} Manager – AI Engineer seats (${CARRIED} carried over), 2 Company Secretariat posts with no age relaxation, age on 1 Dec 2026, January's AI drive timeline.`;
 
