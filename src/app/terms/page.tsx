@@ -1,9 +1,11 @@
 import { Metadata } from 'next';
 import Breadcrumb from '@/components/Breadcrumb';
+import { siteConfig } from '@/lib/config';
 
 export const metadata: Metadata = {
   title: 'Terms of Service',
   description: 'Read the terms and conditions for using the Recruitment Last Date To Apply website.',
+  alternates: { canonical: `${siteConfig.url}/terms/` },
 };
 
 export default function TermsPage() {

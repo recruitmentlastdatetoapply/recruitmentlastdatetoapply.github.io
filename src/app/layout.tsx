@@ -72,8 +72,9 @@ export const metadata: Metadata = {
   verification: {
     google: "wZ8MMihiO4fU7dEYKMgnjyfAd2uW_z3_F3jq5d_GeRQ",
   },
+  // No site-wide canonical here: a default would point every page that forgets
+  // its own canonical at the homepage. Each page sets alternates.canonical itself.
   alternates: {
-    canonical: siteConfig.url,
     types: {
       "application/rss+xml": "/rss.xml",
     },

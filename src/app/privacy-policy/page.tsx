@@ -1,9 +1,11 @@
 import { Metadata } from 'next';
 import Breadcrumb from '@/components/Breadcrumb';
+import { siteConfig } from '@/lib/config';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
   description: 'What Recruitment Last Date To Apply collects (nothing today), how Google ads and their cookies will work if ads are shown, and how to opt out.',
+  alternates: { canonical: `${siteConfig.url}/privacy-policy/` },
 };
 
 export default function PrivacyPolicyPage() {
