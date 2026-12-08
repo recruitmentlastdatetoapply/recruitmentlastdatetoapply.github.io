@@ -34,7 +34,7 @@ const ADDED = daysBetween(R.extendedFrom!, R.end);
 const PAPER_GAP = daysBetween(R.end, PAPER_DUE);
 const P = RUN_2025;
 
-const H1 = `SSC Grade C Stenographer LDCE 2026 Last Date: Online Till 22 December, Paper Copy by 5 January`;
+const H1 = `SSC Grade C Stenographer LDCE 2026 Last Date Extended to 22 December`;
 const TITLE = `SSC Steno Grade C LDCE 2026 Last Date Extended: 22 Dec (11 PM), Printed Form by 5 Jan 2027 – ${TOTAL} Posts`;
 const DESCRIPTION = `Corrigendum of 4 Dec 2026: SSC Grade 'C' Stenographers LDCE 2026 online form now closes ${formatDate(R.end)} at 2300 hrs; the HoD-forwarded printout must reach SSC (NR) by ${formatDate(PAPER_DUE)}. Crucial dates by cadre, ${TOTAL} vacancies, 2025 timeline.`;
 
