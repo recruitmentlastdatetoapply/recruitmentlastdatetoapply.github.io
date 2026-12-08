@@ -53,7 +53,7 @@ export default function LastDateCountdown({ recruitmentId, label }: { recruitmen
       headline = `Not open yet. Registration opens on ${formatDate(r.start)}.`;
       tone = 'soon';
     } else if (st === 'closes-today') {
-      headline = 'Last day today. Finish registration and fee payment now.';
+      headline = r.feeEnd ? 'Last day today. Finish registration and fee payment now.' : 'Last day today. Finish and submit the form now.';
       tone = 'today';
     } else {
       headline = `Open. ${plural(daysToLast, 'day')} to go until the last date.`;
