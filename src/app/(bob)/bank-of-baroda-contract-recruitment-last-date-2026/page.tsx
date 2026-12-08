@@ -16,8 +16,10 @@ const ID = 'bob-contract-advt-21-2026';
 const R = RECRUITMENTS.find((x) => x.id === ID)!;
 const PATH = R.pageUrl!;
 const CHECK_TIME = '2:11 PM IST';
-const H1 = 'Bank of Baroda Recruitment 2026 Last Date to Apply, Advt 21: 138 Contract Seats, 75 of Them Left Unfilled Before';
-const TITLE = 'Bank of Baroda Recruitment 2026 Last Date: 28 Dec for 138 Contract Posts, 75 Re-advertised';
+// Both follow the data row, so an extension changes them too.
+const endLong = new Date(`${R.end}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+const H1 = `Bank of Baroda (BOB) Recruitment 2026 Last Date to Apply: ${endLong} for ${R.vacancies} Contract Posts`;
+const TITLE = `Bank of Baroda Recruitment 2026 Last Date: ${formatDate(R.end).replace(/ \d{4}$/, '')}, ${R.vacancies} Posts`;
 
 const weekday = new Date(`${R.end}T00:00:00Z`).toLocaleDateString('en-IN', { weekday: 'long', timeZone: 'UTC' });
 const seatsIn = (t: Turn) => REPEATS.filter((r) => r.turn === t).reduce((a, r) => a + r.seats, 0);
