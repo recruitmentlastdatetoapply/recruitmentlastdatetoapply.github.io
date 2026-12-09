@@ -36,7 +36,7 @@ const RADAR_GAIN = daysBetween(RADAR.close, RADAR.moved);
 const DELHI = { addendum: '2026-06-30', moved: '2026-07-10' };
 const OCT25 = { released: '2025-10-08', receipt: '2025-10-28', posts: 9 };
 
-const H1 = `BEL Senior Assistant Engineer (Fixed Tenure) Recruitment Last Date 2026`;
+const H1 = `BEL Senior Assistant Engineer Recruitment Last Date 2026 and Age Limit`;
 const TITLE = `BEL Senior Assistant Engineer Last Date to Apply 2026: 29 Dec, 11:59 PM – ${SEATS} Posts, Simple Guide`;
 const DESCRIPTION = `The BEL Senior Assistant Engineer last date to apply is ${dayOf(R.end)}, ${formatDate(R.end)}, 11:59 PM, for both the online form and the Rs 472 fee. ${SEATS} five-year jobs in BEL's Military Communication unit: B.E./B.Tech in ECE, 1 year of work, age up to 28 for General on 1 Dec 2026.`;
 
