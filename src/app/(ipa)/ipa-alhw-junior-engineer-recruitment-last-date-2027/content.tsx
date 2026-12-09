@@ -78,6 +78,10 @@ export const CHENNAI = {
 
 export const FAQ = [
   {
+    q: 'If IPA moves the IPA ALHW Junior Engineer last date, will my age date move too?',
+    a: 'The notice does not say. In IPA’s Chennai Port hiring of 2026, the closing date moved from 19 March to 18 April, but the date for checking eligibility stayed at 19 March. Read any date-change notice for this job carefully to see which date it changes.',
+  },
+  {
     q: 'Can I apply for both JE Civil and JE Mechanical?',
     a: 'IPA’s FAQ (Q7) says a candidate may apply for more than one post but must pay a separate fee for each application. Each post still needs its own diploma or degree branch.',
   },
@@ -87,7 +91,7 @@ export const FAQ = [
   },
   {
     q: 'What size should my photo and documents be?',
-    a: 'The portal guide asks for a photo under 3 weeks old and a signature in black ink, each a JPG of up to 50 KB, and every document as a PDF file of 300 KB or smaller.',
+    a: 'The form guide wants a photo taken in the last 3 weeks and a signature in black ink. Each must be a JPG of up to 50 KB. Every document must be a PDF file of 300 KB or smaller.',
   },
   {
     q: 'Will I be posted in Port Blair only?',

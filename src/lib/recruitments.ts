@@ -926,7 +926,7 @@ export const RECRUITMENTS: Recruitment[] = [
     changes: [
       {
         date: '2026-12-09',
-        text: 'Day three of the window. The 15-page advertisement (dated 27.11.2026), IPA’s listing and job page, and the jobapply.in landing page, schedule, 14-page guide and 18-page FAQ were read between 2:20 and 2:25 PM IST, together with IPA’s Chennai Port drive of February 2026 and its date-change notice.',
+        text: 'Day three of the form (2:20–2:25 PM IST). Sources opened: the 15-page job notice dated 27.11.2026, IPA’s openings list and job page, and on jobapply.in the form page, schedule, 14-page guide and 18-page FAQ. IPA’s Chennai Port hiring of February 2026 and its date-change notice were opened for comparison.',
       },
     ],
   },

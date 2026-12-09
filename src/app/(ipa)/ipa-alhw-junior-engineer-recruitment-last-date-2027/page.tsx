@@ -1,7 +1,7 @@
 // IPA recruitment for Andaman Lakshadweep Harbour Works, advertisement 2026/ALHW/01 (27.11.2026): JE Civil 20 and
-// JE Mechanical 8. Last date 7 Jan 2027 with no closing hour anywhere; age taken on that same day; three IPA
-// documents giving three fee tables; a CBT-only selection while the portal schedule still lists interviews; and
-// IPA's Chennai Port drive of 2026, which was extended by a notice on its job page.
+// JE Mechanical 8. Written in plain, short sentences. Last date 7 Jan 2027 with no closing hour anywhere; age taken
+// on that same day; three IPA documents giving three fee tables; an online-test-only selection while the portal
+// schedule still lists interviews; and IPA's Chennai Port drive of 2026, extended by a notice on its job page.
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -34,8 +34,8 @@ const CH_EXTRA = daysBetween(CHENNAI.closed, CHENNAI.extendedTo);
 const CH_TO_CBT = daysBetween(CHENNAI.extendedTo, CHENNAI.cbt);
 
 const H1 = `IPA ALHW Junior Engineer Recruitment Last Date 2027: 7 January, With No Closing Hour Printed`;
-const TITLE = `IPA ALHW JE Recruitment 2026 Last Date: 7 Jan 2027 – ${CIVIL} Civil + ${MECH} Mechanical Posts, Age 30 on the Last Day`;
-const DESCRIPTION = `The last date to apply for IPA's Junior Engineer (Civil and Mechanical) posts in Andaman Lakshadweep Harbour Works is ${day(R.end)}, ${formatDate(R.end)}, and no closing time is given. ${TOTAL} Pay Level 6 posts, diploma holders up to age 30 on that day, three different fee tables, CBT in 10 cities.`;
+const TITLE = `IPA ALHW Junior Engineer Last Date 2027: 7 Jan – ${CIVIL} Civil + ${MECH} Mechanical JE Posts, Simple Guide`;
+const DESCRIPTION = `The IPA ALHW Junior Engineer last date to apply is ${day(R.end)}, ${formatDate(R.end)}, and no closing time is given. ${TOTAL} government JE jobs on the Andaman and Lakshadweep islands for diploma holders aged up to 30 on that day. Fee, age, online test and how to check the date, in simple words.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -91,7 +91,7 @@ export default function IpaAlhwJeLastDatePage() {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
-    name: 'IPA ALHW Junior Engineer 2026: Countdown to 7 Jan 2027, Age 30 Check on the Last Day',
+    name: 'IPA ALHW Junior Engineer Last Date 2027: Countdown to 7 Jan, Age 30 Check on the Same Day',
     url: `${siteConfig.url}${PATH}`,
     description: DESCRIPTION,
     applicationCategory: 'UtilitiesApplication',
@@ -101,10 +101,10 @@ export default function IpaAlhwJeLastDatePage() {
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
     inLanguage: 'en-IN',
     featureList: [
-      'Countdown to 7 January 2027, the last date of IPA advertisement 2026/ALHW/01',
-      'Age check on 7 January 2027 with SC/ST, OBC and PwBD relaxations from paragraph 3',
+      'Countdown to 7 January 2027, the IPA ALHW Junior Engineer last date (advertisement 2026/ALHW/01)',
+      'Age check on 7 January 2027 with the SC/ST, OBC and disability relaxations from paragraph 3',
       'Seat table for JE Civil and JE Mechanical by category',
-      'The fee as printed in the advertisement, the portal guide and the portal FAQ, side by side',
+      'The fee as printed in the advertisement, the form guide and the form FAQ, side by side',
       'IPA’s 2026 Chennai Port drive dates, including its 30-day extension, for comparison',
     ],
   };
@@ -133,9 +133,9 @@ export default function IpaAlhwJeLastDatePage() {
           <Link href={MAINTAINER_URL} className={A}>
             {MAINTAINER}
           </Link>
-          , from the{' '}
+          , after reading the{' '}
           <a href={DOCS.advert} target="_blank" rel="noopener noreferrer" className={A}>
-            IPA advertisement
+            IPA job notice
           </a>
           ,{' '}
           <a href={DOCS.jobPage} target="_blank" rel="noopener noreferrer" className={A}>
@@ -143,22 +143,23 @@ export default function IpaAlhwJeLastDatePage() {
           </a>{' '}
           and the{' '}
           <a href={R.applyUrl} target="_blank" rel="noopener noreferrer" className={A}>
-            jobapply.in form
+            online form
           </a>
           .
         </p>
       </header>
 
       <div className="mt-5 rounded-2xl bg-gray-900 text-white p-5 sm:p-6">
-        <p className="text-2xl sm:text-3xl font-black leading-snug">
+        <p className="text-sm font-semibold text-gray-300">IPA ALHW Junior Engineer last date to apply</p>
+        <p className="mt-1 text-2xl sm:text-3xl font-black leading-snug">
           {day(R.end)}, {formatDate(R.end)}
         </p>
         <ul className="mt-3 space-y-1.5 text-sm text-gray-200 list-disc pl-5">
-          <li>No closing time is given. Finish and pay by {formatDate(R.end)} during the day, not late at night.</li>
-          <li>Your age is checked on this same day: 30 at most for General, more for reserved groups.</li>
+          <li>IPA does not say what time the form closes. Fill it and pay during the day, not late at night.</li>
+          <li>Your age is checked on this same day. For a General seat, the upper age is 30.</li>
           <li>
-            {TOTAL} posts: {CIVIL} Junior Engineer (Civil) and {MECH} Junior Engineer (Mechanical), Pay Level 6, posted
-            on the islands.
+            {TOTAL} jobs: {CIVIL} Junior Engineer (Civil) and {MECH} Junior Engineer (Mechanical), on the Andaman and
+            Lakshadweep islands.
           </li>
         </ul>
       </div>
@@ -168,35 +169,47 @@ export default function IpaAlhwJeLastDatePage() {
       </div>
 
       <div className="max-w-3xl">
-        <section id="no-hour" className="mt-10 scroll-mt-6" aria-labelledby="no-hour-title">
-          <h2 id="no-hour-title" className={H2}>
-            7 January 2027 is confirmed, but every IPA page leaves out the hour
+        <section id="job" className="mt-10 scroll-mt-6" aria-labelledby="job-title">
+          <h2 id="job-title" className={H2}>
+            Who ALHW is, and where its Junior Engineers work
           </h2>
           <p className={P}>
-            Page 2 of the advertisement prints both dates as &quot;(tentative)&quot;. Since then IPA&apos;s job page and
-            the form&apos;s schedule have both fixed the last date at 07-Jan-2027, so the window is {WINDOW} days long.
+            Andaman Lakshadweep Harbour Works (ALHW) is a government office that builds ports and harbours on the
+            Andaman, Nicobar and Lakshadweep islands. It comes under the Ministry of Ports, Shipping and Waterways.
+            Indian Ports Association (IPA) is only running the hiring for it.
           </p>
           <p className={P}>
-            None of them says what time the form shuts. IPA&apos;s Current Openings list even prints the deadline as
-            &quot;January 07, 2027 ( hrs)&quot;, with the hour left empty. On IPA&apos;s archive page, some older
-            deadlines show 17:00:00 hrs and others 00:00:00 hrs, so IPA has used both.
+            These are permanent central government jobs. The pay scale is Rs 35,400 to Rs 1,12,400 a month (Pay Level
+            6), plus extra allowances for island work. The first 2 years are a trial period, called probation. You can
+            be sent to work on any island.
+          </p>
+        </section>
+
+        <section id="no-hour" className="mt-10 scroll-mt-6" aria-labelledby="no-hour-title">
+          <h2 id="no-hour-title" className={H2}>
+            IPA ALHW Junior Engineer last date: 7 January 2027, but with no closing time
+          </h2>
+          <p className={P}>
+            Page 2 of the job notice first called both dates &quot;tentative&quot;, which means not final. Now
+            IPA&apos;s job page and the form&apos;s schedule both say 07-Jan-2027, so the date is fixed. The form is
+            open for {WINDOW} days, from {formatDate(R.start)}.
           </p>
           <p className={P}>
-            The advertisement also warns (paragraph 13) that the website can slow down near the end and that IPA is not
-            responsible if you cannot submit in time. Because the fee is paid in the same online step, plan to finish
-            both by {formatDate(R.end)} morning.
+            But no IPA page gives the time. IPA&apos;s openings list even shows &quot;January 07, 2027 ( hrs)&quot;,
+            with an empty space where the hour should be. On older IPA jobs, the deadline was sometimes 5 PM and
+            sometimes midnight.
+          </p>
+          <p className={P}>
+            The notice also warns that the website can get slow near the end, and IPA will not help if you miss it
+            (paragraph 13). The fee is paid inside the same form. So try to finish everything by the morning of{' '}
+            {formatDate(R.end)}.
           </p>
         </section>
 
         <section id="posts" className="mt-10 scroll-mt-6" aria-labelledby="posts-title">
           <h2 id="posts-title" className={H2}>
-            {CIVIL} Civil and {MECH} Mechanical posts, all in the Andaman and Lakshadweep islands
+            {CIVIL} Civil and {MECH} Mechanical jobs, split by category
           </h2>
-          <p className={P}>
-            Andaman Lakshadweep Harbour Works (ALHW) builds ports and harbours on the islands for the Ministry of Ports,
-            Shipping and Waterways. IPA is only running the hiring for it. These are permanent Group B government jobs
-            with a 2-year probation, on Pay Level 6 (Rs 35,400 to Rs 1,12,400) plus island allowances.
-          </p>
           <div className="mt-4 overflow-hidden rounded-xl border border-gray-200">
             <table className="w-full text-sm">
               <thead className="bg-gray-50 text-left text-gray-600">
@@ -224,34 +237,34 @@ export default function IpaAlhwJeLastDatePage() {
           </div>
           <ul className="mt-3 space-y-2 text-sm text-gray-700 list-disc pl-5 leading-relaxed">
             <li>
-              One JE Civil seat is kept for a person with a disability: hard of hearing, or one arm, one leg or both
+              <strong>Study needed:</strong> a diploma in Civil or Mechanical Engineering. A B.E./B.Tech or M.E./M.Tech
+              in the same branch also counts.
+            </li>
+            <li>
+              One JE Civil job is kept for a person with a disability: hard of hearing, or with one arm, one leg or both
               legs affected.
             </li>
             <li>
-              JE Mechanical has no reserved disability seat, but people with one-leg or hearing disabilities may apply
-              against the general seats.
-            </li>
-            <li>
-              Needed: a diploma in Civil or Mechanical Engineering. A B.E./B.Tech or M.E./M.Tech in the same branch is
-              also accepted.
+              JE Mechanical has no job kept for disabled people. But people with one-leg or hearing disabilities may
+              still apply for the general seats.
             </li>
           </ul>
         </section>
 
         <section id="fee" className="mt-10 scroll-mt-6" aria-labelledby="fee-title">
           <h2 id="fee-title" className={H2}>
-            Three IPA papers, three answers on who pays
+            Who pays what: IPA&apos;s three papers give three answers
           </h2>
           <p className={P}>
-            The advertisement, the form&apos;s &quot;Guidelines to Apply&quot; and its FAQ all list the fee, but they do
-            not agree for SC, ST, women and ex-servicemen:
+            The job notice, the form&apos;s &quot;Guidelines to Apply&quot; and the form&apos;s FAQ all list the fee.
+            They agree for General, OBC and EWS, but not for SC, ST, women and ex-servicemen:
           </p>
           <div className="mt-4 overflow-hidden rounded-xl border border-gray-200">
             <table className="w-full text-sm">
               <thead className="bg-gray-50 text-left text-gray-600">
                 <tr>
                   <th className={TD}>Who</th>
-                  <th className={TD}>Advert</th>
+                  <th className={TD}>Job notice</th>
                   <th className={TD}>Guide / FAQ</th>
                 </tr>
               </thead>
@@ -276,27 +289,30 @@ export default function IpaAlhwJeLastDatePage() {
             </table>
           </div>
           <p className={P}>
-            Section 15, part G(c) of the advertisement says the detailed advertisement on IPA&apos;s website is the
-            final word when papers differ. By that rule, the advertisement&apos;s &quot;No fee&quot; is the one that
-            applies to SC, ST and women candidates. If the payment page still asks for it, write to ipa@jobapply.in or
-            call 9599024188, the help line given on the form page, before you pay. Any bank or gateway charge is on top,
-            and paid fees are never returned (paragraph 7).
+            The job notice has a rule for this (section 15, part G(c)): when papers differ, the notice on IPA&apos;s
+            website wins. By that rule, SC, ST and women candidates pay nothing. If the payment page still asks them for
+            Rs 200, email ipa@jobapply.in or call 9599024188 (the help line on the form page) before paying. Bank
+            charges are added on top, and IPA never returns a paid fee (paragraph 7).
           </p>
         </section>
 
         <section id="age" className="mt-10 scroll-mt-6" aria-labelledby="age-title">
           <h2 id="age-title" className={H2}>
-            30 or younger on 7 January 2027: the age day is the closing day
+            Your age counts on the closing day, 7 January 2027
           </h2>
           <p className={P}>
-            The table on page 2 says &quot;Maximum Age as on the last date of filing Application&quot;, and IPA&apos;s
-            job page repeats it. So a General candidate must not be over 30 on {formatDate(R.eligibilityOn!)}.
+            {`The table on page 2 says "Maximum Age as on the last date of filing Application". So IPA measures your age on the IPA ALHW Junior Engineer last date itself, ${formatDate(R.eligibilityOn!)}.`}
           </p>
           <ul className="mt-3 space-y-2 text-gray-800 list-disc pl-5 leading-relaxed">
-            <li>SC, ST or OBC candidates who apply for a General (UR) seat get no age relaxation (paragraph 3).</li>
+            <li>General and EWS: 30 years at most.</li>
+            <li>
+              OBC: 3 more years. SC and ST: 5 more years. People with a disability: 10 more years (13 for OBC, 15 for
+              SC/ST).
+            </li>
+            <li>If an SC, ST or OBC candidate applies for a General seat, they get no extra years (paragraph 3).</li>
             <li>Government employees can get up to 5 more years, under Central Government orders.</li>
             <li>
-              For ex-servicemen the advertisement prints no number of years; only the portal FAQ (Q3) gives one, service
+              For ex-servicemen the notice prints no number of years; only the form&apos;s FAQ (Q3) gives one, service
               plus 3 years.
             </li>
           </ul>
@@ -306,15 +322,18 @@ export default function IpaAlhwJeLastDatePage() {
               posts={AGE_POSTS}
               categories={['UR', 'EWS', 'OBC', 'SC', 'ST', 'PwBD-UR', 'PwBD-OBC', 'PwBD-SC/ST']}
               pageRef="advertisement page 2 table and paragraph 3"
-              reading="Paragraph 3 prints 30 years, +5 for SC/ST, +3 for OBC (non-creamy layer) and +10 for PwBD (+15 for SC/ST, +13 for OBC). EWS gets no relaxation. Government-servant and ex-servicemen relaxations are not added by this tool."
+              reading="The notice gives 30 years. OBC (non-creamy layer) get 3 more, SC and ST 5 more, and people with a disability 10 more (13 for OBC, 15 for SC/ST). EWS get no extra years. This tool does not add the extra years for government employees or ex-servicemen."
             />
           </div>
         </section>
 
         <section id="cbt" className="mt-10 scroll-mt-6" aria-labelledby="cbt-title">
           <h2 id="cbt-title" className={H2}>
-            One online test of {CBT_TOTAL} marks decides the list
+            One {CBT_TOTAL}-mark computer test, and no interview in the notice
           </h2>
+          <p className={P}>
+            Selection is by a computer-based test (CBT) only (paragraph 6). It has {CBT_TOTAL} questions, one mark each:
+          </p>
           <div className="mt-4 overflow-hidden rounded-xl border border-gray-200">
             <table className="w-full text-sm">
               <thead className="bg-gray-50 text-left text-gray-600">
@@ -334,36 +353,37 @@ export default function IpaAlhwJeLastDatePage() {
             </table>
           </div>
           <ul className="mt-3 space-y-2 text-gray-800 list-disc pl-5 leading-relaxed">
-            <li>120 minutes in all. Each wrong answer loses a quarter mark.</li>
+            <li>You get 120 minutes. Each wrong answer takes away a quarter mark, so guessing can hurt.</li>
             <li>
-              {`You must score at least 60% in the technical part, that is ${TECH_PASS} of ${TECH}, and overall at least 40% (General), 35% (OBC, EWS) or 30% (SC, ST, PwBD).`}
+              {`To pass, you need at least ${TECH_PASS} out of ${TECH} in the technical part (60%), and overall 40% for General, 35% for OBC and EWS, or 30% for SC, ST and disabled candidates.`}
             </li>
-            <li>If two people tie, the one with more technical marks goes first, then the older one.</li>
-            <li>The test date will be announced about 21 days before (paragraph 9).</li>
-            <li>Test cities in the advertisement: {CENTRES.join(', ')}. The portal FAQ (Q23) leaves out Kolkata.</li>
+            <li>
+              If two people have the same score, the one with more technical marks goes first. Then the older one.
+            </li>
+            <li>IPA will announce the test date about 21 days before the test (paragraph 9).</li>
+            <li>Test cities in the notice: {CENTRES.join(', ')}. The form&apos;s FAQ (Q23) leaves out Kolkata.</li>
           </ul>
           <p className={P}>
-            Paragraph 6 says selection is on the test score alone. The form&apos;s schedule page still has rows for
-            &quot;Call Letters for Interview&quot; and &quot;Date(s) for Interview&quot;, and FAQ Q22 mentions an
-            interview &quot;where held&quot;. The advertisement does not list one.
+            The form&apos;s schedule page still shows two rows for an interview, and FAQ Q22 talks about an interview
+            &quot;where held&quot;. The job notice itself has no interview.
           </p>
         </section>
 
         <section id="chennai" className="mt-10 scroll-mt-6" aria-labelledby="chennai-title">
           <h2 id="chennai-title" className={H2}>
-            What happened in IPA&apos;s last online-test drive, for Chennai Port
+            What happened in IPA&apos;s last online-test hiring, for Chennai Port
           </h2>
           <p className={P}>
-            The ALHW form site is a reworked copy of the one IPA used for Chennai Port Authority earlier this year: its
-            browser title still reads &quot;IPA-Chennai Port 2026 Recruitment&quot;, and its FAQ still says
-            &quot;Chennai Port Authority vacancies are provisional&quot;. That drive went like this:
+            The ALHW form website is a copy of the one IPA used for Chennai Port Authority earlier this year. Its
+            browser title still says &quot;IPA-Chennai Port 2026 Recruitment&quot;, and its FAQ still talks about
+            Chennai Port jobs. That hiring went like this:
           </p>
           <ul className="mt-3 space-y-2 text-gray-800 list-disc pl-5 leading-relaxed">
             <li>
               <a href={DOCS.chpaAdvert} target="_blank" rel="noopener noreferrer" className={A}>
-                Advertisement {CHENNAI.advt}
+                Notice {CHENNAI.advt}
               </a>{' '}
-              ({CHENNAI.posts} posts) opened on {formatDate(CHENNAI.opened)} and was due to close on{' '}
+              ({CHENNAI.posts} jobs) opened on {formatDate(CHENNAI.opened)} and was set to close on{' '}
               {formatDate(CHENNAI.closed)}, {CH_FIRST} days later.
             </li>
             <li>
@@ -371,29 +391,29 @@ export default function IpaAlhwJeLastDatePage() {
               <a href={DOCS.chpaChange} target="_blank" rel="noopener noreferrer" className={A}>
                 &quot;Notice for change of date&quot;
               </a>{' '}
-              then extended it to {formatDate(CHENNAI.extendedTo)}, {CH_EXTRA} more days. The notice kept{' '}
-              {formatDate(CHENNAI.closed)} as the date for checking eligibility.
+              then moved the closing date to {formatDate(CHENNAI.extendedTo)}, {CH_EXTRA} days more. But the age and
+              eligibility date stayed at {formatDate(CHENNAI.closed)}.
             </li>
             <li>
-              The online test was held on {formatDate(CHENNAI.cbt)}, {CH_TO_CBT} days after the extended close.
+              The computer test was held on {formatDate(CHENNAI.cbt)}, {CH_TO_CBT} days after the new closing date.
             </li>
           </ul>
           <p className="mt-3 text-sm text-gray-700">
-            This shows how IPA handled one earlier drive and says nothing certain about this one. It does show where IPA
-            posts a date change: as a new link on the drive&apos;s own job page.
+            This shows how IPA handled one earlier hiring and says nothing certain about this one. It does show where
+            IPA puts a date change: as a new link on that job&apos;s own page.
           </p>
         </section>
 
         <section id="date-check" className="mt-10 scroll-mt-6" aria-labelledby="date-check-title">
           <h2 id="date-check-title" className={H2}>
-            Check IPA&apos;s job page, not just the form, for any new date
+            Where to look if the ALHW JE closing date changes
           </h2>
           <div className="mt-4 rounded-xl border border-sky-200 bg-sky-50 p-4 text-sm text-sky-900 leading-relaxed">
-            {`${formatDate(R.checkedOn)}, ${CHECK_TIME}: IPA's Current Openings card and the form's schedule both say 07-Jan-2027. The job page has the advertisement and the "Click here to Apply" link, and no change notice yet.`}
+            {`${formatDate(R.checkedOn)}, ${CHECK_TIME}: IPA's openings card and the form's schedule both say 07-Jan-2027. The job page has the notice and the "Click here to Apply" link, and no date-change notice yet.`}
           </div>
           <p className={P}>
-            For Chennai Port, the extension appeared as a line of text with a PDF link on the job page (ipa.org.in,
-            recruitment-view). Watch the same place for this drive.
+            For Chennai Port, IPA added the date change as a line of text with a PDF link on the job&apos;s own page
+            (ipa.org.in, recruitment-view). Watch the same kind of page for this job, not just the form website.
           </p>
 
           <Shot
@@ -402,8 +422,8 @@ export default function IpaAlhwJeLastDatePage() {
             h={447}
             alt="IPA Current Openings card for JE (Civil) 20 posts and JE (Mechanical) 08 posts (1), ADVT No. 2026/ALHW/01 (2) and Application Deadline January 07, 2027 ( hrs) (3)"
           >
-            Screenshot 1, ipa.org.in/career-opening on {formatDate(R.checkedOn)}: (1) the ALHW card; (2) the
-            advertisement number; (3) the deadline, with the hour left blank inside the brackets.
+            Screenshot 1, IPA&apos;s openings list (ipa.org.in/career-opening) on {formatDate(R.checkedOn)}: (1) the
+            ALHW job card; (2) the notice number; (3) the last date, with the hour left blank inside the brackets.
           </Shot>
           <Shot
             src="/images/how-to-check/ipa-alhw-je-2026-portal-schedule.jpg"
@@ -412,8 +432,8 @@ export default function IpaAlhwJeLastDatePage() {
             wide
             alt="jobapply.in/IPA2026ALHW Schedule of Selection Process: Last Date of Online Application 07-Jan-2027 (1) and two interview rows marked To be announced later (2)"
           >
-            Screenshot 2, the &quot;Schedule&quot; button on the form page: (1) last date 07-Jan-2027, with no time; (2)
-            the two interview rows that the advertisement does not have.
+            Screenshot 2, the &quot;Schedule&quot; button on the form website: (1) last date 07-Jan-2027, with no time;
+            (2) the two interview rows that the job notice does not have.
           </Shot>
           <Shot
             src="/images/how-to-check/ipa-alhw-je-2026-advert-dates.jpg"
@@ -422,8 +442,8 @@ export default function IpaAlhwJeLastDatePage() {
             wide
             alt="Page 2 of IPA advertisement 2026/ALHW/01: Online Registration & Fee Payment start 7th December 2026 (tentative) and closing 7th January 2027 (tentative) (1)"
           >
-            Screenshot 3, page 2 of the advertisement: (1) both dates marked &quot;(tentative)&quot;, which the job page
-            and the schedule have since confirmed.
+            Screenshot 3, page 2 of the job notice: (1) both dates marked &quot;(tentative)&quot;. The job page and the
+            schedule have since confirmed them.
           </Shot>
 
           <h3 className="mt-6 text-lg font-bold text-gray-900">Record of checks</h3>
