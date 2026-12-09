@@ -7,7 +7,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import Breadcrumb from '@/components/Breadcrumb';
 import LastDateCountdown from '@/components/recruitment/LastDateCountdown';
-import RelatedLastDates from '@/components/recruitment/RelatedLastDates';
 import PageTrail from '@/components/recruitment/PageTrail';
 import { siteConfig, MAINTAINER, MAINTAINER_URL } from '@/lib/config';
 import { RECRUITMENTS, addDays, daysBetween, formatDate } from '@/lib/recruitments';
@@ -425,8 +424,6 @@ export default function MidhaniSrdLastDatePage() {
             ))}
           </div>
         </section>
-
-        <RelatedLastDates excludeId={ID} />
 
         <PageTrail
           organisation={R.organisation}

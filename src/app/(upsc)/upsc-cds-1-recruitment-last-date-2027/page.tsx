@@ -8,7 +8,6 @@ import Breadcrumb from '@/components/Breadcrumb';
 import LastDateCountdown from '@/components/recruitment/LastDateCountdown';
 import BirthWindowCheck from '@/components/recruitment/BirthWindowCheck';
 import PriorityTracker from '@/components/recruitment/PriorityTracker';
-import RelatedLastDates from '@/components/recruitment/RelatedLastDates';
 import PageTrail from '@/components/recruitment/PageTrail';
 import { siteConfig, MAINTAINER, MAINTAINER_URL } from '@/lib/config';
 import { RECRUITMENTS, daysBetween, formatDate } from '@/lib/recruitments';
@@ -350,8 +349,6 @@ export default function UpscCdsOneLastDatePage() {
             ))}
           </div>
         </section>
-
-        <RelatedLastDates excludeId={ID} />
 
         <PageTrail
           organisation="UPSC"

@@ -8,7 +8,6 @@ import Link from 'next/link';
 import Breadcrumb from '@/components/Breadcrumb';
 import LastDateCountdown from '@/components/recruitment/LastDateCountdown';
 import AgeOnCutoff from '@/components/recruitment/AgeOnCutoff';
-import RelatedLastDates from '@/components/recruitment/RelatedLastDates';
 import PageTrail from '@/components/recruitment/PageTrail';
 import { siteConfig, MAINTAINER, MAINTAINER_URL } from '@/lib/config';
 import { RECRUITMENTS, daysBetween, formatDate } from '@/lib/recruitments';
@@ -380,8 +379,6 @@ export default function AieslAviationTechnicianLastDatePage() {
             ))}
           </div>
         </section>
-
-        <RelatedLastDates excludeId={ID} />
 
         <PageTrail
           organisation={R.organisation}

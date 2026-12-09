@@ -11,7 +11,6 @@ import KeyDatesTimeline from '@/components/recruitment/KeyDatesTimeline';
 import ApplicationWindowBar from '@/components/recruitment/ApplicationWindowBar';
 import AgeOnCutoff from '@/components/recruitment/AgeOnCutoff';
 import PriorityTracker from '@/components/recruitment/PriorityTracker';
-import RelatedLastDates from '@/components/recruitment/RelatedLastDates';
 import PageTrail from '@/components/recruitment/PageTrail';
 import { siteConfig, MAINTAINER, MAINTAINER_URL } from '@/lib/config';
 import { RECRUITMENTS, daysBetween, formatDate } from '@/lib/recruitments';
@@ -467,8 +466,6 @@ export default function NscTraineeLastDatePage() {
             ))}
           </div>
         </section>
-
-        <RelatedLastDates excludeId={ID} />
 
         <PageTrail
           organisation="National Seeds Corporation Limited"
