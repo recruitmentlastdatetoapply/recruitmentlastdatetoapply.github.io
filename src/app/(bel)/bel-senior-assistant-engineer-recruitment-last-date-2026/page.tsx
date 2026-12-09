@@ -43,7 +43,7 @@ const DELHI = { addendum: '2026-06-30', moved: '2026-07-10' };
 const OCT25 = { released: '2025-10-08', receipt: '2025-10-28', posts: 9 };
 const OCT25_DAYS = daysBetween(OCT25.released, OCT25.receipt);
 
-const H1 = `BEL Senior Assistant Engineer Recruitment Last Date 2026: Mil Com Form Shuts 29 Dec at 23:59, the Hour the PDF Leaves Out`;
+const H1 = `BEL Senior Assistant Engineer (Fixed Tenure) Recruitment Last Date 2026`;
 const TITLE = `BEL Senior Assistant Engineer Last Date 2026: 29 Dec, 23:59 on jobapply.in – ${SEATS} Mil Com Fixed-Tenure Posts`;
 const DESCRIPTION = `BEL Military Communication SBU's Sr. Asst. Engineer (E-I, fixed tenure) form closes ${dayOf(R.end)} ${formatDate(R.end)} at 23:59. ${SEATS} posts in three post codes, B.E. ECE with 1 year's experience and UR age 28 on 1 Dec 2026, Rs 472 by SBI Collect, plus the same-day paper advert for ex-servicemen.`;
 
