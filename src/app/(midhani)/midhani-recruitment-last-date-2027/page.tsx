@@ -36,7 +36,7 @@ const GM_EXTRA = daysBetween(GM.due, GM.extendedTo);
 const GM_TO_INTERVIEW = daysBetween(GM.extendedTo, GM.interviews);
 const GM_TO_RESULT = daysBetween(GM.interviews, GM.result);
 
-const H1 = `MIDHANI Backlog Recruitment 2026 Last Date: 8 January 2027, With Eligibility Fixed on 9 December`;
+const H1 = `MIDHANI Recruitment 2026 Last Date: 8 January 2027`;
 const TITLE = `MIDHANI Recruitment Last Date 2027: Paper Form Must Reach by 8 Jan – ${TOTAL} SC/ST/OBC Backlog Posts`;
 const DESCRIPTION = `The MIDHANI recruitment last date for the SC/ST/OBC backlog drive (Advt MDN/HR/E/NE/2/26) is ${weekday(R.end)}, ${formatDate(R.end)}: your posted form must reach Hyderabad by then. ${TOTAL} posts from Senior Manager to Refractory Mason; age and experience counted on 9 Dec 2026. Simple guide.`;
 
