@@ -167,9 +167,9 @@ export default function AieslAviationTechnicianLastDatePage() {
             Three forms, one AIESL Aviation Technician recruitment last date
           </h2>
           <p className={P}>
-            AIESL (AI Engineering Services Limited) fixes and checks aircraft for Air India and other airlines. For this
-            drive it uses Google Forms, not its own website. All three forms share the same AIESL Aviation Technician
-            recruitment last date, 18 December 2026. Pick the one that matches you:
+            AIESL (AI Engineering Services Limited) is a government company. It repairs and checks planes for Air India
+            and other airlines. This time you apply on Google Forms, not on the AIESL website. All three forms share the
+            same AIESL Aviation Technician recruitment last date, 18 December 2026. Pick the one that matches you:
           </p>
           <ol className="mt-3 space-y-2">
             {FORMS.map((f) => (
@@ -185,8 +185,8 @@ export default function AieslAviationTechnicianLastDatePage() {
           </ol>
           <p className={P}>
             On 9 December all three links opened a Google sign-in page. Sign in with any Google account to see the
-            questions. Page 5 says you upload a filled application form, your papers and the fee proof. But the careers
-            row has no separate application form to download, only the notice and the three links.
+            questions. Page 5 says you upload a filled application form, your papers and the fee proof. But there is no
+            such form to download. The careers row has only the notice and the three links.
           </p>
         </section>
 
@@ -197,8 +197,8 @@ export default function AieslAviationTechnicianLastDatePage() {
           <p className={P}>
             General, EWS and OBC applicants pay Rs 1,000 by UPI or net banking. The money goes to &quot;AI Engineering
             Services Ltd – Collection&quot; at HDFC Bank, Noida. The account number ends in 4866; copy the full number
-            from page 6 of the notice. Keep the UTR number and upload the receipt with your form. The fee is not
-            returned.
+            from page 6 of the notice. Pay before the AIESL Aviation Technician last date, because the receipt goes in
+            with your form. Keep the UTR number. The fee is not returned.
           </p>
           <p className={P}>
             The February 2024 notice asked for the same Rs 1,000, but at an SBI branch on Parliament Street, New Delhi.
@@ -214,14 +214,16 @@ export default function AieslAviationTechnicianLastDatePage() {
           <ul className={UL}>
             <li>12th with Physics, Chemistry and Maths, plus an ITI in your trade.</li>
             <li>
-              A diploma from a state board. B1 takes mechanical or aeronautical. B2 takes electrical, electronics or
-              instrumentation.
+              A diploma from a state board. For B1 it must be in mechanical or aeronautical work. For B2 it must be in
+              electrical, electronics or instrumentation work.
             </li>
             <li>A basic aircraft maintenance course from a school the DGCA approves.</li>
           </ul>
           <p className={P}>
-            ITI trades for B1: fitter, sheet metal worker, turner, machinist, tool &amp; die maker. ITI trades for B2:
-            electrician, electronics mechanic, instrument mechanic. Sheet metal posts need an ITI in that trade.
+            B1 is the side that works on the plane&apos;s body and engines. Its ITI trades are fitter, sheet metal
+            worker, turner, machinist and tool &amp; die maker. B2 is the side that works on wires and electronic parts.
+            Its ITI trades are electrician, electronics mechanic and instrument mechanic. Sheet metal posts need an ITI
+            in that trade.
           </p>
           <div className="mt-4 space-y-3">
             {LEVELS.map((l) => (
@@ -243,7 +245,7 @@ export default function AieslAviationTechnicianLastDatePage() {
             ))}
           </ul>
           <p className={P}>
-            {`The age date, ${formatDate(R.eligibilityOn!)}, is ${CUTOFF_GAP} day before the notice date. So nobody can become eligible by turning a year older or finishing a course during the ${WINDOW} days the form is open.`}
+            {`The age date, ${formatDate(R.eligibilityOn!)}, is ${CUTOFF_GAP} day before the notice date. If you turn a year older or pass a course later than that, it will not count. This is true for all ${WINDOW} days the form is open.`}
           </p>
           <div className="mt-4">
             <AgeOnCutoff
@@ -255,7 +257,7 @@ export default function AieslAviationTechnicianLastDatePage() {
               ]}
               categories={['UR', 'EWS', 'OBC', 'SC', 'ST']}
               pageRef="notice page 4, Age Limit"
-              reading="Page 4 prints only upper limits, already raised for OBC, SC and ST. It gives no extra years for disability or ex-servicemen. Kashmir-domicile relaxation (1980–89) is mentioned on page 7 without a number."
+              reading="Page 4 prints only upper limits, already raised for OBC, SC and ST. It gives no extra years to disabled people or ex-servicemen. Page 7 says people who lived in the Kashmir Division in 1980–89 may get more years, but it gives no number."
             />
           </div>
         </section>
@@ -265,9 +267,9 @@ export default function AieslAviationTechnicianLastDatePage() {
             The February 2024 Northern Region drive beside this one
           </h2>
           <p className={P}>
-            AIESL&apos;s archive tab still has the last Northern Region notice for this work, dated 7 February 2024 and
-            then called &quot;Aircraft Technicians&quot;.{' '}
-            {`Its row ran from 7 to 23 February 2024, ${WINDOW_2024} days. This one runs ${WINDOW} days.`}
+            The last notice for this job in the north is dated 7 February 2024. You can still find it under the Archived
+            tab. Back then the post was called &quot;Aircraft Technicians&quot;.{' '}
+            {`In 2024 the AIESL Aviation Technician recruitment last date was 23 February, ${WINDOW_2024} days after the row went up. This time it is ${WINDOW} days.`}
           </p>
           <div className="mt-4 overflow-x-auto">
             <table className="w-full text-sm border border-gray-200 bg-white">
@@ -342,8 +344,8 @@ export default function AieslAviationTechnicianLastDatePage() {
             h={302}
             alt="aiesl.in/careers Active Openings: the Junior Aviation Technician row (1), dates 03 Dec 2026 and 18 Dec 2026 (2), notice PDF and three Google Form buttons (3)"
           >
-            Picture 1, aiesl.in/careers on {formatDate(R.checkedOn)}: (1) the row title, where extension text would be
-            added; (2) the Start Date and Last Date boxes; (3) the notice PDF and the three green Google Form buttons.
+            Picture 1, aiesl.in/careers on {formatDate(R.checkedOn)}. (1) The row title. A new date would be written
+            here. (2) The Start Date and Last Date boxes. (3) The notice PDF and the three green form buttons.
           </Shot>
           <Shot
             src="/images/how-to-check/aiesl-aviation-technician-2026-notice-page5.jpg"
@@ -351,8 +353,8 @@ export default function AieslAviationTechnicianLastDatePage() {
             h={407}
             alt="AIESL notice page 5: submit on or before 18th December 2026 (Friday) (1), Google Form links for B1/B2 (2), ancillary trade (3) and retired defence personnel (4)"
           >
-            Picture 2, the application part of notice page 5: (1) the 18 December line, with no hour; (2) to (4) the
-            three form links, which match the buttons in picture 1.
+            Picture 2, the lower half of notice page 5. (1) The 18 December line. It has no hour. (2) to (4) The three
+            form links. They are the same as the buttons in picture 1.
           </Shot>
 
           <h3 className="mt-6 text-lg font-bold text-gray-900">When we opened aiesl.in/careers</h3>

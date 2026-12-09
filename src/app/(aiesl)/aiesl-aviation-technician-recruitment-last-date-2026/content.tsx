@@ -14,7 +14,7 @@ export const DOCS = {
 export const FORMS = [
   {
     n: 1,
-    who: 'B1 (mechanical side) or B2 (electrical and avionics side) applicants, junior or experienced.',
+    who: 'B1 or B2 applicants, at junior or experienced level.',
     href: DOCS.formB1B2,
     short: 'forms.gle/zkb9PzD7Lf56Eipt7',
   },
@@ -26,7 +26,7 @@ export const FORMS = [
   },
   {
     n: 3,
-    who: 'Retired defence personnel, whatever their trade.',
+    who: 'People who retired from the armed forces, in any trade.',
     href: DOCS.formDefence,
     short: 'forms.gle/RtNWofaqcGN8hwdx8',
   },
@@ -45,21 +45,21 @@ export const LEVELS = [
     name: 'Junior Aviation Technician (grade M0)',
     need: 'At least 1 year of hands-on aircraft maintenance in your trade. For sheet metal, 2 years in any industry also works.',
     age: 'Up to 30 (General, EWS), 33 (OBC), 35 (SC, ST).',
-    pay: 'Rs 15,000 a month for the first 6 months. After that, the M0 scale: Rs 17,000–750–22,250.',
+    pay: 'Rs 15,000 a month for the first 6 months. Then basic pay starts at Rs 17,000 and rises in steps of Rs 750 up to Rs 22,250 (scale M0).',
     test: 'Written exam, then interview. Sheet metal adds a skill test.',
   },
   {
     name: 'Aviation Technician (M1) or higher',
     need: '2 years or more of hands-on aircraft maintenance in your trade.',
     age: 'Up to 35 (General, EWS), 38 (OBC), 40 (SC, ST).',
-    pay: 'The committee picks your grade from your experience. M1 is Rs 22,000–790–22,790–1,580–30,690.',
+    pay: 'The committee picks your grade from your experience. At M1, basic pay starts at Rs 22,000 and can reach Rs 30,690.',
     test: 'Interview only. Sheet metal: skill test and interview.',
   },
   {
     name: 'Retired defence personnel',
     need: 'Grade by service: 10 years in defence with 4 in aircraft work gives M1, 15 with 7 gives M2, 20 with 10 gives M3.',
     age: 'Up to 45, for every category.',
-    pay: 'M2 is Rs 30,000–880–40,560. M3 is Rs 34,000–1,100–45,000.',
+    pay: 'Basic pay at M2 runs from Rs 30,000 to Rs 40,560. At M3 it runs from Rs 34,000 to Rs 45,000.',
     test: 'Papers checked, then interview.',
   },
 ];
