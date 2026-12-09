@@ -155,9 +155,9 @@ export default function ItatMemberLastDatePage() {
             What an ITAT Member does, and who is hiring
           </h2>
           <p className={P}>
-            The Income Tax Appellate Tribunal (ITAT) is a court-like body for tax disputes. People who disagree with an
-            income-tax decision can appeal to it. Its head office is in Mumbai, and it has benches in many cities. A
-            Member can be sent to any bench in India.
+            The Income Tax Appellate Tribunal (ITAT) works like a court, but only for tax fights. If you think the tax
+            office got your tax wrong, you can appeal here. Its main office is in Mumbai, and it sits in many cities. A
+            Member can be sent to any of them. The ITAT Member recruitment last date this time is 27 December 2026.
           </p>
           <p className={P}>
             The Department of Legal Affairs in the Law Ministry runs this hiring, not the tribunal. A
@@ -199,8 +199,8 @@ export default function ItatMemberLastDatePage() {
             ITAT Member recruitment last date for officers: a second date, 10 January 2027
           </h2>
           <p className={P}>
-            Paragraph 5(a) says everyone must apply online by 27.12.2026. Paragraph 5(b) adds a second step for people
-            already in government or judicial service. Their office must also send a bundle of papers through the
+            Paragraph 5(a) says everyone must apply online by 27.12.2026. Paragraph 5(b) gives one more task to people
+            who already work for the government or as judges. Their office must also send a bundle of papers through the
             &quot;proper channel&quot;, which means through their own department. The circular allows one month from its
             date for this. Serving Members, judges and government staff who have already applied online get two more
             weeks.
@@ -214,9 +214,9 @@ export default function ItatMemberLastDatePage() {
             ))}
           </ul>
           <p className={P}>
-            On the portal, the FAQ says Annexures II and III are uploaded after you submit, under &quot;Employer
-            Annexures&quot; on your application dashboard. Paragraph 8 warns that forms still missing these papers after
-            the due date will be ignored.
+            Annexures II and III go in after you submit. The portal FAQ says to add them on your dashboard, under
+            &quot;Employer Annexures&quot;. Paragraph 8 warns that forms still missing these papers after the due date
+            will be ignored.
           </p>
         </section>
 
@@ -235,9 +235,9 @@ export default function ItatMemberLastDatePage() {
           </ul>
           <p className={P}>
             The form also asks for short write-ups. One is about 200 words on any judging work you have done. Five more,
-            of about 200 words each, describe your biggest achievements. If you are not a government officer or judge,
-            you must also prove your work, for example with your advocate or CA number. You must also give your yearly
-            income and your latest income-tax return (ITR).
+            of about 200 words each, describe your biggest wins. Not a judge or officer? Then show proof of your work,
+            such as your advocate or CA number. You must also give your yearly income and your latest income-tax return
+            (ITR).
           </p>
         </section>
 
@@ -252,10 +252,10 @@ export default function ItatMemberLastDatePage() {
             {`The circular is dated ${formatDate(R.noticeDate!)}, but itat.gov.in shows it as uploaded on ${formatDate(UPLOADED)}, ${LATE_UPLOAD} days later. Anyone who found it there had ${LEFT_AFTER_UPLOAD} days left.`}
           </p>
           <p className={P}>
-            The two copies are not the same file. itat.gov.in has a 7-page scan with Annexures I–III attached (they are
-            pages 26 to 30 of a Gazette). limbs.gov.in has the 2-page circular and the annexures as a separate PDF. Any
-            change would most likely show on the portal banner and in the Recruitment News list. This circular does not
-            say where a corrigendum would go.
+            The two copies are not the same file. itat.gov.in has a 7-page scan with Annexures I–III at the back (they
+            come from pages 26 to 30 of a Gazette). limbs.gov.in splits it in two: a 2-page circular and a PDF of the
+            annexures. If the ITAT Member recruitment last date ever moves, look first at the portal banner and the
+            Recruitment News list. This circular does not say where a corrigendum would go.
           </p>
 
           <Snap

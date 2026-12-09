@@ -21,7 +21,7 @@ export const ROUTES = [
     seats: 10,
     ways: [
       'A District Judge and Additional District Judge for 10 years in total.',
-      'An advocate for 10 years, with real experience of income-tax cases before the ITAT, a High Court or the Supreme Court.',
+      'An advocate for 10 years who has handled many income-tax cases in the ITAT, a High Court or the Supreme Court.',
       'A member of the Indian Legal Service, Grade I or above.',
     ],
   },
@@ -30,18 +30,18 @@ export const ROUTES = [
     seats: 11,
     ways: [
       'A practising chartered accountant for 10 years.',
-      'An IRS (Income-tax) officer who has been Principal Commissioner or higher. You must also have decided cases or disputes as part of your job for 3 years.',
+      'A senior Income-tax officer (IRS), at the rank of Principal Commissioner or above. You must also have judged cases or disputes at work for 3 years.',
     ],
   },
 ];
 
 /** What a serving officer's proper-channel bundle must hold, paragraph 5(b). */
 export const BUNDLE = [
-  'Annexure I: the bio-data form (also filled online).',
+  'Annexure I: your bio-data form, the same one you fill online.',
   'Annexure II: a certificate from your employer or head of office.',
   'Copies of at least 5 years of yearly work reports (APARs), signed as true by a Group A officer.',
   'Clearance from your service (cadre).',
-  'Annexure III: the details your office gives for your vigilance (honesty) clearance.',
+  'Annexure III: a form your office fills in for your vigilance check, which looks at your work record.',
   'A list of any penalty, big or small, in the last 10 years.',
 ];
 
@@ -50,7 +50,7 @@ export const DECLARATION = [
   'You will not withdraw after the Selection Committee meets.',
   'You will not refuse the job if the Appointments Committee of the Cabinet picks you.',
   'You will join within 30 days of the appointment order.',
-  'If you break any of these three promises, the Government may bar you for 3 years. During that time you could not be picked for posts outside your own service, or in autonomous, statutory or regulatory bodies.',
+  'If you break any of these three promises, the Government may bar you for 3 years. In that time you could not get a post outside your own service. That includes posts in public bodies set up by law.',
 ];
 
 export const FAQ = [

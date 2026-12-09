@@ -109,7 +109,10 @@ export const RECRUITMENTS: Recruitment[] = [
     ],
     changes: [
       { date: '2026-12-02', text: 'Listed after reading the official advertisement.' },
-      { date: '2026-12-02', text: 'Re-checked the SBI careers page at 5:30 PM IST: no corrigendum or extension listed.' },
+      {
+        date: '2026-12-02',
+        text: 'Re-checked the SBI careers page at 5:30 PM IST: no corrigendum or extension listed.',
+      },
       {
         date: '2026-12-02',
         text: 'Correction, 6 PM IST: added the print deadline (4 Jan 2027) and editing closure (20 Dec 2026) from the official application page. Earlier this page said no print deadline was given.',
@@ -181,7 +184,8 @@ export const RECRUITMENTS: Recruitment[] = [
     end: '2026-12-24',
     endTime: '23:59',
     feeEnd: '2026-12-24',
-    nextStep: 'Shortlisting by a screening committee, then a personal interview and/or other method; dates not announced.',
+    nextStep:
+      'Shortlisting by a screening committee, then a personal interview and/or other method; dates not announced.',
     noticeUrl:
       'https://www.uco.bank.in/documents/20120/1431577/Advertisement+Chief+Risk+Officer+%28CRO%29+dated+03.12.2026.pdf/f7dfd1d5-3746-5d5b-7462-e11b37d18047?t=1796225452827',
     applyUrl: 'https://onlineappl.ucoonline.bank.in/CRO_RCER/',
@@ -226,7 +230,8 @@ export const RECRUITMENTS: Recruitment[] = [
     feeEnd: '2026-12-24',
     editEnd: '2026-12-24',
     printEnd: '2027-01-10',
-    nextStep: 'Online/CBT examination on 18 Jan 2027 (Monday), as per the notice; a paid two-day edit window comes first, dates to be notified.',
+    nextStep:
+      'Online/CBT examination on 18 Jan 2027 (Monday), as per the notice; a paid two-day edit window comes first, dates to be notified.',
     noticeUrl: 'https://rbidocs.rbi.org.in/rdocs/Content/PDFs/DARODR04122026A37D848FD2444868BB31132061902C99.PDF',
     applyUrl: 'https://ibpsreg.ibps.in/rbiocsgaug26/',
     pageUrl: '/rbi-grade-a-recruitment-last-date-2026/',
@@ -324,7 +329,8 @@ export const RECRUITMENTS: Recruitment[] = [
     end: '2027-01-08',
     endTime: null,
     feeEnd: '2027-01-08',
-    nextStep: 'Computer Based Test, tentatively on 21 Feb 2027; Trainees then go to document verification on CBT merit.',
+    nextStep:
+      'Computer Based Test, tentatively on 21 Feb 2027; Trainees then go to document verification on CBT merit.',
     noticeUrl: 'https://www.indiaseeds.com/career/2026Rec/RecAdv2026.pdf',
     pageUrl: '/national-seeds-corporation-trainee-last-date-2026/',
     sourcePage: 'https://www.indiaseeds.com/current-vacancy',
@@ -430,8 +436,10 @@ export const RECRUITMENTS: Recruitment[] = [
     end: '2026-12-22',
     endTime: '23:00',
     extendedFrom: '2026-12-08',
-    eligibilityNote: 'Approved service counted to 1 Jul 2026 for five cadres (AFHQ moved there by the corrigendum); CVC still counts to 1 Jan 2026.',
-    nextStep: 'Printed application, forwarded by the Head of Department, must reach SSC (NR), New Delhi by 05.01.2027 (1800 hrs); CBE in Feb–Mar 2027, Delhi-NCR only.',
+    eligibilityNote:
+      'Approved service counted to 1 Jul 2026 for five cadres (AFHQ moved there by the corrigendum); CVC still counts to 1 Jan 2026.',
+    nextStep:
+      'Printed application, forwarded by the Head of Department, must reach SSC (NR), New Delhi by 05.01.2027 (1800 hrs); CBE in Feb–Mar 2027, Delhi-NCR only.',
     noticeUrl: 'https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_STENO-LDC_2026.pdf',
     applyUrl: 'https://ssc.gov.in/',
     pageUrl: '/ssc-grade-c-stenographer-ldce-recruitment-last-date-2026/',
@@ -466,9 +474,11 @@ export const RECRUITMENTS: Recruitment[] = [
     end: '2027-02-01',
     endTime: null,
     eligibilityOn: '2025-08-01',
-    eligibilityNote: 'Age not above 35 on 01.08.2025; other eligibility tied to 11.03.2025, the CMSE-2025 closing date; name must be on the PRATIBHA Setu list on 01.02.2027.',
+    eligibilityNote:
+      'Age not above 35 on 01.08.2025; other eligibility tied to 11.03.2025, the CMSE-2025 closing date; name must be on the PRATIBHA Setu list on 01.02.2027.',
     nextStep: 'Merit list from CMSE-2025 marks (shared by UPSC with your consent), then dossier verification.',
-    noticeUrl: 'https://esic.gov.in/attachments/recruitmentfile/Advertisement_for_Recruitment_of_Insurance_Medical_Officers_Grade_II_IMO_Gr_II_in_ESI_Corporation_quot_and_quot_Details_of_candidates_of_Combined_Medical_Services_Examination_2025_on_the_PRATIBHA_Setu_portal_of_UPSC_1796709134.pdf',
+    noticeUrl:
+      'https://esic.gov.in/attachments/recruitmentfile/Advertisement_for_Recruitment_of_Insurance_Medical_Officers_Grade_II_IMO_Gr_II_in_ESI_Corporation_quot_and_quot_Details_of_candidates_of_Combined_Medical_Services_Examination_2025_on_the_PRATIBHA_Setu_portal_of_UPSC_1796709134.pdf',
     pageUrl: '/esic-imo-grade-2-recruitment-last-date-2027/',
     sourcePage: 'https://esic.gov.in/recruitments',
     checkedOn: '2026-12-08',
@@ -567,7 +577,8 @@ export const RECRUITMENTS: Recruitment[] = [
     feeEnd: '2026-12-25',
     editEnd: '2026-12-25',
     printEnd: '2027-01-09',
-    nextStep: 'Screening of applications, then an online or offline interview for 100 marks and a CTC negotiation meeting; no dates announced.',
+    nextStep:
+      'Screening of applications, then an online or offline interview for 100 marks and a CTC negotiation meeting; no dates announced.',
     noticeUrl: 'https://ippbonline.bank.in/documents/20133/133019/1796453898725.pdf',
     applyUrl: 'https://ibpsreg.ibps.in/ippbcsenov26/',
     pageUrl: '/ippb-cyber-security-expert-recruitment-last-date-2026/',
@@ -628,7 +639,8 @@ export const RECRUITMENTS: Recruitment[] = [
     end: '2027-01-04',
     endTime: '17:00',
     feeEnd: '2027-01-04',
-    nextStep: 'Computer Based Test at a date and venue to be announced on the NLC careers page; final submission for those already registered and paid closes 6 Jan 2027, 5 PM.',
+    nextStep:
+      'Computer Based Test at a date and venue to be announced on the NLC careers page; final submission for those already registered and paid closes 6 Jan 2027, 5 PM.',
     noticeUrl: 'https://www.nlcindia.in/nlcilapi/cmp/static/downloadfile/99406',
     applyUrl: 'https://web.nlcindia.in/rec092026/index.php',
     pageUrl: '/nlc-nurse-paramedics-recruitment-last-date-2026/',
@@ -665,8 +677,10 @@ export const RECRUITMENTS: Recruitment[] = [
     end: '2026-12-26',
     endTime: null,
     eligibilityOn: '2026-10-01',
-    eligibilityNote: 'Age 20–28 on 01.10.2026; with relaxation the ceiling is 35 on the day the NAPS contract is generated.',
-    nextStep: 'District-wise merit list on graduation percentage; shortlisted candidates are emailed for document verification.',
+    eligibilityNote:
+      'Age 20–28 on 01.10.2026; with relaxation the ceiling is 35 on the day the NAPS contract is generated.',
+    nextStep:
+      'District-wise merit list on graduation percentage; shortlisted candidates are emailed for document verification.',
     noticeUrl: 'https://jkb.bank.in/sites/default/files/2026-12/Annexure-B.pdf',
     pageUrl: '/jk-bank-apprentice-recruitment-last-date-2026/',
     sourcePage: 'https://jkb.bank.in/career',
@@ -766,7 +780,8 @@ export const RECRUITMENTS: Recruitment[] = [
     endTime: null,
     feeEnd: '2026-12-28',
     eligibilityOn: '2026-12-01',
-    noticeUrl: 'https://bankofbaroda.bank.in/-/media/Project/BOB/CountryWebsites/India/Career/2026/26-12/Detailed-Advertisement-07-25.pdf',
+    noticeUrl:
+      'https://bankofbaroda.bank.in/-/media/Project/BOB/CountryWebsites/India/Career/2026/26-12/Detailed-Advertisement-07-25.pdf',
     applyUrl: 'https://bankappsweb.bankofbaroda.bank.in/Prof_Recruit_Cont/',
     pageUrl: '/bank-of-baroda-contract-recruitment-last-date-2026/',
     sourcePage: 'https://bankofbaroda.bank.in/career/current-opportunities',
@@ -802,11 +817,14 @@ export const RECRUITMENTS: Recruitment[] = [
     endTime: null,
     feeEnd: '2026-12-28',
     eligibilityOn: '2026-12-01',
-    eligibilityNote: 'Age and experience counted on 01.12.2026: AI Engineer 23–33, Company Secretariat 24–36 (JMG/S-I) and 25–37 (MMG/S-II).',
-    noticeUrl: 'https://bankofbaroda.bank.in/-/media/Project/BOB/CountryWebsites/India/Career/2026/26-12/Detailed-Advertisement-08-08.pdf',
+    eligibilityNote:
+      'Age and experience counted on 01.12.2026: AI Engineer 23–33, Company Secretariat 24–36 (JMG/S-I) and 25–37 (MMG/S-II).',
+    noticeUrl:
+      'https://bankofbaroda.bank.in/-/media/Project/BOB/CountryWebsites/India/Career/2026/26-12/Detailed-Advertisement-08-08.pdf',
     applyUrl: 'https://bankappsweb.bankofbaroda.bank.in/Professional_Recruitment/',
     pageUrl: '/bank-of-baroda-ai-engineer-recruitment-last-date-2026/',
-    sourcePage: 'https://bankofbaroda.bank.in/career/current-opportunities/recruitment-of-professionals-on-regular-basis-in-various-departments-28-12',
+    sourcePage:
+      'https://bankofbaroda.bank.in/career/current-opportunities/recruitment-of-professionals-on-regular-basis-in-various-departments-28-12',
     checkedOn: '2026-12-08',
     notes: [
       '18 of the 103 AI Engineer seats are "unfilled vacancies" from earlier exercises; the footnote saying so exists only in the file uploaded on 8 December.',
@@ -875,7 +893,8 @@ export const RECRUITMENTS: Recruitment[] = [
     feeEnd: '2026-12-29',
     eligibilityOn: '2026-12-01',
     eligibilityNote: 'Upper age (28 for UR) and the one year of post-B.E. experience are both counted on 01.12.2026.',
-    nextStep: 'Written test (85 marks) for shortlisted applicants, then an interview (15 marks) for 1 in 5 by category; dates by email and on bel-india.in.',
+    nextStep:
+      'Written test (85 marks) for shortlisted applicants, then an interview (15 marks) for 1 in 5 by category; dates by email and on bel-india.in.',
     noticeUrl: 'https://bel-india.in/wp-content/uploads/2026/12/CS-FTE-Web-Advt-Final.pdf',
     applyUrl: 'https://jobapply.in/bel2026milcomsae/',
     pageUrl: '/bel-senior-assistant-engineer-recruitment-last-date-2026/',
@@ -911,7 +930,8 @@ export const RECRUITMENTS: Recruitment[] = [
     endTime: null,
     feeEnd: '2027-01-07',
     eligibilityOn: '2027-01-07',
-    eligibilityNote: 'Maximum age 30 is taken on the last date of filing the application; certificates must be valid on the closing date.',
+    eligibilityNote:
+      'Maximum age 30 is taken on the last date of filing the application; certificates must be valid on the closing date.',
     nextStep: 'Computer Based Test of 100 marks; IPA says it will announce the test date about 21 days ahead.',
     noticeUrl: 'https://ipa.org.in/upload/media/media-2026112810443561743639.pdf',
     applyUrl: 'https://jobapply.in/IPA2026ALHW/',
@@ -947,9 +967,12 @@ export const RECRUITMENTS: Recruitment[] = [
     end: '2027-01-08',
     endTime: null,
     eligibilityOn: '2026-12-09',
-    eligibilityNote: 'Age, qualification and experience are all judged on 09 Dec 2026, the advertisement date, not on the last date.',
-    nextStep: 'Shortlisting from the paper applications; interview (sometimes a written test) for posts 1–5, written test and trade test for posts 6–10. Dates by email and on the careers page.',
-    noticeUrl: 'https://midhani-india.in/WordPress-content/uploads/2018/11/Detailed-Advertisement_SRD_Final_English.pdf',
+    eligibilityNote:
+      'Age, qualification and experience are all judged on 09 Dec 2026, the advertisement date, not on the last date.',
+    nextStep:
+      'Shortlisting from the paper applications; interview (sometimes a written test) for posts 1–5, written test and trade test for posts 6–10. Dates by email and on the careers page.',
+    noticeUrl:
+      'https://midhani-india.in/WordPress-content/uploads/2018/11/Detailed-Advertisement_SRD_Final_English.pdf',
     applyUrl: 'https://midhani-india.in/WordPress-content/uploads/2018/11/Application-Format_Backlog-Posts_Final.doc',
     pageUrl: '/midhani-recruitment-last-date-2027/',
     sourcePage: 'https://midhani-india.in/department_hrd/career-at-midhani/',
@@ -982,7 +1005,8 @@ export const RECRUITMENTS: Recruitment[] = [
     start: '2026-11-27',
     end: '2026-12-27',
     endTime: null,
-    nextStep: 'The Search-cum-Selection Committee shortlists applicants for a personal interaction; final choice on qualification, experience and that interaction.',
+    nextStep:
+      'The Search-cum-Selection Committee shortlists applicants for a personal interaction; final choice on qualification, experience and that interaction.',
     noticeUrl: 'https://itat.gov.in/public/files/upload/1796733344-dhUGZj4H-CMS.pdf',
     applyUrl: 'https://limbs.gov.in/ITAT/',
     pageUrl: '/itat-member-recruitment-last-date-2026/',
@@ -996,7 +1020,7 @@ export const RECRUITMENTS: Recruitment[] = [
     changes: [
       {
         date: '2026-12-09',
-        text: 'Looked at between 3:11 and 3:15 PM IST: the scanned 7-page circular from itat.gov.in (Annexures I–III are pages 26–30 of a Gazette), the 2-page copy and the 2-page newspaper notice on limbs.gov.in, the portal’s FAQ and contact panels, and the salary chapter of the 2026 Tribunal rules. itat.gov.in shows the circular as uploaded on 08-Dec-2026.',
+        text: 'Looked at between 3:11 and 3:15 PM IST. Sources used: the 7-page scan on itat.gov.in. From limbs.gov.in: the 2-page circular, the newspaper notice, the FAQ and the help panel. Pay figures come from the 2026 Tribunal rules. itat.gov.in says the circular went up on 08-Dec-2026.',
       },
     ],
   },
