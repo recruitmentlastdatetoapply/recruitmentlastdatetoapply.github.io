@@ -889,7 +889,7 @@ export const RECRUITMENTS: Recruitment[] = [
     changes: [
       {
         date: '2026-12-09',
-        text: 'Opening day. Seven-page advertisement 383/HR/MIL.COM.&NWCS (dated 09.12.2026), the ex-servicemen advertisement in the row above it, and the jobapply.in landing, Schedule, Clarification and 12-page guide pages were read between 12:05 and 12:10 PM IST. The portal adds the 23:59 cut-off the PDF lacks; its Schedule page still says registration began 25-Nov-2026.',
+        text: 'Checked on the day the form opened, between 12:05 and 12:10 PM IST. We read the 7-page notice 383/HR/MIL.COM.&NWCS (dated 09.12.2026), the ex-servicemen notice just above it, and the jobapply.in pages: the form page, the schedule, the help page and the 12-page guide. The form page gives the 23:59 closing time that the PDF leaves out. Its schedule page still says applications began on 25-Nov-2026.',
       },
     ],
   },

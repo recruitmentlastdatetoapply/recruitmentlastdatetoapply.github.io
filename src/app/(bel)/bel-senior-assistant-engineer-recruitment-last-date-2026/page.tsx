@@ -1,7 +1,7 @@
 // BEL Military Communication SBU, Senior Assistant Engineer (FT) E-I on fixed tenure, advt 383/HR/MIL.COM.&NWCS
-// of 09.12.2026: an online form that shuts at 23:59 on 29 Dec although the PDF prints no hour, a same-day paper
-// advertisement for ex-servicemen under almost the same title, three post codes tested in three different places,
-// and six points where the jobapply.in pages contradict the advertisement.
+// of 09.12.2026. Written in plain, short sentences: the online form shuts at 23:59 on 29 Dec although the PDF gives
+// no time, a same-day paper notice for ex-servicemen has almost the same title, the three post codes are tested in
+// different places, and BEL's jobapply.in pages differ from the advertisement in six places.
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -27,25 +27,18 @@ const SEATS = POST_CODES.reduce((a, p) => a + p.posts, 0);
 const SPLIT = RESERVATION.reduce((a, r) => a + r.n, 0);
 const MAINLAND = POST_CODES[0].posts;
 const OPEN_DAYS = daysBetween(R.start, R.end);
-const PORTAL_SAYS_FROM = '2026-11-25';
-const PHANTOM_DAYS = daysBetween(PORTAL_SAYS_FROM, R.start);
 const CUT_GAP = daysBetween(R.eligibilityOn!, R.end);
 const LATEST_EXPERIENCE_START = addDays(R.eligibilityOn!, -365);
 
 // Earlier BEL notices used for the record below (all on bel-india.in).
-const RADAR = {
-  advert: '2026-04-28',
-  close: '2026-05-18',
-  moved: '2026-06-05',
-};
+const RADAR = { advert: '2026-04-28', close: '2026-05-18', moved: '2026-06-05' };
 const RADAR_GAIN = daysBetween(RADAR.close, RADAR.moved);
 const DELHI = { addendum: '2026-06-30', moved: '2026-07-10' };
 const OCT25 = { released: '2025-10-08', receipt: '2025-10-28', posts: 9 };
-const OCT25_DAYS = daysBetween(OCT25.released, OCT25.receipt);
 
-const H1 = `BEL Senior Assistant Engineer (Fixed Tenure) Recruitment Last Date 2026`;
-const TITLE = `BEL Senior Assistant Engineer Last Date 2026: 29 Dec, 23:59 on jobapply.in – ${SEATS} Mil Com Fixed-Tenure Posts`;
-const DESCRIPTION = `BEL Military Communication SBU's Sr. Asst. Engineer (E-I, fixed tenure) form closes ${dayOf(R.end)} ${formatDate(R.end)} at 23:59. ${SEATS} posts in three post codes, B.E. ECE with 1 year's experience and UR age 28 on 1 Dec 2026, Rs 472 by SBI Collect, plus the same-day paper advert for ex-servicemen.`;
+const H1 = `BEL Senior Assistant Engineer Recruitment Last Date to Apply 2026`;
+const TITLE = `BEL Senior Assistant Engineer Last Date to Apply 2026: 29 Dec, 11:59 PM – ${SEATS} Posts, Simple Guide`;
+const DESCRIPTION = `The BEL Senior Assistant Engineer last date to apply is ${dayOf(R.end)}, ${formatDate(R.end)}, 11:59 PM, for both the online form and the Rs 472 fee. ${SEATS} five-year jobs in BEL's Military Communication unit: B.E./B.Tech in ECE, 1 year of work, age up to 28 for General on 1 Dec 2026.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -67,6 +60,7 @@ export const metadata: Metadata = {
 const H2 = 'text-2xl font-black text-gray-900';
 const A = 'text-blue-700 underline';
 const TD = 'px-3 py-2 align-top';
+const P = 'mt-3 text-gray-800 leading-relaxed';
 
 function Figure({
   src,
@@ -109,7 +103,7 @@ export default function BelMilComSaeLastDatePage() {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
-    name: 'BEL Mil Com Sr. Asst. Engineer (FT) 2026: 23:59 Countdown, Age Check on 1 Dec 2026, Portal-vs-Advert Differences',
+    name: 'BEL Senior Assistant Engineer Last Date 2026: 11:59 PM Countdown, Age Check on 1 Dec 2026',
     url: `${siteConfig.url}${PATH}`,
     description: DESCRIPTION,
     applicationCategory: 'UtilitiesApplication',
@@ -119,11 +113,11 @@ export default function BelMilComSaeLastDatePage() {
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
     inLanguage: 'en-IN',
     featureList: [
-      'Countdown to 23:59 IST on 29 December 2026, the jobapply.in cut-off for BEL advertisement 383/HR/MIL.COM.&NWCS',
-      'Upper-age check on 1 December 2026 with OBC, SC/ST and PwBD relaxations from clause 2.1',
-      'Side-by-side of the online advertisement and the same-day ex-servicemen paper advertisement',
-      'Test city, interview city and posting places for post codes IND01, PBL01 and LKS01',
-      'Six differences between the advertisement and BEL’s jobapply.in pages',
+      'Countdown to 11:59 PM IST on 29 December 2026, the BEL closing date for advertisement 383/HR/MIL.COM.&NWCS',
+      'Age check on 1 December 2026 with the OBC, SC/ST and disability relaxations from clause 2.1',
+      'Side-by-side table of the online notice and the same-day paper notice for ex-servicemen',
+      'Test city, interview city and job places for post codes IND01, PBL01 and LKS01',
+      'Six places where BEL’s jobapply.in pages differ from the advertisement',
     ],
   };
 
@@ -143,7 +137,7 @@ export default function BelMilComSaeLastDatePage() {
 
       <header className="mt-3">
         <p className="text-xs font-semibold text-gray-500">
-          Advt No. {R.advtNo}, dated {formatDate(R.noticeDate!)} · read on its opening day, {CHECK_TIME}
+          Advt No. {R.advtNo}, dated {formatDate(R.noticeDate!)} · checked on the day it opened, {CHECK_TIME}
         </p>
         <h1 className="mt-2 text-3xl sm:text-4xl font-black text-gray-900 leading-tight">{H1}</h1>
         <p className="mt-3 text-sm text-gray-600">
@@ -151,67 +145,77 @@ export default function BelMilComSaeLastDatePage() {
           <Link href={MAINTAINER_URL} className={A}>
             {MAINTAINER}
           </Link>{' '}
-          from the{' '}
+          after reading BEL&apos;s{' '}
           <a href={DOCS.advert} target="_blank" rel="noopener noreferrer" className={A}>
-            seven-page advertisement
+            7-page job notice
           </a>{' '}
-          and BEL&apos;s{' '}
+          and its{' '}
           <a href={R.applyUrl} target="_blank" rel="noopener noreferrer" className={A}>
-            application portal
+            online form
           </a>
           .
         </p>
       </header>
 
       <div className="mt-5 rounded-2xl bg-gray-900 text-white p-5 sm:p-6">
-        <p className="text-2xl sm:text-3xl font-black leading-snug">
+        <p className="text-sm font-semibold text-gray-300">BEL Senior Assistant Engineer last date to apply</p>
+        <p className="mt-1 text-2xl sm:text-3xl font-black leading-snug">
           {dayOf(R.end)}, {formatDate(R.end)}, 11:59 PM
         </p>
         <ul className="mt-3 space-y-1.5 text-sm text-gray-200 list-disc pl-5">
+          <li>The online form and the fee payment both close at this time.</li>
+          <li>The PDF notice gives only the date. The 11:59 PM time is written on BEL&apos;s form website.</li>
           <li>
-            The hour comes from BEL&apos;s jobapply.in page; the PDF itself stops at the date, and the payment through
-            SBI Collect shares the same cut-off.
+            {SEATS} jobs: {MAINLAND} on the mainland, {POST_CODES[1].posts} in Port Blair and {POST_CODES[2].posts} in
+            Lakshadweep.
           </li>
           <li>
-            {SEATS} posts in three post codes: {MAINLAND} for the mainland, {POST_CODES[1].posts} for Port Blair,{' '}
-            {POST_CODES[2].posts} for Lakshadweep.
-          </li>
-          <li>
-            Unreserved applicants must be 28 or younger, with a year of post-B.E. work, on{' '}
+            General candidates must be 28 or younger, and have 1 year of work after their degree, on{' '}
             {formatDate(R.eligibilityOn!)}.
-          </li>
-          <li>
-            Ex-servicemen with a diploma and 15 years&apos; service have their own posted form, due at Jalahalli the
-            same day.
           </li>
         </ul>
       </div>
 
       <div className="mt-5">
-        <LastDateCountdown recruitmentId={ID} label="BEL Mil Com Sr. Asst. Engineer (FT)" />
+        <LastDateCountdown recruitmentId={ID} label="BEL Senior Assistant Engineer (Mil Com)" />
       </div>
 
       <div className="max-w-3xl">
+        <section id="job" className="mt-10 scroll-mt-6" aria-labelledby="job-title">
+          <h2 id="job-title" className={H2}>
+            What this BEL job is, in simple words
+          </h2>
+          <p className={P}>
+            Bharat Electronics Limited (BEL) is a defence company owned by the Government of India. Its Military
+            Communication unit in Bengaluru wants {SEATS} Senior Assistant Engineers. The job is a contract for 5 years.
+            BEL can stretch it by up to 2 more years.
+          </p>
+          <p className={P}>
+            The work is on electronic equipment used by the Army, Air Force and Navy. You would set up, test and repair
+            equipment and circuit boards at sites across India. The notice says the job may include sailing on navy
+            ships (clause 4.0) and a lot of travel (clause 9.0 (d)).
+          </p>
+          <p className={P}>
+            Pay is on the scale Rs 30,000 to Rs 1,20,000. BEL says the total yearly cost to the company is about Rs 10
+            lakh (clause 6.0).
+          </p>
+        </section>
+
         <section id="two-adverts" className="mt-10 scroll-mt-6" aria-labelledby="two-adverts-title">
           <h2 id="two-adverts-title" className={H2}>
-            Two Mil Com rows on bel-india.in end on 29-12-2026; only one takes an online form
+            BEL closing date 2026: two notices end on 29 December, so pick the right one
           </h2>
-          <p className="mt-3 text-gray-800 leading-relaxed">
-            BEL listed this drive directly under a second Senior Assistant Engineer (E-I) call for the same Military
-            Communication SBU, marked &quot;(Ex-Servicemen)&quot;. The titles differ by that one word. The ex-servicemen
-            row has no Apply link because its{' '}
-            <a href={DOCS.esmAdvert} target="_blank" rel="noopener noreferrer" className={A}>
-              advertisement
-            </a>{' '}
-            wants a printed form addressed to the DGM (HR), Mil Com &amp; NWCS SBU, Jalahalli Post, Bengaluru 560013,
-            sent by Ordinary or Speed Post only.
+          <p className={P}>
+            On BEL&apos;s jobs page, this notice sits just below another one with almost the same name. The other one
+            has &quot;(Ex-Servicemen)&quot; in its title. It is only for people who served in the forces, and you apply
+            by post, not online.
           </p>
           <div className="mt-4 overflow-hidden rounded-xl border border-gray-200">
             <table className="w-full text-sm">
               <thead className="bg-gray-50 text-left text-gray-600">
                 <tr>
-                  <th className={TD}>This advertisement, online</th>
-                  <th className={TD}>Ex-servicemen, by post</th>
+                  <th className={TD}>This notice (online)</th>
+                  <th className={TD}>Ex-servicemen notice (by post)</th>
                 </tr>
               </thead>
               <tbody>
@@ -231,24 +235,24 @@ export default function BelMilComSaeLastDatePage() {
             </table>
           </div>
           <p className="mt-3 text-sm text-gray-700 leading-relaxed">
-            The previous Mil Com Senior Assistant Engineer call we found on BEL&apos;s site, from October 2025, was the
-            ex-servicemen kind alone:{' '}
+            The printed form for the ex-servicemen notice goes to the DGM (HR), Mil Com &amp; NWCS SBU, Jalahalli Post,
+            Bengaluru 560013, by Ordinary or Speed Post. Last year&apos;s similar BEL call, in October 2025, was{' '}
             <a href={DOCS.oct2025} target="_blank" rel="noopener noreferrer" className={A}>
-              {OCT25.posts} posts, paper applications
-            </a>
-            , released {formatDate(OCT25.released)} and due {formatDate(OCT25.receipt)}, {OCT25_DAYS} days later. This
-            December the graduate form gets {OPEN_DAYS} days, {formatDate(R.start)} to {formatDate(R.end)}.
+              only for ex-servicemen
+            </a>{' '}
+            ({OCT25.posts} jobs, {formatDate(OCT25.released)} to {formatDate(OCT25.receipt)}). This year&apos;s online
+            form for graduates is open for {OPEN_DAYS} days.
           </p>
         </section>
 
         <section id="post-codes" className="mt-10 scroll-mt-6" aria-labelledby="post-codes-title">
           <h2 id="post-codes-title" className={H2}>
-            IND01, PBL01, LKS01: the post code decides your test city
+            Your post code decides where you take the test
           </h2>
-          <p className="mt-3 text-gray-800 leading-relaxed">
-            Table 1.0 on page 1 splits the {SEATS} seats by where the engineer will be stationed, and each code has its
-            own test and interview venue. Mainland applicants pick one of four written-test cities but all travel to
-            Bengaluru for the interview; the island codes are examined where they will serve.
+          <p className={P}>
+            The {SEATS} jobs are split into three groups, called post codes. Mainland (IND01) applicants take the
+            written test in one of four cities and then go to Bengaluru for the interview. Island applicants are tested
+            and interviewed on their own island.
           </p>
           <div className="mt-4 overflow-hidden rounded-xl border border-gray-200">
             <table className="w-full text-sm">
@@ -256,7 +260,7 @@ export default function BelMilComSaeLastDatePage() {
                 <tr>
                   <th className={TD}>Code</th>
                   <th className={TD}>Test / interview</th>
-                  <th className={TD}>Posted at</th>
+                  <th className={TD}>Job place</th>
                 </tr>
               </thead>
               <tbody>
@@ -264,7 +268,7 @@ export default function BelMilComSaeLastDatePage() {
                   <tr key={p.code} className="border-t border-gray-100">
                     <td className={TD}>
                       <span className="font-semibold">{p.code}</span>
-                      <span className="block text-xs text-gray-500">{p.posts} posts</span>
+                      <span className="block text-xs text-gray-500">{p.posts} jobs</span>
                     </td>
                     <td className={TD}>
                       {p.test}
@@ -277,56 +281,148 @@ export default function BelMilComSaeLastDatePage() {
             </table>
           </div>
           <p className="mt-3 text-sm text-gray-700 leading-relaxed">
-            The reservation column is one merged cell beside all three codes:{' '}
-            {RESERVATION.map((r) => `${r.cat} ${r.n}`).join(', ')}. That adds to {SPLIT}, the combined total, so the
-            advertisement does not say how the categories fall within IND01 alone. PwBD and ex-servicemen reservation
-            follows Government guidelines, without figures. The job list in clause 4.0 includes sailing in naval ships
-            for system operations, and clause 9.0 (d) expects extensive travel anywhere in India.
+            Seats by group: {RESERVATION.map((r) => `${r.cat} ${r.n}`).join(', ')}, a total of {SPLIT}. The notice gives
+            this split for all three codes together, not for each code. It does not give a number for people with
+            disabilities or ex-servicemen; it only says government rules apply.
           </p>
         </section>
 
         <section id="cutoff" className="mt-10 scroll-mt-6" aria-labelledby="cutoff-title">
           <h2 id="cutoff-title" className={H2}>
-            {formatDate(R.eligibilityOn!)} sets both the age ceiling and the experience clock
+            BEL measures your age and job experience on 1 December 2026
           </h2>
-          <p className="mt-3 text-gray-800 leading-relaxed">
-            Clause 9.0 (b) makes {formatDate(R.eligibilityOn!)} the reckoning date for maximum age and for
-            post-qualification experience. {`That is ${CUT_GAP} days ahead of the portal’s cut-off.`} Experience is
-            counted from the month after the month of your final degree examination, so nothing before then counts. To
-            reach one full year by the cut-off, that counting has to begin no later than{' '}
-            {formatDate(LATEST_EXPERIENCE_START)}: a final examination in November 2025 or earlier, then work in every
-            month since.
+          <p className={P}>
+            {`BEL checks your age and your work experience on ${formatDate(R.eligibilityOn!)} (clause 9.0 (b)). That is ${CUT_GAP} days before the BEL Senior Assistant Engineer last date.`}
           </p>
-          <p className="mt-3 text-gray-800 leading-relaxed">
-            Clause 2.2 names the work BEL wants: testing and troubleshooting electronics hardware and software, test
-            instruments, installation and commissioning, servicing equipment, software porting or programming, and
-            testing PCBs and units. The marks bar is 55% for GEN, EWS and OBC (NCL), and a pass for SC, ST and PwBD.
-          </p>
+          <ul className="mt-3 space-y-2 text-gray-800 list-disc pl-5 leading-relaxed">
+            <li>
+              <strong>Degree:</strong> B.E. or B.Tech in Electronics & Communication, Electronics, Telecommunication or
+              Communication. You need 55% marks if you are General, EWS or OBC, and a pass if you are SC, ST or have a
+              disability.
+            </li>
+            <li>
+              <strong>Experience:</strong> at least 1 year of related work after your degree. BEL starts counting from
+              the month after your last degree exam. So to have 1 full year, your counting must start by{' '}
+              {formatDate(LATEST_EXPERIENCE_START)}. That means your last exam was in November 2025 or earlier, and you
+              have worked every month since.
+            </li>
+            <li>
+              <strong>Useful work:</strong> testing and fixing electronic hardware or software, using test instruments,
+              installing and servicing equipment, programming, or testing circuit boards (clause 2.2).
+            </li>
+          </ul>
           <div className="mt-4">
             <AgeOnCutoff
               cutoff={R.eligibilityOn!}
               posts={AGE_POSTS}
               categories={['UR', 'EWS', 'OBC', 'SC', 'ST', 'PwBD-UR', 'PwBD-OBC', 'PwBD-SC/ST']}
-              pageRef="advertisement clause 2.1, page 1–2"
-              reading="Clause 2.1 prints 28 for UR, then +3 for OBC (NCL), +5 for SC/ST and +10 for PwBD with at least 40% disability, added on top of the category relaxation per note (h). EWS gets no relaxation. Ex-servicemen relaxation is 'as per Government guidelines' with no figure, so the tool leaves it out."
+              pageRef="advertisement clause 2.1, pages 1–2"
+              reading="The notice gives 28 years for General. OBC get 3 more years, SC and ST 5 more, and people with 40% or more disability 10 more on top of that. EWS get no extra years. Ex-servicemen get extra years under government rules, but the notice gives no number, so this tool leaves it out."
             />
           </div>
         </section>
 
-        <section id="portal-vs-pdf" className="mt-10 scroll-mt-6" aria-labelledby="portal-vs-pdf-title">
-          <h2 id="portal-vs-pdf-title" className={H2}>
-            Six points where BEL&apos;s jobapply.in pages contradict advertisement 383
+        <section id="fee" className="mt-10 scroll-mt-6" aria-labelledby="fee-title">
+          <h2 id="fee-title" className={H2}>
+            Pay the Rs 472 fee before the BEL last date, then add the receipt to your form
           </h2>
-          <p className="mt-3 text-gray-800 leading-relaxed">
-            The form at jobapply.in carries its own Schedule page, a Clarification page and a 12-page &quot;How to
-            apply&quot; guide. Read against the PDF on {formatDate(R.checkedOn)}, they disagree with it here:
+          <p className={P}>
+            General, EWS and OBC candidates pay Rs 472 (Rs 400 plus 18% GST). SC, ST, disabled and ex-servicemen
+            candidates pay nothing, but they still have to submit the form to get an application number.
+          </p>
+          <ol className="mt-3 space-y-2 text-gray-800 list-decimal pl-5 leading-relaxed">
+            <li>
+              Open{' '}
+              <a href={DOCS.sbiCollect} target="_blank" rel="noopener noreferrer" className={A}>
+                SBI Collect
+              </a>
+              , SBI&apos;s online payment page. Choose PSU, then Bharat Electronics Limited, then &quot;Recruitment of
+              Sr.Asst.Engineers (FT) for Mil.Com. SBU Bangalore Complex&quot;.
+            </li>
+            <li>After paying, copy the SBI Collect reference number into the BEL form and upload the receipt.</li>
+            <li>
+              Check everything before you pay. The help guide says you cannot change anything after payment, and the
+              notice says no changes are allowed after you submit (clause 7.0).
+            </li>
+          </ol>
+          <h3 className="mt-6 text-lg font-bold text-gray-900">Files you must upload</h3>
+          <ul className="mt-2 space-y-1.5 text-gray-800 list-disc pl-5 leading-relaxed">
+            {UPLOADS.map((u) => (
+              <li key={u}>{u}</li>
+            ))}
+          </ul>
+          <p className="mt-3 text-sm text-gray-700">
+            Size limits from the help guide: photo and signature up to 50 KB each (JPG), and each PDF document up to 300
+            KB. BEL’s guide also asks you to click a live webcam photo inside the form. If even one required file is
+            missing, BEL rejects the form, even if you paid (clause 9.0 (p)).
+          </p>
+        </section>
+
+        <section id="after" className="mt-10 scroll-mt-6" aria-labelledby="after-title">
+          <h2 id="after-title" className={H2}>
+            What happens after 29 December
+          </h2>
+          <div className="mt-4">
+            <AtAGlance
+              rows={[
+                {
+                  label: 'Step 1',
+                  value: 'BEL checks the forms and calls eligible people to a written test of 85 marks',
+                  ref: 'cl. 5.0',
+                },
+                {
+                  label: 'Step 2',
+                  value: 'The top 5 people per seat, in each category, are called to a 15-mark interview',
+                  ref: 'cl. 5.0',
+                },
+                {
+                  label: 'Pass marks',
+                  value:
+                    '35% for General, OBC and EWS; 30% for SC, ST and disabled; in the test and interview separately',
+                  ref: 'cl. 5.0',
+                },
+                {
+                  label: 'Admit card',
+                  value: 'Date not given yet; it will come by email and on bel-india.in',
+                  ref: 'Schedule page; cl. 9.0 h',
+                },
+                {
+                  label: 'Govt or PSU staff',
+                  value: 'Bring a No Objection Certificate from your employer to the interview, or you cannot sit it',
+                  ref: 'cl. 9.0 c',
+                },
+              ]}
+              source={
+                <>
+                  From{' '}
+                  <a href={DOCS.advert} target="_blank" rel="noopener noreferrer" className={A}>
+                    advertisement {R.advtNo}
+                  </a>{' '}
+                  and{' '}
+                  <a href={DOCS.schedule} target="_blank" rel="noopener noreferrer" className={A}>
+                    the form&apos;s schedule page
+                  </a>
+                  .
+                </>
+              }
+            />
+          </div>
+        </section>
+
+        <section id="mismatch" className="mt-10 scroll-mt-6" aria-labelledby="mismatch-title">
+          <h2 id="mismatch-title" className={H2}>
+            Six things BEL&apos;s form pages say differently from the notice
+          </h2>
+          <p className={P}>
+            BEL&apos;s online form website (jobapply.in) has a schedule page, a help page and a 12-page help guide. In
+            these places they do not match the 7-page notice:
           </p>
           <div className="mt-4 overflow-hidden rounded-xl border border-gray-200">
             <table className="w-full text-sm">
               <thead className="bg-gray-50 text-left text-gray-600">
                 <tr>
-                  <th className={TD}>Advertisement</th>
-                  <th className={TD}>Portal page or guide</th>
+                  <th className={TD}>The notice says</th>
+                  <th className={TD}>The form website says</th>
                 </tr>
               </thead>
               <tbody>
@@ -343,161 +439,66 @@ export default function BelMilComSaeLastDatePage() {
             </table>
           </div>
           <ul className="mt-4 space-y-2 text-gray-800 list-disc pl-5 leading-relaxed">
+            <li>The 25 November start date on the schedule page is wrong for this job, which opened on 9 December.</li>
             <li>
-              {`The Schedule page’s start date is ${PHANTOM_DAYS} days earlier than`} the advertisement&apos;s own date
-              of issue; the advertisement&apos;s table puts the opening on 09.12.2026.
+              If your OBC certificate was issued on or after 1 December 2025, it satisfies both, so that is the safe
+              choice.
             </li>
             <li>
-              An OBC (NCL) certificate dated on or after 1 December 2025 satisfies both versions; one from November 2025
-              satisfies only the guide.
+              No EWS certificate can fit both 2025-26 and 2026-27. If this affects you, email hrmilcom@bel.co.in, the
+              address in the notice for questions.
             </li>
-            <li>
-              No single EWS certificate fits both 2025-26 and 2026-27. The advertisement&apos;s own query line,
-              hrmilcom@bel.co.in, is where BEL says advertisement questions go.
-            </li>
-            <li>The fee payable is Rs 472 in both; only the guide&apos;s base figure of 450 fails the arithmetic.</li>
+            <li>The fee is Rs 472 either way. Only the guide&apos;s Rs 450 starting figure is wrong.</li>
           </ul>
-        </section>
-
-        <section id="fee" className="mt-10 scroll-mt-6" aria-labelledby="fee-title">
-          <h2 id="fee-title" className={H2}>
-            Rs 472 through SBI Collect, and the receipt then goes back into the form
-          </h2>
-          <ol className="mt-3 space-y-2 text-gray-800 list-decimal pl-5 leading-relaxed">
-            <li>
-              In{' '}
-              <a href={DOCS.sbiCollect} target="_blank" rel="noopener noreferrer" className={A}>
-                SBI Collect
-              </a>
-              , choose PSU, then Bharat Electronics Limited, then the category &quot;Recruitment of Sr.Asst.Engineers
-              (FT) for Mil.Com. SBU Bangalore Complex&quot; (clause 8.0, step 5).
-            </li>
-            <li>
-              Copy the SBI Collect Reference No. into the application and upload the receipt. SC, ST, PwBD and
-              ex-servicemen pay nothing but must still submit to get an Application No. (guide, page 8).
-            </li>
-            <li>
-              The guide warns that nothing can be changed once you have paid, and clause 7.0 bars changes after
-              submission.
-            </li>
-          </ol>
-          <h3 className="mt-6 text-lg font-bold text-gray-900">Uploads clause 9.0 (o) makes compulsory</h3>
-          <ul className="mt-2 space-y-1.5 text-gray-800 list-disc pl-5 leading-relaxed">
-            {UPLOADS.map((u) => (
-              <li key={u}>{u}</li>
-            ))}
-          </ul>
-          <p className="mt-3 text-sm text-gray-700">
-            The guide caps photo and signature at 50 KB (JPG/JPEG) and each PDF document at 300 KB, and asks for a live
-            webcam photo inside the form. Clause 9.0 (p) disqualifies an application with a missing enclosure even when
-            the fee is paid.
-          </p>
-        </section>
-
-        <section id="after" className="mt-10 scroll-mt-6" aria-labelledby="after-title">
-          <h2 id="after-title" className={H2}>
-            After 29 December: an 85-mark test, then 15 marks of interview
-          </h2>
-          <div className="mt-4">
-            <AtAGlance
-              rows={[
-                {
-                  label: 'Shortlist',
-                  value: 'Applications scrutinised, then a written test of 85 marks',
-                  ref: 'cl. 5.0',
-                },
-                {
-                  label: 'Interview',
-                  value: '15 marks, for 1 in 5 of the written-test merit list, category-wise',
-                  ref: 'cl. 5.0',
-                },
-                {
-                  label: 'Pass marks',
-                  value: '35% (GEN/OBC/EWS) or 30% (SC/ST/PwBD), in the test and interview separately',
-                  ref: 'cl. 5.0',
-                },
-                {
-                  label: 'Pay',
-                  value: 'Rs 30,000–3%–1,20,000; BEL puts the CTC at about Rs 10 lakh',
-                  ref: 'cl. 6.0',
-                },
-                {
-                  label: 'Admit card',
-                  value: 'Portal says “to be intimated later”; the advertisement says email and bel-india.in',
-                  ref: 'Schedule page; cl. 9.0 h',
-                },
-                {
-                  label: 'PSU/Govt staff',
-                  value: 'No Objection Certificate at the interview, or no interview',
-                  ref: 'cl. 9.0 c',
-                },
-              ]}
-              source={
-                <>
-                  From{' '}
-                  <a href={DOCS.advert} target="_blank" rel="noopener noreferrer" className={A}>
-                    advertisement {R.advtNo}
-                  </a>{' '}
-                  and{' '}
-                  <a href={DOCS.schedule} target="_blank" rel="noopener noreferrer" className={A}>
-                    the portal&apos;s Schedule page
-                  </a>
-                  .
-                </>
-              }
-            />
-          </div>
         </section>
 
         <section id="date-check" className="mt-10 scroll-mt-6" aria-labelledby="date-check-title">
           <h2 id="date-check-title" className={H2}>
-            A changed BEL date would show up as one more PDF under row 2
+            How to check the BEL Senior Assistant Engineer last date yourself
           </h2>
           <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900 leading-relaxed">
-            {formatDate(R.checkedOn)}, {CHECK_TIME}: the row shows the advertisement, the Apply and fee-payment links
-            and four certificate formats, with &quot;Last Date to Apply: 29-12-2026&quot;. Nothing labelled addendum or
-            corrigendum hangs under it yet.
+            {`On ${formatDate(R.checkedOn)}, ${CHECK_TIME}, BEL's row for this job showed "Last Date to Apply: 29-12-2026". There was no extra notice under it.`}
           </div>
-          <p className="mt-4 text-gray-800 leading-relaxed">
-            Clause 9.0 (q) says any revision or time extension goes on BEL&apos;s careers section and not to the press.
-            On the eight pages of BEL&apos;s Job Notifications list that day, two drives carried a PDF labelled as a
-            last-date extension, each listed beside that drive&apos;s advertisement:
+          <p className={P}>
+            BEL says it puts any date change on the careers part of its own website, not in newspapers (clause 9.0 (q)).
+            In 2026 it moved the last date of two other jobs this way. Each time it added one more PDF link inside that
+            job&apos;s own box on the jobs page:
           </p>
           <ul className="mt-2 space-y-2 text-gray-800 list-disc pl-5 leading-relaxed">
             <li>
-              Senior Assistant Engineer (ex-servicemen) for Radar SBU and SC&amp;US SBU:{' '}
+              Senior Assistant Engineer (ex-servicemen) for the Radar unit:{' '}
               <a href={DOCS.radarAdvert} target="_blank" rel="noopener noreferrer" className={A}>
-                advertised {formatDate(RADAR.advert)}
-              </a>{' '}
-              with {formatDate(RADAR.close)} as the last date, then moved to {formatDate(RADAR.moved)} by a{' '}
-              <a href={DOCS.radarExtension} target="_blank" rel="noopener noreferrer" className={A}>
-                &quot;Notice of extension of last date&quot;
+                notice of {formatDate(RADAR.advert)}
               </a>
-              , {RADAR_GAIN} more days.
+              , last date {formatDate(RADAR.close)}, later{' '}
+              <a href={DOCS.radarExtension} target="_blank" rel="noopener noreferrer" className={A}>
+                moved to {formatDate(RADAR.moved)}
+              </a>{' '}
+              ({RADAR_GAIN} more days).
             </li>
             <li>
               Project Officer (Finance), Delhi: an{' '}
               <a href={DOCS.delhiAddendum} target="_blank" rel="noopener noreferrer" className={A}>
-                addendum of {formatDate(DELHI.addendum)}
+                update of {formatDate(DELHI.addendum)}
               </a>{' '}
-              moved the online deadline to {formatDate(DELHI.moved)}.
+              moved the last date to {formatDate(DELHI.moved)}.
             </li>
           </ul>
           <p className="mt-3 text-sm text-gray-700">
-            These are past BEL drives, not a sign that this one will move. If it does, the jobapply.in landing
-            page&apos;s red line (screenshot 2 below) should change with it.
+            This is what BEL did before. It does not mean this date will move. If it does, the red date on the form page
+            (screenshot 2) should change too.
           </p>
 
           <Figure
             src="/images/how-to-check/bel-milcom-sae-ft-2026-careers-rows.jpg"
             w={792}
             h={720}
-            alt="BEL Job Notifications page with the ex-servicemen Mil Com row (1) above this drive's row (2), its 'Click below link to Apply' (3) and 'Last Date to Apply: 29-12-2026' (4)"
+            alt="BEL Job Notifications page with the ex-servicemen Mil Com row (1) above this job's row (2), its 'Click below link to Apply' (3) and 'Last Date to Apply: 29-12-2026' (4)"
           >
-            Screenshot 1, bel-india.in/job-notifications, {formatDate(R.checkedOn)}: (1) the ex-servicemen row, whose
-            third link is a paper application form; (2) this drive&apos;s title; (3) &quot;Click below link to
-            Apply&quot;, which opens jobapply.in; (4) the date shown for this row. An extension PDF would sit among this
-            row&apos;s grey link boxes.
+            Screenshot 1, BEL&apos;s jobs page (bel-india.in/job-notifications) on {formatDate(R.checkedOn)}: (1) the
+            ex-servicemen notice, which has a paper form; (2) this job; (3) &quot;Click below link to Apply&quot;, which
+            opens the online form; (4) the last date. A date-change PDF would appear among this job&apos;s grey link
+            boxes.
           </Figure>
           <Figure
             src="/images/how-to-check/bel-milcom-sae-ft-2026-portal-last-date.jpg"
@@ -505,9 +506,8 @@ export default function BelMilComSaeLastDatePage() {
             h={290}
             alt="jobapply.in/bel2026milcomsae after the Apply button: post applied for (1) and the red 'Last date for Applying Online: 29-Dec-2026 23:59' (2)"
           >
-            Screenshot 2, reached by pressing &quot;Click here to Apply for Sr.Asst.Engineer(FT) E-I Grade on Fixed
-            Tenure&quot; on the portal: (1) the post line; (2) the only place the 23:59 appears outside the Schedule
-            page.
+            Screenshot 2, the page you reach after pressing the blue Apply button on jobapply.in: (1) the job name; (2)
+            the red line with the 23:59 closing time.
           </Figure>
           <Figure
             src="/images/how-to-check/bel-milcom-sae-ft-2026-schedule-page.jpg"
@@ -515,11 +515,11 @@ export default function BelMilComSaeLastDatePage() {
             h={240}
             alt="jobapply.in Schedule of Selection: commencement 25-Nov-2026 (1) and last date 29-Dec-2026 23:59 PM for form and payment (2)"
           >
-            Screenshot 3, the portal&apos;s Schedule of Selection link: (1) the 25-Nov-2026 start that contradicts the
-            advertisement; (2) form and payment both ending 29-Dec-2026 23:59.
+            Screenshot 3, the &quot;Schedule of Selection&quot; link on the same site: (1) the wrong 25-Nov-2026 start
+            date; (2) the form and the fee payment both ending at 23:59 on 29-Dec-2026.
           </Figure>
 
-          <h3 className="mt-6 text-lg font-bold text-gray-900">What we changed on this page, and when</h3>
+          <h3 className="mt-6 text-lg font-bold text-gray-900">Changes to this page</h3>
           <ul className="mt-2 space-y-2 text-sm text-gray-700">
             {R.changes.map((c) => (
               <li key={c.date + c.text.slice(0, 12)}>
@@ -531,7 +531,7 @@ export default function BelMilComSaeLastDatePage() {
 
         <section id="faq" className="mt-10 scroll-mt-6" aria-labelledby="faq-title">
           <h2 id="faq-title" className={H2}>
-            Fare, eligibility and timing points settled by the advertisement
+            Short answers about fees, the right notice, travel and who can apply
           </h2>
           <div className="mt-4 space-y-3">
             {FAQ.map((f) => (
@@ -550,33 +550,15 @@ export default function BelMilComSaeLastDatePage() {
           formHost="jobapply.in"
           sources={[
             { label: `Advertisement ${R.advtNo} (7 pages)`, href: DOCS.advert },
-            {
-              label: 'Ex-servicemen Mil Com advertisement, same last date',
-              href: DOCS.esmAdvert,
-            },
+            { label: 'Ex-servicemen Mil Com advertisement, same last date', href: DOCS.esmAdvert },
             { label: 'BEL Job Notifications', href: DOCS.careers },
             { label: 'jobapply.in Apply page', href: DOCS.portal },
             { label: 'jobapply.in Schedule of Selection', href: DOCS.schedule },
-            {
-              label: 'jobapply.in Clarification page',
-              href: DOCS.clarification,
-            },
-            {
-              label: 'Portal guide “How to apply” (12 pages)',
-              href: DOCS.guide,
-            },
-            {
-              label: 'Radar SBU ex-servicemen extension notice, 2026',
-              href: DOCS.radarExtension,
-            },
-            {
-              label: 'Delhi Project Officer (Finance) addendum, 30.06.2026',
-              href: DOCS.delhiAddendum,
-            },
-            {
-              label: 'Mil Com ex-servicemen advertisement, October 2025',
-              href: DOCS.oct2025,
-            },
+            { label: 'jobapply.in Clarification page', href: DOCS.clarification },
+            { label: 'Portal guide “How to apply” (12 pages)', href: DOCS.guide },
+            { label: 'Radar SBU ex-servicemen extension notice, 2026', href: DOCS.radarExtension },
+            { label: 'Delhi Project Officer (Finance) addendum, 30.06.2026', href: DOCS.delhiAddendum },
+            { label: 'Mil Com ex-servicemen advertisement, October 2025', href: DOCS.oct2025 },
           ]}
           updates={R.changes}
         />
