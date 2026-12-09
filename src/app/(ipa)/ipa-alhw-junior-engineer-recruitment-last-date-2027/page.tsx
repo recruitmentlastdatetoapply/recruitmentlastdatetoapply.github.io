@@ -33,7 +33,7 @@ const CH_FIRST = daysBetween(CHENNAI.opened, CHENNAI.closed);
 const CH_EXTRA = daysBetween(CHENNAI.closed, CHENNAI.extendedTo);
 const CH_TO_CBT = daysBetween(CHENNAI.extendedTo, CHENNAI.cbt);
 
-const H1 = `IPA ALHW Junior Engineer Recruitment Last Date 2027: 7 January, With No Closing Hour Printed`;
+const H1 = `IPA ALHW Junior Engineer Recruitment 2026: Last Date to Apply 7 January`;
 const TITLE = `IPA ALHW Junior Engineer Last Date 2027: 7 Jan – ${CIVIL} Civil + ${MECH} Mechanical JE Posts, Simple Guide`;
 const DESCRIPTION = `The IPA ALHW Junior Engineer last date to apply is ${day(R.end)}, ${formatDate(R.end)}, and no closing time is given. ${TOTAL} government JE jobs on the Andaman and Lakshadweep islands for diploma holders aged up to 30 on that day. Fee, age, online test and how to check the date, in simple words.`;
 
