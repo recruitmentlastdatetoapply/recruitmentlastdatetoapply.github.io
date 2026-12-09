@@ -13,7 +13,7 @@ Live at https://recruitmentlastdatetoapply.github.io/
 - A recruitment with its own page sets `pageUrl` and lives in a route group, e.g.
   `src/app/(sbi)/sbi-rajbhasha-adhikari-last-date-2026/page.tsx`. Route group folders do not appear in URLs.
 - Shared tools: `LastDateCountdown`, `KeyDatesTimeline`, `AgeOnCutoff`, `AtAGlance` (frame only),
-  `RelatedLastDates`, `PageTrail`. Shared explanations live once, on `/how-we-check-dates/`.
+  `PageTrail`. Shared explanations live once, on `/how-we-check-dates/`.
 - `src/lib/sbi-extensions.ts` holds SBI's printed vs final last dates for the extension record.
 - `src/app/rss.xml/route.ts` builds the RSS feed from the same data.
 - `scripts/check-unique-pages.mjs` runs after every build and fails it when pages share template text
@@ -117,7 +117,7 @@ Shared on purpose (the same on every page, like a weather widget):
 | Dates timeline | `KeyDatesTimeline` | `data-shared="tool"` |
 | Age check | `AgeOnCutoff` | `data-shared="tool"` |
 | At-a-glance frame and source line (rows are page-specific) | `AtAGlance` | `data-shared="source"` |
-| Breadcrumb, related listings | `Breadcrumb`, `RelatedLastDates` | `data-shared="nav"` |
+| Breadcrumb | `Breadcrumb` | `data-shared="nav"` |
 | Sources, update log, corrections line | `PageTrail` | `data-shared="trail"` |
 | UI hints ("Swipe sideways…") | inline `span` | `data-shared="hint"` |
 
@@ -142,7 +142,7 @@ Every page needs:
 - At least **three** page-specific sections chosen from the notice, for example: what is different, a data table
   (extension record, posts by category), annotated screenshots, an exam-pattern finding, an after-deadline
   timeline.
-- FAQs (3–6), `RelatedLastDates`, `PageTrail` with this page's sources and update log.
+- FAQs (3–6), `PageTrail` with this page's sources and update log.
 
 Minimum: **250 words of page-specific text** after removing shared parts. There is no maximum, but every
 paragraph must pass the swap test.

@@ -38,7 +38,6 @@ const TOOLS = [
   'src/components/recruitment/KeyDatesTimeline.tsx',
   'src/components/recruitment/AgeOnCutoff.tsx',
   'src/components/recruitment/AtAGlance.tsx',
-  'src/components/recruitment/RelatedLastDates.tsx',
   'src/components/recruitment/PageTrail.tsx',
   'src/components/recruitment/ApplicationWindowBar.tsx',
   'src/components/recruitment/PriorityTracker.tsx',
