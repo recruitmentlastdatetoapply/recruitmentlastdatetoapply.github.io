@@ -391,6 +391,19 @@ const PAGES = [
     changefreq: 'daily',
     priority: '0.9',
   },
+  {
+    path: '/balmer-lawrie-fixed-term-recruitment-last-date-2026/',
+    sources: [
+      'src/app/(balmer-lawrie)/balmer-lawrie-fixed-term-recruitment-last-date-2026/page.tsx',
+      'src/app/(balmer-lawrie)/balmer-lawrie-fixed-term-recruitment-last-date-2026/content.tsx',
+      'public/images/how-to-check/balmer-lawrie-ftc-2026-openings-row.jpg',
+      'public/images/how-to-check/balmer-lawrie-ftc-2026-how-to-apply.jpg',
+      ...TOOLS,
+      DATA,
+    ],
+    changefreq: 'daily',
+    priority: '0.9',
+  },
   { path: '/about/', sources: ['src/app/about/page.tsx'], changefreq: 'monthly', priority: '0.6' },
   {
     path: '/author/supraja/',
