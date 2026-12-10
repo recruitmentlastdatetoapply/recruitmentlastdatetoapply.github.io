@@ -31,8 +31,7 @@ const TO_TEST = daysBetween(R.end, TEST_DAY);
 const PK_WINDOW = daysBetween(PANCHKULA.released, PANCHKULA.last);
 const FEE = Math.round(150 * 1.18);
 
-const H1 =
-  'BEL Ghaziabad Trainee Engineer Recruitment Last Date 2026: Register by 20 December for a 27 December Walk-in Test';
+const H1 = 'BEL Ghaziabad Trainee Engineer Recruitment Last Date 2026: Register by 20 December';
 const TITLE = `BEL Ghaziabad Trainee Engineer Last Date 2026: 20 Dec, 11:59 PM – ${TOTAL} TE-I/TO-I Posts, Test 27 Dec`;
 const DESCRIPTION = `The BEL Ghaziabad Trainee Engineer-I / Trainee Officer-I last date is ${weekday(R.end)}, ${formatDate(R.end)} at 11:59 PM, for both the form and the fee. ${TOTAL} posts (${ELEC.total} Electronics). Walk-in written test on ${formatDate(TEST_DAY)} at Sahibabad, no call letter. Simple guide.`;
 
@@ -127,11 +126,7 @@ export default function BelGhaziabadTraineeEngineerLastDatePage() {
         </p>
         <h1 className="mt-2 text-3xl sm:text-4xl font-black text-gray-900 leading-tight">{H1}</h1>
         <p className="mt-3 text-sm text-gray-600">
-          Prepared by{' '}
-          <Link href={MAINTAINER_URL} className={A}>
-            {MAINTAINER}
-          </Link>
-          . Every figure below comes from the{' '}
+          Every figure below comes from the{' '}
           <a href={DOCS.advt} target="_blank" rel="noopener noreferrer" className={A}>
             7-page BEL Ghaziabad advertisement
           </a>{' '}
@@ -139,6 +134,10 @@ export default function BelGhaziabadTraineeEngineerLastDatePage() {
           <a href={DOCS.schedule} target="_blank" rel="noopener noreferrer" className={A}>
             form&apos;s Schedule of Selection
           </a>
+          . Page put together by{' '}
+          <Link href={MAINTAINER_URL} className={A}>
+            {MAINTAINER}
+          </Link>
           .
         </p>
       </header>
