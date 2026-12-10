@@ -1278,6 +1278,39 @@ export const RECRUITMENTS: Recruitment[] = [
     ],
   },
   {
+    id: 'army-sports-de-hav-nsub-07-2026',
+    organisation: 'Indian Army (Army Sports Control Board)',
+    orgShort: 'Indian Army',
+    orgType: 'Defence',
+    post: 'Direct Entry Havildar and Naib Subedar (Sports), sports quota, unmarried men and women',
+    shortPost: 'Army Sports Quota Havildar / Naib Subedar',
+    hindiName: 'भारतीय सेना खेल कोटा हवलदार नायब सूबेदार',
+    advtNo: 'Intake Ser No 07/2026',
+    qualifications: ['10th'],
+    location: 'Trials at Army centres named in the call letter; service anywhere',
+    start: '2026-11-30',
+    end: '2026-12-31',
+    endTime: '17:00',
+    nextStep:
+      'Shortlisted players get a call letter and admit card by email for trials (fitness, skill test and medical) at an Army centre; no dates printed.',
+    noticeUrl:
+      'https://www.joinindianarmy.nic.in/writereaddata/Portal/Images/pdf/DIRECT_ENTRY_HAVILDAR_AND_NAIB_SUBEDAR_(SPORTS)_INTAKE_SER_NO_07_2026.pdf',
+    pageUrl: '/indian-army-sports-quota-recruitment-last-date-2026/',
+    sourcePage: 'https://joinindianarmy.nic.in/Default.aspx?id=156&lg=eng&',
+    checkedOn: '2026-12-10',
+    notes: [
+      'Paper form by Registered post to the Army Sports Control Board, Delhi Cantt; submission closes 1700h on 31 December 2026 (para 4). Speed Post is refused.',
+      'Born 31 March 2002 to 1 April 2009, both days included; unmarried; Class 10 pass; sports results from 1 October 2024 onward.',
+      'The notice prints no advertisement date; the PDF file was created and uploaded on 30 November 2026.',
+    ],
+    changes: [
+      {
+        date: '2026-12-10',
+        text: 'Opened the Intake 07/2026 PDF at 3:11 PM IST and read its 15 pages, the form included. Para 4 closes submission at 1700h on 31 Dec 2026. The file carries a creation stamp of 30 Nov 2026, 4:07 PM, and the server shows it uploaded at 4:16 PM that day. The Join Indian Army pages open only after a CAPTCHA, which we do not fill in.',
+      },
+    ],
+  },
+  {
     id: 'sbi-sco-fire-engineer-2026',
     organisation: 'State Bank of India',
     orgShort: 'SBI',
