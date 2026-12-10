@@ -417,6 +417,19 @@ const PAGES = [
     changefreq: 'daily',
     priority: '0.9',
   },
+  {
+    path: '/crpf-asi-steno-hc-ministerial-compassionate-recruitment-last-date-2027/',
+    sources: [
+      'src/app/(crpf)/crpf-asi-steno-hc-ministerial-compassionate-recruitment-last-date-2027/page.tsx',
+      'src/app/(crpf)/crpf-asi-steno-hc-ministerial-compassionate-recruitment-last-date-2027/content.tsx',
+      'public/images/how-to-check/crpf-asi-steno-hc-min-2026-listing.jpg',
+      'public/images/how-to-check/crpf-asi-steno-hc-min-2026-notice-p1.jpg',
+      ...TOOLS,
+      DATA,
+    ],
+    changefreq: 'daily',
+    priority: '0.9',
+  },
   { path: '/about/', sources: ['src/app/about/page.tsx'], changefreq: 'monthly', priority: '0.6' },
   {
     path: '/author/supraja/',

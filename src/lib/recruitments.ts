@@ -1205,6 +1205,41 @@ export const RECRUITMENTS: Recruitment[] = [
     ],
   },
   {
+    id: 'crpf-asi-steno-hcmin-compassionate-2027',
+    organisation: 'Central Reserve Police Force',
+    orgShort: 'CRPF',
+    orgType: 'Central government',
+    post: 'Assistant Sub Inspector (Stenographer) and Head Constable (Ministerial) on compassionate ground: special recruitment drive for dependants of CRPF personnel',
+    shortPost: 'CRPF ASI (Steno) & HC (Ministerial), compassionate',
+    hindiName: 'केन्द्रीय रिजर्व पुलिस बल सहायक उप निरीक्षक (आशुलिपिक) और हेड कांस्टेबल (मंत्रालयिक) अनुकंपा',
+    advtNo: 'Advertisement Notice of 03/12/2026 (DIG Recruitment, Directorate General CRPF)',
+    noticeDate: '2026-12-03',
+    vacancies: 30,
+    qualifications: ['12th'],
+    location: 'All India; tests at GCs Delhi, Guwahati, Lucknow and Hyderabad',
+    start: '2026-12-07',
+    end: '2027-01-07',
+    endTime: null,
+    nextStep:
+      'Unit to Group Centre to Sector IG to the Recruitment Directorate; then 15 days of pre-assessment training, PST/PET, document check, skill test, written test and medical at Delhi, Guwahati, Lucknow or Hyderabad.',
+    noticeUrl:
+      'https://rect.crpf.gov.in/Upload/Recruitment/ADVERTISEMENT_NOTICE_360122026_ASSISTANT_SUB_INSPECTOR_STENOGRAPHER_AND_HEAD_CONSTABLE_MINISTERIAL_ON_COMPASSIONATE_GROUND-715.pdf',
+    pageUrl: '/crpf-asi-steno-hc-ministerial-compassionate-recruitment-last-date-2027/',
+    sourcePage: 'https://rect.crpf.gov.in/',
+    checkedOn: '2026-12-10',
+    notes: [
+      'Only for dependants of CRPF personnel killed in action, died in service, invalidated out before 55, or missing.',
+      'Paper application (Annexure A, Part A) to the unit or office where the employee last served, by registered/speed post or by hand, received by 07/01/2027.',
+      'Age 18 to 25, counted on the date you apply; relaxable up to 38, or 40 for a widow.',
+    ],
+    changes: [
+      {
+        date: '2026-12-10',
+        text: 'rect.crpf.gov.in, opened at 2:24 PM IST, lists this notice first under "Compassionate Appointment in CRPF 2026", dated 03-Dec-2026 (464 KB). The 11-page PDF was read in full; its file was made on 4 December. The 2024 HC (Ministerial) drive, its two corrigenda and its result were read from the Archived page.',
+      },
+    ],
+  },
+  {
     id: 'sbi-sco-fire-engineer-2026',
     organisation: 'State Bank of India',
     orgShort: 'SBI',
