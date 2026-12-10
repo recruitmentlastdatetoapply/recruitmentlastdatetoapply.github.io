@@ -28,7 +28,7 @@ const EARLY = daysBetween(DRIVE_2024.report, DRIVE_2024.close);
 const LIST_AFTER = daysBetween(DRIVE_2024.notice, DRIVE_2024.list);
 const HC_NOW = POSTS.find((p) => p.name.startsWith('Head'))!.seats;
 
-const H1 = 'CRPF ASI Steno and HC Ministerial Recruitment Last Date 2027: 7 January, for Families of CRPF Staff';
+const H1 = 'CRPF ASI Steno and Head Constable Recruitment 2027: Apply by 7 January';
 const TITLE = `CRPF ASI Steno & HC Ministerial Compassionate Recruitment Last Date 2027: 7 Jan – ${TOTAL} Posts, Offline`;
 const DESCRIPTION = `The CRPF compassionate recruitment last date for ASI (Stenographer) and HC (Ministerial) is ${weekday(R.end)}, ${formatDate(R.end)}. Only for dependants of CRPF staff. Paper form to the employee's last unit. ${TOTAL} posts, 12th pass, age 18 to 25 with relaxation. Plain guide.`;
 
@@ -152,9 +152,9 @@ export default function CrpfAsiStenoHcMinCompassionateLastDatePage() {
             This CRPF compassionate recruitment is for one group of families
           </h2>
           <p className={P}>
-            &quot;Compassionate&quot; means the job is offered to help a family that lost its CRPF earner's income. Para
-            1 lists four cases: killed in action, died while in service, sent home on medical grounds before age 55, or
-            missing while in service.
+            &quot;Compassionate&quot; means the job is offered to help a family that lost its CRPF earner&apos;s income.
+            Para 1 lists four cases: killed in action, died while in service, sent home on medical grounds before age
+            55, or missing while in service.
           </p>
           <p className={P}>
             {`The CRPF compassionate recruitment last date for this drive is ${formatDate(R.end)}. Forms can be given from ${formatDate(R.start)}, so the window is ${WINDOW} days. These dependants can apply (para 4.2):`}
