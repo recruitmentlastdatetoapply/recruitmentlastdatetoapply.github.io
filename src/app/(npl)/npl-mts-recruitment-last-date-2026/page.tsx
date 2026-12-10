@@ -27,7 +27,7 @@ const MAX_MARKS = QUESTIONS * 3;
 const FILE_WINDOW = daysBetween(R.start, R.end);
 const TECH_WAIT = daysBetween(TECH.last, TECH.screening);
 
-const H1 = 'NPL MTS Recruitment Last Date 2026: Envelope Due at the Lab on 23 December';
+const H1 = 'NPL MTS Recruitment Last Date 2026: Apply by 23 December';
 const TITLE = `CSIR-NPL MTS Recruitment Last Date 2026: Form Must Reach by 23 Dec – ${TOTAL} Multi Tasking Staff Posts, 10th Pass`;
 const DESCRIPTION = `The NPL MTS recruitment last date is ${weekday(R.end)}, ${formatDate(R.end)}. Your paper form must reach CSIR-NPL, New Delhi, by then. ${TOTAL} Multi Tasking Staff posts, 10th pass, age 18 to 25, no SC seat. Rs 500 demand draft. Simple guide.`;
 
