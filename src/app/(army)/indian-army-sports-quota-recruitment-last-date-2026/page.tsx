@@ -22,7 +22,7 @@ const ACHIEVED_FROM = '2024-10-01';
 const WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const weekday = (iso: string) => WEEK[new Date(`${iso}T00:00:00Z`).getUTCDay()];
 
-const H1 = 'Indian Army Sports Quota Recruitment Last Date 2026: 31 December, 5 PM, by Registered Post';
+const H1 = 'Indian Army Sports Quota Recruitment Last Date 2026: 31 December';
 const TITLE = 'Indian Army Sports Quota Last Date 2026: 31 Dec, 5 PM – Havildar & Naib Subedar Intake 07/2026';
 const DESCRIPTION = `The Indian Army sports quota recruitment last date for Intake 07/2026 is ${weekday(R.end)}, ${formatDate(R.end)} at 5 PM. Paper form by Registered post only, born ${formatDate(BORN_FROM)} to ${formatDate(BORN_TO)}, medals from ${formatDate(ACHIEVED_FROM)}. Simple guide.`;
 
