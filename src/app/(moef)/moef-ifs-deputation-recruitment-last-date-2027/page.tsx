@@ -29,7 +29,7 @@ const TOTAL_2026_AFTER = LEVELS_2026.reduce((a, l) => a + l.after, 0);
 const WINDOW_2026 = daysBetween('2026-03-27', '2026-06-01');
 const JT_CEO_EXTENSIONS = JT_CEO_DATES.length - 1;
 
-const H1 = 'MoEFCC IFS Deputation Last Date 2027: Moved to 1 January, Sent Only Through Your State';
+const H1 = 'MoEFCC IFS Deputation Last Date 2027: Moved to 1 January';
 const TITLE = `MoEFCC IFS Deputation Last Date 2027: 1 Jan (extended from 1 Dec) – ${TOTAL} CSS Posts, ADGF to AIGF`;
 const DESCRIPTION = `The MoEFCC IFS deputation last date under the Central Staffing Scheme is now ${weekday(R.end)}, ${formatDate(R.end)}, moved from ${formatDate(R.extendedFrom!)}. ${TOTAL} tentative ADGF, DDGF, IGF, DIGF and AIGF posts at ${STATIONS} stations. Forms go to ifs@nic.in through your State. Plain guide.`;
 
