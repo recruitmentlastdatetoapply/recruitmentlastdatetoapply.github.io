@@ -139,16 +139,17 @@ export default function ArmySportsQuotaLastDatePage() {
       <div className="max-w-3xl">
         <section id="by-post" className="mt-10 scroll-mt-6" aria-labelledby="by-post-title">
           <h2 id="by-post-title" className={H2}>
-            The Indian Army sports quota last date is for a letter, not a website
+            The Indian Army sports quota recruitment last date is for a letter, not a website
           </h2>
           <p className={P}>
             Intake 07/2026 has no website form. The form sits at the end of the notice. Print it on A4 paper. Fill it by
-            hand, sign it, add your left thumb print and paste a colour photo. Do not staple the photo.
+            hand, sign it, add your left thumb print and paste a colour photo. Do not staple the photo. Self-attest
+            means you sign the photocopy yourself to say it is true.
           </p>
           <p className={P}>
-            Note (a) under the form names three things for the envelope. Self-attest a copy of each: Class 10
-            certificate, Aadhaar, sports certificates. Your name and birth date must match the Class 10 certificate
-            exactly.
+            Note (a) under the form names three things for the envelope. Put in a self-attested copy of your Class 10
+            certificate. Add a copy of your Aadhaar and of your sports certificates. Your name and birth date must match
+            the Class 10 certificate exactly.
           </p>
           <p className={P}>Post it to this address (para 2):</p>
           <address className="mt-2 not-italic rounded-xl border border-gray-200 bg-white p-4 text-gray-900 leading-relaxed">
@@ -160,7 +161,8 @@ export default function ArmySportsQuotaLastDatePage() {
           </address>
           <ul className={UL}>
             <li>
-              Para 2 says &quot;Registered post only&quot;. Speed Post is refused &quot;due to security aspects&quot;.
+              Registered post is a post office service. You get a receipt, and the letter can be tracked. Para 2 says
+              &quot;Registered post only&quot;. Speed Post is refused &quot;due to security aspects&quot;.
             </li>
             <li>Para 30.1 says &quot;Registered/ normal post&quot;. Registered post fits both rules, so use that.</li>
             <li>A form handed in by a person is rejected at Army HQ (back page).</li>
@@ -225,10 +227,17 @@ export default function ArmySportsQuotaLastDatePage() {
             ))}
           </div>
           <p className={P}>
-            {`The result must come from ${formatDate(ACHIEVED_FROM)} or later. An older medal does not count here, however big. Shortlisting goes by the higher results first (para 30.2).`}
+            {`The result must come from ${formatDate(ACHIEVED_FROM)} or later. An older medal does not count here, however big. Shortlisting goes by the higher results first (para 30.2). Collect these certificates before the Indian Army sports quota recruitment last date.`}
           </p>
+          <p className={P}>{`Para 1 lists ${SPORTS.length} sports:`}</p>
+          <ul className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-sm text-gray-800 list-disc pl-5">
+            {SPORTS.map((x) => (
+              <li key={x}>{x}</li>
+            ))}
+          </ul>
           <p className={P}>
-            {`Para 1 lists ${SPORTS.length} sports: ${SPORTS.join(', ')}. The list numbers Judo and Kayaking both as 12, so it stops at 23. Most rows also name the events, positions or weight classes wanted.`}
+            The list numbers Judo and Kayaking both as 12, so it stops at 23. Most rows also name the events, positions
+            or weight classes wanted.
           </p>
         </section>
 
@@ -250,8 +259,8 @@ export default function ArmySportsQuotaLastDatePage() {
           </ul>
           <h3 className="mt-6 text-lg font-bold text-gray-900">Minimum height</h3>
           <p className={P}>
-            Women need 162 cm. Women from the North-East, Gorkhas, Garhwalis, Ladakhis and recognised tribal areas get 4
-            cm off (para 10.4). Men&apos;s height depends on the region (para 8.1):
+            Women need 162 cm. Some women get 4 cm off (para 10.4). This covers the North-East, Gorkhas, Garhwalis,
+            Ladakhis and people from recognised tribal areas. Men&apos;s height depends on the region (para 8.1):
           </p>
           <ul className={UL}>
             {MEN_HEIGHT.map((m) => (
@@ -275,9 +284,9 @@ export default function ArmySportsQuotaLastDatePage() {
           </ul>
           <p className={P}>
             The character certificate must be under six months old on the day you post the form. So get it fresh before
-            the Indian Army sports quota recruitment last date. Without the originals you cannot take part. Photocopies
-            of mark sheets are allowed only with an ink-signed letter from your school or college saying it holds the
-            originals.
+            the Indian Army sports quota recruitment last date. Without the originals you cannot take part. Only have
+            photocopies of your mark sheets? Then bring a letter from your school or college, signed in ink. It must say
+            the school holds the originals.
           </p>
           <p className={P}>
             One slip in the notice: note (b) under the form sends you to &quot;Para 26 (a) to (j)&quot;. Para 26 is
@@ -297,7 +306,10 @@ export default function ArmySportsQuotaLastDatePage() {
               For 3 years you are on probation. If your sports results do not improve as expected, you can be sent home
               (para 23).
             </li>
-            <li>A ban by the anti-doping body NADA means discharge at once.</li>
+            <li>
+              NADA is India&apos;s anti-doping body. It catches players who use banned drugs. A NADA ban means you are
+              sent home at once.
+            </li>
             <li>You can be posted anywhere in the world. Promotion is possible up to Subedar Major.</li>
             <li>A police check of your record is needed before you join (para 30.9).</li>
           </ul>

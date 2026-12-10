@@ -50,9 +50,9 @@ export const RANKS = [
     rank: 'Havildar',
     para: '5.1.4',
     needs: [
-      'A medal at a Junior or Senior National Championship while playing for your state (individual sport), or playing for India abroad.',
-      'Playing for your state or India at Junior or Senior level (team sport).',
-      'A medal at Khelo India Games, Khelo India Youth Games or Khelo India University Games.',
+      'Individual sport: a medal at a Junior or Senior National Championship for your state. Or you played for India abroad.',
+      'Team sport: you played for your state or for India, at Junior or Senior level.',
+      'A medal at any Khelo India Games: the main Games, Youth Games or University Games.',
     ],
   },
   {
@@ -80,14 +80,14 @@ export const MEN_HEIGHT = [
 
 /** Para 29.1-29.10: originals to carry to the trial. */
 export const TRIAL_DOCS = [
-  'Two colour passport photos on photo paper, white background, taken within one month before the advertisement came out.',
-  'All mark sheets and certificates from Class 10 up. An open-school Class 10 needs a school leaving certificate signed by the EO or DEO.',
-  'Domicile certificate and caste certificate, each with your photo, from the Tehsildar or District Magistrate.',
-  'Religion certificate from the Tehsildar or SDM, only if your caste certificate does not show Sikh, Hindu, Muslim or Christian.',
+  'Two colour passport photos with a white background. Print them on photo paper. They must be less than one month older than the advertisement.',
+  'All mark sheets and certificates from Class 10 up. Passed Class 10 from an open school? Also bring a school leaving certificate signed by the education officer (EO or DEO).',
+  'Domicile certificate (proof of your home state) and caste certificate. Each needs your photo. The Tehsildar or District Magistrate issues them.',
+  'Religion certificate from the Tehsildar or SDM. You need it only if your caste certificate does not name your religion.',
   'School character certificate from the last school or college principal.',
-  'Character certificate with photo from the village Sarpanch or Municipal Corporation, issued within six months before you post the form.',
-  'Unmarried certificate with photo from the Sarpanch or Municipal Corporation, issued within the last six months.',
-  'If you left the Air Force, Navy or a government job: the original discharge certificate and four self-attested copies. If you still work in one: an NOC (permission letter) and four copies.',
+  'Character certificate with your photo, from the village Sarpanch or the Municipal Corporation. It must be less than six months old when you post the form.',
+  'Unmarried certificate with your photo, from the same Sarpanch or Municipal Corporation. It too must be less than six months old.',
+  'Left the Air Force, Navy or a government job? Bring the original discharge certificate and four self-attested copies. Still working in one? Bring an NOC, a letter from your employer saying it has no objection, plus four copies.',
   'Your own sports kit for the skill test.',
 ];
 
@@ -102,7 +102,7 @@ export const FAQ = [
   },
   {
     q: 'Is money taken at any step of Intake 07/2026?',
-    a: 'The notice names no application fee. The only payment it mentions is Rs 10 by Military Receivable Order (MRO) if you appeal a "permanently unfit" medical result (para 30.6). Postage and your travel to the trial are your own cost.',
+    a: 'The notice names no application fee. One small payment appears: Rs 10, only to appeal a "permanently unfit" medical result (para 30.6). It is paid by Military Receivable Order (MRO), a government payment slip. Postage and your travel to the trial are your own cost.',
   },
   {
     q: 'I was discharged from the Army before. Can I try again through sports?',
@@ -110,6 +110,6 @@ export const FAQ = [
   },
   {
     q: 'I have a tattoo. Will it stop me?',
-    a: 'Para 14 allows permanent tattoos only on the inner forearm (elbow to wrist), the back of the hand, or tribal tattoos that follow your tribe’s custom. Bring two postcard-size photos of it, one close-up and one from a distance.',
+    a: 'Para 14 allows permanent tattoos in only a few places. These are the inner forearm (elbow to wrist) and the back of the hand. Tribal tattoos that follow your tribe’s custom are also allowed. Bring two postcard-size photos of it, one close-up and one from a distance.',
   },
 ];
