@@ -364,6 +364,20 @@ const PAGES = [
     changefreq: 'daily',
     priority: '0.9',
   },
+  {
+    path: '/moef-ifs-deputation-recruitment-last-date-2027/',
+    sources: [
+      'src/app/(moef)/moef-ifs-deputation-recruitment-last-date-2027/page.tsx',
+      'src/app/(moef)/moef-ifs-deputation-recruitment-last-date-2027/content.tsx',
+      'public/images/how-to-check/moef-ifs-css-2027-active-row.jpg',
+      'public/images/how-to-check/moef-ifs-css-2027-extension-letter.jpg',
+      'public/images/how-to-check/moef-ifs-css-2027-archive-row.jpg',
+      ...TOOLS,
+      DATA,
+    ],
+    changefreq: 'daily',
+    priority: '0.9',
+  },
   { path: '/about/', sources: ['src/app/about/page.tsx'], changefreq: 'monthly', priority: '0.6' },
   {
     path: '/author/supraja/',
