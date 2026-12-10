@@ -430,6 +430,19 @@ const PAGES = [
     changefreq: 'daily',
     priority: '0.9',
   },
+  {
+    path: '/bel-up-112-recruitment-last-date-2026/',
+    sources: [
+      'src/app/(bel)/bel-up-112-recruitment-last-date-2026/page.tsx',
+      'src/app/(bel)/bel-up-112-recruitment-last-date-2026/content.tsx',
+      'public/images/how-to-check/bel-up112-hlsscb-2026-notification-row.jpg',
+      'public/images/how-to-check/bel-up112-hlsscb-2026-schedule.jpg',
+      ...TOOLS,
+      DATA,
+    ],
+    changefreq: 'daily',
+    priority: '0.9',
+  },
   { path: '/about/', sources: ['src/app/about/page.tsx'], changefreq: 'monthly', priority: '0.6' },
   {
     path: '/author/supraja/',
