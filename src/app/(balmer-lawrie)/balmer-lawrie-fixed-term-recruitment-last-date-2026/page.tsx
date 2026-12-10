@@ -32,7 +32,7 @@ const HR_GAP = byNo(7).takeHome - byNo(6).takeHome;
 const QA_GAP = byNo(8).takeHome - byNo(9).takeHome;
 const FRESHER = POSTS.filter((p) => p.need.includes('Freshers')).length;
 
-const H1 = 'Balmer Lawrie Recruitment Last Date 2026: 25 December, Christmas Night, for 13 Contract Posts';
+const H1 = 'Balmer Lawrie Recruitment Last Date 2026: 25 December';
 const TITLE = `Balmer Lawrie Recruitment Last Date 2026: 25 Dec, 11:59 PM – 13 Fixed-Term Posts, Rs ${LOW.toLocaleString('en-IN')} to ${HIGH.toLocaleString('en-IN')} a Month`;
 const DESCRIPTION = `The Balmer Lawrie recruitment last date for 13 fixed-term posts is ${weekday(R.end)}, ${formatDate(R.end)} at 11:59 PM, Christmas Day. Age and experience are counted that same day. Assistant Manager (Civil, IT, HR, Sales), Officer and Junior Officer posts. Plain guide.`;
 
