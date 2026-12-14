@@ -26,7 +26,7 @@ const PAYS = POSTS.map((p) => p.pay);
 const WEB_DAYS = daysBetween(R.start, R.end);
 const PAPER_DAYS = daysBetween(PAPER_DATE, R.end);
 
-const H1 = 'ECHS Bhubaneswar Recruitment Last Date 2026: Forms Must Arrive by 29 December, Not 30';
+const H1 = 'ECHS Bhubaneswar Recruitment Last Date 2026: 29 December, Not 30';
 const TITLE = `ECHS Bhubaneswar Recruitment Last Date 2026: 29 Dec (Website Says 30) – ${SEATS} Polyclinic Posts`;
 const DESCRIPTION = `The ECHS Bhubaneswar recruitment last date is ${weekday(R.end)}, ${formatDate(R.end)}: forms received on 30 Dec are refused, though echs.gov.in shows 30 Dec. ${SEATS} contract posts, ${rs(Math.min(...PAYS))} to ${rs(Math.max(...PAYS))} a month. Simple guide.`;
 
