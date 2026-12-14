@@ -11,7 +11,8 @@
 // 5. Update `SITE_CHECKED_AT` only after actually re-checking the sources.
 // ============================================
 
-export type OrgType = 'Bank' | 'Central government' | 'PSU' | 'Railways' | 'Defence' | 'State government';
+export type OrgType =
+  'Bank' | 'Central government' | 'PSU' | 'Railways' | 'Defence' | 'State government' | 'Cooperative';
 export type Qualification = '10th' | '12th' | 'Graduate' | 'Postgraduate' | 'Engineering' | 'Professional';
 
 export interface Recruitment {
@@ -1307,6 +1308,41 @@ export const RECRUITMENTS: Recruitment[] = [
       {
         date: '2026-12-10',
         text: 'Opened the Intake 07/2026 PDF at 3:11 PM IST and read its 15 pages, the form included. Para 4 closes submission at 1700h on 31 Dec 2026. The file carries a creation stamp of 30 Nov 2026, 4:07 PM, and the server shows it uploaded at 4:16 PM that day. The Join Indian Army pages open only after a CAPTCHA, which we do not fill in.',
+      },
+    ],
+  },
+  {
+    id: 'iffco-mt-fa-2026',
+    organisation: 'Indian Farmers Fertiliser Cooperative Limited (IFFCO)',
+    orgShort: 'IFFCO',
+    orgType: 'Cooperative',
+    post: 'Management Trainee (F&A)',
+    shortPost: 'IFFCO Management Trainee (F&A)',
+    hindiName: 'इफको मैनेजमेंट ट्रेनी (वित्त एवं लेखा)',
+    advtNo: 'Advertisement-MT-FA-11-12-2026 (file name; no number printed)',
+    noticeDate: '2026-12-11',
+    qualifications: ['Professional', 'Graduate'],
+    location: 'Anywhere in India, in IFFCO or its subsidiaries (transferable)',
+    start: '2026-12-11',
+    end: '2026-12-25',
+    endTime: null,
+    eligibilityOn: '2026-11-01',
+    nextStep: 'Computer-based online test, interview for those shortlisted, then IFFCO medical; no dates printed.',
+    noticeUrl:
+      'https://iffco-public-assets.s3.ap-south-1.amazonaws.com/s3fs-public/2026-12/Advertisement-MT-FA-11-12-2026.pdf?VersionId=OQmlPuZwti_TJ5SdCuDuokV6BD9sJMWr',
+    applyUrl: 'https://careers.iffco-recruitments.in/jobs/management-trainee-fa-2026',
+    pageUrl: '/iffco-management-trainee-fa-recruitment-last-date-2026/',
+    sourcePage: 'https://www.iffco.in/en/careers#careers',
+    checkedOn: '2026-12-14',
+    notes: [
+      'Apply online "latest by 25th December, 2026" (Christmas Day); no hour printed. The careers site ends the job at 00:00 IST on 26 December.',
+      'CA (Final) from ICAI + graduation with 60% (no relief by category); age 30 on 1 November 2026, OBC +3, SC/ST +5.',
+      'CA Intermediate and CA Final mark sheets (both groups) must be uploaded; this rule is on the job page, not in the PDF.',
+    ],
+    changes: [
+      {
+        date: '2026-12-14',
+        text: "Opened the one-page advertisement (uploaded 11 Dec, 1:55 PM IST) and, at 1:47 PM IST, the job page on careers.iffco-recruitments.in. Both give 25 December 2026 with no hour; the job's own setting ends at midnight IST that night. Also read the April 2026 Trainee (Accounts) and MT (HR) notices from Archived Jobs for comparison.",
       },
     ],
   },
