@@ -51,7 +51,7 @@ export const DRIVES = [
 /** Upload list read from the job's own settings on the careers site, 14 Dec 2026. */
 export const UPLOADS = [
   'Aadhaar card',
-  'Category certificate, only if you apply under a reserved category',
+  'Category certificate, only if you apply as SC, ST or OBC (a reserved category)',
   'A mark sheet for each education level you enter, graduation included',
   'CA Intermediate, Group 1 mark sheet',
   'CA Intermediate, Group 2 mark sheet',
@@ -74,6 +74,6 @@ export const FAQ = [
   },
   {
     q: 'Someone called asking for a fee to "confirm" my IFFCO seat. Is that real?',
-    a: 'The notice names no fee. The careers site shows a banner saying IFFCO takes no money at any stage. It also names the only two addresses IFFCO mails from: no-reply@iffco-recruitments.in and recruitment@iffco.in.',
+    a: 'The notice names no fee. The careers site shows a banner saying IFFCO takes no money at any stage. IFFCO mails you from only two addresses. They are no-reply@iffco-recruitments.in and recruitment@iffco.in.',
   },
 ];

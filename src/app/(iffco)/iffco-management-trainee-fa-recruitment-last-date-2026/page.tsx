@@ -180,7 +180,7 @@ export default function IffcoMtFaLastDatePage() {
               making you ineligible.
             </li>
             <li>Your ICAI membership number. A registration number works if you are not a member yet.</li>
-            <li>A YES or NO: do you have working knowledge of ERP / SAP?</li>
+            <li>A YES or NO: do you have working knowledge of ERP / SAP? These are accounting and business software used by big companies.</li>
           </ul>
           <p className={P}>Then come the uploads. The job settings list seven:</p>
           <ul className={UL}>
@@ -190,7 +190,7 @@ export default function IffcoMtFaLastDatePage() {
           </ul>
           <p className={P}>
             The PDF never mentions these mark sheets. Only the job page says so, in its &quot;How to Apply&quot; box.
-            Final or provisional mark sheets are both accepted.
+            Final or provisional mark sheets are both accepted. A provisional one is the temporary sheet given before the final copy.
           </p>
         </section>
 
@@ -200,7 +200,7 @@ export default function IffcoMtFaLastDatePage() {
           </h2>
           <p className={P}>
             You need CA (Final) from ICAI, the institute that runs the CA exams. You also need a degree in any subject
-            with at least 60% marks from a UGC-recognised university.
+            with at least 60% marks. The university must be recognised by UGC, the body that approves universities in India.
           </p>
           <p className={P}>
             The careers site adds that a diploma or ITI course does not count as the degree. Nobody gets a lower mark
@@ -233,7 +233,7 @@ export default function IffcoMtFaLastDatePage() {
           </p>
           <p className={P}>
             After training, IFFCO may appoint you in the pay scale Rs 55,000–1,30,000. In that scale, Rs 55,000 is the
-            lowest basic pay and Rs 1,30,000 the top. You must sign a bond to stay at least three years after training.
+            lowest basic pay and Rs 1,30,000 the top. You must sign a bond, a written promise to stay at least three years after training.
             The bond amount is not printed.
           </p>
           <div className="mt-4 overflow-x-auto">
@@ -270,7 +270,7 @@ export default function IffcoMtFaLastDatePage() {
 
         <section id="selection" className="mt-10 scroll-mt-6" aria-labelledby="selection-title">
           <h2 id="selection-title" className={H2}>
-            Online test, interview, then IFFCO&apos;s medical
+            After the IFFCO MT (F&amp;A) last date: online test, interview, medical
           </h2>
           <ul className={UL}>
             <li>First a computer-based online test. Your score decides who is called for interview.</li>
@@ -287,7 +287,7 @@ export default function IffcoMtFaLastDatePage() {
 
         <section id="date-check" className="mt-10 scroll-mt-6" aria-labelledby="date-check-title">
           <h2 id="date-check-title" className={H2}>
-            Two IFFCO sites, and only one shows the closing date
+            The IFFCO Management Trainee recruitment last date sits on only one of two IFFCO sites
           </h2>
           <div className="mt-4 rounded-xl border border-teal-200 bg-teal-50 p-4 text-sm text-teal-900 leading-relaxed">
             {`${formatDate(R.checkedOn)}, 1:47 PM IST: the job's "How to Apply" box said "latest by 25th December, 2026". iffco.in listed the post first under "Current Openings". No change notice was on either site.`}
