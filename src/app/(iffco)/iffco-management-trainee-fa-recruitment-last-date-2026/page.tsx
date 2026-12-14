@@ -25,7 +25,7 @@ const OPEN_DAYS = daysBetween(R.start, R.end);
 const EARLY = daysBetween(JOB_CREATED, R.start);
 const ACCOUNTS = DRIVES[0];
 
-const H1 = 'IFFCO Management Trainee (F&A) Recruitment Last Date: 25 December 2026, for CA Finals';
+const H1 = 'IFFCO Management Trainee (F&A) Recruitment Last Date: 25 December 2026';
 const TITLE = 'IFFCO Management Trainee (F&A) Recruitment Last Date 2026: 25 Dec – CA Final, Rs 65,000 Stipend';
 const DESCRIPTION = `The IFFCO Management Trainee (F&A) recruitment last date is ${weekday(R.end)}, ${formatDate(R.end)}, Christmas Day. CA Final + 60% graduation, age 30 on ${formatDate(R.eligibilityOn!)}, four CA mark sheets to upload. Simple guide.`;
 
