@@ -494,6 +494,19 @@ const PAGES = [
     changefreq: 'daily',
     priority: '0.9',
   },
+  {
+    path: '/cbri-project-staff-recruitment-last-date-2026/',
+    sources: [
+      'src/app/(cbri)/cbri-project-staff-recruitment-last-date-2026/page.tsx',
+      'src/app/(cbri)/cbri-project-staff-recruitment-last-date-2026/content.tsx',
+      'public/images/how-to-check/cbri-ps-07-2026-recruitments-row.jpg',
+      'public/images/how-to-check/cbri-ps-07-2026-advt-page5.jpg',
+      ...TOOLS,
+      DATA,
+    ],
+    changefreq: 'daily',
+    priority: '0.9',
+  },
   { path: '/about/', sources: ['src/app/about/page.tsx'], changefreq: 'monthly', priority: '0.6' },
   {
     path: '/author/supraja/',
