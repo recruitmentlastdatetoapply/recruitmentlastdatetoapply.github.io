@@ -22,7 +22,7 @@ const SEATS = DAYS.reduce((a, d) => a + d.seats, 0);
 const FIRST_DAY = DAYS[0].date;
 const LEAD = daysBetween(R.start, FIRST_DAY);
 
-const H1 = 'CBRI Project Staff Recruitment Last Date 2026: Walk-ins End 23 December, Report by 10 AM';
+const H1 = 'CBRI Project Staff Recruitment Last Date 2026: Walk-ins End 23 December';
 const TITLE = `CBRI Project Staff Recruitment Last Date 2026: Walk-ins 16–23 Dec, Roorkee – ${SEATS} Posts (Advt 07/2026)`;
 const DESCRIPTION = `The CBRI project staff recruitment last date is ${weekday(R.end)}, ${formatDate(R.end)}: the last walk-in day at CSIR-CBRI Roorkee. Each post code has its own day from ${formatDate(FIRST_DAY)}; report 8 to 10 AM. ${SEATS} seats. Simple guide.`;
 
