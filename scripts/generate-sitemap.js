@@ -468,6 +468,19 @@ const PAGES = [
     changefreq: 'daily',
     priority: '0.9',
   },
+  {
+    path: '/upsc-assistant-legislative-counsel-recruitment-last-date-2027/',
+    sources: [
+      'src/app/(upsc)/upsc-assistant-legislative-counsel-recruitment-last-date-2027/page.tsx',
+      'src/app/(upsc)/upsc-assistant-legislative-counsel-recruitment-last-date-2027/content.tsx',
+      'public/images/how-to-check/upsc-advt-15-2026-advertisements-row.jpg',
+      'public/images/how-to-check/upsc-advt-15-2026-portal-notices.jpg',
+      ...TOOLS,
+      DATA,
+    ],
+    changefreq: 'daily',
+    priority: '0.9',
+  },
   { path: '/about/', sources: ['src/app/about/page.tsx'], changefreq: 'monthly', priority: '0.6' },
   {
     path: '/author/supraja/',
