@@ -24,7 +24,7 @@ const POST_GAP = daysBetween(R.end, HARD_COPY);
 const SEATS = GROUPS.reduce((a, g) => a + g.seats, 0);
 const TEACHING = SEATS - 1;
 
-const H1 = 'RLBCAU Recruitment Last Date 2026: Online Till 24 Dec, Printout by 31 Dec';
+const H1 = 'RLBCAU Recruitment Last Date 2026: 24 Dec, 5 PM';
 const TITLE = `RLBCAU Recruitment Last Date 2026: 24 Dec Online, Printout by 31 Dec – ${SEATS} Jhansi Faculty Posts`;
 const DESCRIPTION = `The RLBCAU recruitment last date for Advt 09/2026 is ${formatDate(R.end)}, 5 PM, online. The signed printout must then reach Jhansi by India Post by ${formatDate(HARD_COPY)}. ${TEACHING} teaching posts and a Comptroller. Simple guide.`;
 
