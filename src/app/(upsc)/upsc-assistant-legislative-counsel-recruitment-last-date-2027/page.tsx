@@ -24,7 +24,7 @@ const weekday = (iso: string) => WEEK[new Date(`${iso}T00:00:00Z`).getUTCDay()];
 const SEAT_TOTAL = SEATS.reduce((a, s) => a + s.n, 0);
 const GAP = daysBetween(OLD.closed, '2026-12-11');
 
-const H1 = "UPSC Assistant Legislative Counsel Recruitment Last Date: 6 PM on New Year's Day 2027";
+const H1 = 'UPSC Assistant Legislative Counsel Recruitment Last Date: 1st Jan 2027, 6 PM';
 const TITLE = 'UPSC Assistant Legislative Counsel Recruitment Last Date 2027: 1 Jan, 6 PM – Advt 15/2026, 8 Posts';
 const DESCRIPTION = `The UPSC Assistant Legislative Counsel recruitment last date is ${weekday(R.end)}, ${formatDate(R.end)} at 6 PM. Advt 15/2026 re-advertises the 8 seats of Advt 12/2026, so apply again. Age and experience counted on the closing date. Simple guide.`;
 
