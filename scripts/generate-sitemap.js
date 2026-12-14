@@ -481,6 +481,19 @@ const PAGES = [
     changefreq: 'daily',
     priority: '0.9',
   },
+  {
+    path: '/echs-bhubaneswar-recruitment-last-date-2026/',
+    sources: [
+      'src/app/(echs)/echs-bhubaneswar-recruitment-last-date-2026/page.tsx',
+      'src/app/(echs)/echs-bhubaneswar-recruitment-last-date-2026/content.tsx',
+      'public/images/how-to-check/echs-bhubaneswar-2026-advertisement-row.jpg',
+      'public/images/how-to-check/echs-bhubaneswar-2026-notice-para3.jpg',
+      ...TOOLS,
+      DATA,
+    ],
+    changefreq: 'daily',
+    priority: '0.9',
+  },
   { path: '/about/', sources: ['src/app/about/page.tsx'], changefreq: 'monthly', priority: '0.6' },
   {
     path: '/author/supraja/',
