@@ -25,7 +25,16 @@ const subscribe = (onChange: () => void) => {
 const minuteNow = () => Math.floor(Date.now() / 60_000) * 60_000;
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
-export default function LastDateCountdown({ recruitmentId, label }: { recruitmentId: string; label: string }) {
+export default function LastDateCountdown({
+  recruitmentId,
+  label,
+  heading,
+}: {
+  recruitmentId: string;
+  label: string;
+  /** Optional H2 for the countdown, written with the page's main keyword. */
+  heading?: string;
+}) {
   const r = RECRUITMENTS.find((x) => x.id === recruitmentId)!;
   const endMs = deadlineMs(r);
   const startMs = deadlineMs({ ...r, end: addDays(r.start, -1), endTime: '23:59' }) + 60_000;
@@ -93,18 +102,70 @@ export default function LastDateCountdown({ recruitmentId, label }: { recruitmen
     } as const;
   }, [plan, live, r.end]);
 
-  const remind3 = addDays(r.end, -3);
+  // Reminder choices: Google Calendar all-day events, shown only while they are still ahead of today.
   const reminders = [
-    { text: `Remind me 3 days before (${formatDate(remind3)})`, href: reminderLink(r, remind3, '3 days left to apply'), show: !live || live.today <= remind3 },
-    { text: `Add the last date to calendar (${formatDate(r.end)})`, href: reminderLink(r, r.end, 'last day to apply'), show: !live || live.today <= r.end },
-  ].filter((x) => x.show);
+    { days: 7, why: 'time to gather documents' },
+    { days: 3, why: 'time to retry a failed payment' },
+    { days: 1, why: 'the last safe day' },
+    { days: 0, why: 'the last day' },
+  ]
+    .map((x) => {
+      const day = addDays(r.end, -x.days);
+      const what = x.days === 0 ? 'last day to apply' : `${plural(x.days, 'day')} left to apply`;
+      return {
+        key: x.days,
+        title: x.days === 0 ? `On the last day, ${formatDate(day)}` : `${plural(x.days, 'day')} before, ${formatDate(day)}`,
+        why: x.why,
+        day,
+        href: reminderLink(r, day, what),
+      };
+    })
+    .filter((x) => !live || live.today <= x.day);
+
+  // One .ics file for Apple Calendar, Outlook and any other calendar app: an event at the closing time with
+  // alerts 3 days and 1 day before. Built as a data: link, so nothing is stored or sent anywhere.
+  const icsHref = useMemo(() => {
+    const esc = (t: string) => t.replace(/\\/g, '\\\\').replace(/([,;])/g, '\\$1').replace(/\n/g, '\\n');
+    const utc = (ms: number) => new Date(ms).toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
+    const details = `Last date to apply: ${formatDate(r.end)}, ${closing}. Advt. ${r.advtNo}. Official notice: ${r.noticeUrl}`;
+    const when = r.endTime
+      ? [`DTSTART:${utc(endMs - 60 * 60_000)}`, `DTEND:${utc(endMs)}`]
+      : [`DTSTART;VALUE=DATE:${r.end.replace(/-/g, '')}`, `DTEND;VALUE=DATE:${addDays(r.end, 1).replace(/-/g, '')}`];
+    const alarm = (d: number) => [
+      'BEGIN:VALARM',
+      'ACTION:DISPLAY',
+      `DESCRIPTION:${esc(`${r.orgShort}: ${plural(d, 'day')} left to apply`)}`,
+      `TRIGGER:-P${d}D`,
+      'END:VALARM',
+    ];
+    const lines = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//recruitmentlastdatetoapply.github.io//last date//EN',
+      'BEGIN:VEVENT',
+      `UID:${r.id}@recruitmentlastdatetoapply.github.io`,
+      `DTSTAMP:${utc(SNAPSHOT_MS)}`,
+      ...when,
+      `SUMMARY:${esc(`${r.orgShort} last date: ${label}`)}`,
+      `DESCRIPTION:${esc(details)}`,
+      `URL:${r.noticeUrl}`,
+      ...alarm(3),
+      ...alarm(1),
+      'END:VEVENT',
+      'END:VCALENDAR',
+    ];
+    // RFC 5545: lines longer than 75 characters are folded with CRLF plus a space.
+    const fold = (l: string) => (l.match(/.{1,74}/g) ?? ['']).join('\r\n ');
+    return `data:text/calendar;charset=utf-8,${encodeURIComponent(lines.map(fold).join('\r\n'))}`;
+  }, [r, label, closing, endMs]);
 
   const toneBox = {
-    open: 'border-green-300 bg-green-50',
-    today: 'border-orange-400 bg-orange-50',
+    open: 'border-green-300 bg-gradient-to-br from-green-50 to-white',
+    today: 'border-orange-400 bg-gradient-to-br from-orange-50 to-white',
     closed: 'border-gray-300 bg-gray-50',
-    soon: 'border-blue-300 bg-blue-50',
+    soon: 'border-blue-300 bg-gradient-to-br from-blue-50 to-white',
   } as const;
+  const toneNum = { open: 'text-green-700', today: 'text-orange-600', closed: 'text-gray-500', soon: 'text-blue-700' } as const;
 
   async function share() {
     const text = `${label} last date to apply: ${formatDate(r.end)}${r.endTime ? `, ${formatTime(r.endTime)} IST` : ''}.`;
@@ -122,47 +183,69 @@ export default function LastDateCountdown({ recruitmentId, label }: { recruitmen
     }
   }
 
+  const H3 = 'text-xl font-bold text-gray-900';
+
   return (
     <section data-shared="tool" aria-labelledby="ldc-title" className="grid grid-cols-1 lg:grid-cols-5 gap-5">
-      <div className={`lg:col-span-3 rounded-2xl border-2 p-5 ${live ? toneBox[live.tone] : 'border-orange-300 bg-orange-50'}`}>
-        <h2 id="ldc-title" className="text-base font-bold text-gray-900 scroll-mt-6">
-          {label} countdown: how many days left to apply
+      <div
+        className={`lg:col-span-3 rounded-2xl border-2 p-5 sm:p-7 shadow-sm ${live ? toneBox[live.tone] : 'border-orange-300 bg-orange-50'}`}
+      >
+        <h2 id="ldc-title" className="text-2xl sm:text-3xl font-extrabold leading-tight text-gray-900 scroll-mt-6">
+          {heading ?? `${label} last date countdown: time left to apply`}
         </h2>
-        <p className="text-xs text-gray-500">
+        <p className="mt-2 text-sm text-gray-600">
           {live && !isSnapshot
-            ? `Today is ${formatDate(live.today)} (IST)`
+            ? `Today is ${formatDate(live.today)} (IST). The clock updates on its own.`
             : `As of our last check, ${formatDate(SITE_CHECKED_AT)}, ${formatTime(SITE_CHECKED_AT.slice(11))} IST`}
         </p>
-        <p className="text-xl font-black text-gray-900 mt-2" aria-live="polite">
-          {live ? live.headline : `The last date is ${formatDate(r.end)}.`}
+        {/* The status word is bold and the rest is plain, so the line reads as a sentence, not a heading. */}
+        <p className="text-xl text-gray-900 mt-3" aria-live="polite">
+          {live ? (
+            <>
+              <strong className="font-black">{live.headline.slice(0, live.headline.indexOf('. ') + 1)}</strong>{' '}
+              {live.headline.slice(live.headline.indexOf('. ') + 2)}
+            </>
+          ) : (
+            `The last date is ${formatDate(r.end)}.`
+          )}
         </p>
 
-        <div className="grid grid-cols-3 gap-3 mt-4 max-w-md">
+        <div className="grid grid-cols-3 gap-3 sm:gap-4 mt-5 max-w-2xl">
           {[
             { n: live?.days, u: 'days' },
             { n: live?.hours, u: 'hours' },
             { n: live?.mins, u: 'minutes' },
           ].map((c) => (
-            <div key={c.u} className="rounded-xl bg-white border border-gray-200 py-3 text-center">
-              <p className="text-3xl font-black text-gray-900 tabular-nums">{c.n ?? '–'}</p>
-              <p className="text-xs text-gray-500">{c.u}</p>
+            <div key={c.u} className="rounded-2xl bg-white border border-gray-200 py-4 sm:py-6 text-center shadow-sm">
+              {/* Number and unit share one block: "9 days" is one value. */}
+              <p className="text-sm sm:text-base leading-tight text-gray-600">
+                <span
+                  className={`text-5xl sm:text-7xl leading-none font-black tabular-nums ${live ? toneNum[live.tone] : 'text-gray-900'}`}
+                >
+                  {c.n ?? '–'}
+                </span>
+                <br />
+                {c.u}
+              </p>
             </div>
           ))}
         </div>
-        <p className="text-xs text-gray-600 mt-2">
-          Counting to the end of {formatDate(r.end)} ({closing}).{' '}
-          {r.endTime ? '' : 'The notice gives no closing time, so treat the evening of the last day as risky.'}{' '}
+        <p className="mt-4 text-base text-gray-800">
+          Closes on <strong>{`${formatDate(r.end)}, ${closing}`}</strong>.{' '}
+          {r.endTime ? '' : 'The notice gives no closing time, so treat the evening of the last day as risky.'}
+        </p>
+        <p className="mt-1 text-xs text-gray-600">
           <Link href="/how-we-check-dates/#countdown" className="underline">
             How the countdown works
           </Link>
         </p>
 
-        <div className="mt-4">
+        <div className="mt-5">
           <div className="flex justify-between text-xs text-gray-500 mb-1">
             <span>Opened {formatDate(r.start)}</span>
             <span>Closes {formatDate(r.end)}</span>
           </div>
-          <div className="h-2 rounded-full bg-white border border-gray-200 overflow-hidden">
+          <div className="h-2.5 rounded-full bg-white border border-gray-200 overflow-hidden">
             <div className="h-full bg-orange-500" style={{ width: `${Math.round((live?.elapsed ?? 0) * 100)}%` }} />
           </div>
           <p className="text-xs text-gray-500 mt-1">
@@ -170,13 +253,13 @@ export default function LastDateCountdown({ recruitmentId, label }: { recruitmen
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-2 mt-5">
+        <div className="flex flex-wrap gap-2 mt-6">
           {r.applyUrl && live?.tone !== 'closed' && (
             <a
               href={r.applyUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center min-h-[44px] px-4 rounded-xl bg-orange-600 text-white font-bold"
+              className="inline-flex items-center min-h-[48px] px-5 rounded-xl bg-orange-600 text-white font-bold hover:bg-orange-700"
             >
               Apply online ↗
             </a>
@@ -185,14 +268,14 @@ export default function LastDateCountdown({ recruitmentId, label }: { recruitmen
             href={r.noticeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center min-h-[44px] px-4 rounded-xl border border-gray-300 bg-white font-semibold text-gray-900"
+            className="inline-flex items-center min-h-[48px] px-4 rounded-xl border border-gray-300 bg-white font-semibold text-gray-900"
           >
             Notification PDF ↗
           </a>
           <button
             type="button"
             onClick={share}
-            className="inline-flex items-center min-h-[44px] px-4 rounded-xl border border-gray-300 bg-white font-semibold text-gray-900"
+            className="inline-flex items-center min-h-[48px] px-4 rounded-xl border border-gray-300 bg-white font-semibold text-gray-900"
           >
             {copied ? 'Link copied' : 'Share the last date'}
           </button>
@@ -200,11 +283,11 @@ export default function LastDateCountdown({ recruitmentId, label }: { recruitmen
       </div>
 
       {live?.tone === 'closed' ? (
-        <div className="lg:col-span-2 rounded-2xl border border-gray-200 bg-white p-5 h-fit">
-          <h2 id="plan-title" className="text-lg font-black text-gray-900 scroll-mt-6">
+        <div className="lg:col-span-2 rounded-2xl border border-gray-200 bg-white p-5 sm:p-7 h-fit shadow-sm">
+          <h2 id="plan-title" className="text-2xl font-bold leading-snug text-gray-900 scroll-mt-6">
             Applications are closed. What happens next
           </h2>
-          <ul className="mt-2 space-y-2 text-sm text-gray-700 list-disc pl-5">
+          <ul className="mt-3 space-y-2 text-gray-700 list-disc pl-5">
             {r.printEnd && r.printEnd >= live.today && (
               <li>
                 You can still print your submitted application until <strong>{formatDate(r.printEnd)}</strong>.
@@ -228,71 +311,87 @@ export default function LastDateCountdown({ recruitmentId, label }: { recruitmen
           </ul>
         </div>
       ) : (
-      <div className="lg:col-span-2 rounded-2xl border border-gray-200 bg-white p-5 h-fit">
-        <h2 id="plan-title" className="text-lg font-black text-gray-900 scroll-mt-6">
-          Apply before the last date
-        </h2>
-        <p className="text-sm text-gray-600 mt-1 mb-3">
-          Pick the day you’ll apply and see how much spare time it leaves before {formatDate(r.end)}.
-        </p>
-        <label htmlFor="ldc-plan" className="block text-sm font-bold text-gray-900 mb-1">
-          I plan to apply on
-        </label>
-        <input
-          id="ldc-plan"
-          type="date"
-          value={plan}
-          min={live?.today}
-          onChange={(e) => setPlan(e.target.value)}
-          className="w-full min-h-[48px] px-3 rounded-xl border border-gray-300 bg-white text-base text-gray-900 focus:outline-none focus:ring-2 focus:ring-orange-400"
-        />
-        {/^\d{4}-\d{2}-\d{2}$/.test(plan) && <p className="text-xs text-gray-500 mt-1">You picked {formatDate(plan)}</p>}
-        {planResult && (
-          <p
-            role="status"
-            className={`text-sm mt-3 rounded-xl p-3 border ${
-              planResult.kind === 'ok'
-                ? 'bg-green-50 text-green-900 border-green-200'
-                : planResult.kind === 'warn'
-                  ? 'bg-amber-50 text-amber-900 border-amber-200'
-                  : 'bg-red-50 text-red-900 border-red-200'
-            }`}
-          >
-            {planResult.text}
+        <div className="lg:col-span-2 rounded-2xl border border-gray-200 bg-white p-5 sm:p-7 h-fit shadow-sm">
+          <h2 id="plan-title" className="text-2xl font-bold leading-snug text-gray-900 scroll-mt-6">
+            {`Set a reminder before ${formatDate(r.end)}`}
+          </h2>
+          <p className="text-gray-700 mt-2">
+            Two quick steps, so the last date can&apos;t slip past you.
           </p>
-        )}
-        {plan && planResult && (planResult.kind === 'ok' || planResult.kind === 'warn') && (
-          <a
-            href={reminderLink(r, plan, 'apply today')}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-3 inline-flex items-center min-h-[44px] px-4 rounded-xl border border-blue-200 text-blue-700 font-semibold text-sm"
-          >
-            Add {formatDate(plan)} to my calendar
-          </a>
-        )}
 
-        <h3 className="text-sm font-bold text-gray-900 mt-5 mb-2">Last date reminder</h3>
-        {reminders.length > 0 ? (
-          <ul className="space-y-2">
-            {reminders.map((x) => (
-              <li key={x.text}>
+          <h3 className={`${H3} mt-5`}>1. Pick the day you&apos;ll apply</h3>
+          <label htmlFor="ldc-plan" className="block text-sm text-gray-700 mt-2 mb-1">
+            I plan to apply on
+          </label>
+          <input
+            id="ldc-plan"
+            type="date"
+            value={plan}
+            min={live?.today}
+            max={r.end}
+            onChange={(e) => setPlan(e.target.value)}
+            className="w-full min-h-[48px] px-3 rounded-xl border border-gray-300 bg-white text-base text-gray-900 focus:outline-none focus:ring-2 focus:ring-orange-400"
+          />
+          {/^\d{4}-\d{2}-\d{2}$/.test(plan) && <p className="text-xs text-gray-500 mt-1">You picked {formatDate(plan)}</p>}
+          {planResult && (
+            <p
+              role="status"
+              className={`text-sm mt-3 rounded-xl p-3 border ${
+                planResult.kind === 'ok'
+                  ? 'bg-green-50 text-green-900 border-green-200'
+                  : planResult.kind === 'warn'
+                    ? 'bg-amber-50 text-amber-900 border-amber-200'
+                    : 'bg-red-50 text-red-900 border-red-200'
+              }`}
+            >
+              {planResult.text}
+            </p>
+          )}
+          {plan && planResult && (planResult.kind === 'ok' || planResult.kind === 'warn') && (
+            <a
+              href={reminderLink(r, plan, 'apply today')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-flex items-center min-h-[44px] px-4 rounded-xl border border-blue-200 bg-blue-50 text-blue-800 font-semibold text-sm"
+            >
+              Add {formatDate(plan)} to Google Calendar
+            </a>
+          )}
+
+          <h3 className={`${H3} mt-6`}>2. Get a last date reminder</h3>
+          {reminders.length > 0 ? (
+            <ul className="mt-2 space-y-2">
+              {reminders.map((x) => (
+                <li key={x.key}>
+                  <a
+                    href={x.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex min-h-[48px] flex-col justify-center rounded-xl border border-gray-200 px-3 py-2 hover:border-blue-300 hover:bg-blue-50"
+                  >
+                    <span className="text-sm font-semibold text-blue-700">{x.title}</span>
+                    <span className="text-xs text-gray-600">{`Google Calendar · ${x.why}`}</span>
+                  </a>
+                </li>
+              ))}
+              <li>
                 <a
-                  href={x.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center min-h-[44px] px-3 rounded-xl border border-gray-200 text-sm font-semibold text-blue-700"
+                  href={icsHref}
+                  download={`${r.id}-last-date.ics`}
+                  className="flex min-h-[48px] flex-col justify-center rounded-xl border border-gray-200 px-3 py-2 hover:border-blue-300 hover:bg-blue-50"
                 >
-                  {x.text}
+                  <span className="text-sm font-semibold text-blue-700">Other calendar app (.ics file)</span>
+                  <span className="text-xs text-gray-600">Apple Calendar, Outlook and more · alerts 3 days and 1 day before</span>
                 </a>
               </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="text-sm text-gray-600">The last date has passed.</p>
-        )}
-        <p className="text-xs text-gray-500 mt-3">Reminders open your own Google Calendar. Nothing is sent to us.</p>
-      </div>
+            </ul>
+          ) : (
+            <p className="mt-2 text-sm text-gray-600">The last date has passed.</p>
+          )}
+          <p className="text-xs text-gray-500 mt-3">
+            Reminders go into your own calendar. Nothing is stored on this site or sent to us.
+          </p>
+        </div>
       )}
     </section>
   );

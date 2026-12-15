@@ -144,51 +144,6 @@ export default function RlbcauRecruitmentLastDatePage() {
       </header>
 
       <div className={`${WRAP} mt-8 space-y-8`}>
-        <nav aria-label="On this page" className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-12">
-          <p className="text-sm text-gray-600">On this page</p>
-          <ul className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-sm">
-            <li>
-              <a href="#dates" className={A}>
-                Both dates and the timeline
-              </a>
-            </li>
-            <li>
-              <a href="#ldc-title" className={A}>
-                Countdown to 24 December, 5 PM
-              </a>
-            </li>
-            <li>
-              <a href="#online" className={A}>
-                Online step by 24 December
-              </a>
-            </li>
-            <li>
-              <a href="#printout" className={A}>
-                Printout step by 31 December
-              </a>
-            </li>
-            <li>
-              <a href="#cut-off" className={A}>
-                Age, NOC and certificate cut-offs
-              </a>
-            </li>
-            <li>
-              <a href="#january" className={A}>
-                January 2026 dates compared
-              </a>
-            </li>
-            <li>
-              <a href="#check" className={A}>
-                Checking the date yourself
-              </a>
-            </li>
-            <li>
-              <a href="#faq" className={A}>
-                Date questions
-              </a>
-            </li>
-          </ul>
-        </nav>
         <section id="dates" className={CARD} aria-labelledby="dates-title">
           <h2 id="dates-title" className={H2}>
             Dates: the RLBCAU recruitment last date, then the printout date
@@ -222,8 +177,48 @@ export default function RlbcauRecruitmentLastDatePage() {
         </section>
 
         <div className="lg:[&>section]:grid-cols-1 lg:[&>section>div]:col-span-1">
-          <LastDateCountdown recruitmentId={ID} label="RLBCAU Advt 09/2026 online form" />
+          <LastDateCountdown
+            recruitmentId={ID}
+            label="RLBCAU Advt 09/2026 online form"
+            heading="RLBCAU Recruitment Last Date Countdown: Time Left Until 24 Dec, 5 PM"
+          />
         </div>
+
+        <nav aria-label="On this page" className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-12">
+          <p className="text-sm text-gray-600">On this page</p>
+          <ul className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-sm">
+            <li>
+              <a href="#online" className={A}>
+                Online step by 24 December
+              </a>
+            </li>
+            <li>
+              <a href="#printout" className={A}>
+                Printout step by 31 December
+              </a>
+            </li>
+            <li>
+              <a href="#cut-off" className={A}>
+                Age, NOC and certificate cut-offs
+              </a>
+            </li>
+            <li>
+              <a href="#january" className={A}>
+                January 2026 dates compared
+              </a>
+            </li>
+            <li>
+              <a href="#check" className={A}>
+                Checking the date yourself
+              </a>
+            </li>
+            <li>
+              <a href="#faq" className={A}>
+                Date questions
+              </a>
+            </li>
+          </ul>
+        </nav>
 
         <section id="online" className={CARD} aria-labelledby="online-title">
           <h2 id="online-title" className={H2}>
