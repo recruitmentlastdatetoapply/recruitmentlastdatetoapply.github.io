@@ -522,6 +522,20 @@ const PAGES = [
     changefreq: 'daily',
     priority: '0.9',
   },
+  {
+    path: '/bank-of-maharashtra-generalist-officer-recruitment-last-date-2026/',
+    sources: [
+      'src/app/(bom)/bank-of-maharashtra-generalist-officer-recruitment-last-date-2026/page.tsx',
+      'src/app/(bom)/bank-of-maharashtra-generalist-officer-recruitment-last-date-2026/content.tsx',
+      'public/images/how-to-check/bom-generalist-officer-2026-27-listing.jpg',
+      'public/images/how-to-check/bom-generalist-officer-2026-27-dates-p14.jpg',
+      'public/images/how-to-check/bom-generalist-officer-2025-vs-2026-timeline.png',
+      ...TOOLS,
+      DATA,
+    ],
+    changefreq: 'daily',
+    priority: '0.9',
+  },
   { path: '/about/', sources: ['src/app/about/page.tsx'], changefreq: 'monthly', priority: '0.6' },
   {
     path: '/author/supraja/',
