@@ -1470,7 +1470,7 @@ export const RECRUITMENTS: Recruitment[] = [
     applyUrl: 'https://rlbcaurec.samarth.edu.in/',
     pageUrl: '/rlbcau-recruitment-last-date-2026/',
     sourcePage: 'https://rlbcau.ac.in/recruitment/regular/',
-    checkedOn: '2026-12-14',
+    checkedOn: '2026-12-15',
     notes: [
       'Online 18.11.2026 (10:00 AM) to 24.12.2026 (till 05:00 PM); the signed printout must reach the university by 31.12.2026 through Indian postal service only.',
       '82 posts: Comptroller (1), Professor (33), Associate Professor (27), Assistant Professor (21); age preferably below 57, 47 or 40 on the last date.',
@@ -1480,6 +1480,10 @@ export const RECRUITMENTS: Recruitment[] = [
       {
         date: '2026-12-14',
         text: 'Went through all 31 pages, including the three score cards, and set the posts table against Advt 01/2026. At 3:17 PM IST the Regular list on rlbcau.ac.in gave 24-12-2026 as the last date, and both Samarth links opened a sign-in page.',
+      },
+      {
+        date: '2026-12-15',
+        text: 'Second look at 8:31 AM IST: the Regular list still gave 24-12-2026, no corrigendum had appeared, and the Advt 09/2026 PDF was the 18 November file. Page cut down to the two deadlines and the rules they fix.',
       },
     ],
   },

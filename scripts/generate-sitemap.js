@@ -514,6 +514,8 @@ const PAGES = [
       'src/app/(rlbcau)/rlbcau-recruitment-last-date-2026/content.tsx',
       'public/images/how-to-check/rlbcau-09-2026-regular-row.jpg',
       'public/images/how-to-check/rlbcau-09-2026-advt-page1.jpg',
+      'public/images/how-to-check/rlbcau-09-2026-last-dates-timeline.png',
+      'public/images/how-to-check/rlbcau-09-2026-gap-week.png',
       ...TOOLS,
       DATA,
     ],
