@@ -125,16 +125,24 @@ export default function LastDateCountdown({ recruitmentId, label }: { recruitmen
   return (
     <section data-shared="tool" aria-labelledby="ldc-title" className="grid grid-cols-1 lg:grid-cols-5 gap-5">
       <div className={`lg:col-span-3 rounded-2xl border-2 p-5 ${live ? toneBox[live.tone] : 'border-orange-300 bg-orange-50'}`}>
-        <h2 id="ldc-title" className="text-base font-bold text-gray-900 scroll-mt-6">
+        <h2 id="ldc-title" className="text-xl sm:text-2xl font-bold leading-snug text-gray-900 scroll-mt-6">
           {label} countdown: how many days left to apply
         </h2>
-        <p className="text-xs text-gray-500">
+        <p className="mt-1 text-xs text-gray-500">
           {live && !isSnapshot
             ? `Today is ${formatDate(live.today)} (IST)`
             : `As of our last check, ${formatDate(SITE_CHECKED_AT)}, ${formatTime(SITE_CHECKED_AT.slice(11))} IST`}
         </p>
-        <p className="text-xl font-black text-gray-900 mt-2" aria-live="polite">
-          {live ? live.headline : `The last date is ${formatDate(r.end)}.`}
+        {/* The status word is bold and the rest is plain, so the line reads as a sentence, not a heading. */}
+        <p className="text-xl text-gray-900 mt-2" aria-live="polite">
+          {live ? (
+            <>
+              <strong className="font-black">{live.headline.slice(0, live.headline.indexOf('. ') + 1)}</strong>{' '}
+              {live.headline.slice(live.headline.indexOf('. ') + 2)}
+            </>
+          ) : (
+            `The last date is ${formatDate(r.end)}.`
+          )}
         </p>
 
         <div className="grid grid-cols-3 gap-3 mt-4 max-w-md">
@@ -144,8 +152,12 @@ export default function LastDateCountdown({ recruitmentId, label }: { recruitmen
             { n: live?.mins, u: 'minutes' },
           ].map((c) => (
             <div key={c.u} className="rounded-xl bg-white border border-gray-200 py-3 text-center">
-              <p className="text-3xl font-black text-gray-900 tabular-nums">{c.n ?? '–'}</p>
-              <p className="text-xs text-gray-500">{c.u}</p>
+              {/* Number and unit share one block: "9 days" is one value. */}
+              <p className="text-xs leading-tight text-gray-500">
+                <span className="text-3xl leading-none font-black text-gray-900 tabular-nums">{c.n ?? '–'}</span>
+                <br />
+                {c.u}
+              </p>
             </div>
           ))}
         </div>
@@ -201,7 +213,7 @@ export default function LastDateCountdown({ recruitmentId, label }: { recruitmen
 
       {live?.tone === 'closed' ? (
         <div className="lg:col-span-2 rounded-2xl border border-gray-200 bg-white p-5 h-fit">
-          <h2 id="plan-title" className="text-lg font-black text-gray-900 scroll-mt-6">
+          <h2 id="plan-title" className="text-2xl font-bold leading-snug text-gray-900 scroll-mt-6">
             Applications are closed. What happens next
           </h2>
           <ul className="mt-2 space-y-2 text-sm text-gray-700 list-disc pl-5">
@@ -229,7 +241,7 @@ export default function LastDateCountdown({ recruitmentId, label }: { recruitmen
         </div>
       ) : (
       <div className="lg:col-span-2 rounded-2xl border border-gray-200 bg-white p-5 h-fit">
-        <h2 id="plan-title" className="text-lg font-black text-gray-900 scroll-mt-6">
+        <h2 id="plan-title" className="text-2xl font-bold leading-snug text-gray-900 scroll-mt-6">
           Apply before the last date
         </h2>
         <p className="text-sm text-gray-600 mt-1 mb-3">
@@ -272,7 +284,7 @@ export default function LastDateCountdown({ recruitmentId, label }: { recruitmen
           </a>
         )}
 
-        <h3 className="text-sm font-bold text-gray-900 mt-5 mb-2">Last date reminder</h3>
+        <h3 className="text-xl font-bold text-gray-900 mt-5 mb-2">Last date reminder</h3>
         {reminders.length > 0 ? (
           <ul className="space-y-2">
             {reminders.map((x) => (
