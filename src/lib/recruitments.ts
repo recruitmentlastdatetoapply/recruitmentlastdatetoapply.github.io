@@ -1488,6 +1488,43 @@ export const RECRUITMENTS: Recruitment[] = [
     ],
   },
   {
+    id: 'bom-generalist-officer-scale2-2026-27',
+    organisation: 'Bank of Maharashtra',
+    orgShort: 'Bank of Maharashtra',
+    orgType: 'Bank',
+    post: 'Generalist Officer in Scale II (Project 2026-27, Phase II)',
+    shortPost: 'Generalist Officer Scale II',
+    hindiName: 'बैंक ऑफ महाराष्ट्र',
+    advtNo: 'AX1/HRM/Generalist Officer/Phase II/2026-27',
+    noticeDate: '2026-12-15',
+    vacancies: 500,
+    qualifications: ['Graduate', 'Professional'],
+    location: 'Anywhere in India',
+    start: '2026-12-16',
+    end: '2026-12-31',
+    endTime: null,
+    feeEnd: '2026-12-31',
+    eligibilityOn: '2026-10-31',
+    nextStep:
+      'Online written test (150 marks) through a recruitment agency, then screening and interview (100 marks), weighted 75:25. Test and interview dates "will be informed separately".',
+    noticeUrl:
+      'https://bankofmaharashtra.bank.in/writereaddata/documentlibrary/fab52346-67ac-440d-9e30-d841432bd9bd.pdf',
+    pageUrl: '/bank-of-maharashtra-generalist-officer-recruitment-last-date-2026/',
+    sourcePage: 'https://bankofmaharashtra.bank.in/current-openings',
+    checkedOn: '2026-12-15',
+    notes: [
+      'Online application and fee payment from 16.12.2026 to 31.12.2026; no closing time printed (notice page 14).',
+      'Eligibility (age 22–35, degree, 3 years as an officer in a scheduled bank) counted on 31.10.2026 (note C.4, page 2).',
+      'Fee Rs 1,180 for UR/EWS/OBC and Rs 118 for SC/ST/PwBD, GST included (page 13).',
+    ],
+    changes: [
+      {
+        date: '2026-12-15',
+        text: 'Read all 23 pages of the 15.12.2026 notice, plus the August 2025 Scale II notice and its three result notices. At 10:45 AM IST the Current Openings row held only "Recruitment Notification (NEW)": no application link yet, since the form opens on 16 December.',
+      },
+    ],
+  },
+  {
     id: 'sbi-sco-fire-engineer-2026',
     organisation: 'State Bank of India',
     orgShort: 'SBI',
