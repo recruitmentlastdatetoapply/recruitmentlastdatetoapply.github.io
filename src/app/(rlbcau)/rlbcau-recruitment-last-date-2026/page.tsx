@@ -22,8 +22,8 @@ const weekday = (iso: string) => WEEK[new Date(`${iso}T00:00:00Z`).getUTCDay()];
 const OPEN_DAYS = daysBetween(OPENS, R.end);
 const POST_GAP = daysBetween(R.end, PRINTOUT_BY);
 
-const H1 = 'RLBCAU Recruitment Last Date 2026: 24 Dec, 5 PM';
-const TITLE = 'RLBCAU Recruitment Last Date 2026: 24 Dec Online, Printout by 31 Dec – Advt 09/2026';
+const H1 = 'RLBCAU Recruitment Last Date 2026';
+const TITLE = 'RLBCAU Recruitment Last Date 2026:24 Dec Online, Printout by 31 Dec';
 const DESCRIPTION = `The RLBCAU recruitment last date for Advt 09/2026 is ${formatDate(R.end)}, 5 PM, online. The signed printout must then reach Jhansi by India Post by ${formatDate(PRINTOUT_BY)}. Both dates, the 7-day gap and the rules they fix.`;
 
 export const metadata: Metadata = {
