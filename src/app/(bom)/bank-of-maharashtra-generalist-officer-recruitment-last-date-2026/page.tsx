@@ -29,8 +29,8 @@ const TO_RESULT = daysBetween(Y2025.closes, Y2025.result);
 const TO_LIST = daysBetween(Y2025.closes, Y2025.selected);
 const CALLED = Y2025.firstCall + Y2025.extraCall;
 
-const H1 = 'Bank of Maharashtra Generalist Officer Recruitment Last Date 2026: 31 Dec, 500 Posts';
-const TITLE = `Bank of Maharashtra Generalist Officer Last Date 2026: 31 Dec – ${TOTAL} Scale II Posts, Cut-off 31 Oct`;
+const H1 = 'Bank of Maharashtra Generalist Officer Recruitment Last Date 2026';
+const TITLE = `Bank of Maharashtra Generalist Officer Last Date 2026`;
 const DESCRIPTION = `The Bank of Maharashtra Generalist Officer recruitment last date is ${formatDate(R.end)}. The form opens on ${formatDate(R.start)}, with no closing hour printed. Age, degree and 3 years' bank experience count on ${formatDate(R.eligibilityOn!)}.`;
 
 export const metadata: Metadata = {
