@@ -570,6 +570,20 @@ const PAGES = [
     changefreq: 'daily',
     priority: '0.9',
   },
+  {
+    path: '/gssc-mts-recruitment-last-date-2026/',
+    sources: [
+      'src/app/(gssc)/gssc-mts-recruitment-last-date-2026/page.tsx',
+      'src/app/(gssc)/gssc-mts-recruitment-last-date-2026/content.tsx',
+      'public/images/how-to-check/gssc-advt5-2026-advertisements-list.jpg',
+      'public/images/how-to-check/gssc-advt5-2026-portal-dates.jpg',
+      'public/images/how-to-check/gssc-advert-windows-2025-2026.png',
+      ...TOOLS,
+      DATA,
+    ],
+    changefreq: 'daily',
+    priority: '0.9',
+  },
   { path: '/about/', sources: ['src/app/about/page.tsx'], changefreq: 'monthly', priority: '0.6' },
   {
     path: '/author/supraja/',
