@@ -27,7 +27,7 @@ const LEVEL2 = TOTAL - LEVEL1;
 const MTS = POSTS.find((p) => p.n === 12)!.seats;
 const HOO_BY = addDays(R.end, 30);
 
-const H1 = 'GSSC MTS Recruitment Last Date: Monday 4 January 2027, Which Is Also Your Age Day';
+const H1 = 'GSSC MTS Recruitment Last Date: Apply 4 January 2027';
 const TITLE = 'GSSC MTS Recruitment Last Date 2026: 4 Jan 2027 for 507 MTS and 25 More Posts';
 const DESCRIPTION = `The GSSC MTS recruitment last date under Advertisement No. 5 of 2026 is ${weekday(R.end)}, ${formatDate(R.end)}, with no closing hour. Age, experience and papers are judged that same day. ${TOTAL} Group C seats, one fee per post.`;
 
