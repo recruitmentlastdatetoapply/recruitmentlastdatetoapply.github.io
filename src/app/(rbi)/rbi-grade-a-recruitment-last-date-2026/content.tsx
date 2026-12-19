@@ -1,139 +1,229 @@
-// Longer content for the RBI Grade 'A' (General) CSG cadre PY 2026 page, kept out of page.tsx.
-// Sources: RBI notice Advt. No. RBISB/DA/03/2026-27 dated Dec 04, 2026 (opportunities.rbi.org.in, Id=5241),
-// its Appendix I (How to Apply) and Appendix II (Scheme of Selection), and the IBPS-hosted form, read 4 Dec 2026.
+// Content for the RBI Grade 'A' (General) CSG cadre PY 2026 last-date page, from the article the site owner supplied
+// on 19 Dec 2026, checked against RBI's notice Advt. No. RBISB/DA/03/2026-27 (with Appendix I and III), the online
+// form and its help files, RBI's vacancies page and the PY 2027 recruitment calendar.
 // Written for this recruitment only; do not reuse the wording on another page.
 import type { TrackerGroup } from '@/components/recruitment/PriorityTracker';
-import { RECRUITMENTS, addDays, formatDate } from '@/lib/recruitments';
 
-const R = RECRUITMENTS.find((x) => x.id === 'rbi-grade-a-general-2026')!;
-const short = (iso: string) => formatDate(iso).replace(/ \d{4}$/, '');
+export const DOCS = {
+  notice: 'https://opportunities.rbi.org.in/Scripts/bs_viewcontent.aspx?Id=5241',
+  pdf: 'https://rbidocs.rbi.org.in/rdocs/Content/PDFs/DARODR04122026A37D848FD2444868BB31132061902C99.PDF',
+  ap1: 'https://rbidocs.rbi.org.in/rdocs/content/pdfs/DARODR04122026_AP1.pdf',
+  ap3: 'https://rbidocs.rbi.org.in/rdocs/content/pdfs/DARODR04122026_AP3.pdf',
+  portal: 'https://ibpsreg.ibps.in/rbiocsgaug26/',
+  vacancies: 'https://opportunities.rbi.org.in/Scripts/Vacancies.aspx',
+  calendar: 'https://opportunities.rbi.org.in/downloads/Class_I_(Officers)_Annual_Recruitment_Calendar_2027.pdf',
+};
 
-// Vacancies by category, para "Number of Vacancies". PwBD seats are horizontal (one each in categories B and C).
-export const SEATS = [
-  { cat: 'General (UR)', n: 17 },
-  { cat: 'EWS', n: 4 },
-  { cat: 'OBC', n: 10 },
-  { cat: 'SC', n: 6 },
-  { cat: 'ST', n: 3 },
+export const GLANCE: [string, string, boolean?][] = [
+  ['Last date to apply', 'Thursday, 24 December 2026', true],
+  ['Closing time', '6:00 PM', true],
+  ['What closes', 'Online registration and fee payment, together'],
+  ['Form opened', '4 December 2026, 12:00 AM'],
+  ['Recruitment', 'Officers in Grade ‘A’ (DR) (General) in CSG Cadre, Panel Year 2026'],
+  ['Advertisement number', 'RBISB/DA/03/2026-27'],
+  ['Vacancies', '40'],
+  ['Mode of application', 'Online only, through www.rbi.org.in'],
+  ['Fee', '₹850 + 18% GST (General, OBC, EWS); ₹100 + 18% GST (SC, ST, PwBD)'],
+  ['Late applications', 'No provision'],
+  ['Age and qualification counted on', '1 December 2026'],
+  ['Edit window', '2 days after the last date; dates not announced'],
+  ['Last date to print the form', '10 January 2027'],
+  ['Online exam', '18 January 2027 (Monday)'],
 ];
 
-// Certificates that must already be in hand on the closing date, though none is uploaded with the form.
-export const CERTS = [
-  {
-    who: 'OBC (non-creamy layer)',
-    rule: `Central-government format (Appendix IV), income for FY 2023-24 to 2025-26, issued on or after 1 Apr 2026 and not after ${formatDate(R.end)}. Based on your father’s home State if you have moved.`,
-    window: `1 Apr 2026 – ${short(R.end)}`,
-  },
-  {
-    who: 'EWS',
-    rule: 'Income and Asset Certificate in the Government of India format (Appendix V), for FY 2025-26 and valid for 2026-27.',
-    window: `In hand by ${short(R.end)}`,
-  },
-  {
-    who: 'SC / ST',
-    rule: 'Central-government format (Appendix VI), with the caste name spelt exactly as in the Central list. A variation in the name is not accepted.',
-    window: `Dated on or before ${short(R.end)}`,
-  },
-  {
-    who: 'PwBD',
-    rule: 'Permanent disability certificate in the 2024 Rules format (Appendix XI or XII). A temporary one marked “likely to improve” does not qualify.',
-    window: `Issued before ${short(R.end)}`,
-  },
+export const CLOSING_WORDS: [string, string][] = [
+  [
+    'Notice, clause 1',
+    'Closing Date for Online Registration of Applications and Payment of Application Fees/Intimation Charges: “December 24, 2026 (till 06:00 PM)”',
+  ],
+  ['Notice, clause 14', '“The Online Applications can be filled up to December 24, 2026 till 06:00 PM.”'],
+  [
+    'Application portal',
+    '“Closure of registration of application 24/12/2026 (06:00 PM)” and “Online Fee Payment 04/12/2026 (12:00 AM) to 24/12/2026 (06:00 PM)”',
+  ],
 ];
 
-// The post-closing 'Edit Window' (para 15 and Appendix I (E)).
-export const EDITABLE = ['Exam centre', 'Medium of exam', 'Father’s name', 'Mother’s name', '10th / 12th percentage'];
-export const LOCKED = ['Name', 'Email ID', 'Mobile number', 'Category', 'Post', 'Nationality', 'State/UT fields and addresses'];
-
-// Choices made inside the form that the notice says cannot be added or changed later.
-export const ONE_SHOT = [
-  {
-    t: 'Category',
-    d: 'A request to move from General to a reserved category, or back, is not entertained after applying. Without the certificate by the closing date, apply as General.',
-    ref: 'General instructions 29(n); How to Apply note',
-  },
-  {
-    t: 'Email and mobile',
-    d: 'Fixed for the whole process; the Board sends admit cards and interaction advice only by email and SMS.',
-    ref: 'Appendix I (A)(vii)',
-  },
-  {
-    t: 'Scribe or compensatory time',
-    d: 'Must be indicated in the online form. A later request “may not be favourably entertained”.',
-    ref: 'Para 9, Note II',
-  },
-  {
-    t: 'Employer intimation',
-    d: 'Staff of government bodies, PSUs, banks and financial institutions must tell their Head of Office in writing before applying, then give an undertaking in the form.',
-    ref: 'Para 26(b)',
-  },
-  {
-    t: 'Four exam centres',
-    d: 'Chosen from any State in the list. This one can still be changed in the paid edit window.',
-    ref: 'Para 25(b)',
-  },
+export const WINDOW: [string, string][] = [
+  ['Calendar days, counting both dates', '21'],
+  ['Exact length', '20 days 18 hours (498 hours)'],
+  ['Weekdays', '15'],
+  ['Weekend days', '6 (5–6, 12–13 and 19–20 December)'],
+  ['Midpoint', '9:00 AM, Monday 14 December 2026'],
+  ['Last weekend inside the window', 'Saturday 19 and Sunday 20 December 2026'],
+  ['Last full day', 'Wednesday 23 December 2026'],
+  ['Share of the 45 days from notice to exam', 'About 46%'],
 ];
 
-// Questions answered by single lines of this notice that the sections above do not cover.
-export const FAQ = [
-  {
-    q: 'Where do I raise a problem with the form or the payment?',
-    a: 'Through http://cgrs.ibps.in. Put “RBI Officers in Grade ‘A’ (DR) (GENERAL) in CSG Cadre - PY 2026” in the subject line. (Para 16)',
-  },
-  {
-    q: 'Can I use a calculator in the exam?',
-    a: 'No physical calculator is allowed inside the premises, and mobile phones, smart watches and meta glasses are banned even when switched off. (Para 17)',
-  },
-  {
-    q: 'Which ID should I carry to the exam?',
-    a: 'An original photo ID plus a photocopy, with the admit card. A ration card or a learner’s licence is not accepted, and the name must match the admit card exactly. (Para 28)',
-  },
-  {
-    q: 'Will I see my marks?',
-    a: 'Marks for the exam and the Personal Interaction are shown on the RBI website in an interactive mode only after the final result. No marksheet is issued. (Para 29(j))',
-  },
+export const SAME_DAY: [string, string, string][] = [
+  ['Online registration', '6:00 PM', 'Notice, portal'],
+  ['Payment of the fee or intimation charges', '6:00 PM', 'Notice, portal'],
+  ['Editing application details on the portal', '6:00 PM', 'Portal'],
+  ['Date on certificates for reservation or relaxation', 'None', 'Notice'],
+  ['Applications from RBI staff candidates', 'Same online form', 'Notice'],
+  ['Pre-exam training application, by email', 'None', 'Appendix III'],
 ];
 
-// Do-by dates finish the form well before 6 PM on 24 December.
+export const FEES: [string, string, string, string, string][] = [
+  ['General, OBC, EWS', 'Application fee including intimation charges', '₹850', '₹153', '₹1,003'],
+  ['SC, ST, PwBD', 'Intimation charges only', '₹100', '₹18', '₹118'],
+  ['Eligible RBI staff', 'Waived', 'Nil', 'Nil', 'Nil'],
+];
+
+export const AGE_ROWS: [string, string, string, string][] = [
+  ['General, EWS', 'None', '2 Dec 1998 – 1 Dec 2005', '28 years 22 days'],
+  ['OBC (non-creamy layer)', '3 years', '2 Dec 1995 – 1 Dec 2005', '31 years 22 days'],
+  ['SC, ST', '5 years', '2 Dec 1993 – 1 Dec 2005', '33 years 22 days'],
+  ['PwBD (General, EWS)', '10 years', '2 Dec 1988 – 1 Dec 2005', '38 years 22 days'],
+  ['PwBD (OBC)', '13 years', '2 Dec 1985 – 1 Dec 2005', '41 years 22 days'],
+  ['PwBD (SC, ST)', '15 years', '2 Dec 1983 – 1 Dec 2005', '43 years 22 days'],
+];
+
+export const CERTS: [string, string][] = [
+  [
+    'EWS Income and Asset Certificate',
+    'For financial year 2025-26 and valid for 2026-27. You must hold it on or before 24 December 2026.',
+  ],
+  [
+    'OBC non-creamy layer certificate',
+    'Based on income for financial years 2025-26, 2024-25 and 2023-24. Issued on or after 1 April 2026 and not later than the closing date.',
+  ],
+  ['Disability certificate', 'A permanent certificate, issued before the closing date.'],
+  ['SC or ST caste certificate', 'In the set format, dated on or before the closing date.'],
+];
+
+export const STEPS: [string, string][] = [
+  [
+    'Register',
+    'Open www.rbi.org.in › Opportunities@RBI › Current Vacancies › Vacancies and click “Online Application Form”. Choose “Click here for New Registration”. Enter your name, contact details and email ID. Write down the Provisional Registration Number and Password the screen then gives you.',
+  ],
+  [
+    'Upload the images',
+    'Upload the photograph, signature, left thumb impression and handwritten declaration as JPG or JPEG files. Then take a live photograph by webcam or phone.',
+  ],
+  [
+    'Fill in and preview',
+    'Enter the rest of the details. “SAVE AND NEXT” keeps what you have typed, so you can fill the form over several sittings. Check every entry on the Preview tab.',
+  ],
+  [
+    'Complete registration',
+    'Click COMPLETE REGISTRATION only after checking the photograph, signature and details. After this click, nothing can change except in the edit window.',
+  ],
+  ['Pay the fee', 'Open the Payment tab and pay online. Wait for the server’s reply. Do not press Back or Refresh.'],
+  ['Submit and print', 'Click Submit. Print the e-Receipt and the application form, and keep both.'],
+];
+
+export const FILES: [string, string, string][] = [
+  ['Photograph', '200 × 230 pixels', '20 KB to 50 KB'],
+  ['Signature', '140 × 60 pixels', '10 KB to 20 KB'],
+  ['Left thumb impression', '240 × 240 pixels', '20 KB to 50 KB'],
+  ['Handwritten declaration', '800 × 400 pixels', '50 KB to 100 KB'],
+];
+
 export const CHECKLIST: TrackerGroup[] = [
   {
-    by: addDays(R.end, -14),
-    label: 'Eligibility and certificates',
+    by: '2026-12-24',
+    label: 'Before 6:00 PM on 24 December',
     items: [
-      { id: 'age', text: 'Age checked for 1 Dec 2026, with your category’s relaxation' },
-      { id: 'marks', text: 'Graduation aggregate worked out over all semesters: 55% or more (45% SC, ST, PwBD), fractions ignored' },
-      { id: 'pass', text: 'Date of passing on the marksheet is on or before 1 Dec 2026' },
-      { id: 'cert', text: 'Category certificate in the prescribed format already issued, or apply as General' },
-      { id: 'employer', text: 'Employed in government, a PSU or a bank: written intimation given to your Head of Office' },
+      { id: 'dob', text: 'Date of birth falls inside the accepted range for my category.' },
+      { id: 'cert', text: 'Category certificate, if I claim one, is dated on or before 24 December 2026.' },
+      {
+        id: 'scans',
+        text: 'Photograph, signature, thumb impression and handwritten declaration are scanned within the file limits.',
+      },
+      { id: 'prn', text: 'Provisional Registration Number and Password are noted down.' },
+      { id: 'centres', text: 'Four exam centre preferences are chosen.' },
+      { id: 'preview', text: 'Every entry is checked on the Preview tab.' },
+      { id: 'complete', text: 'COMPLETE REGISTRATION is clicked.' },
+      { id: 'paid', text: 'Fee is paid and an e-Receipt is on screen.' },
+      { id: 'print', text: 'Application form and e-Receipt are printed or saved.' },
+      { id: 'training', text: 'Pre-exam training email is sent, if I am eligible and want the training.' },
     ],
   },
+];
+
+export const PROBLEMS: [string, string][] = [
+  ['Pages are slow or do not open', 'Retry after a gap of 15 minutes, or during off-peak hours in the night.'],
+  [
+    'Not sure the form is registered',
+    'A successful registration shows the “REGISTRATION NO.” and “PASSWORD” after Submit.',
+  ],
+  ['Not sure the form is saved', 'Open Re-Print of Application / e-Receipt and make the printout.'],
+  [
+    'Blank screen, lost connection or shutdown',
+    'If Re-Print gives no printout or e-Receipt, the form is not saved. Apply again.',
+  ],
+  ['Blank or zero registration number', 'Register again and check through Re-Print.'],
+  [
+    'No confirmation email',
+    'Delivery depends on the email ID and the mail provider. If no auto-reply comes within 24 hours, report it through the grievance link on www.ibps.in.',
+  ],
+  [
+    'An error that will not clear',
+    'Try once more from another PC and browser with JavaScript on, then file a complaint.',
+  ],
+];
+
+export const AFTER: [string, string, string][] = [
+  ['Edit window (2 days)', 'Not announced', '–'],
+  ['Last date to print the form with fee details', '10 January 2027 (Sunday)', '17'],
+  ['Admit card', 'Not announced', '–'],
+  ['Online exam', '18 January 2027 (Monday)', '25'],
+  ['Personal interaction', 'Not announced', '–'],
+  ['Final result', 'Not announced', '–'],
+];
+
+export const NEXT_CYCLE: [string, string, string][] = [
+  ['Officers in Grade ‘A’ (DR), General', 'July 2027', 'Single phase, September 2027'],
+  ['Officers in Grade ‘B’ (DR), General, DEPR, DSIM', 'February 2027', 'Phase I April 2027; Phase II May or June 2027'],
+];
+
+export const FAQ: { q: string; a: string }[] = [
   {
-    by: addDays(R.end, -7),
-    label: 'Files for upload',
-    items: [
-      { id: 'photo', text: 'Photo 200 × 230 px, 20–50 KB; webcam or phone ready for the live photo' },
-      { id: 'sig', text: 'Signature 140 × 60 px, 10–20 KB, black ink, not in capitals' },
-      { id: 'thumb', text: 'Left thumb impression 240 × 240 px, 20–50 KB' },
-      { id: 'decl', text: 'Handwritten English declaration 800 × 400 px, 50–100 KB, in your own hand' },
-    ],
+    q: 'What is the last date to apply for RBI Grade A 2026?',
+    a: 'The last date to apply for RBI Grade A 2026 is Thursday, 24 December 2026, and the form shuts at 6:00 PM, not midnight.',
   },
   {
-    by: addDays(R.end, -3),
-    label: 'Submitted and paid',
-    items: [
-      { id: 'centres', text: 'Four exam centres chosen; scribe or compensatory time marked if you need it' },
-      { id: 'complete', text: 'Preview checked, COMPLETE REGISTRATION pressed' },
-      { id: 'fee', text: 'Fee paid: ₹850 + GST, or ₹100 + GST for SC, ST and PwBD; e-Receipt on screen' },
-      { id: 'print', text: 'Application form and e-Receipt saved; registration number and password noted' },
-    ],
+    q: 'Is there an extension to the RBI Grade A 2026 last date?',
+    a: 'No. No extension was listed when we checked on 19 December 2026 at 2:19 PM IST. The Board can change the date, and any change would be posted on www.rbi.org.in.',
   },
   {
-    by: R.printEnd!,
-    label: 'After the closing date',
-    items: [
-      { id: 'edit', text: 'Edit-window dates watched on rbi.org.in; one paid correction only if a listed field is wrong' },
-      { id: 'reprint', text: `Final print taken before ${short(R.printEnd!)}` },
-      { id: 'admit', text: 'Admit card downloaded and checked for errors before the 18 Jan 2027 exam' },
-    ],
+    q: 'Will RBI take a Grade A form after the last date?',
+    a: 'No. RBI’s papers give no late form, late fee or grace period, and the online form is the only way to apply.',
+  },
+  {
+    q: 'Is the last date for fee payment the same as for registration?',
+    a: 'Yes. Both close at 6:00 PM on 24 December 2026. A form without the fee is rejected.',
+  },
+  {
+    q: 'Is age counted on the last date to apply?',
+    a: 'No. Age is counted on 1 December 2026. You must be born from 2 December 1998 to 1 December 2005, before any category relaxation.',
+  },
+  {
+    q: 'I turn 21 between 2 and 24 December 2026. Can I apply?',
+    a: 'No. You must have turned 21 by 1 December 2026, so the latest birth date accepted is 1 December 2005.',
+  },
+  {
+    q: 'Can I edit my form after the last date?',
+    a: 'Only in the two-day edit window: five fields, once, for ₹200 including GST. RBI has not announced the window’s dates.',
+  },
+  {
+    q: 'What is the last date to print the RBI Grade A form?',
+    a: 'The form with fee details can be printed up to 10 January 2027.',
+  },
+  {
+    q: 'What is the last date for RBI Grade A pre-exam training?',
+    a: 'SC, ST, OBC and PwBD candidates ask for the training by email to an RBI office on or before 24 December 2026.',
+  },
+  {
+    q: 'Which time zone does 6:00 PM mean?',
+    a: 'RBI’s papers do not name one. The hiring is in India, so this page reads the time as Indian Standard Time.',
+  },
+  {
+    q: 'What if my fee payment fails on 24 December?',
+    a: 'Sign in again with your registration number and password and repeat the payment before 6:00 PM. Only an e-Receipt on screen proves it went through.',
+  },
+  {
+    q: 'When is the RBI Grade A last date to apply for 2027?',
+    a: 'It is not set. RBI’s calendar points to a notice in July 2027 and an exam in September 2027, and leaves the dates to that notice.',
   },
 ];

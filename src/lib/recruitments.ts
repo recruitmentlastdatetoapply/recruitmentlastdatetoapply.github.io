@@ -239,7 +239,7 @@ export const RECRUITMENTS: Recruitment[] = [
     sourcePage: 'https://opportunities.rbi.org.in/scripts/bs_viewcontent.aspx?Id=5241',
     eligibilityOn: '2026-12-01',
     shortPost: 'Grade A Officers',
-    checkedOn: '2026-12-04',
+    checkedOn: '2026-12-19',
     notes: [
       'Registration and fee payment close at 6:00 PM IST on 24 Dec 2026, not at midnight.',
       'Reserved-category certificates must be held, in the prescribed format, by the same closing date.',
@@ -249,6 +249,10 @@ export const RECRUITMENTS: Recruitment[] = [
       {
         date: '2026-12-04',
         text: 'Dates come from the RBI notice dated Dec 04, 2026 (Advt. No. RBISB/DA/03/2026-27), Appendix I and II, and the IBPS-hosted form, which lists printing until 10/01/2027.',
+      },
+      {
+        date: '2026-12-19',
+        text: 'At 2:19 PM IST the form still showed 24/12/2026 (06:00 PM) and offered new registration; RBI\'s Vacancies list had no extension notice above the 4 Dec entry. Appendix III (training by email by 24 Dec) and the Panel Year 2027 calendar were read too.',
       },
     ],
   },
