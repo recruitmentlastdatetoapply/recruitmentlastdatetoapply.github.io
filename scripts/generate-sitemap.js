@@ -550,6 +550,20 @@ const PAGES = [
     changefreq: 'daily',
     priority: '0.9',
   },
+  {
+    path: '/indian-navy-10-2-btech-cadet-entry-recruitment-last-date-2027/',
+    sources: [
+      'src/app/(navy)/indian-navy-10-2-btech-cadet-entry-recruitment-last-date-2027/page.tsx',
+      'src/app/(navy)/indian-navy-10-2-btech-cadet-entry-recruitment-last-date-2027/content.tsx',
+      'public/images/how-to-check/navy-btech-jul-2027-events.jpg',
+      'public/images/how-to-check/navy-btech-jul-2027-advert-dates.jpg',
+      'public/images/how-to-check/navy-btech-jan-vs-jul-2027.png',
+      ...TOOLS,
+      DATA,
+    ],
+    changefreq: 'daily',
+    priority: '0.9',
+  },
   { path: '/about/', sources: ['src/app/about/page.tsx'], changefreq: 'monthly', priority: '0.6' },
   {
     path: '/author/supraja/',
