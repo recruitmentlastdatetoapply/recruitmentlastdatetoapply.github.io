@@ -27,7 +27,7 @@ const CBI_HOLD = daysBetween(STEPS.hardCopyAtCbi, STEPS.cbiToUpsc);
 const LEAD_NOW = daysBetween(R.noticeDate!, STEPS.examFrom);
 const LEAD_2023 = daysBetween(Y2023.notified, Y2023.examFrom);
 
-const H1 = 'CBI DSP LDCE Last Date 2027: 5 Jan Online, Hard Copy at CBI HQ by 20 Jan';
+const H1 = 'CBI DSP LDCE Last Date 2027: Apply Online 5 Jan';
 const TITLE = 'UPSC CBI DSP LDCE 2027 Last Date: 5 Jan, 6 PM – Hard Copy to CBI HQ by 20 Jan, 14 Posts';
 const DESCRIPTION = `The CBI DSP LDCE last date for the online form is ${formatDate(R.end)}, 6 PM. The hard copy must reach CBI HQ through your office by ${formatDate(STEPS.hardCopyAtCbi)}. Exam on 27-28 Feb 2027 in New Delhi, for ${TOTAL} DSP posts.`;
 
