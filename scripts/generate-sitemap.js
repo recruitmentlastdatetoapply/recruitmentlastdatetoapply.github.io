@@ -536,6 +536,20 @@ const PAGES = [
     changefreq: 'daily',
     priority: '0.9',
   },
+  {
+    path: '/upsc-cbi-dsp-ldce-recruitment-last-date-2027/',
+    sources: [
+      'src/app/(upsc)/upsc-cbi-dsp-ldce-recruitment-last-date-2027/page.tsx',
+      'src/app/(upsc)/upsc-cbi-dsp-ldce-recruitment-last-date-2027/content.tsx',
+      'public/images/how-to-check/upsc-cbi-dsp-ldce-2027-exam-page.jpg',
+      'public/images/how-to-check/upsc-cbi-dsp-ldce-2027-notice-p4.jpg',
+      'public/images/how-to-check/upsc-cbi-dsp-ldce-2027-deadline-timeline.png',
+      ...TOOLS,
+      DATA,
+    ],
+    changefreq: 'daily',
+    priority: '0.9',
+  },
   { path: '/about/', sources: ['src/app/about/page.tsx'], changefreq: 'monthly', priority: '0.6' },
   {
     path: '/author/supraja/',
