@@ -154,20 +154,14 @@ export default function RrcErActApprenticePage() {
       <div id="centerpiece" className="border-b border-gray-200 bg-gradient-to-b from-blue-50 to-white">
         <div className={`${WRAP} py-6 sm:py-8`}>
           <h1 className="text-3xl sm:text-[2.6rem] font-extrabold leading-tight text-gray-900">{H1}</h1>
-          <p
-            id="cp-annotation"
-            className="mt-3 rounded-xl border border-blue-200 bg-white/70 px-4 py-3 text-[0.95rem] leading-relaxed text-gray-800"
-          >
-            The RRC ER Act Apprentice recruitment last date is Thursday, 21 January 2027, and the online form on
-            rrcer.org closes at 18:00 hrs (6 PM IST), not at midnight. The link opens on Tuesday, 22 December 2026, at
-            10 AM, giving 30 days and 8 hours to apply. Payment, uploads and submission all end at that 6 PM cut-off,
-            your age counts on that day, and Eastern Railway has issued no extension so far.
-          </p>
 
           <div className="mt-5 grid grid-cols-1 items-start gap-6 min-[960px]:grid-cols-[1.15fr_1fr] min-[960px]:gap-8">
             <div className="border-l-4 border-blue-600 pl-4">
               <p id="cp-lead" className="text-lg leading-relaxed text-gray-900">
-                {`The RRC ER Act Apprentice recruitment last date is ${weekday(R.end)}, ${formatDate(R.end)}. The online link shuts at 18:00 hrs (6 PM IST), not at midnight. It opens on ${weekday(R.start)}, ${formatDate(R.start)}, at 10 AM. No extension or corrigendum has been issued so far.`}
+                The RRC ER Act Apprentice recruitment last date is Thursday, 21 January 2027, and the online form on
+                rrcer.org closes at 18:00 hrs (6 PM IST), not at midnight. The link opens on Tuesday, 22 December 2026,
+                at 10 AM, giving 30 days and 8 hours to apply. Payment, uploads and submission all end at that 6 PM
+                cut-off, your age counts on that day, and Eastern Railway has issued no extension so far.
               </p>
               <p lang="hi" className={HI}>
                 आरआरसी ईआर अप्रेंटिस की अंतिम तिथि 21 जनवरी 2027 है; लिंक शाम 6 बजे बंद होगा।
@@ -190,7 +184,7 @@ export default function RrcErActApprenticePage() {
                 />
               </a>
               <figcaption className="mt-2 text-sm leading-relaxed text-gray-700">
-                From opening to shutting, the link stays live for 30 days and 8 hours.
+                RRC ER put the notice up on 15 December 2026, a week before the link opens.
               </figcaption>
             </figure>
           </div>
