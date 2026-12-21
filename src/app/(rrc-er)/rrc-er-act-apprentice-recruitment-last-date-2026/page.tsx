@@ -10,6 +10,7 @@ import PageTrail from '@/components/recruitment/PageTrail';
 import { siteConfig, MAINTAINER, MAINTAINER_URL } from '@/lib/config';
 import { RECRUITMENTS, daysBetween, formatDate } from '@/lib/recruitments';
 import { DOCS } from './content';
+import { Fragment } from 'react';
 
 const ID = 'rrc-er-act-apprentice-2026-27';
 const R = RECRUITMENTS.find((x) => x.id === ID)!;
@@ -190,21 +191,16 @@ export default function RrcErActApprenticePage() {
           </div>
 
           <div className="mt-6 grid grid-cols-1 items-start gap-6 min-[960px]:grid-cols-[0.96fr_1.04fr] min-[960px]:gap-8">
-            <div id="cp-facts" className={CELL}>
-              <table className="w-full text-left">
-                <caption className="sr-only">RRC ER Act Apprentices 2026-27 at a glance</caption>
-                <tbody>
-                  {FACTS.map(([label, value]) => (
-                    <tr key={label} className="border-b border-gray-100 last:border-0">
-                      <th scope="row" className="w-[42%] py-2 pr-3 align-top font-semibold text-gray-700">
-                        {label}
-                      </th>
-                      <td className="py-2 align-top text-gray-900">{value}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <dl id="cp-facts" className={`${CELL} m-0 grid grid-cols-[42%_1fr]`}>
+              {FACTS.map(([label, value], i) => (
+                <Fragment key={label}>
+                  <dt className={`py-2 pr-3 font-semibold text-gray-700 ${i ? 'border-t border-gray-100' : ''}`}>
+                    {label}
+                  </dt>
+                  <dd className={`m-0 py-2 text-gray-900 ${i ? 'border-t border-gray-100' : ''}`}>{value}</dd>
+                </Fragment>
+              ))}
+            </dl>
             <div id="cp-steps" className={`${CELL} bg-gray-50`}>
               <p className="text-xs font-bold uppercase tracking-wide text-blue-800">Beat the 6 PM cut-off</p>
               <ol className="mt-2 list-decimal space-y-2 pl-5 text-gray-900">
