@@ -584,6 +584,21 @@ const PAGES = [
     changefreq: 'daily',
     priority: '0.9',
   },
+  {
+    path: '/rrc-er-act-apprentice-recruitment-last-date-2026/',
+    sources: [
+      'src/app/(rrc-er)/rrc-er-act-apprentice-recruitment-last-date-2026/page.tsx',
+      'src/app/(rrc-er)/rrc-er-act-apprentice-recruitment-last-date-2026/content.tsx',
+      'public/images/how-to-check/rrc-er-act-apprentice-2026-27-schedule.jpg',
+      'public/images/how-to-check/rrc-er-act-apprentice-2026-27-notice-board.jpg',
+      'public/images/how-to-check/rrc-er-act-apprentice-2025-26-link-row.jpg',
+      'public/images/how-to-check/rrc-er-apprentice-slots-by-unit-2025-vs-2026.png',
+      ...TOOLS,
+      DATA,
+    ],
+    changefreq: 'daily',
+    priority: '0.9',
+  },
   { path: '/about/', sources: ['src/app/about/page.tsx'], changefreq: 'monthly', priority: '0.6' },
   {
     path: '/author/supraja/',
