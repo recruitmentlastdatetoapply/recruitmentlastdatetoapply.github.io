@@ -1,0 +1,4152 @@
+{
+ "seeds": [
+  "rrc er apprentice",
+  "eastern railway apprentice"
+ ],
+ "queries": [
+  {
+   "id": "Q001",
+   "text": "rrc apprentice result",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice a",
+   "hits": 24,
+   "hint": "result",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q002",
+   "text": "eastern railway apprentice result",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice b",
+   "hits": 21,
+   "hint": "result",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q003",
+   "text": "eastern railway apprentice salary",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice b",
+   "hits": 21,
+   "hint": "salary",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q004",
+   "text": "eastern railway apprentice merit list",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice e",
+   "hits": 15,
+   "hint": "merit list",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q005",
+   "text": "railway rrc er apprentice salary in hindi",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice h",
+   "hits": 7,
+   "hint": "railway salary in hindi",
+   "hindi": true,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q006",
+   "text": "eastern railway apprentice me salary kitni hoti hai",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice h",
+   "hits": 5,
+   "hint": "me salary kitni hoti hai",
+   "hindi": true,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q007",
+   "text": "eastern railway apprentice salary per month",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice p",
+   "hits": 5,
+   "hint": "salary per month",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q008",
+   "text": "rrc er apprentice merit list 2025 pdf download",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice d",
+   "hits": 5,
+   "hint": "merit list pdf download",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true,
+   "why": "2025-26 merit list: an earlier drive; its lists sit on the board"
+  },
+  {
+   "id": "Q009",
+   "text": "rrc er apprentice salary per month",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice p",
+   "hits": 5,
+   "hint": "salary per month",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q010",
+   "text": "eastern railway apprentice merit list 2026",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice",
+   "hits": 4,
+   "hint": "merit list",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q011",
+   "text": "eastern railway apprentice merit list 2026 pdf",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice",
+   "hits": 4,
+   "hint": "merit list pdf",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q012",
+   "text": "eastern railway jobs",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice h",
+   "hits": 4,
+   "hint": "jobs",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q013",
+   "text": "north eastern railway apprentice salary",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice s",
+   "hits": 4,
+   "hint": "north salary",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q014",
+   "text": "rrc apprentice salary",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice fee",
+   "hits": 4,
+   "hint": "salary",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q015",
+   "text": "rrc eastern railway apprentice salary",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice s",
+   "hits": 4,
+   "hint": "rrc salary",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q016",
+   "text": "rrc er apprentice merit list",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice",
+   "hits": 4,
+   "hint": "merit list",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q017",
+   "text": "rrc er apprentice merit list 2025",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice",
+   "hits": 4,
+   "hint": "merit list",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true,
+   "why": "2025-26 merit list: an earlier drive"
+  },
+  {
+   "id": "Q018",
+   "text": "rrc er apprentice merit list 2025 kab aayega",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice l",
+   "hits": 4,
+   "hint": "merit list kab aayega",
+   "hindi": true,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q019",
+   "text": "rrc er apprentice merit list 2026",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice",
+   "hits": 4,
+   "hint": "merit list",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q020",
+   "text": "rrc er apprentice salary",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice s",
+   "hits": 4,
+   "hint": "salary",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q021",
+   "text": "rrc ser apprentice salary",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice s",
+   "hits": 4,
+   "hint": "ser salary",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q022",
+   "text": "east coast railway apprentice salary",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice fee",
+   "hits": 3,
+   "hint": "east coast salary",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q023",
+   "text": "eastern railway apprentice 2025 notification pdf",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice n",
+   "hits": 3,
+   "hint": "notification pdf",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q024",
+   "text": "eastern railway apprentice anil sir iti",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice a",
+   "hits": 3,
+   "hint": "anil sir iti",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true,
+   "why": "a coaching channel name"
+  },
+  {
+   "id": "Q025",
+   "text": "eastern railway apprentice apply online",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice a",
+   "hits": 3,
+   "hint": "apply online",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q026",
+   "text": "eastern railway apprentice cut off 2026",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice",
+   "hits": 3,
+   "hint": "cut off",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q027",
+   "text": "eastern railway apprentice last date",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice d",
+   "hits": 3,
+   "hint": "last date",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q028",
+   "text": "eastern railway apprentice last date 2026",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice d",
+   "hits": 3,
+   "hint": "last date",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q029",
+   "text": "eastern railway apprentice merit list 2025",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice l",
+   "hits": 3,
+   "hint": "merit list",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true,
+   "why": "2025-26 merit list: an earlier drive"
+  },
+  {
+   "id": "Q030",
+   "text": "eastern railway apprentice merit list 2025 howrah division",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice h",
+   "hits": 3,
+   "hint": "merit list howrah division",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true,
+   "why": "2025-26 Howrah list: an earlier drive"
+  },
+  {
+   "id": "Q031",
+   "text": "eastern railway apprentice merit list 2025 pdf download",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice l",
+   "hits": 3,
+   "hint": "merit list pdf download",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true,
+   "why": "2025-26 merit list download: an earlier drive"
+  },
+  {
+   "id": "Q032",
+   "text": "eastern railway apprentice result date",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice d",
+   "hits": 3,
+   "hint": "result date",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q033",
+   "text": "eastern railway apprentice result date 2025",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice d",
+   "hits": 3,
+   "hint": "result date",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true,
+   "why": "2025 result date: an earlier drive"
+  },
+  {
+   "id": "Q034",
+   "text": "eastern railway apprentice result kab aaega",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice r",
+   "hits": 3,
+   "hint": "result kab aaega",
+   "hindi": true,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q035",
+   "text": "eastern railway apprentice sarkari result",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice r",
+   "hits": 3,
+   "hint": "sarkari result",
+   "hindi": false,
+   "lookalike": false,
+   "keep": false,
+   "why": "names a job portal (sarkari result)"
+  },
+  {
+   "id": "Q036",
+   "text": "railway rrc er apprentice in hindi",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice h",
+   "hits": 3,
+   "hint": "railway in hindi",
+   "hindi": true,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q037",
+   "text": "rrc er apprentice apply online",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice a",
+   "hits": 3,
+   "hint": "apply online",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q038",
+   "text": "rrc er apprentice kya hai",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice",
+   "hits": 3,
+   "hint": "kya hai",
+   "hindi": true,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q039",
+   "text": "rrc er apprentice last date",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice d",
+   "hits": 3,
+   "hint": "last date",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q040",
+   "text": "rrc er apprentice merit list 2024",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice l",
+   "hits": 3,
+   "hint": "merit list",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true,
+   "why": "2024-25 merit list: an earlier drive (its cut-offs are on the page)"
+  },
+  {
+   "id": "Q041",
+   "text": "rrc er apprentice merit list 2025 26",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice l",
+   "hits": 3,
+   "hint": "merit list 26",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true,
+   "why": "2025-26 merit list: an earlier drive"
+  },
+  {
+   "id": "Q042",
+   "text": "rrc er apprentice official website",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice o",
+   "hits": 3,
+   "hint": "official website",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q043",
+   "text": "rrc er apprentice previous year cut off",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice c",
+   "hits": 3,
+   "hint": "previous year cut off",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q044",
+   "text": "rrc er apprentice recruitment 2025 age limit",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice a",
+   "hits": 3,
+   "hint": "recruitment age limit",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q045",
+   "text": "rrc er apprentice recruitment 2025 apply online",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice a",
+   "hits": 3,
+   "hint": "recruitment apply online",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q046",
+   "text": "rrc er apprentice recruitment 2025 last date",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice d",
+   "hits": 3,
+   "hint": "recruitment last date",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q047",
+   "text": "rrc er apprentice result",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice",
+   "hits": 3,
+   "hint": "result",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q048",
+   "text": "rrc ser apprentice admit card",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice a",
+   "hits": 3,
+   "hint": "ser admit card",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q049",
+   "text": "rrc ser apprentice admit card download",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice a",
+   "hits": 3,
+   "hint": "ser admit card download",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q050",
+   "text": "rrc ser apprentice merit list 2026",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice l",
+   "hits": 3,
+   "hint": "ser merit list",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q051",
+   "text": "south eastern railway apprentice salary",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice fee",
+   "hits": 3,
+   "hint": "south salary",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q052",
+   "text": "east central railway apprentice salary",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice fee",
+   "hits": 2,
+   "hint": "east central salary",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q053",
+   "text": "east coast railway apprentice eligibility",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice e",
+   "hits": 2,
+   "hint": "east coast eligibility",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q054",
+   "text": "eastern railway apprentice 2024 notification pdf",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice p",
+   "hits": 2,
+   "hint": "notification pdf",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q055",
+   "text": "eastern railway apprentice 2026 apply online last date",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice last date",
+   "hits": 2,
+   "hint": "apply online last date",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q056",
+   "text": "eastern railway apprentice admit card",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice a",
+   "hits": 2,
+   "hint": "admit card",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q057",
+   "text": "eastern railway apprentice apply last date",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice a",
+   "hits": 2,
+   "hint": "apply last date",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q058",
+   "text": "eastern railway apprentice apply online 2026",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice a",
+   "hits": 2,
+   "hint": "apply online",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q059",
+   "text": "eastern railway apprentice cut off",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice c",
+   "hits": 2,
+   "hint": "cut off",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q060",
+   "text": "eastern railway apprentice cut off 2024",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice c",
+   "hits": 2,
+   "hint": "cut off",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q061",
+   "text": "eastern railway apprentice cut off 2025",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice c",
+   "hits": 2,
+   "hint": "cut off",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q062",
+   "text": "eastern railway apprentice cut off 2025 26",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice c",
+   "hits": 2,
+   "hint": "cut off 26",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q063",
+   "text": "eastern railway apprentice cut off 2025 pdf",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice c",
+   "hits": 2,
+   "hint": "cut off pdf",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q064",
+   "text": "eastern railway apprentice cut off 2026 pdf",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice c",
+   "hits": 2,
+   "hint": "cut off pdf",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q065",
+   "text": "eastern railway apprentice date",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice d",
+   "hits": 2,
+   "hint": "date",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q066",
+   "text": "eastern railway apprentice eligibility",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice e",
+   "hits": 2,
+   "hint": "eligibility",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q067",
+   "text": "eastern railway apprentice fast job",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice f",
+   "hits": 2,
+   "hint": "fast job",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q068",
+   "text": "eastern railway apprentice form fill up",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice f",
+   "hits": 2,
+   "hint": "form fill up",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q069",
+   "text": "eastern railway apprentice form fill up 2026",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice f",
+   "hits": 2,
+   "hint": "form fill up",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q070",
+   "text": "eastern railway apprentice form fill up date",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice f",
+   "hits": 2,
+   "hint": "form fill up date",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q071",
+   "text": "eastern railway apprentice form fill up date 2026",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice f",
+   "hits": 2,
+   "hint": "form fill up date",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q072",
+   "text": "eastern railway apprentice form fill up last date",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice f",
+   "hits": 2,
+   "hint": "form fill up last date",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q073",
+   "text": "eastern railway apprentice form fill up last date 2026",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice f",
+   "hits": 2,
+   "hint": "form fill up last date",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q074",
+   "text": "eastern railway apprentice helpline number",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice h",
+   "hits": 2,
+   "hint": "helpline number",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q075",
+   "text": "eastern railway apprentice joining date",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice d",
+   "hits": 2,
+   "hint": "joining date",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q076",
+   "text": "eastern railway apprentice kab aayega",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice k",
+   "hits": 2,
+   "hint": "kab aayega",
+   "hindi": true,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q077",
+   "text": "eastern railway apprentice login",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice l",
+   "hits": 2,
+   "hint": "login",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q078",
+   "text": "eastern railway apprentice merit list 2025 26",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice m",
+   "hits": 2,
+   "hint": "merit list 26",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q079",
+   "text": "eastern railway apprentice merit list 2025 date",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice m",
+   "hits": 2,
+   "hint": "merit list date",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q080",
+   "text": "eastern railway apprentice merit list 2025 pdf",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice m",
+   "hits": 2,
+   "hint": "merit list pdf",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q081",
+   "text": "eastern railway apprentice merit list 2026 date",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice m",
+   "hits": 2,
+   "hint": "merit list date",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q082",
+   "text": "eastern railway apprentice new vacancy",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice n",
+   "hits": 2,
+   "hint": "new vacancy",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q083",
+   "text": "eastern railway apprentice new vacancy 2026",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice n",
+   "hits": 2,
+   "hint": "new vacancy",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q084",
+   "text": "eastern railway apprentice notice board",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice b",
+   "hits": 2,
+   "hint": "notice board",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q085",
+   "text": "eastern railway apprentice notification",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice n",
+   "hits": 2,
+   "hint": "notification",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q086",
+   "text": "eastern railway apprentice notification 2025",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice n",
+   "hits": 2,
+   "hint": "notification",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q087",
+   "text": "eastern railway apprentice notification 2026",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice n",
+   "hits": 2,
+   "hint": "notification",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q088",
+   "text": "eastern railway apprentice official website",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice o",
+   "hits": 2,
+   "hint": "official website",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q089",
+   "text": "eastern railway apprentice previous year cut off",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice p",
+   "hits": 2,
+   "hint": "previous year cut off",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q090",
+   "text": "eastern railway apprentice recruitment",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice r",
+   "hits": 2,
+   "hint": "recruitment",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q091",
+   "text": "eastern railway apprentice recruitment 2025",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice r",
+   "hits": 2,
+   "hint": "recruitment",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q092",
+   "text": "eastern railway apprentice recruitment 2026",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice r",
+   "hits": 2,
+   "hint": "recruitment",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q093",
+   "text": "eastern railway apprentice result 2025",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice r",
+   "hits": 2,
+   "hint": "result",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q094",
+   "text": "eastern railway apprentice result 2026",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice r",
+   "hits": 2,
+   "hint": "result",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q095",
+   "text": "eastern railway apprentice sealdah division",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice d",
+   "hits": 2,
+   "hint": "sealdah division",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q096",
+   "text": "eastern railway apprentice stipend",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice s",
+   "hits": 2,
+   "hint": "stipend",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q097",
+   "text": "railway rrc er apprentice kya hai",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice k",
+   "hits": 2,
+   "hint": "railway kya hai",
+   "hindi": true,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q098",
+   "text": "railway rrc er apprentice kya hota hai",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice h",
+   "hits": 2,
+   "hint": "railway kya hota hai",
+   "hindi": true,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q099",
+   "text": "railway rrc er apprentice online form 2025",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice f",
+   "hits": 2,
+   "hint": "railway online form",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q100",
+   "text": "railway rrc er apprentice syllabus",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice s",
+   "hits": 2,
+   "hint": "railway syllabus",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q101",
+   "text": "rrc er apprentice cut off",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice c",
+   "hits": 2,
+   "hint": "cut off",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q102",
+   "text": "rrc er apprentice cut off 2024",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice c",
+   "hits": 2,
+   "hint": "cut off",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q103",
+   "text": "rrc er apprentice cut off 2025",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice c",
+   "hits": 2,
+   "hint": "cut off",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q104",
+   "text": "rrc er apprentice login",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice l",
+   "hits": 2,
+   "hint": "login",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q105",
+   "text": "rrc er apprentice me kya hota hai",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice h",
+   "hits": 2,
+   "hint": "me kya hota hai",
+   "hindi": true,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q106",
+   "text": "rrc er apprentice new vacancy 2025",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice n",
+   "hits": 2,
+   "hint": "new vacancy",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q107",
+   "text": "rrc er apprentice notification",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice n",
+   "hits": 2,
+   "hint": "notification",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q108",
+   "text": "rrc er apprentice notification 2025",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice n",
+   "hits": 2,
+   "hint": "notification",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q109",
+   "text": "rrc er apprentice recruitment 2025",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice",
+   "hits": 2,
+   "hint": "recruitment",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q110",
+   "text": "rrc er apprentice recruitment 2025 eligibility",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice e",
+   "hits": 2,
+   "hint": "recruitment eligibility",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q111",
+   "text": "rrc er apprentice recruitment 2025 sarkari result",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice s",
+   "hits": 2,
+   "hint": "recruitment sarkari result",
+   "hindi": false,
+   "lookalike": false,
+   "keep": false,
+   "why": "names a job portal (sarkari result)"
+  },
+  {
+   "id": "Q112",
+   "text": "rrc er apprentice recruitment 2026",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice",
+   "hits": 2,
+   "hint": "recruitment",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q113",
+   "text": "rrc er apprentice result 2025",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice r",
+   "hits": 2,
+   "hint": "result",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q114",
+   "text": "rrc er apprentice sarkari result",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice s",
+   "hits": 2,
+   "hint": "sarkari result",
+   "hindi": false,
+   "lookalike": false,
+   "keep": false,
+   "why": "names a job portal (sarkari result)"
+  },
+  {
+   "id": "Q115",
+   "text": "rrc er apprentice stipend",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice s",
+   "hits": 2,
+   "hint": "stipend",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q116",
+   "text": "rrc er kolkata apprentice cut off",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice c",
+   "hits": 2,
+   "hint": "kolkata cut off",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q117",
+   "text": "rrc er kolkata apprentice result",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice k",
+   "hits": 2,
+   "hint": "kolkata result",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q118",
+   "text": "rrc ser apprentice apply online",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice a",
+   "hits": 2,
+   "hint": "ser apply online",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q119",
+   "text": "rrc ser apprentice eligibility",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice e",
+   "hits": 2,
+   "hint": "ser eligibility",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q120",
+   "text": "rrc ser apprentice kya hota hai",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice h",
+   "hits": 2,
+   "hint": "ser kya hota hai",
+   "hindi": true,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q121",
+   "text": "rrc ser apprentice merit list 2025",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice m",
+   "hits": 2,
+   "hint": "ser merit list",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q122",
+   "text": "rrc ser apprentice notification",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice n",
+   "hits": 2,
+   "hint": "ser notification",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q123",
+   "text": "rrc ser apprentice online form",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice f",
+   "hits": 2,
+   "hint": "ser online form",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q124",
+   "text": "rrc ser apprentice online form 2025",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice f",
+   "hits": 2,
+   "hint": "ser online form",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q125",
+   "text": "rrc ser apprentice sarkari result",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice s",
+   "hits": 2,
+   "hint": "ser sarkari result",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false,
+   "why": "names a job portal (sarkari result)"
+  },
+  {
+   "id": "Q126",
+   "text": "rrc wr apprentice result",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice result",
+   "hits": 2,
+   "hint": "wr result",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q127",
+   "text": "rrc wr apprentice salary",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice salary",
+   "hits": 2,
+   "hint": "wr salary",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q128",
+   "text": "south eastern railway apprentice notification",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice n",
+   "hits": 2,
+   "hint": "south notification",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q129",
+   "text": "what is rrc er apprentice",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice i",
+   "hits": 2,
+   "hint": "what is",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q130",
+   "text": "apprentice in eastern railway",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice i",
+   "hits": 1,
+   "hint": "in",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q131",
+   "text": "east central railway apprentice apply online",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice apply online",
+   "hits": 1,
+   "hint": "east central apply online",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q132",
+   "text": "east central railway apprentice last date",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice last date",
+   "hits": 1,
+   "hint": "east central last date",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q133",
+   "text": "east central railway patna apprentice",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice p",
+   "hits": 1,
+   "hint": "east central patna",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q134",
+   "text": "east central railway patna apprentice result",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice p",
+   "hits": 1,
+   "hint": "east central patna result",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q135",
+   "text": "east central railway zone apprentice",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice z",
+   "hits": 1,
+   "hint": "east central zone",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q136",
+   "text": "east coast railway apprentice apply online",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice apply online",
+   "hits": 1,
+   "hint": "east coast apply online",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q137",
+   "text": "east coast railway apprentice bharti",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice b",
+   "hits": 1,
+   "hint": "east coast bharti",
+   "hindi": true,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q138",
+   "text": "east coast railway apprentice bhubaneswar",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice b",
+   "hits": 1,
+   "hint": "east coast bhubaneswar",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q139",
+   "text": "east coast railway apprentice in hindi",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice i",
+   "hits": 1,
+   "hint": "east coast in hindi",
+   "hindi": true,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q140",
+   "text": "east coast railway apprentice last date",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice last date",
+   "hits": 1,
+   "hint": "east coast last date",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q141",
+   "text": "east coast railway apprentice login",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice login",
+   "hits": 1,
+   "hint": "east coast login",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q142",
+   "text": "east coast railway apprentice official website",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice official website",
+   "hits": 1,
+   "hint": "east coast official website",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q143",
+   "text": "east coast railway apprentice pdf",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice p",
+   "hits": 1,
+   "hint": "east coast pdf",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q144",
+   "text": "east coast railway apprentice previous year cut off",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice p",
+   "hits": 1,
+   "hint": "east coast previous year cut off",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q145",
+   "text": "east coast railway apprentice qualification",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice q",
+   "hits": 1,
+   "hint": "east coast qualification",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q146",
+   "text": "east coast railway apprentice stipend",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice stipend",
+   "hits": 1,
+   "hint": "east coast stipend",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q147",
+   "text": "east coast railway apprentice vacancy",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice v",
+   "hits": 1,
+   "hint": "east coast vacancy",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q148",
+   "text": "east coast railway apprentice vacancy 2026",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice v",
+   "hits": 1,
+   "hint": "east coast vacancy",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q149",
+   "text": "east coast railway apprentice website",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice w",
+   "hits": 1,
+   "hint": "east coast website",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q150",
+   "text": "east coast railway apprentice work",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice w",
+   "hits": 1,
+   "hint": "east coast work",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q151",
+   "text": "east coast railway apprentice zone",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice z",
+   "hits": 1,
+   "hint": "east coast zone",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q152",
+   "text": "east coast railway bhubaneswar apprentice 2026",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice b",
+   "hits": 1,
+   "hint": "east coast bhubaneswar",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q153",
+   "text": "east coast railway bhubaneswar apprentice merit list",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice b",
+   "hits": 1,
+   "hint": "east coast bhubaneswar merit list",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q154",
+   "text": "east coast railway bhubaneswar apprentice merit list 2026",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice b",
+   "hits": 1,
+   "hint": "east coast bhubaneswar merit list",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q155",
+   "text": "east coast railway bhubaneswar apprentice result",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice b",
+   "hits": 1,
+   "hint": "east coast bhubaneswar result",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q156",
+   "text": "east coast railway bhubaneswar apprentice result 2026",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice b",
+   "hits": 1,
+   "hint": "east coast bhubaneswar result",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q157",
+   "text": "east coast railway ecor apprentice",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice e",
+   "hits": 1,
+   "hint": "east coast ecor",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q158",
+   "text": "east coast railway ecor apprentice 2026",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice e",
+   "hits": 1,
+   "hint": "east coast ecor",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q159",
+   "text": "east coast railway zone apprenticeship",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice z",
+   "hits": 1,
+   "hint": "east coast zone apprenticeship",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q160",
+   "text": "east railway apprentice 2025 apply online",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice apply online",
+   "hits": 1,
+   "hint": "east apply online",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q161",
+   "text": "eastern railway act apprentice",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice a",
+   "hits": 1,
+   "hint": "act",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q162",
+   "text": "eastern railway act apprentice 2025 26",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice a",
+   "hits": 1,
+   "hint": "act 26",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q163",
+   "text": "eastern railway act apprentice 2026",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice a",
+   "hits": 1,
+   "hint": "act",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q164",
+   "text": "eastern railway apprentice",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice",
+   "hits": 1,
+   "hint": "",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q165",
+   "text": "eastern railway apprentice 2025 apply online",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice apply online",
+   "hits": 1,
+   "hint": "apply online",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q166",
+   "text": "eastern railway apprentice 2026",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice",
+   "hits": 1,
+   "hint": "",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q167",
+   "text": "eastern railway apprentice 2026 27",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice",
+   "hits": 1,
+   "hint": "27",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q168",
+   "text": "eastern railway apprentice 2026 apply date",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice",
+   "hits": 1,
+   "hint": "apply date",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q169",
+   "text": "eastern railway apprentice 2026 apply online",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice",
+   "hits": 1,
+   "hint": "apply online",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q170",
+   "text": "eastern railway apprentice 2026 apply online date",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice apply online",
+   "hits": 1,
+   "hint": "apply online date",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q171",
+   "text": "eastern railway apprentice 2026 date",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice",
+   "hits": 1,
+   "hint": "date",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q172",
+   "text": "eastern railway apprentice 2026 kab aayega",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice kab",
+   "hits": 1,
+   "hint": "kab aayega",
+   "hindi": true,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q173",
+   "text": "eastern railway apprentice apply",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice a",
+   "hits": 1,
+   "hint": "apply",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q174",
+   "text": "eastern railway apprentice apply date",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice a",
+   "hits": 1,
+   "hint": "apply date",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q175",
+   "text": "eastern railway apprentice call letter download",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice c",
+   "hits": 1,
+   "hint": "call letter download",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q176",
+   "text": "eastern railway apprentice cut off 2023",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice c",
+   "hits": 1,
+   "hint": "cut off",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q177",
+   "text": "eastern railway apprentice cut off 2024 25",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice c",
+   "hits": 1,
+   "hint": "cut off 25",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q178",
+   "text": "eastern railway apprentice cut off 2026 west",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice w",
+   "hits": 1,
+   "hint": "cut off west",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q179",
+   "text": "eastern railway apprentice cut off electrician",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice e",
+   "hits": 1,
+   "hint": "cut off electrician",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q180",
+   "text": "eastern railway apprentice date 2026",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice d",
+   "hits": 1,
+   "hint": "date",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q181",
+   "text": "eastern railway apprentice division",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice d",
+   "hits": 1,
+   "hint": "division",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q182",
+   "text": "eastern railway apprentice dv list",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice d",
+   "hits": 1,
+   "hint": "dv list",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q183",
+   "text": "eastern railway apprentice e call letter download",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice e",
+   "hits": 1,
+   "hint": "e call letter download",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q184",
+   "text": "eastern railway apprentice final merit list",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice f",
+   "hits": 1,
+   "hint": "final merit list",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q185",
+   "text": "eastern railway apprentice form",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice f",
+   "hits": 1,
+   "hint": "form",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q186",
+   "text": "eastern railway apprentice form 2026",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice f",
+   "hits": 1,
+   "hint": "form",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q187",
+   "text": "eastern railway apprentice howrah",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice h",
+   "hits": 1,
+   "hint": "howrah",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q188",
+   "text": "eastern railway apprentice jamalpur",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice j",
+   "hits": 1,
+   "hint": "jamalpur",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q189",
+   "text": "eastern railway apprentice joining letter",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice j",
+   "hits": 1,
+   "hint": "joining letter",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q190",
+   "text": "eastern railway apprentice ka merit list",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice k",
+   "hits": 1,
+   "hint": "ka merit list",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q191",
+   "text": "eastern railway apprentice ka merit list kab aayega",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice k",
+   "hits": 1,
+   "hint": "ka merit list kab aayega",
+   "hindi": true,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q192",
+   "text": "eastern railway apprentice ka result kab aaega",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice k",
+   "hits": 1,
+   "hint": "ka result kab aaega",
+   "hindi": true,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q193",
+   "text": "eastern railway apprentice kolkata",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice k",
+   "hits": 1,
+   "hint": "kolkata",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q194",
+   "text": "eastern railway apprentice list",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice l",
+   "hits": 1,
+   "hint": "list",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q195",
+   "text": "eastern railway apprentice location",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice l",
+   "hits": 1,
+   "hint": "location",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q196",
+   "text": "eastern railway apprentice merit list 2025 expected date",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice e",
+   "hits": 1,
+   "hint": "merit list expected date",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q197",
+   "text": "eastern railway apprentice merit list 2025 kab aayega",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice kab",
+   "hits": 1,
+   "hint": "merit list kab aayega",
+   "hindi": true,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q198",
+   "text": "eastern railway apprentice merit list 2026 howrah",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice h",
+   "hits": 1,
+   "hint": "merit list howrah",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q199",
+   "text": "eastern railway apprentice merit list 2026 west",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice w",
+   "hits": 1,
+   "hint": "merit list west",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q200",
+   "text": "eastern railway apprentice merit list kab aayega",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice kab",
+   "hits": 1,
+   "hint": "merit list kab aayega",
+   "hindi": true,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q201",
+   "text": "eastern railway apprentice merit list pdf",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice p",
+   "hits": 1,
+   "hint": "merit list pdf",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q202",
+   "text": "eastern railway apprentice new update",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice u",
+   "hits": 1,
+   "hint": "new update",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q203",
+   "text": "eastern railway apprentice notice",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice n",
+   "hits": 1,
+   "hint": "notice",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q204",
+   "text": "eastern railway apprentice obc format",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice o",
+   "hits": 1,
+   "hint": "obc format",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q205",
+   "text": "eastern railway apprentice pdf",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice p",
+   "hits": 1,
+   "hint": "pdf",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q206",
+   "text": "eastern railway apprentice vacancy",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice v",
+   "hits": 1,
+   "hint": "vacancy",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q207",
+   "text": "eastern railway apprentice vacancy 2025",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice v",
+   "hits": 1,
+   "hint": "vacancy",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q208",
+   "text": "eastern railway apprentice vacancy 2026",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice v",
+   "hits": 1,
+   "hint": "vacancy",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q209",
+   "text": "eastern railway apprentice vacancy 2026-27",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice v",
+   "hits": 1,
+   "hint": "vacancy",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q210",
+   "text": "eastern railway apprentice website",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice w",
+   "hits": 1,
+   "hint": "website",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q211",
+   "text": "eastern railway apprentice zone",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice z",
+   "hits": 1,
+   "hint": "zone",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q212",
+   "text": "eastern railway apprentice zone list",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice z",
+   "hits": 1,
+   "hint": "zone list",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q213",
+   "text": "eastern railway apprenticeship",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice",
+   "hits": 1,
+   "hint": "apprenticeship",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q214",
+   "text": "eastern railway helpline number",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice q",
+   "hits": 1,
+   "hint": "helpline number",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q215",
+   "text": "eastern railway iti apprentice",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice i",
+   "hits": 1,
+   "hint": "iti",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q216",
+   "text": "eastern railway jamalpur apprentice merit list",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice j",
+   "hits": 1,
+   "hint": "jamalpur merit list",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q217",
+   "text": "eastern railway jamalpur apprentice result",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice j",
+   "hits": 1,
+   "hint": "jamalpur result",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q218",
+   "text": "eastern railway kolkata apprentice 2025",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice k",
+   "hits": 1,
+   "hint": "kolkata",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q219",
+   "text": "eastern railway kolkata apprentice 2026",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice k",
+   "hits": 1,
+   "hint": "kolkata",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q220",
+   "text": "eastern railway kolkata apprentice merit list 2025",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice k",
+   "hits": 1,
+   "hint": "kolkata merit list",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q221",
+   "text": "eastern railway kolkata apprentice merit list 2026",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice k",
+   "hits": 1,
+   "hint": "kolkata merit list",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q222",
+   "text": "eastern railway kolkata apprentice result",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice k",
+   "hits": 1,
+   "hint": "kolkata result",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q223",
+   "text": "eastern railway kolkata apprentice sarkari result",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice s",
+   "hits": 1,
+   "hint": "kolkata sarkari result",
+   "hindi": false,
+   "lookalike": false,
+   "keep": false,
+   "why": "names a job portal (sarkari result)"
+  },
+  {
+   "id": "Q224",
+   "text": "eastern railway zone apprentice 2025",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice z",
+   "hits": 1,
+   "hint": "zone",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q225",
+   "text": "eastern railway zone apprentice 2026",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice z",
+   "hits": 1,
+   "hint": "zone",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q226",
+   "text": "free job alert eastern railway apprentice",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice j",
+   "hits": 1,
+   "hint": "free job alert",
+   "hindi": false,
+   "lookalike": false,
+   "keep": false,
+   "why": "names a job portal (free job alert)"
+  },
+  {
+   "id": "Q227",
+   "text": "liluah workshop eastern railway apprentice",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice w",
+   "hits": 1,
+   "hint": "liluah workshop",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q228",
+   "text": "north eastern railway apprentice apply online",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice apply online",
+   "hits": 1,
+   "hint": "north apply online",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q229",
+   "text": "north eastern railway apprentice gorakhpur",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice g",
+   "hits": 1,
+   "hint": "north gorakhpur",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q230",
+   "text": "north eastern railway apprentice notification",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice notification",
+   "hits": 1,
+   "hint": "north notification",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q231",
+   "text": "north eastern railway apprentice result",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice result",
+   "hits": 1,
+   "hint": "north result",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q232",
+   "text": "north eastern railway gorakhpur apprentice 2024 merit list",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice g",
+   "hits": 1,
+   "hint": "north gorakhpur merit list",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q233",
+   "text": "north eastern railway gorakhpur apprentice 2025",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice g",
+   "hits": 1,
+   "hint": "north gorakhpur",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q234",
+   "text": "north eastern railway gorakhpur apprentice 2025 merit list",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice g",
+   "hits": 1,
+   "hint": "north gorakhpur merit list",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q235",
+   "text": "north eastern railway gorakhpur apprentice 2026 merit list",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice g",
+   "hits": 1,
+   "hint": "north gorakhpur merit list",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q236",
+   "text": "north eastern railway gorakhpur apprentice result",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice g",
+   "hits": 1,
+   "hint": "north gorakhpur result",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q237",
+   "text": "railway apprentice age limit",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice age limit",
+   "hits": 1,
+   "hint": "railway age limit",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q238",
+   "text": "railway rrc er apprentice ka kaam kya hota hai",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice kya hai",
+   "hits": 1,
+   "hint": "railway ka kaam kya hota hai",
+   "hindi": true,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q239",
+   "text": "railway rrc er apprentice me kya hota hai",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice kya hai",
+   "hits": 1,
+   "hint": "railway me kya hota hai",
+   "hindi": true,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q240",
+   "text": "rrc age limit",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice age limit",
+   "hits": 1,
+   "hint": "age limit",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q241",
+   "text": "rrc eastern railway apprentice result",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice result",
+   "hits": 1,
+   "hint": "rrc result",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q242",
+   "text": "rrc eastern railway apprentice sarkari result",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice s",
+   "hits": 1,
+   "hint": "rrc sarkari result",
+   "hindi": false,
+   "lookalike": false,
+   "keep": false,
+   "why": "names a job portal (sarkari result)"
+  },
+  {
+   "id": "Q243",
+   "text": "rrc eastern railway apprentice work",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice w",
+   "hits": 1,
+   "hint": "rrc work",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q244",
+   "text": "rrc er act apprentices 2024 25",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice a",
+   "hits": 1,
+   "hint": "act apprentices 25",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q245",
+   "text": "rrc er act apprentices 2025 26",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice a",
+   "hits": 1,
+   "hint": "act apprentices 26",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q246",
+   "text": "rrc er act apprentices 2026",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice a",
+   "hits": 1,
+   "hint": "act apprentices",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q247",
+   "text": "rrc er apprentice",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice",
+   "hits": 1,
+   "hint": "",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q248",
+   "text": "rrc er apprentice 2025",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice",
+   "hits": 1,
+   "hint": "",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q249",
+   "text": "rrc er apprentice 2026",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice",
+   "hits": 1,
+   "hint": "",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q250",
+   "text": "rrc er apprentice online form 2026",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice o",
+   "hits": 1,
+   "hint": "online form",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q251",
+   "text": "rrc er apprentice online form 2026 3304 posts",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice o",
+   "hits": 1,
+   "hint": "online form 3304 posts",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q252",
+   "text": "rrc er apprentice recruitment",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice r",
+   "hits": 1,
+   "hint": "recruitment",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q253",
+   "text": "rrc er apprentice recruitment 2024",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice r",
+   "hits": 1,
+   "hint": "recruitment",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q254",
+   "text": "rrc er apprentice recruitment 2025 merit list",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice r",
+   "hits": 1,
+   "hint": "recruitment merit list",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q255",
+   "text": "rrc er apprentice zone",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice z",
+   "hits": 1,
+   "hint": "zone",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q256",
+   "text": "rrc er kolkata apprentice",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice k",
+   "hits": 1,
+   "hint": "kolkata",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q257",
+   "text": "rrc er kolkata apprentice merit list 2025",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice k",
+   "hits": 1,
+   "hint": "kolkata merit list",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q258",
+   "text": "rrc nfr apprentice result",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice eligibility",
+   "hits": 1,
+   "hint": "nfr result",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q259",
+   "text": "rrc ser apprentice cut off",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice c",
+   "hits": 1,
+   "hint": "ser cut off",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q260",
+   "text": "rrc ser apprentice cut off 2024",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice c",
+   "hits": 1,
+   "hint": "ser cut off",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q261",
+   "text": "rrc ser apprentice cut off 2025",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice c",
+   "hits": 1,
+   "hint": "ser cut off",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q262",
+   "text": "rrc ser apprentice merit list 2025 26",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice merit list",
+   "hits": 1,
+   "hint": "ser merit list 26",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q263",
+   "text": "rrc ser apprentice recruitment 2025 apply online",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice apply online",
+   "hits": 1,
+   "hint": "ser recruitment apply online",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q264",
+   "text": "rrc ser apprentice recruitment 2025 in hindi",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice in hindi",
+   "hits": 1,
+   "hint": "ser recruitment in hindi",
+   "hindi": true,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q265",
+   "text": "rrc ser apprentice recruitment 2025 last date",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice last date",
+   "hits": 1,
+   "hint": "ser recruitment last date",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q266",
+   "text": "rrc ser apprentice result",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice result",
+   "hits": 1,
+   "hint": "ser result",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q267",
+   "text": "rrc ser apprentice result 2025",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice result",
+   "hits": 1,
+   "hint": "ser result",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q268",
+   "text": "rrc ser apprentice vacancy 2025",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice v",
+   "hits": 1,
+   "hint": "ser vacancy",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q269",
+   "text": "rrc ser kolkata apprentice",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice k",
+   "hits": 1,
+   "hint": "ser kolkata",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q270",
+   "text": "rrc ser kolkata apprentice merit list 2025",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice k",
+   "hits": 1,
+   "hint": "ser kolkata merit list",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q271",
+   "text": "rrc ser kolkata apprentice merit list 2026",
+   "source": "suggest",
+   "seed": "rrc er apprentice",
+   "prefix": "rrc er apprentice k",
+   "hits": 1,
+   "hint": "ser kolkata merit list",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q272",
+   "text": "rrc south eastern railway apprentice salary",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice salary",
+   "hits": 1,
+   "hint": "rrc south salary",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q273",
+   "text": "south eastern railway apprentice 2025 last date",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice last date",
+   "hits": 1,
+   "hint": "south last date",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q274",
+   "text": "south eastern railway apprentice 2025 salary",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice salary",
+   "hits": 1,
+   "hint": "south salary",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q275",
+   "text": "south eastern railway apprentice 2026 last date",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice last date",
+   "hits": 1,
+   "hint": "south last date",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q276",
+   "text": "south eastern railway apprentice admit card",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice admit card",
+   "hits": 1,
+   "hint": "south admit card",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q277",
+   "text": "south eastern railway apprentice apply online",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice apply online",
+   "hits": 1,
+   "hint": "south apply online",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q278",
+   "text": "south eastern railway apprentice form fill up",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice u",
+   "hits": 1,
+   "hint": "south form fill up",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q279",
+   "text": "south eastern railway apprentice free job alert",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice j",
+   "hits": 1,
+   "hint": "south free job alert",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false,
+   "why": "names a job portal (free job alert)"
+  },
+  {
+   "id": "Q280",
+   "text": "south eastern railway apprentice last date",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice last date",
+   "hits": 1,
+   "hint": "south last date",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q281",
+   "text": "south eastern railway apprentice login",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice login",
+   "hits": 1,
+   "hint": "south login",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q282",
+   "text": "south eastern railway apprentice result",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice result",
+   "hits": 1,
+   "hint": "south result",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q283",
+   "text": "south eastern railway apprentice stipend",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice stipend",
+   "hits": 1,
+   "hint": "south stipend",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q284",
+   "text": "south eastern railway apprentice vacancy",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice v",
+   "hits": 1,
+   "hint": "south vacancy",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q285",
+   "text": "south eastern railway iti apprentice",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice i",
+   "hits": 1,
+   "hint": "south iti",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q286",
+   "text": "south eastern railway zone apprentice",
+   "source": "suggest",
+   "seed": "eastern railway apprentice",
+   "prefix": "eastern railway apprentice z",
+   "hits": 1,
+   "hint": "south zone",
+   "hindi": false,
+   "lookalike": true,
+   "keep": false
+  },
+  {
+   "id": "Q287",
+   "text": "rrc er apprentice 2026 overview",
+   "source": "youtube_chapter",
+   "seed": "rrc er apprentice 2026",
+   "hits": 1,
+   "hint": "rrc er apprentice 2026 overview",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q288",
+   "text": "division trade wise vacancy details",
+   "source": "youtube_chapter",
+   "seed": "rrc er apprentice 2026",
+   "hits": 1,
+   "hint": "division trade wise vacancy details",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q289",
+   "text": "eligibility age limit",
+   "source": "youtube_chapter",
+   "seed": "rrc er apprentice 2026",
+   "hits": 1,
+   "hint": "eligibility age limit",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q290",
+   "text": "selection process cut off",
+   "source": "youtube_chapter",
+   "seed": "rrc er apprentice 2026",
+   "hits": 1,
+   "hint": "selection process cut off",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q291",
+   "text": "how to apply online",
+   "source": "youtube_chapter",
+   "seed": "rrc er apprentice 2026",
+   "hits": 1,
+   "hint": "how to apply online",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q292",
+   "text": "When can I apply for an Eastern Railway apprenticeship in 2026?",
+   "source": "paa",
+   "seed": "rrc er apprentice last date",
+   "hits": 1,
+   "hint": "when can i apply for an eastern railway apprenticeship in 2026",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q293",
+   "text": "What is the salary of an RRC apprentice?",
+   "source": "paa",
+   "seed": "rrc er apprentice last date",
+   "hits": 1,
+   "hint": "what is the salary of an rrc apprentice",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  },
+  {
+   "id": "Q294",
+   "text": "When can I apply for the RRC WR Apprentice Recruitment 2026?",
+   "source": "paa",
+   "seed": "rrc er apprentice last date",
+   "hits": 1,
+   "hint": "when can i apply for the rrc wr apprentice recruitment 2026",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true,
+   "why": "RRC WR: Western Railway, a different zone"
+  },
+  {
+   "id": "Q295",
+   "text": "What is an RRC NWR apprentice?",
+   "source": "paa",
+   "seed": "rrc er apprentice last date",
+   "hits": 1,
+   "hint": "what is an rrc nwr apprentice",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true,
+   "why": "RRC NWR: North Western Railway, a different zone"
+  },
+  {
+   "id": "Q296",
+   "text": "RRC Kolkata",
+   "source": "related",
+   "seed": "rrc er apprentice last date",
+   "hits": 1,
+   "hint": "rrc kolkata",
+   "hindi": false,
+   "lookalike": false,
+   "keep": true
+  }
+ ],
+ "serp": [
+  {
+   "query": "rrc er apprentice last date",
+   "fetched": "2026-12-21 10:25 IST",
+   "paa": [
+    "When can I apply for an Eastern Railway apprenticeship in 2026?",
+    "What is the salary of an RRC apprentice?",
+    "When can I apply for the RRC WR Apprentice Recruitment 2026?",
+    "What is an RRC NWR apprentice?"
+   ],
+   "related": [
+    "RRC ER Apprentice Recruitment 2026",
+    "Rrc er apprentice online form 2026",
+    "Eastern Railway Apprentice 2026 apply Online",
+    "RRC ER Apprentice apply online",
+    "RRC ER Apprentice Merit list 2026",
+    "Eastern Railway Apprentice 2026 Date",
+    "RRC Kolkata",
+    "Eastern Railway Apprentice Notification"
+   ],
+   "ai_overview_covers": []
+  }
+ ],
+ "youtube": [
+  {
+   "search": "rrc er apprentice 2026",
+   "videos": [
+    {
+     "video_id": "7zQLFiDM_W8",
+     "title": "RRC ER Apprentice 2026 | RRC Eastern Railway Apprentice Online Form 2026 | What is RRC ER Apprentice",
+     "published": "2 days ago",
+     "chapters": []
+    },
+    {
+     "video_id": "QCSDx9cj0uc",
+     "title": "RRC Eastern Railway Apprentice Recruitment 2026 | 3304 Posts | 10th + ITI | New Railway Vacancy",
+     "published": "2 days ago",
+     "chapters": []
+    },
+    {
+     "video_id": "JmCKvR8EC04",
+     "title": "रेलवे की नई अप्रेंटिस भर्ती 2026, Eastern Railway Apprentice 2026 Out, 3304 Seats #itijobs",
+     "published": "5 days ago",
+     "chapters": []
+    },
+    {
+     "video_id": "gcysE4TO2fg",
+     "title": "Railway Apprentice 2026-27 | 3,304 Vacancies | No Exam! 10th + ITI is Enough | RRC Eastern Railway",
+     "published": "3 days ago",
+     "chapters": []
+    },
+    {
+     "video_id": "mGIWR0kJuVk",
+     "title": "RRC Railway Apprentice Recruitment 2026-27 🔥 3304 पद | 10वीं + ITI | बिना परीक्षा मेरिट से चयन #rrb",
+     "published": "12 hr ago",
+     "chapters": []
+    },
+    {
+     "video_id": "-F_NL1wsbB8",
+     "title": "Eastern Railway Apprentice Cut Off % 2026, RRC ER Apprentice Cut Off जारी, Railway ITI Apprentice",
+     "published": "5 mo ago",
+     "chapters": []
+    },
+    {
+     "video_id": "_tzbkwAbcfc",
+     "title": "RRC ER Apprentice Online Form 2026 (3304 Posts)‼️Eastern Railway Apprentice Form Fill Up Kaise Bhare",
+     "published": "2 days ago",
+     "chapters": []
+    },
+    {
+     "video_id": "r14I3EbRO7Q",
+     "title": "🔥 EASTERN RAILWAY APPRENTICE 2026-27 | 3304 VACANCIES | KOLKATA RAILWAY APPRENTICE ONLINE FORM 🔥",
+     "published": "5 days ago",
+     "chapters": []
+    },
+    {
+     "video_id": "Dt_JWArRUOE",
+     "title": "RRC ER Recruitment 2026 | 3,304 Apprentice Posts #RailwayJobs #ITIJobs",
+     "published": "5 days ago",
+     "chapters": []
+    },
+    {
+     "video_id": "mofDwlDdAoM",
+     "title": "ER KOLKATA RAILWAY APPRENTICE 2026-27 | PREVIOUS YEAR CUTOFF,फॉर्म भरने से पहले जरूर देखे,3307 POSTS",
+     "published": "4 days ago",
+     "chapters": []
+    },
+    {
+     "video_id": "l-VA28P4cM0",
+     "title": "Eastern Railway apprentice 2026 🔥| RRC ER Apprentice Vacancy 2027 Apply Online | Railway Recruitment",
+     "published": "3 days ago",
+     "chapters": []
+    },
+    {
+     "video_id": "KYwKzlD2R9M",
+     "title": "🔥 Eastern Railway Recruitment 2026-27 | 3304 Vacancies | RRC Kolkata",
+     "published": "4 days ago",
+     "chapters": []
+    },
+    {
+     "video_id": "LWx1zxuLKYw",
+     "title": "🔔 रेलवे में 3304 पदों पर बिना परीक्षा सीधी भर्ती 2026-27 | 10th Pass Railway Jobs 2026-27",
+     "published": "3 hr ago",
+     "chapters": []
+    },
+    {
+     "video_id": "9ez8biTKN_A",
+     "title": "RRC ER Apprentice Recruitment 2026 | Railway 3304 New Vacancy | 10th +ITI | No Exam Direct Selection",
+     "published": "4 days ago",
+     "chapters": [
+      "RRC ER Apprentice 2026 Overview",
+      "Division & Trade Wise Vacancy Details",
+      "Eligibility & Age Limit",
+      "Selection Process & Cut Off",
+      "How to Apply Online"
+     ]
+    },
+    {
+     "video_id": "CY_UKHGmFdM",
+     "title": "Railway Apprentice LIVE Interview 🔥 अप्रेंटिस की पूरी सच्चाई बताई! Selection, Training, Future ",
+     "published": "1 mo ago",
+     "chapters": []
+    },
+    {
+     "video_id": "YlELwJrVE1E",
+     "title": "EASTERN RAILWAY KOLKATA NEW APPRENTICE VACANCY 2026-27 OUT | 3304 POSTS 10TH PASS, संपूर्ण जानकारी",
+     "published": "5 days ago",
+     "chapters": []
+    },
+    {
+     "video_id": "aWtdw8C78XA",
+     "title": "RRC Eastern Railway Apprentice Notification 2026 Out 🔥 | RRC ER Apprentice Recruitment 2026 ✅",
+     "published": "5 days ago",
+     "chapters": []
+    },
+    {
+     "video_id": "LpCpkUi7BpU",
+     "title": "RRC Eastern Railway Apprentice Vacancy 2026-27 | Total 3304 Posts | 10th+ ITI Pass | Full Details...",
+     "published": "16 hr ago",
+     "chapters": []
+    },
+    {
+     "video_id": "KaHCcWhMOic",
+     "title": "Railway apprentice joining karne se pehle jaroor dekhe room , sailry, chutti, |रेलवे अप्रेंटिस ",
+     "published": "2 mo ago",
+     "chapters": []
+    },
+    {
+     "video_id": "rG0Or60RSSw",
+     "title": "Eastern Railway Apprenticeship 2026🎯| Total: 3,115 Posts😲| When Will Form Filling Start❓| A to Z 🚨",
+     "published": "2 mo ago",
+     "chapters": []
+    }
+   ]
+  }
+ ],
+ "fetched": {
+  "suggest": "2026-12-21 10:25 IST",
+  "youtube": "2026-12-21 10:25 IST",
+  "serp": "2026-12-21 10:25 IST"
+ },
+ "hints": [
+  [
+   "merit list",
+   37
+  ],
+  [
+   "result",
+   30
+  ],
+  [
+   "salary",
+   25
+  ],
+  [
+   "cut off",
+   16
+  ],
+  [
+   "recruitment",
+   12
+  ],
+  [
+   "salary per month",
+   10
+  ],
+  [
+   "apply online",
+   10
+  ],
+  [
+   "notification",
+   10
+  ],
+  [
+   "last date",
+   9
+  ],
+  [
+   "merit list pdf download",
+   8
+  ],
+  [
+   "railway salary in hindi",
+   7
+  ],
+  [
+   "merit list pdf",
+   7
+  ],
+  [
+   "merit list kab aayega",
+   6
+  ],
+  [
+   "result date",
+   6
+  ],
+  [
+   "new vacancy",
+   6
+  ],
+  [
+   "me salary kitni hoti hai",
+   5
+  ],
+  [
+   "notification pdf",
+   5
+  ],
+  [
+   "merit list 26",
+   5
+  ],
+  [
+   "official website",
+   5
+  ],
+  [
+   "previous year cut off",
+   5
+  ],
+  [
+   "rrc salary",
+   4
+  ],
+  [
+   "cut off pdf",
+   4
+  ],
+  [
+   "date",
+   4
+  ],
+  [
+   "form fill up",
+   4
+  ],
+  [
+   "form fill up date",
+   4
+  ],
+  [
+   "form fill up last date",
+   4
+  ],
+  [
+   "login",
+   4
+  ],
+  [
+   "merit list date",
+   4
+  ],
+  [
+   "stipend",
+   4
+  ],
+  [
+   "kolkata",
+   4
+  ],
+  [
+   "vacancy",
+   4
+  ],
+  [
+   "zone",
+   4
+  ],
+  [
+   "anil sir iti",
+   3
+  ],
+  [
+   "merit list howrah division",
+   3
+  ],
+  [
+   "result kab aaega",
+   3
+  ],
+  [
+   "railway in hindi",
+   3
+  ],
+  [
+   "kya hai",
+   3
+  ],
+  [
+   "recruitment age limit",
+   3
+  ],
+  [
+   "recruitment apply online",
+   3
+  ],
+  [
+   "recruitment last date",
+   3
+  ],
+  [
+   "kab aayega",
+   3
+  ],
+  [
+   "kolkata result",
+   3
+  ],
+  [
+   "kolkata merit list",
+   3
+  ],
+  [
+   "apply online last date",
+   2
+  ],
+  [
+   "admit card",
+   2
+  ],
+  [
+   "apply last date",
+   2
+  ],
+  [
+   "cut off 26",
+   2
+  ],
+  [
+   "eligibility",
+   2
+  ],
+  [
+   "fast job",
+   2
+  ],
+  [
+   "helpline number",
+   2
+  ],
+  [
+   "joining date",
+   2
+  ],
+  [
+   "notice board",
+   2
+  ],
+  [
+   "sealdah division",
+   2
+  ],
+  [
+   "railway kya hai",
+   2
+  ],
+  [
+   "railway kya hota hai",
+   2
+  ],
+  [
+   "railway online form",
+   2
+  ],
+  [
+   "railway syllabus",
+   2
+  ],
+  [
+   "me kya hota hai",
+   2
+  ],
+  [
+   "recruitment eligibility",
+   2
+  ],
+  [
+   "kolkata cut off",
+   2
+  ],
+  [
+   "what is",
+   2
+  ],
+  [
+   "act",
+   2
+  ],
+  [
+   "apply date",
+   2
+  ],
+  [
+   "form",
+   2
+  ],
+  [
+   "in",
+   1
+  ],
+  [
+   "act 26",
+   1
+  ],
+  [
+   "27",
+   1
+  ],
+  [
+   "apply online date",
+   1
+  ],
+  [
+   "apply",
+   1
+  ],
+  [
+   "call letter download",
+   1
+  ],
+  [
+   "cut off 25",
+   1
+  ],
+  [
+   "cut off west",
+   1
+  ],
+  [
+   "cut off electrician",
+   1
+  ],
+  [
+   "division",
+   1
+  ],
+  [
+   "dv list",
+   1
+  ],
+  [
+   "e call letter download",
+   1
+  ],
+  [
+   "final merit list",
+   1
+  ],
+  [
+   "howrah",
+   1
+  ],
+  [
+   "jamalpur",
+   1
+  ],
+  [
+   "joining letter",
+   1
+  ],
+  [
+   "ka merit list",
+   1
+  ],
+  [
+   "ka merit list kab aayega",
+   1
+  ],
+  [
+   "ka result kab aaega",
+   1
+  ],
+  [
+   "list",
+   1
+  ],
+  [
+   "location",
+   1
+  ],
+  [
+   "merit list expected date",
+   1
+  ],
+  [
+   "merit list howrah",
+   1
+  ],
+  [
+   "merit list west",
+   1
+  ],
+  [
+   "new update",
+   1
+  ],
+  [
+   "notice",
+   1
+  ],
+  [
+   "obc format",
+   1
+  ],
+  [
+   "pdf",
+   1
+  ],
+  [
+   "website",
+   1
+  ],
+  [
+   "zone list",
+   1
+  ],
+  [
+   "iti",
+   1
+  ],
+  [
+   "jamalpur merit list",
+   1
+  ],
+  [
+   "jamalpur result",
+   1
+  ],
+  [
+   "liluah workshop",
+   1
+  ],
+  [
+   "railway ka kaam kya hota hai",
+   1
+  ],
+  [
+   "railway me kya hota hai",
+   1
+  ],
+  [
+   "rrc result",
+   1
+  ],
+  [
+   "rrc work",
+   1
+  ],
+  [
+   "online form",
+   1
+  ],
+  [
+   "online form 3304 posts",
+   1
+  ],
+  [
+   "recruitment merit list",
+   1
+  ]
+ ]
+}
