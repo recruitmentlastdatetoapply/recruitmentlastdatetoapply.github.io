@@ -589,6 +589,7 @@ const PAGES = [
     sources: [
       'src/app/(rrc-er)/rrc-er-act-apprentice-recruitment-last-date-2026/page.tsx',
       'src/app/(rrc-er)/rrc-er-act-apprentice-recruitment-last-date-2026/content.tsx',
+      'public/images/how-to-check/rrc-er-act-apprentice-2026-27-window.png',
       'public/images/how-to-check/rrc-er-act-apprentice-2026-27-schedule.jpg',
       'public/images/how-to-check/rrc-er-act-apprentice-2026-27-notice-board.jpg',
       'public/images/how-to-check/rrc-er-act-apprentice-2025-26-link-row.jpg',
