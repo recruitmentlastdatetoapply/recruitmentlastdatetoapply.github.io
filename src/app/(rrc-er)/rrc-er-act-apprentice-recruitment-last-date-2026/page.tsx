@@ -10,7 +10,7 @@ import AgeOnCutoff from '@/components/recruitment/AgeOnCutoff';
 import PageTrail from '@/components/recruitment/PageTrail';
 import { siteConfig, MAINTAINER, MAINTAINER_URL } from '@/lib/config';
 import { RECRUITMENTS, daysBetween, formatDate } from '@/lib/recruitments';
-import { CAT_NAMES, CUT_2425, DOCS, FAQ, FITTER, UNITS, YEARS } from './content';
+import { DOCS } from './content';
 
 const ID = 'rrc-er-act-apprentice-2026-27';
 const R = RECRUITMENTS.find((x) => x.id === ID)!;
@@ -21,23 +21,14 @@ const CHECK_TIME = '3:07 PM IST';
 const BOARD_TIME = '9:44 AM IST';
 const WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const weekday = (iso: string) => WEEK[new Date(`${iso}T00:00:00Z`).getUTCDay()];
-const n = (x: number) => x.toLocaleString('en-IN');
 
-const TOTAL = UNITS.reduce((a, u) => a + u.now, 0);
-const BEFORE = UNITS.reduce((a, u) => a + (u.before ?? 0), 0);
-const NEW_UNITS = UNITS.filter((u) => u.before === null);
-const NEW_SLOTS = NEW_UNITS.reduce((a, u) => a + u.now, 0);
-const CAT_TOTALS = CAT_NAMES.map((c, i) => ({ c, v: UNITS.reduce((a, u) => a + u.cats[i], 0) })).sort(
-  (a, b) => b.v - a.v,
-);
-const FITTER_TOTAL = FITTER.reduce((a, x) => a + x, 0);
-const FITTER_SHARE = Math.round((FITTER_TOTAL / TOTAL) * 100);
 const CUT_GAP_2324 = daysBetween('2023-10-26', '2024-02-22');
 const CUT_GAP_2425 = daysBetween('2024-10-23', '2025-03-18');
+const TO_LAST = daysBetween(R.noticeDate!, R.end);
 
-const H1 = 'RRC ER Act Apprentice Recruitment Last Date: 21 January 2027 at 6 PM, Form Opens 22 December';
-const TITLE = 'RRC ER Act Apprentice Recruitment Last Date 2026-27: 21 Jan 2027, 6 PM, 3,304 Slots';
-const DESCRIPTION = `The RRC ER Act Apprentice recruitment last date is ${weekday(R.end)}, ${formatDate(R.end)}, at 6 PM. The online link opens on ${formatDate(R.start)} at 10 AM. ${n(TOTAL)} slots in nine Eastern Railway units, merit from 10th and ITI marks.`;
+const H1 = 'RRC ER Act Apprentice Recruitment Last Date: Thursday, 21 January 2027, Link Shuts at 6 PM';
+const TITLE = 'RRC ER Act Apprentice Recruitment Last Date 2026-27: Thursday 21 Jan 2027, 6 PM';
+const DESCRIPTION = `The RRC ER Act Apprentice recruitment last date is ${weekday(R.end)}, ${formatDate(R.end)}, at 6 PM. The online link opens on ${formatDate(R.start)} at 10 AM: a window of 30 days and 8 hours. No extension so far.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -69,22 +60,24 @@ const AGE_POSTS = [
 ];
 
 const FACTS: [string, string][] = [
-  ['Slots on offer', `${n(TOTAL)} in ${UNITS.length} Eastern Railway units`],
-  ['How you are ranked', 'Average of your 10th % and ITI %; no exam'],
-  ['Age on 21 Jan 2027', 'Completed 15, not yet 24'],
-  ['Lowest 10th marks', '50% in aggregate'],
-  ['Fee', 'Rs 100 online; nil for SC, ST, PwBD and women'],
-  ['Merit list date', 'Not given in the notice'],
+  ['Last date', `${formatDate(R.end)} (${weekday(R.end)})`],
+  ['Closing time', '18:00 hrs, 6 PM IST'],
+  ['Opening', `${formatDate(R.start)}, 10:00 hrs`],
+  ['Fee deadline', 'Same form, same window'],
+  ['Age judged on', 'Cut-off date for receiving application, read as the last date'],
+  ['Extension', `None as of ${formatDate(R.checkedOn)}`],
 ];
 
 const MENU: [string, string][] = [
-  ['merit', 'Marks, not an exam'],
-  ['age', 'Born between 2003 and 2012?'],
-  ['stipend', 'Stipend, not salary'],
-  ['slots', `${n(TOTAL)} slots by unit`],
-  ['history', 'Earlier years and list timing'],
-  ['check', 'Where the link row will show'],
-  ['faq', 'Five settled points'],
+  ['closing', 'Closing date and time'],
+  ['window', 'Window length'],
+  ['fee', 'Fee cut-off'],
+  ['age', 'Birth-date window'],
+  ['merit', 'Merit list date'],
+  ['extension', 'Corrigendum check'],
+  ['previous', 'Previous years'],
+  ['source', 'Official source'],
+  ['faq', 'Closing rules'],
 ];
 
 function Out({ href, children }: { href: string; children: React.ReactNode }) {
@@ -139,9 +132,8 @@ export default function RrcErActApprenticePage() {
     featureList: [
       'Countdown to the 22 December opening and the 6 PM close on 21 January 2027',
       'Age check for 15 to 23 completed years, with category relaxations',
-      'What the notice says, and does not say, about the stipend',
-      'Slots in all nine Eastern Railway units, compared with 2025-26',
-      'Every RRC ER apprentice drive since 2019-20: dates, closing hour and later notices',
+      'Every RRC ER apprentice last date since 2019-20, with closing hours and extensions',
+      'Linked deadlines: fee, edits, print and age cut-off',
     ],
     author: { '@type': 'Person', name: MAINTAINER, url: `${siteConfig.url}${MAINTAINER_URL}` },
     publisher: { '@type': 'Organization', name: siteConfig.publisher.name, url: siteConfig.url },
@@ -184,7 +176,10 @@ export default function RrcErActApprenticePage() {
           <div className="mt-5 grid grid-cols-1 items-start gap-6 min-[960px]:grid-cols-[1.15fr_1fr] min-[960px]:gap-8">
             <div className="border-l-4 border-blue-600 pl-4">
               <p id="cp-lead" className="text-lg leading-relaxed text-gray-900">
-                {`The RRC ER Act Apprentice recruitment last date is ${weekday(R.end)}, ${formatDate(R.end)}, and the online link shuts at 6 PM. It opens on ${weekday(R.start)}, ${formatDate(R.start)}, at 10 AM. Eastern Railway is filling ${n(TOTAL)} training slots in ${UNITS.length} units. There is no exam: your 10th and ITI marks decide.`}
+                {`The RRC ER Act Apprentice recruitment last date is ${weekday(R.end)}, ${formatDate(R.end)}. The online link shuts at 18:00 hrs (6 PM IST), not at midnight. It opens on ${weekday(R.start)}, ${formatDate(R.start)}, at 10 AM. No extension or corrigendum has been issued so far.`}
+              </p>
+              <p lang="hi" className={HI}>
+                आरआरसी ईआर अप्रेंटिस की अंतिम तिथि 21 जनवरी 2027 है; लिंक शाम 6 बजे बंद होगा।
               </p>
             </div>
             <figure id="cp-figure" className="m-0">
@@ -226,12 +221,12 @@ export default function RrcErActApprenticePage() {
               </table>
             </div>
             <div id="cp-steps" className={`${CELL} bg-gray-50`}>
-              <p className="text-xs font-bold uppercase tracking-wide text-blue-800">From link to printout</p>
+              <p className="text-xs font-bold uppercase tracking-wide text-blue-800">Beat the 6 PM cut-off</p>
               <ol className="mt-2 list-decimal space-y-2 pl-5 text-gray-900">
-                <li>From 10 AM on 22 December, open the new link row on the www.rrcer.org notice board.</li>
-                <li>Type your name, father’s name and birth date exactly as your Matriculation certificate shows.</li>
-                <li>Pay Rs 100 online, unless you are SC, ST, PwBD or a woman.</li>
-                <li>Submit before 6 PM on 21 January 2027, then print the filled form.</li>
+                <li>Note the opening: 10 AM on 22 December, not midnight.</li>
+                <li>The fee goes through the form’s own payment gateway; no later fee date exists.</li>
+                <li>Check every field: no edits after final submission (para 8ii).</li>
+                <li>Submit before 6 PM on 21 January 2027, ideally a day earlier.</li>
               </ol>
             </div>
           </div>
@@ -252,7 +247,7 @@ export default function RrcErActApprenticePage() {
 
         <nav aria-label="On this page" className="rounded-2xl border border-gray-200 bg-gray-50 px-5 py-4">
           <p className="text-xs font-bold uppercase tracking-wide text-gray-600">
-            Go to: marks, age, stipend, slots, past years
+            Go to: the RRC ER last date, part by part
           </p>
           <ul className="mt-2 flex flex-wrap gap-2 text-sm">
             {MENU.map(([id, t]) => (
@@ -268,73 +263,115 @@ export default function RrcErActApprenticePage() {
           </ul>
         </nav>
 
-        <section id="merit" className={CARD} aria-labelledby="merit-title">
-          <h2 id="merit-title" className={H2}>
-            No exam: the average of your 10th and ITI marks ranks you
+        <section id="closing" className={CARD} aria-labelledby="closing-title">
+          <h2 id="closing-title" className={H2}>
+            RRC ER Last Date: Closing Date and Time (21.01.2027, 18:00 hrs)
           </h2>
           <p className={P}>
-            Para 5iii gives the formula and an example. With 80.58% in Class 10 and 91.68% in ITI, your merit mark is
-            half of their sum: 86.13.
+            The RRC ER last date is 21.01.2027, and the online link closes at 18:00 hrs, as printed in the page 1
+            schedule. It is the only closing date in the notice.
           </p>
-          <ul className={UL}>
-            <li>Class 10 needs at least 50% in aggregate. Best-of-five or best-of-four marks are not used.</li>
-            <li>
-              The ITI must be in the notified trade, from NCVT or SCVT. Wood Work Technician counts for Carpenter.
-            </li>
-            <li>Lists are made trade by trade, unit by unit and community by community. There is no single list.</li>
-            <li>1.5 times the slots in each list are called for document verification (DV).</li>
-            <li>A tie goes to the older candidate, then to whoever passed Class 10 first.</li>
-            <li>Marks come from what you type in the form. Wrong details cancel your claim (para 5i).</li>
-            <li>
-              Bring a medical certificate to DV, in the Schedule-II format attached to the notice. A gazetted government
-              doctor must sign it: Assistant Surgeon or higher (para 4C).
-            </li>
-          </ul>
-          <p className={P}>
-            How high did marks need to be? For the RRC ER Act Apprentice drive of 2024-25, the UR cut-offs at Howrah for
-            DV were:
-          </p>
-          <div className="mt-3 max-w-md overflow-x-auto rounded-xl border border-gray-200">
+          <div className="mt-4 overflow-x-auto rounded-xl border border-gray-200">
             <table className="w-full text-sm">
-              <caption className="p-3 text-left text-sm text-gray-600">
-                Howrah, UR, 2024-25 (notice of 18/03/2025)
-              </caption>
+              <caption className="sr-only">RRC ER 2026-27 schedule from page 1</caption>
+              <thead>
+                <tr>
+                  <th scope="col" className={TH}>
+                    Event
+                  </th>
+                  <th scope="col" className={TH}>
+                    Date
+                  </th>
+                  <th scope="col" className={TH}>
+                    Time
+                  </th>
+                </tr>
+              </thead>
               <tbody>
-                {CUT_2425.map(([t, m]) => (
-                  <tr key={t}>
-                    <th scope="row" className={`${TD} text-left font-semibold`}>
-                      {t}
-                    </th>
-                    <td className={TD}>{m}</td>
-                  </tr>
-                ))}
+                <tr>
+                  <td className={TD}>Notice published on website</td>
+                  <td className={TD}>15.12.2026 (Tuesday)</td>
+                  <td className={TD}>—</td>
+                </tr>
+                <tr>
+                  <td className={TD}>Opening date of online application</td>
+                  <td className={TD}>22.12.2026 (Tuesday)</td>
+                  <td className={TD}>10:00 hrs</td>
+                </tr>
+                <tr>
+                  <td className={TD}>Closing date of online application</td>
+                  <td className={TD}>21.01.2027 (Thursday)</td>
+                  <td className={TD}>18:00 hrs</td>
+                </tr>
               </tbody>
             </table>
           </div>
-          <p className="mt-2 text-sm text-gray-600">
-            A past year’s figures, from the <Out href={DOCS.cut2425}>2024-25 cut-off list</Out>. This year’s cut-off
-            depends on who applies.
+          <p className={P}>Page 1 says it twice: the link “would remain live upto 18:00 hrs. of 21.01.2027”.</p>
+          <Shot
+            src="/images/how-to-check/rrc-er-act-apprentice-2026-27-schedule.jpg"
+            w={1120}
+            h={472}
+            alt="Page 1 of the RRC ER notification, with box 1 on Notice No. RRC/ER/Act Apprentices/2026-27, box 2 on the opening date 22.12.2026 at 10:00 hrs and box 3 on the closing date 21.01.2027 at 18:00 hrs"
+          >
+            Page 1 of the notification. Box 1: Notice No. RRC/ER/Act Apprentices/2026-27. Box 2: opening, 22.12.2026 at
+            10:00 hrs. Box 3: closing, 21.01.2027 at 18:00 hrs.
+          </Shot>
+        </section>
+
+        <section id="window" className={CARD} aria-labelledby="window-title">
+          <h2 id="window-title" className={H2}>
+            RRC ER Application Window: Length (30 Days 8 Hours)
+          </h2>
+          <p className={P}>
+            The RRC ER application window lasts 30 days and 8 hours: 14 hours on the opening day, 29 full days, and 18
+            hours on the last day.
           </p>
+          <ul className={UL}>
+            <li>The window crosses the year end, from December 2026 into January 2027.</li>
+            <li>It holds 4 weekends, plus Christmas and New Year’s Day.</li>
+            <li>{`The notice came out 7 days before opening, and ${TO_LAST} days before the last date.`}</li>
+          </ul>
+        </section>
+
+        <section id="fee" className={CARD} aria-labelledby="fee-title">
+          <h2 id="fee-title" className={H2}>
+            RRC ER Application Fee: Payment Cut-off (Inside the Form, 21.01.2027)
+          </h2>
+          <p className={P}>
+            The RRC ER application fee must be paid before the form closes, at 6 PM on 21 January 2027. Fee, uploads and
+            submission all close together.
+          </p>
+          <ul className={UL}>
+            <li>
+              <strong>Fee:</strong> paid by payment gateway inside the form; no separate fee date is printed (para 6).
+            </li>
+            <li>
+              <strong>Uploads:</strong> photo, signature and certificates go in the same form (para 8).
+            </li>
+            <li>
+              <strong>Edits:</strong> none after final submission (para 8ii).
+            </li>
+            <li>
+              <strong>Print:</strong> no print-by date; para 8(iv) advises a printout after submitting.
+            </li>
+            <li>
+              <strong>Hard copy:</strong> not asked for.
+            </li>
+          </ul>
         </section>
 
         <section id="age" className={CARD} aria-labelledby="age-title">
           <h2 id="age-title" className={H2}>
-            Your age on 21 January 2027: at least 15, not yet 24
+            RRC ER Age Limit: Cut-off Date (Read as 21.01.2027)
           </h2>
           <p className={P}>
-            Para 4A counts age on the “cut-off date for receiving application”. The notice does not name that day. The
-            only receiving deadline it gives is the RRC ER Act Apprentice recruitment last date, 21 January 2027, so
-            this page uses it.
+            The RRC ER age cut-off date is the “cut-off date for receiving application” (para 4A). The notice gives no
+            other receiving date, so this page reads it as 21.01.2027.
           </p>
           <ul className={UL}>
-            <li>You must have completed 15 years and must not have completed 24.</li>
-            <li>As UR, your birthday must fall between 22 January 2003 and 21 January 2012, counting both ends.</li>
-            <li>Extra years: 5 for SC and ST, 3 for OBC-NCL, 10 for PwBD.</li>
-            <li>
-              Ex-servicemen: up to 10 extra years, worked out from their defence service plus 3 years, after at least 6
-              months of service at a stretch (para 4A-iv).
-            </li>
-            <li>Applying against a UR slot? No age relaxation for anyone, whatever the community (para 3i).</li>
+            <li>You must have completed 15 years and not completed 24 on that day.</li>
+            <li>As UR, your birth date must fall between 22.01.2003 and 21.01.2012.</li>
+            <li>Born on 21.01.2003? You complete 24 on the last date, so you are over the limit.</li>
           </ul>
           <div className="mt-5">
             <AgeOnCutoff
@@ -348,128 +385,107 @@ export default function RrcErActApprenticePage() {
           </div>
         </section>
 
-        <section id="stipend" className={CARD} aria-labelledby="stipend-title">
-          <h2 id="stipend-title" className={H2}>
-            RRC ER apprentice salary? The notice pays a stipend and prints no rupee figure
+        <section id="merit" className={CARD} aria-labelledby="merit-title">
+          <h2 id="merit-title" className={H2}>
+            RRC ER Merit List: Release Date (Not Stated)
           </h2>
           <p className={P}>
-            Para 10(i) says those finally engaged get stipends “at the prescribed rate as per extant provisions”. No
-            amount appears anywhere in the 26 pages, so this page gives none.
-          </p>
-          <p lang="hi" className={HI}>
-            स्टाइपेंड “तय दर” पर मिलेगा, पर नोटिस में उसकी रकम कहीं नहीं लिखी है।
+            The RRC ER merit list date is not stated in the notice. It gives no date for document verification or the
+            result either.
           </p>
           <p className={P}>
-            This is training under the Apprentices Act, 1961, not a job. Para 10(ii) says it gives no right to a railway
-            post by itself.
-          </p>
-          <p lang="hi" className={HI}>
-            यह नौकरी नहीं है; यह अप्रेंटिस एक्ट 1961 के तहत ईस्टर्न रेलवे में ट्रेनिंग है।
-          </p>
-          <p className={P}>
-            The training still counts later. Para 10(iii) keeps 20% of the vacancies in a Level 1 railway recruitment
-            (the old Group D, Grade Pay Rs 1,800) for course-completed Act Apprentices trained in railway units. They
-            must also reach the minimum qualifying marks in the written exam.
-          </p>
-        </section>
-
-        <section id="slots" className={CARD} aria-labelledby="slots-title">
-          <h2 id="slots-title" className={H2}>
-            {`${n(TOTAL)} slots this time, ${n(TOTAL - BEFORE)} more than 2025-26`}
-          </h2>
-          <p className={P}>
-            {`Five units kept the same numbers. Kanchrapara rose and Malda fell. Two units appear for the first time and add ${n(NEW_SLOTS)} slots between them: ${NEW_UNITS.map((u) => u.unit).join(' and ')}.`}
-          </p>
-          <Shot
-            src="/images/how-to-check/rrc-er-apprentice-slots-by-unit-2025-vs-2026.png"
-            w={960}
-            h={610}
-            alt="Bar chart of Eastern Railway Act Apprentice slots by unit in 2025-26 and 2026-27: Jamalpur 667, Howrah 659, Liluah 612, Sealdah 440 and Asansol 412 unchanged; Kanchrapara 187 to 222; Malda 138 to 131; IOH/KPA and CPOH/KPA 106 new; Signal Workshop Howrah 55 new"
-          >
-            {`Slots per unit, 2025-26 against 2026-27. The total went from ${n(BEFORE)} to ${n(TOTAL)}.`}
-          </Shot>
-          <ul className={UL}>
-            <li>
-              {`Fitter alone has ${n(FITTER_TOTAL)} slots, ${FITTER_SHARE}% of the total: 281 at Howrah, 251 at Jamalpur and 240 at Liluah.`}
-            </li>
-            <li>Welder (G&amp;E) has 218 slots at Jamalpur; Electrician has 220 at Howrah.</li>
-            <li>{`By community: ${CAT_TOTALS.map((x) => `${x.c} ${n(x.v)}`).join(', ')}.`}</li>
-            <li>4% of the slots in every unit are kept for PwBD candidates.</li>
-            <li>
-              Slots are “provisional”. They may go up, down or to nil, and the whole notice can be cancelled (section
-              2).
-            </li>
-          </ul>
-        </section>
-
-        <section id="history" className={CARD} aria-labelledby="history-title">
-          <h2 id="history-title" className={H2}>
-            How RRC ER’s apprentice dates moved in earlier years
-          </h2>
-          <p className={P}>
-            The RRC ER Act Apprentice recruitment last date has not always held. Two earlier drives got more time, each
-            through a notice on the board. The closing hour also changes: 17:00 in 2024-25, 23:59 in 2025-26 and 18:00
-            now.
-          </p>
-          <div className="mt-4 overflow-x-auto rounded-xl border border-gray-200">
-            <table className="w-full text-sm">
-              <caption className="sr-only">RRC ER Act Apprentice drives since 2019-20</caption>
-              <thead>
-                <tr>
-                  <th scope="col" className={TH}>
-                    Year and window
-                  </th>
-                  <th scope="col" className={TH}>
-                    What came next
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {YEARS.map((y) => (
-                  <tr key={y.year}>
-                    <th scope="row" className={`${TD} text-left font-normal`}>
-                      <a href={y.href} target="_blank" rel="noopener noreferrer" className={`${A} font-semibold`}>
-                        {y.year}
-                      </a>
-                      <span className="block text-xs text-gray-500">{y.window}</span>
-                      <span className="block text-xs text-gray-500">{`Close: ${y.close}`}</span>
-                    </th>
-                    <td className={TD}>{y.after}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <h3 className={H3}>When will the 2026-27 merit list come?</h3>
-          <p className={P}>
-            The notice gives no date for the merit list, the DV lists or any result. What exists is the past: the DV
-            cut-off list came {CUT_GAP_2324} days after closing in 2023-24 and {CUT_GAP_2425} days after in 2024-25.
+            {`In past cycles the DV cut-off list came ${CUT_GAP_2324} days after the last date (2023-24) and ${CUT_GAP_2425} days after (2024-25).`}
           </p>
           <p lang="hi" className={HI}>
             2026-27 की मेरिट लिस्ट की तारीख नोटिस में नहीं दी गई है।
           </p>
         </section>
 
-        <section id="check" className={CARD} aria-labelledby="check-title">
-          <h2 id="check-title" className={H2}>
-            The notice is on the board; the apply link row is not, yet
+        <section id="extension" className={CARD} aria-labelledby="extension-title">
+          <h2 id="extension-title" className={H2}>
+            RRC ER Last Date: Corrigendum or Extension (None Issued by 21.12.2026)
           </h2>
-          <p className="mt-3 rounded-xl border border-green-200 bg-green-50 p-3 text-green-900">
-            {`${formatDate(R.checkedOn)}, ${BOARD_TIME}: the 2026-27 notification row is still up, and no “Link for online application” row for 2026-27 has appeared. The link is due at 10 AM on ${formatDate(R.start)}.`}
-          </p>
           <p className={P}>
-            RRC ER posts the form link as a separate row on its notice board. In 2025-26 it sat apart from the
-            notification row. The 2021-22 extension also came as its own row, headed “EXTENSION OF LAST DATE”.
+            {`The RRC ER last date has no extension so far: none was on the board at ${BOARD_TIME} on ${formatDate(R.checkedOn)}. Two of five earlier drives did get more time.`}
           </p>
-          <Shot
-            src="/images/how-to-check/rrc-er-act-apprentice-2026-27-schedule.jpg"
-            w={1120}
-            h={472}
-            alt="Page 1 of the RRC ER notification, with box 1 on Notice No. RRC/ER/Act Apprentices/2026-27, box 2 on the opening date 22.12.2026 at 10:00 hrs and box 3 on the closing date 21.01.2027 at 18:00 hrs"
-          >
-            Page 1 of the notification. Box 1: Notice No. RRC/ER/Act Apprentices/2026-27. Box 2: opening, 22.12.2026 at
-            10:00 hrs. Box 3: closing, 21.01.2027 at 18:00 hrs.
-          </Shot>
+          <ul className={UL}>
+            <li>
+              <strong>2021-22:</strong> last date 10.05.2022 moved to 20.05.2022 by a notice issued on the last day
+              itself, for an Apprentice Mela on 12.05.2022.
+            </li>
+            <li>
+              <strong>2019-20:</strong> last date 05.04.2020, then an extra 15-day window, 25.06.2020 to 09.07.2020,
+              after the COVID-19 lockdown.
+            </li>
+            <li>An extension comes as its own notice-board row; in 2021-22 it was headed “EXTENSION OF LAST DATE”.</li>
+          </ul>
+          <p className="mt-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-amber-900">
+            Past extensions are history, not a promise. Plan for 6 PM on 21 January 2027.
+          </p>
+        </section>
+
+        <section id="previous" className={CARD} aria-labelledby="previous-title">
+          <h2 id="previous-title" className={H2}>
+            RRC ER Apprentice Last Date: Previous Years (2019-20 to 2025-26)
+          </h2>
+          <p className={P}>
+            RRC ER’s previous apprentice last dates ran from 05.04.2020 to 13.09.2025, all between April and October.
+            This cycle’s falls in January, with a 6 PM close.
+          </p>
+          <div className="mt-4 overflow-x-auto rounded-xl border border-gray-200">
+            <table className="w-full text-sm">
+              <caption className="sr-only">RRC ER apprentice last dates by cycle</caption>
+              <thead>
+                <tr>
+                  <th scope="col" className={TH}>
+                    Cycle
+                  </th>
+                  <th scope="col" className={TH}>
+                    Last date
+                  </th>
+                  <th scope="col" className={TH}>
+                    Closing hour
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  ['2019-20', '05.04.2020', 'Not printed', DOCS.win1920],
+                  ['2021-22', '10.05.2022 (extended to 20.05.2022)', 'Not printed', DOCS.ext2122],
+                  ['2023-24', '26.10.2023', 'Not printed', DOCS.cut2324],
+                  ['2024-25', '23.10.2024', '17:00 hrs', DOCS.n2425],
+                  ['2025-26', '13.09.2025', '23:59 hrs', DOCS.n2526],
+                  ['2026-27', '21.01.2027', '18:00 hrs', DOCS.notice],
+                ].map(([c, d, h, href]) => (
+                  <tr key={c}>
+                    <th scope="row" className={`${TD} text-left font-normal`}>
+                      <a href={href} target="_blank" rel="noopener noreferrer" className={`${A} font-semibold`}>
+                        {c}
+                      </a>
+                    </th>
+                    <td className={TD}>{d}</td>
+                    <td className={TD}>{h}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="source" className={CARD} aria-labelledby="source-title">
+          <h2 id="source-title" className={H2}>
+            RRC ER Last Date: Official Source (www.rrcer.org Notice Board)
+          </h2>
+          <p className={P}>The RRC ER last date is published on the notice board of www.rrcer.org.</p>
+          <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-gray-800 leading-relaxed">
+            <li>Open www.rrcer.org and go to the Notice Board.</li>
+            <li>
+              Find “Notification for Engagement of Act Apprentices for Training Slot in Eastern Railway Units”. On{' '}
+              {formatDate(R.checkedOn)} it was the 4th row (box 1 below).
+            </li>
+            <li>Open the PDF; page 1 shows 21.01.2027 at 18:00 hrs (box 3 above).</li>
+            <li>From 22 December, look for a separate “Link for online application” row, and for any extension row.</li>
+          </ol>
           <Shot
             src="/images/how-to-check/rrc-er-act-apprentice-2026-27-notice-board.jpg"
             w={996}
@@ -484,24 +500,11 @@ export default function RrcErActApprenticePage() {
             h={346}
             alt="Older rows on the RRC ER notice board, with box 1 on Link for online application against Act Apprentice 2025-26 and box 2 on the 2025-26 notification row"
           >
-            {`The same board, lower down, ${formatDate(READ_ON)}. Box 1: last year’s separate link row. Box 2: last year’s notification row. Look for a 2026-27 row like box 1 from 22 December.`}
+            {`The same board, lower down, ${formatDate(READ_ON)}. Box 1: last year’s separate link row. Box 2: last year’s notification row.`}
           </Shot>
-          <ul className={UL}>
-            <li>
-              Nothing comes by post. RRC ER sends updates to the mobile number and e-mail in your form (para 7vi).
-            </li>
-            <li>
-              The office has moved. This notice gives NKG Building, 11th Floor, 14 Strand Road, Kolkata 700 001. The
-              2025-26 papers gave 56 C.R. Avenue.
-            </li>
-            <li>
-              Looking for RRC SER? That is South Eastern Railway, a different zone with its own notice. This page covers
-              Eastern Railway only.
-            </li>
-            <li>
-              The Railway has appointed no coaching or facilitation centre; selection is on merit alone (para 10vi).
-            </li>
-          </ul>
+          <p className={P}>
+            Changes reach you by the notice board, mobile and e-mail; nothing comes by post (para 7vi).
+          </p>
           <h3 className={H3}>Board checks for the 2026-27 notice</h3>
           <ul className="mt-2 space-y-2 text-sm">
             {[...R.changes].reverse().map((c) => (
@@ -515,13 +518,28 @@ export default function RrcErActApprenticePage() {
 
         <section id="faq" className={CARD} aria-labelledby="faq-title">
           <h2 id="faq-title" className={H2}>
-            Five questions the 2026-27 notice settles
+            RRC ER Last Date: Closing Rules (FAQ)
           </h2>
           <div className="mt-4 space-y-3">
-            {FAQ.map((f) => (
-              <details key={f.q} className="rounded-xl border border-gray-200 bg-white p-4">
-                <summary className="cursor-pointer font-semibold text-gray-900">{f.q}</summary>
-                <p className="mt-2 text-gray-800 leading-relaxed">{f.a}</p>
+            {[
+              ['Will the link still work at 11 PM on 21 January?', 'No. The link shuts at 18:00 hrs (6 PM).'],
+              [
+                'Is there a separate last date for the fee?',
+                'No. You pay inside the form, before the same 6 PM close.',
+              ],
+              [
+                'Does RRC ER reopen forms for corrections after 6 PM?',
+                'No. No correction is allowed after final submission (para 8ii).',
+              ],
+              ['On which date is my age checked?', 'The “cut-off date for receiving application”, read as 21.01.2027.'],
+              [
+                'What if the server is slow on the last day?',
+                'Para 6(ii) warns of rush and says to log in again. Finish a day early.',
+              ],
+            ].map(([q, ans]) => (
+              <details key={q} className="rounded-xl border border-gray-200 bg-white p-4">
+                <summary className="cursor-pointer font-semibold text-gray-900">{q}</summary>
+                <p className="mt-2 text-gray-800 leading-relaxed">{ans}</p>
               </details>
             ))}
           </div>
