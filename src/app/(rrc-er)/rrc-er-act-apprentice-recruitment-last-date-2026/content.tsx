@@ -19,18 +19,23 @@ export const DOCS = {
   win1920: 'https://www.rrcer.org/Notice%20-%20Act%20Appr.%202019-2020.pdf',
 };
 
-// Unit totals from the 2026-27 notification (sections A to I) and the 2025-26 one.
-export const UNITS: { unit: string; now: number; before: number | null }[] = [
-  { unit: 'Jamalpur Workshop', now: 667, before: 667 },
-  { unit: 'Howrah Division', now: 659, before: 659 },
-  { unit: 'Liluah Workshop', now: 612, before: 612 },
-  { unit: 'Sealdah Division', now: 440, before: 440 },
-  { unit: 'Asansol Division', now: 412, before: 412 },
-  { unit: 'Kanchrapara Workshop', now: 222, before: 187 },
-  { unit: 'Malda Division', now: 131, before: 138 },
-  { unit: 'IOH/KPA & CPOH/KPA (Civil Engg.)', now: 106, before: null },
-  { unit: 'Signal Workshop Howrah (S&T)', now: 55, before: null },
+// Unit totals from the 2026-27 notification (sections A to I, pages 2-10) and the 2025-26 one.
+// cats = UR, EWS, SC, ST, OBC from each unit's total row.
+export const UNITS: { unit: string; now: number; before: number | null; cats: number[] }[] = [
+  { unit: 'Jamalpur Workshop', now: 667, before: 667, cats: [268, 67, 100, 51, 181] },
+  { unit: 'Howrah Division', now: 659, before: 659, cats: [267, 66, 99, 49, 178] },
+  { unit: 'Liluah Workshop', now: 612, before: 612, cats: [249, 61, 92, 45, 165] },
+  { unit: 'Sealdah Division', now: 440, before: 440, cats: [179, 43, 67, 33, 118] },
+  { unit: 'Asansol Division', now: 412, before: 412, cats: [167, 41, 62, 30, 112] },
+  { unit: 'Kanchrapara Workshop', now: 222, before: 187, cats: [90, 22, 34, 16, 60] },
+  { unit: 'Malda Division', now: 131, before: 138, cats: [51, 14, 20, 10, 36] },
+  { unit: 'IOH/KPA & CPOH/KPA (Civil Engg.)', now: 106, before: null, cats: [61, 6, 11, 4, 24] },
+  { unit: 'Signal Workshop Howrah (S&T)', now: 55, before: null, cats: [29, 5, 6, 2, 13] },
 ];
+export const CAT_NAMES = ['UR', 'EWS', 'SC', 'ST', 'OBC'];
+
+// Fitter slots in each unit, in the order of UNITS.
+export const FITTER = [251, 281, 240, 230, 151, 191, 47, 16, 25];
 
 // Earlier editions: dates from each notification, and the notice that changed them, if any.
 export const YEARS: { year: string; window: string; close: string; after: string; href: string }[] = [
@@ -38,7 +43,7 @@ export const YEARS: { year: string; window: string; close: string; after: string
     year: '2019-20',
     window: '06.03.2020 → 05.04.2020',
     close: 'No hour printed',
-    after: 'A 15-day extra window, 25.06 to 09.07.2020, after the COVID-19 lockdown (notice of 23.06.2020).',
+    after: 'A 15-day extra window, 25.06.2020 to 09.07.2020, after the COVID-19 lockdown (notice of 23.06.2020).',
     href: 'https://www.rrcer.org/Notice%20-%20Act%20Appr.%202019-2020.pdf',
   },
   {
@@ -46,7 +51,7 @@ export const YEARS: { year: string; window: string; close: string; after: string
     window: '11.04.2022 → 10.05.2022',
     close: 'No hour printed',
     after:
-      'Extended to 20.05.2022 by a notice dated 10.05.2022, the last day itself, for an Apprentice Mela on 12 May.',
+      'Extended to 20.05.2022 by a notice dated 10.05.2022, the last day itself, for an Apprentice Mela on 12.05.2022.',
     href: 'https://www.rrcer.org/Important%20Notice%20for%20Act%20Apprentices%202021-2022.pdf',
   },
   {
@@ -67,7 +72,8 @@ export const YEARS: { year: string; window: string; close: string; after: string
     year: '2025-26',
     window: '14.08.2025 → 13.09.2025',
     close: '23:59 hrs',
-    after: 'A 6-day window (18 to 23.09.2025) to fix unit choices, because one trade had two names in the form.',
+    after:
+      'A 6-day window, 18.09.2025 to 23.09.2025, to fix unit choices, because one trade had two names in the form.',
     href: 'https://www.rrcer.org/ACT%20APPRENTICE%202025-26%20NOTICE.pdf',
   },
 ];
