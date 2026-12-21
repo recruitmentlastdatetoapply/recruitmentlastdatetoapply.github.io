@@ -3,7 +3,6 @@
 // Option B layout. Research behind every value: research/rrc-er-act-apprentice-recruitment-last-date-2026/.
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import Link from 'next/link';
 import Breadcrumb from '@/components/Breadcrumb';
 import LastDateCountdown from '@/components/recruitment/LastDateCountdown';
 import AgeOnCutoff from '@/components/recruitment/AgeOnCutoff';
@@ -17,7 +16,6 @@ const R = RECRUITMENTS.find((x) => x.id === ID)!;
 const PATH = R.pageUrl!;
 // Full read of the notice and the screenshots: 19 Dec. Latest notice-board check: R.checkedOn at BOARD_TIME.
 const READ_ON = '2026-12-19';
-const CHECK_TIME = '3:07 PM IST';
 const BOARD_TIME = '9:44 AM IST';
 const WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const weekday = (iso: string) => WEEK[new Date(`${iso}T00:00:00Z`).getUTCDay()];
@@ -79,14 +77,6 @@ const MENU: [string, string][] = [
   ['source', 'Official source'],
   ['faq', 'Closing rules'],
 ];
-
-function Out({ href, children }: { href: string; children: React.ReactNode }) {
-  return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={A}>
-      {children}
-    </a>
-  );
-}
 
 function Shot({
   src,
@@ -164,14 +154,18 @@ export default function RrcErActApprenticePage() {
       <div id="centerpiece" className="border-b border-gray-200 bg-gradient-to-b from-blue-50 to-white">
         <div className={`${WRAP} py-6 sm:py-8`}>
           <h1 className="text-3xl sm:text-[2.6rem] font-extrabold leading-tight text-gray-900">{H1}</h1>
-          <p className="mt-2 text-sm text-gray-600">
-            {`All 26 notification pages read on ${formatDate(READ_ON)}, ${CHECK_TIME}; notice board re-read on ${formatDate(R.checkedOn)}, ${BOARD_TIME}. Page by `}
-            <Link href={MAINTAINER_URL} className="underline">
-              {MAINTAINER}
-            </Link>
-            {', from the '}
-            <Out href={DOCS.notice}>RRC ER notification</Out>.
-          </p>
+          <aside
+            aria-label="Purpose of this page"
+            className="mt-3 rounded-xl border border-blue-200 bg-white/70 px-4 py-3"
+          >
+            <p className="text-xs font-bold uppercase tracking-wide text-blue-800">Purpose of this page</p>
+            <p className="mt-1 text-[0.95rem] leading-relaxed text-gray-800">
+              This page exists for one job: to tell you the exact RRC ER Act Apprentice last date, Thursday 21 January
+              2027 at 6 PM, and when the link opens. It shows what closes with that date, the day your age is judged,
+              whether any extension or corrigendum has come, and how to confirm the date yourself on the rrcer.org
+              notice board.
+            </p>
+          </aside>
 
           <div className="mt-5 grid grid-cols-1 items-start gap-6 min-[960px]:grid-cols-[1.15fr_1fr] min-[960px]:gap-8">
             <div className="border-l-4 border-blue-600 pl-4">
@@ -239,6 +233,7 @@ export default function RrcErActApprenticePage() {
             recruitmentId={ID}
             label="RRC ER Act Apprentices 2026-27"
             heading="RRC ER Apprentice Last Date Countdown: Time Until 6 PM on 21 January 2027"
+            hideReminder
           />
         </div>
         <p className="text-sm text-gray-600">
