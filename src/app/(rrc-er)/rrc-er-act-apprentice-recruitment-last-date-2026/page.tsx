@@ -154,7 +154,7 @@ export default function RrcErActApprenticePage() {
       />
       <header
         id="centerpiece"
-        className={`border-b border-gray-200 bg-gradient-to-b from-blue-50 to-white pb-6 sm:pb-8 ${PAD}`}
+        className={`border-b border-gray-200 bg-gradient-to-b from-blue-50 to-white pb-6 sm:pb-8 ${PAD} grid grid-cols-1 items-start gap-x-8 gap-y-6 min-[960px]:grid-cols-[1.1fr_1fr] min-[960px]:[&>nav]:col-span-2`}
       >
         <Breadcrumb
           items={[
@@ -162,68 +162,58 @@ export default function RrcErActApprenticePage() {
             { name: 'RRC ER Act Apprentice last date', url: PATH },
           ]}
         />
-        <h1 className="text-3xl sm:text-[2.6rem] font-extrabold leading-tight text-gray-900">{H1}</h1>
-
-        <section
-          aria-label="RRC ER last date answer"
-          className="mt-5 grid grid-cols-1 items-start gap-6 min-[960px]:grid-cols-[1.15fr_1fr] min-[960px]:gap-8"
-        >
-          <p id="cp-lead" className="border-l-4 border-blue-600 pl-4 text-lg leading-relaxed text-gray-900">
-            The RRC ER Act Apprentice recruitment last date is Thursday, 21 January 2027, and the online form on
-            rrcer.org closes at 18:00 hrs (6 PM IST), not at midnight. The link opens on Tuesday, 22 December 2026, at
-            10 AM, giving 30 days and 8 hours to apply. Payment, uploads and submission all end at that 6 PM cut-off,
-            your age counts on that day, and Eastern Railway has issued no extension so far.
-            <span lang="hi" className={`block ${HI}`}>
-              आरआरसी ईआर अप्रेंटिस की अंतिम तिथि 21 जनवरी 2027 है; लिंक शाम 6 बजे बंद होगा।
-            </span>
-          </p>
-          <figure id="cp-figure" className="m-0">
-            <a
-              href="/images/how-to-check/rrc-er-act-apprentice-2026-27-window.png"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block rounded-xl border border-gray-200 bg-white"
-            >
-              <Image
-                src="/images/how-to-check/rrc-er-act-apprentice-2026-27-window.png"
-                width={720}
-                height={440}
-                priority
-                alt="RRC ER apprentice form 2026-27: notice posted 15 December 2026; online link opens 22 December 2026 at 10 AM; link shuts 21 January 2027 at 6 PM"
-                className="h-auto w-full rounded-xl"
-              />
-            </a>
-            <figcaption className="mt-2 text-sm leading-relaxed text-gray-700">
-              RRC ER put the notice up on 15 December 2026, a week before the link opens.
-            </figcaption>
-          </figure>
-        </section>
-
-        <section
-          aria-label="RRC ER last date facts and steps"
-          className="mt-6 grid grid-cols-1 items-start gap-6 min-[960px]:grid-cols-[0.96fr_1.04fr] min-[960px]:gap-8"
-        >
-          <dl id="cp-facts" className={`${CELL} grid grid-cols-[42%_1fr]`}>
-            {FACTS.map(([label, value], i) => (
-              <Fragment key={label}>
-                <dt className={`py-2 pr-3 font-semibold text-gray-700 ${i ? 'border-t border-gray-100' : ''}`}>
-                  {label}
-                </dt>
-                <dd className={`m-0 py-2 text-gray-900 ${i ? 'border-t border-gray-100' : ''}`}>{value}</dd>
-              </Fragment>
-            ))}
-          </dl>
-          <section id="cp-steps" aria-labelledby="cp-steps-title" className={`${CELL} bg-gray-50`}>
-            <h2 id="cp-steps-title" className="text-sm font-bold uppercase tracking-wide text-blue-800">
-              Beat the 6 PM cut-off
-            </h2>
-            <ol className="mt-2 list-decimal space-y-2 pl-5 text-gray-900">
-              <li>Note the opening: 10 AM on 22 December, not midnight.</li>
-              <li>The fee goes through the form’s own payment gateway; no later fee date exists.</li>
-              <li>Check every field: no edits after final submission (para 8ii).</li>
-              <li>Submit before 6 PM on 21 January 2027, ideally a day earlier.</li>
-            </ol>
-          </section>
+        <h1 className="-mt-4 min-[960px]:col-span-2 text-3xl sm:text-[2.6rem] font-extrabold leading-tight text-gray-900">
+          {H1}
+        </h1>
+        <p id="cp-lead" className="border-l-4 border-blue-600 pl-4 text-lg leading-relaxed text-gray-900">
+          The RRC ER Act Apprentice recruitment last date is Thursday, 21 January 2027, and the online form on rrcer.org
+          closes at 18:00 hrs (6 PM IST), not at midnight. The link opens on Tuesday, 22 December 2026, at 10 AM, giving
+          30 days and 8 hours to apply. Payment, uploads and submission all end at that 6 PM cut-off, your age counts on
+          that day, and Eastern Railway has issued no extension so far.
+          <span lang="hi" className={`block ${HI}`}>
+            आरआरसी ईआर अप्रेंटिस की अंतिम तिथि 21 जनवरी 2027 है; लिंक शाम 6 बजे बंद होगा।
+          </span>
+        </p>
+        <figure id="cp-figure" className="m-0">
+          <a
+            href="/images/how-to-check/rrc-er-act-apprentice-2026-27-window.png"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block rounded-xl border border-gray-200 bg-white"
+          >
+            <Image
+              src="/images/how-to-check/rrc-er-act-apprentice-2026-27-window.png"
+              width={720}
+              height={440}
+              priority
+              alt="RRC ER apprentice form 2026-27: notice posted 15 December 2026; online link opens 22 December 2026 at 10 AM; link shuts 21 January 2027 at 6 PM"
+              className="h-auto w-full rounded-xl"
+            />
+          </a>
+          <figcaption className="mt-2 text-sm leading-relaxed text-gray-700">
+            RRC ER put the notice up on 15 December 2026, a week before the link opens.
+          </figcaption>
+        </figure>
+        <dl id="cp-facts" className={`${CELL} grid grid-cols-[42%_1fr]`}>
+          {FACTS.map(([label, value], i) => (
+            <Fragment key={label}>
+              <dt className={`py-2 pr-3 font-semibold text-gray-700 ${i ? 'border-t border-gray-100' : ''}`}>
+                {label}
+              </dt>
+              <dd className={`m-0 py-2 text-gray-900 ${i ? 'border-t border-gray-100' : ''}`}>{value}</dd>
+            </Fragment>
+          ))}
+        </dl>
+        <section id="cp-steps" aria-labelledby="cp-steps-title" className={`${CELL} bg-gray-50`}>
+          <h2 id="cp-steps-title" className="text-sm font-bold uppercase tracking-wide text-blue-800">
+            Beat the 6 PM cut-off
+          </h2>
+          <ol className="mt-2 list-decimal space-y-2 pl-5 text-gray-900">
+            <li>Note the opening: 10 AM on 22 December, not midnight.</li>
+            <li>The fee goes through the form’s own payment gateway; no later fee date exists.</li>
+            <li>Check every field: no edits after final submission (para 8ii).</li>
+            <li>Submit before 6 PM on 21 January 2027, ideally a day earlier.</li>
+          </ol>
         </section>
       </header>
 
