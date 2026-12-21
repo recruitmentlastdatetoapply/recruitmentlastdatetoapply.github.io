@@ -154,18 +154,15 @@ export default function RrcErActApprenticePage() {
       <div id="centerpiece" className="border-b border-gray-200 bg-gradient-to-b from-blue-50 to-white">
         <div className={`${WRAP} py-6 sm:py-8`}>
           <h1 className="text-3xl sm:text-[2.6rem] font-extrabold leading-tight text-gray-900">{H1}</h1>
-          <aside
-            aria-label="Purpose of this page"
-            className="mt-3 rounded-xl border border-blue-200 bg-white/70 px-4 py-3"
+          <p
+            id="cp-annotation"
+            className="mt-3 rounded-xl border border-blue-200 bg-white/70 px-4 py-3 text-[0.95rem] leading-relaxed text-gray-800"
           >
-            <p className="text-xs font-bold uppercase tracking-wide text-blue-800">Purpose of this page</p>
-            <p className="mt-1 text-[0.95rem] leading-relaxed text-gray-800">
-              This page exists for one job: to tell you the exact RRC ER Act Apprentice last date, Thursday 21 January
-              2027 at 6 PM, and when the link opens. It shows what closes with that date, the day your age is judged,
-              whether any extension or corrigendum has come, and how to confirm the date yourself on the rrcer.org
-              notice board.
-            </p>
-          </aside>
+            The RRC ER Act Apprentice recruitment last date is Thursday, 21 January 2027, and the online form on
+            rrcer.org closes at 18:00 hrs (6 PM IST), not at midnight. The link opens on Tuesday, 22 December 2026, at
+            10 AM, giving 30 days and 8 hours to apply. Payment, uploads and submission all end at that 6 PM cut-off,
+            your age counts on that day, and Eastern Railway has issued no extension so far.
+          </p>
 
           <div className="mt-5 grid grid-cols-1 items-start gap-6 min-[960px]:grid-cols-[1.15fr_1fr] min-[960px]:gap-8">
             <div className="border-l-4 border-blue-600 pl-4">
