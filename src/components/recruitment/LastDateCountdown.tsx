@@ -29,11 +29,14 @@ export default function LastDateCountdown({
   recruitmentId,
   label,
   heading,
+  hideReminder = false,
 }: {
   recruitmentId: string;
   label: string;
   /** Optional H2 for the countdown, written with the page's main keyword. */
   heading?: string;
+  /** Leave out the "Set a reminder" planner (the after-closing note still shows). */
+  hideReminder?: boolean;
 }) {
   const r = RECRUITMENTS.find((x) => x.id === recruitmentId)!;
   const endMs = deadlineMs(r);
@@ -62,7 +65,9 @@ export default function LastDateCountdown({
       headline = `Not open yet. Registration opens on ${formatDate(r.start)}.`;
       tone = 'soon';
     } else if (st === 'closes-today') {
-      headline = r.feeEnd ? 'Last day today. Finish registration and fee payment now.' : 'Last day today. Finish and submit the form now.';
+      headline = r.feeEnd
+        ? 'Last day today. Finish registration and fee payment now.'
+        : 'Last day today. Finish and submit the form now.';
       tone = 'today';
     } else {
       headline = `Open. ${plural(daysToLast, 'day')} to go until the last date.`;
@@ -82,7 +87,8 @@ export default function LastDateCountdown({
   const planResult = useMemo(() => {
     if (!plan || !live) return null;
     if (!/^\d{4}-\d{2}-\d{2}$/.test(plan)) return { kind: 'error', text: 'Pick a full date.' } as const;
-    if (plan < live.today) return { kind: 'error', text: 'That date has already passed. Pick today or a later day.' } as const;
+    if (plan < live.today)
+      return { kind: 'error', text: 'That date has already passed. Pick today or a later day.' } as const;
     if (plan > r.end) {
       return {
         kind: 'bad',
@@ -114,7 +120,8 @@ export default function LastDateCountdown({
       const what = x.days === 0 ? 'last day to apply' : `${plural(x.days, 'day')} left to apply`;
       return {
         key: x.days,
-        title: x.days === 0 ? `On the last day, ${formatDate(day)}` : `${plural(x.days, 'day')} before, ${formatDate(day)}`,
+        title:
+          x.days === 0 ? `On the last day, ${formatDate(day)}` : `${plural(x.days, 'day')} before, ${formatDate(day)}`,
         why: x.why,
         day,
         href: reminderLink(r, day, what),
@@ -125,7 +132,11 @@ export default function LastDateCountdown({
   // One .ics file for Apple Calendar, Outlook and any other calendar app: an event at the closing time with
   // alerts 3 days and 1 day before. Built as a data: link, so nothing is stored or sent anywhere.
   const icsHref = useMemo(() => {
-    const esc = (t: string) => t.replace(/\\/g, '\\\\').replace(/([,;])/g, '\\$1').replace(/\n/g, '\\n');
+    const esc = (t: string) =>
+      t
+        .replace(/\\/g, '\\\\')
+        .replace(/([,;])/g, '\\$1')
+        .replace(/\n/g, '\\n');
     const utc = (ms: number) => new Date(ms).toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
     const details = `Last date to apply: ${formatDate(r.end)}, ${closing}. Advt. ${r.advtNo}. Official notice: ${r.noticeUrl}`;
     const when = r.endTime
@@ -165,7 +176,12 @@ export default function LastDateCountdown({
     closed: 'border-gray-300 bg-gray-50',
     soon: 'border-blue-300 bg-gradient-to-br from-blue-50 to-white',
   } as const;
-  const toneNum = { open: 'text-green-700', today: 'text-orange-600', closed: 'text-gray-500', soon: 'text-blue-700' } as const;
+  const toneNum = {
+    open: 'text-green-700',
+    today: 'text-orange-600',
+    closed: 'text-gray-500',
+    soon: 'text-blue-700',
+  } as const;
 
   async function share() {
     const text = `${label} last date to apply: ${formatDate(r.end)}${r.endTime ? `, ${formatTime(r.endTime)} IST` : ''}.`;
@@ -249,7 +265,9 @@ export default function LastDateCountdown({
             <div className="h-full bg-orange-500" style={{ width: `${Math.round((live?.elapsed ?? 0) * 100)}%` }} />
           </div>
           <p className="text-xs text-gray-500 mt-1">
-            {live ? `${Math.round(live.elapsed * 100)}% of the ${windowDays}-day window has gone.` : `The window is ${windowDays} days long.`}
+            {live
+              ? `${Math.round(live.elapsed * 100)}% of the ${windowDays}-day window has gone.`
+              : `The window is ${windowDays} days long.`}
           </p>
         </div>
 
@@ -310,14 +328,12 @@ export default function LastDateCountdown({
             </li>
           </ul>
         </div>
-      ) : (
+      ) : hideReminder ? null : (
         <div className="lg:col-span-2 rounded-2xl border border-gray-200 bg-white p-5 sm:p-7 h-fit shadow-sm">
           <h2 id="plan-title" className="text-2xl font-bold leading-snug text-gray-900 scroll-mt-6">
             {`Set a reminder before ${formatDate(r.end)}`}
           </h2>
-          <p className="text-gray-700 mt-2">
-            Two quick steps, so the last date can&apos;t slip past you.
-          </p>
+          <p className="text-gray-700 mt-2">Two quick steps, so the last date can&apos;t slip past you.</p>
 
           <h3 className={`${H3} mt-5`}>1. Pick the day you&apos;ll apply</h3>
           <label htmlFor="ldc-plan" className="block text-sm text-gray-700 mt-2 mb-1">
@@ -332,7 +348,9 @@ export default function LastDateCountdown({
             onChange={(e) => setPlan(e.target.value)}
             className="w-full min-h-[48px] px-3 rounded-xl border border-gray-300 bg-white text-base text-gray-900 focus:outline-none focus:ring-2 focus:ring-orange-400"
           />
-          {/^\d{4}-\d{2}-\d{2}$/.test(plan) && <p className="text-xs text-gray-500 mt-1">You picked {formatDate(plan)}</p>}
+          {/^\d{4}-\d{2}-\d{2}$/.test(plan) && (
+            <p className="text-xs text-gray-500 mt-1">You picked {formatDate(plan)}</p>
+          )}
           {planResult && (
             <p
               role="status"
@@ -381,7 +399,9 @@ export default function LastDateCountdown({
                   className="flex min-h-[48px] flex-col justify-center rounded-xl border border-gray-200 px-3 py-2 hover:border-blue-300 hover:bg-blue-50"
                 >
                   <span className="text-sm font-semibold text-blue-700">Other calendar app (.ics file)</span>
-                  <span className="text-xs text-gray-600">Apple Calendar, Outlook and more · alerts 3 days and 1 day before</span>
+                  <span className="text-xs text-gray-600">
+                    Apple Calendar, Outlook and more · alerts 3 days and 1 day before
+                  </span>
                 </a>
               </li>
             </ul>
