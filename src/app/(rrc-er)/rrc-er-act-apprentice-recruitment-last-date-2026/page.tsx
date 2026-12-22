@@ -220,7 +220,6 @@ export default function RrcErActApprenticePage() {
             recruitmentId={ID}
             label="RRC ER Act Apprentices 2026-27"
             heading="RRC ER Apprentice Last Date Countdown: Time Until 6 PM on 21 January 2027"
-            hideReminder
           />
         </div>
         <p className="text-sm text-gray-600">

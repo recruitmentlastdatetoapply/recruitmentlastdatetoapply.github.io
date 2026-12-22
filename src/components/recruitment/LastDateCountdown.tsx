@@ -10,7 +10,6 @@ import {
   formatDate,
   formatTime,
   istToday,
-  reminderLink,
   statusOf,
   SITE_CHECKED_AT,
   SNAPSHOT_MS,
@@ -29,14 +28,11 @@ export default function LastDateCountdown({
   recruitmentId,
   label,
   heading,
-  hideReminder = false,
 }: {
   recruitmentId: string;
   label: string;
   /** Optional H2 for the countdown, written with the page's main keyword. */
   heading?: string;
-  /** Leave out the "Set a reminder" planner (the after-closing note still shows). */
-  hideReminder?: boolean;
 }) {
   const r = RECRUITMENTS.find((x) => x.id === recruitmentId)!;
   const endMs = deadlineMs(r);
@@ -46,7 +42,6 @@ export default function LastDateCountdown({
 
   const now: number | null = useSyncExternalStore(subscribe, minuteNow, () => SNAPSHOT_MS);
   const isSnapshot = now === SNAPSHOT_MS;
-  const [plan, setPlan] = useState('');
   const [copied, setCopied] = useState(false);
 
   const live = useMemo(() => {
@@ -84,92 +79,6 @@ export default function LastDateCountdown({
     };
   }, [now, r, endMs, startMs]);
 
-  const planResult = useMemo(() => {
-    if (!plan || !live) return null;
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(plan)) return { kind: 'error', text: 'Pick a full date.' } as const;
-    if (plan < live.today)
-      return { kind: 'error', text: 'That date has already passed. Pick today or a later day.' } as const;
-    if (plan > r.end) {
-      return {
-        kind: 'bad',
-        text: `${formatDate(plan)} is after the last date (${formatDate(r.end)}). The form will be closed by then.`,
-      } as const;
-    }
-    const buffer = daysBetween(plan, r.end);
-    if (buffer <= 1) {
-      return {
-        kind: 'warn',
-        text: `${formatDate(plan)} leaves ${buffer === 0 ? 'no spare day' : 'only 1 spare day'} before the last date. If the payment fails or the site is slow, there is no time to retry. Pick an earlier day if you can.`,
-      } as const;
-    }
-    return {
-      kind: 'ok',
-      text: `${formatDate(plan)} leaves ${plural(buffer, 'spare day')} before the last date, enough to retry a failed payment.`,
-    } as const;
-  }, [plan, live, r.end]);
-
-  // Reminder choices: Google Calendar all-day events, shown only while they are still ahead of today.
-  const reminders = [
-    { days: 7, why: 'time to gather documents' },
-    { days: 3, why: 'time to retry a failed payment' },
-    { days: 1, why: 'the last safe day' },
-    { days: 0, why: 'the last day' },
-  ]
-    .map((x) => {
-      const day = addDays(r.end, -x.days);
-      const what = x.days === 0 ? 'last day to apply' : `${plural(x.days, 'day')} left to apply`;
-      return {
-        key: x.days,
-        title:
-          x.days === 0 ? `On the last day, ${formatDate(day)}` : `${plural(x.days, 'day')} before, ${formatDate(day)}`,
-        why: x.why,
-        day,
-        href: reminderLink(r, day, what),
-      };
-    })
-    .filter((x) => !live || live.today <= x.day);
-
-  // One .ics file for Apple Calendar, Outlook and any other calendar app: an event at the closing time with
-  // alerts 3 days and 1 day before. Built as a data: link, so nothing is stored or sent anywhere.
-  const icsHref = useMemo(() => {
-    const esc = (t: string) =>
-      t
-        .replace(/\\/g, '\\\\')
-        .replace(/([,;])/g, '\\$1')
-        .replace(/\n/g, '\\n');
-    const utc = (ms: number) => new Date(ms).toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
-    const details = `Last date to apply: ${formatDate(r.end)}, ${closing}. Advt. ${r.advtNo}. Official notice: ${r.noticeUrl}`;
-    const when = r.endTime
-      ? [`DTSTART:${utc(endMs - 60 * 60_000)}`, `DTEND:${utc(endMs)}`]
-      : [`DTSTART;VALUE=DATE:${r.end.replace(/-/g, '')}`, `DTEND;VALUE=DATE:${addDays(r.end, 1).replace(/-/g, '')}`];
-    const alarm = (d: number) => [
-      'BEGIN:VALARM',
-      'ACTION:DISPLAY',
-      `DESCRIPTION:${esc(`${r.orgShort}: ${plural(d, 'day')} left to apply`)}`,
-      `TRIGGER:-P${d}D`,
-      'END:VALARM',
-    ];
-    const lines = [
-      'BEGIN:VCALENDAR',
-      'VERSION:2.0',
-      'PRODID:-//recruitmentlastdatetoapply.github.io//last date//EN',
-      'BEGIN:VEVENT',
-      `UID:${r.id}@recruitmentlastdatetoapply.github.io`,
-      `DTSTAMP:${utc(SNAPSHOT_MS)}`,
-      ...when,
-      `SUMMARY:${esc(`${r.orgShort} last date: ${label}`)}`,
-      `DESCRIPTION:${esc(details)}`,
-      `URL:${r.noticeUrl}`,
-      ...alarm(3),
-      ...alarm(1),
-      'END:VEVENT',
-      'END:VCALENDAR',
-    ];
-    // RFC 5545: lines longer than 75 characters are folded with CRLF plus a space.
-    const fold = (l: string) => (l.match(/.{1,74}/g) ?? ['']).join('\r\n ');
-    return `data:text/calendar;charset=utf-8,${encodeURIComponent(lines.map(fold).join('\r\n'))}`;
-  }, [r, label, closing, endMs]);
-
   const toneBox = {
     open: 'border-green-300 bg-gradient-to-br from-green-50 to-white',
     today: 'border-orange-400 bg-gradient-to-br from-orange-50 to-white',
@@ -198,8 +107,6 @@ export default function LastDateCountdown({
       // The person closed the share sheet; nothing to do.
     }
   }
-
-  const H3 = 'text-xl font-bold text-gray-900';
 
   return (
     <section data-shared="tool" aria-labelledby="ldc-title" className="grid grid-cols-1 lg:grid-cols-5 gap-5">
@@ -328,91 +235,7 @@ export default function LastDateCountdown({
             </li>
           </ul>
         </div>
-      ) : hideReminder ? null : (
-        <div className="lg:col-span-2 rounded-2xl border border-gray-200 bg-white p-5 sm:p-7 h-fit shadow-sm">
-          <h2 id="plan-title" className="text-2xl font-bold leading-snug text-gray-900 scroll-mt-6">
-            {`Set a reminder before ${formatDate(r.end)}`}
-          </h2>
-          <p className="text-gray-700 mt-2">Two quick steps, so the last date can&apos;t slip past you.</p>
-
-          <h3 className={`${H3} mt-5`}>1. Pick the day you&apos;ll apply</h3>
-          <label htmlFor="ldc-plan" className="block text-sm text-gray-700 mt-2 mb-1">
-            I plan to apply on
-          </label>
-          <input
-            id="ldc-plan"
-            type="date"
-            value={plan}
-            min={live?.today}
-            max={r.end}
-            onChange={(e) => setPlan(e.target.value)}
-            className="w-full min-h-[48px] px-3 rounded-xl border border-gray-300 bg-white text-base text-gray-900 focus:outline-none focus:ring-2 focus:ring-orange-400"
-          />
-          {/^\d{4}-\d{2}-\d{2}$/.test(plan) && (
-            <p className="text-xs text-gray-500 mt-1">You picked {formatDate(plan)}</p>
-          )}
-          {planResult && (
-            <p
-              role="status"
-              className={`text-sm mt-3 rounded-xl p-3 border ${
-                planResult.kind === 'ok'
-                  ? 'bg-green-50 text-green-900 border-green-200'
-                  : planResult.kind === 'warn'
-                    ? 'bg-amber-50 text-amber-900 border-amber-200'
-                    : 'bg-red-50 text-red-900 border-red-200'
-              }`}
-            >
-              {planResult.text}
-            </p>
-          )}
-          {plan && planResult && (planResult.kind === 'ok' || planResult.kind === 'warn') && (
-            <a
-              href={reminderLink(r, plan, 'apply today')}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-3 inline-flex items-center min-h-[44px] px-4 rounded-xl border border-blue-200 bg-blue-50 text-blue-800 font-semibold text-sm"
-            >
-              Add {formatDate(plan)} to Google Calendar
-            </a>
-          )}
-
-          <h3 className={`${H3} mt-6`}>2. Get a last date reminder</h3>
-          {reminders.length > 0 ? (
-            <ul className="mt-2 space-y-2">
-              {reminders.map((x) => (
-                <li key={x.key}>
-                  <a
-                    href={x.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex min-h-[48px] flex-col justify-center rounded-xl border border-gray-200 px-3 py-2 hover:border-blue-300 hover:bg-blue-50"
-                  >
-                    <span className="text-sm font-semibold text-blue-700">{x.title}</span>
-                    <span className="text-xs text-gray-600">{`Google Calendar · ${x.why}`}</span>
-                  </a>
-                </li>
-              ))}
-              <li>
-                <a
-                  href={icsHref}
-                  download={`${r.id}-last-date.ics`}
-                  className="flex min-h-[48px] flex-col justify-center rounded-xl border border-gray-200 px-3 py-2 hover:border-blue-300 hover:bg-blue-50"
-                >
-                  <span className="text-sm font-semibold text-blue-700">Other calendar app (.ics file)</span>
-                  <span className="text-xs text-gray-600">
-                    Apple Calendar, Outlook and more · alerts 3 days and 1 day before
-                  </span>
-                </a>
-              </li>
-            </ul>
-          ) : (
-            <p className="mt-2 text-sm text-gray-600">The last date has passed.</p>
-          )}
-          <p className="text-xs text-gray-500 mt-3">
-            Reminders go into your own calendar. Nothing is stored on this site or sent to us.
-          </p>
-        </div>
-      )}
+      ) : null}
     </section>
   );
 }
