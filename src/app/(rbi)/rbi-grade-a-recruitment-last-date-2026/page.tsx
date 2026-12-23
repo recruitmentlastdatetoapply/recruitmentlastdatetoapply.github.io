@@ -5,7 +5,8 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import Breadcrumb from '@/components/Breadcrumb';
+import CenterpieceSection from '@/components/CenterpieceSection';
+import RelatedAside from '@/components/RelatedAside';
 import LastDateCountdown from '@/components/recruitment/LastDateCountdown';
 import PriorityTracker from '@/components/recruitment/PriorityTracker';
 import PageTrail from '@/components/recruitment/PageTrail';
@@ -50,13 +51,13 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 };
 
-const WRAP = 'max-w-[1200px] mx-auto px-4 sm:px-8';
-const CARD = 'scroll-mt-6 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-12 sm:py-8';
+const WRAP = 'max-w-[1120px] mx-auto px-4 sm:px-5';
+const CARD = 'scroll-mt-[84px] rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-10 sm:py-7';
 const H2 = 'text-2xl sm:text-3xl font-bold text-gray-900';
 const H3 = 'mt-6 text-xl font-bold text-gray-900';
 const A = 'text-blue-700 underline';
-const P = 'mt-3 text-gray-800 leading-relaxed';
-const UL = 'mt-3 space-y-1.5 text-gray-800 list-disc pl-5 leading-relaxed';
+const P = 'mt-3 text-gray-800 leading-relaxed max-w-[72ch]';
+const UL = 'mt-3 space-y-1.5 text-gray-800 list-disc pl-5 leading-relaxed max-w-[72ch]';
 const TABLE = 'mt-4 overflow-x-auto rounded-xl border border-gray-200';
 const TH = 'p-3 border-b bg-gray-50 text-left font-semibold text-gray-700';
 const TD = 'p-3 border-b border-gray-100 align-top text-gray-800';
@@ -139,91 +140,111 @@ export default function RbiGradeALastDatePage() {
   };
 
   return (
+    <>
     <article
       data-unique-scope={`recruitment:${ID}`}
       data-names="RBI|Reserve Bank of India|Reserve Bank of India Services Board|RBISB|Grade ‘A’|Grade 'A'|Grade A|Grade ‘B’|Grade B|CSG|Combined Seniority Group|IBPS"
-      className="pb-12"
+      className="pb-6"
     >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }}
       />
 
-      <div className="border-b border-gray-200 bg-white">
-        <div className={WRAP}>
-          <Breadcrumb
-            items={[
-              { name: 'Home', url: '/' },
-              { name: 'RBI Grade A last date to apply 2026', url: PATH },
-            ]}
-          />
-        </div>
-      </div>
-
-      <header className="bg-gradient-to-br from-blue-600 to-blue-900 py-12 text-white sm:py-16">
-        <div className={`${WRAP} text-center`}>
-          <h1 className="text-3xl sm:text-5xl font-extrabold leading-tight">{H1}</h1>
-          <p className="mx-auto mt-5 max-w-[820px] text-lg leading-relaxed text-blue-50">
-            The RBI Grade A last date to apply for 2026 is Thursday, 24 December 2026, at 6:00 PM. Online registration
-            and fee payment opened on 4 December and close together, only at www.rbi.org.in. General, OBC and EWS
-            candidates pay ₹850 plus 18% GST; SC, ST and PwBD candidates pay ₹100 plus GST. No extension had been
-            announced by 19 December 2026. Age is counted on 1 December 2026. The exam is on 18 January 2027.
-          </p>
-          <p className="mt-6">
-            <a
-              href="#glance"
-              className="inline-flex min-h-[48px] items-center rounded-full bg-orange-500 px-7 text-base font-medium text-white hover:bg-orange-600"
-            >
-              Dates at a glance ↓
-            </a>
-          </p>
-          <p className="mx-auto mt-6 max-w-[820px] text-sm text-blue-100">
-            {`Last checked ${CHECKED}, ${CHECK_TIME}, by `}
-            <Link href={MAINTAINER_URL} className="text-white underline">
+      <CenterpieceSection
+        breadcrumb={[
+          { name: 'Home', url: '/' },
+          { name: 'RBI Grade A last date to apply 2026', url: PATH },
+        ]}
+        h1={H1}
+        centerpieceText={`The RBI Grade A last date to apply for 2026 (Advt. No. RBISB/DA/03/2026-27, 40 CSG General posts) is Thursday, 24 December 2026, at 6:00 PM IST, when online registration and fee payment close together on www.rbi.org.in. General, OBC and EWS pay ₹850 plus GST; SC, ST and PwBD pay ₹100 plus GST. Age is judged on 1 December 2026, the exam is on 18 January 2027, and no extension as of ${CHECKED}.`}
+        figureMedia={
+          <a
+            href="/images/how-to-check/rbi-grade-a-last-date-calendar-december-2026.png"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block"
+          >
+            <Image
+              src="/images/how-to-check/rbi-grade-a-last-date-calendar-december-2026.png"
+              width={960}
+              height={480}
+              priority
+              alt="December 2026 calendar with 1 December marked as the age cut-off, 4 to 24 December shaded as the application window and Thursday 24 December marked as the RBI Grade A last date to apply, closing at 6:00 PM"
+              className="w-full h-auto"
+            />
+          </a>
+        }
+        figureCaption="December 2026 calendar for RBI Grade A: 1 December fixes age eligibility, registration runs 4 to 24 December, and the portal closes at 6:00 PM IST on 24 December."
+        factsLabel="RBI Grade A 2026 at a glance"
+        facts={[
+          ...GLANCE.slice(0, 7).map(([k, v, bold]) => ({
+            label: k,
+            value: bold ? <strong>{v}</strong> : v,
+          })),
+          { label: 'Age cut-off', value: '1 December 2026' },
+          { label: 'Extension', value: `None announced as of ${CHECKED}` },
+        ]}
+        listTitle="Finish before 6:00 PM on 24 December"
+        listItems={[
+          <>Register on www.rbi.org.in and note the Provisional Registration Number and Password.</>,
+          <>Upload photo, signature, left thumb impression, handwritten declaration, and live webcam photo.</>,
+          <>Verify every detail on Preview before clicking COMPLETE REGISTRATION.</>,
+          <>Pay ₹1,003 (Gen/OBC/EWS) or ₹118 (SC/ST/PwBD) with GST and save the e-Receipt and form.</>,
+        ]}
+        compactTable={
+          <table className="w-full text-xs border border-gray-200 bg-white">
+            <caption className="caption-top text-left font-semibold text-gray-700 pb-1.5">
+              Same-day RBI Grade A deadlines &amp; fees
+            </caption>
+            <thead className="bg-gray-50">
+              <tr>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Category / milestone</th>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Amount / deadline</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">General, OBC, EWS total</th>
+                <td className="p-2 border-b font-semibold">₹1,003 (incl. 18% GST)</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">SC, ST, PwBD total</th>
+                <td className="p-2 border-b font-semibold">₹118 (incl. 18% GST)</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">Print application last date</th>
+                <td className="p-2 border-b">10 January 2027</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 text-left font-normal">Online examination</th>
+                <td className="p-2">18 January 2027 (Monday)</td>
+              </tr>
+            </tbody>
+          </table>
+        }
+        jumpLabel="In this article"
+        jumpLinks={MENU.map(([id, label]) => ({ id, label }))}
+        checkedLine={
+          <>
+            {`Advt. No. RBISB/DA/03/2026-27. Last checked ${CHECKED}, ${CHECK_TIME}, by `}
+            <Link href={MAINTAINER_URL} className={A}>
               {MAINTAINER}
             </Link>
             {', against the '}
-            <a href={DOCS.notice} target="_blank" rel="noopener noreferrer" className="text-white underline">
+            <a href={DOCS.notice} target="_blank" rel="noopener noreferrer" className={A}>
               RBI notice
             </a>
-            {', Advt. No. RBISB/DA/03/2026-27, and the '}
-            <a href={DOCS.portal} target="_blank" rel="noopener noreferrer" className="text-white underline">
+            {' and the '}
+            <a href={DOCS.portal} target="_blank" rel="noopener noreferrer" className={A}>
               online form
             </a>
             .
-          </p>
-        </div>
-      </header>
+          </>
+        }
+      />
 
-      <div className={`${WRAP} mt-8 space-y-8`}>
-        <section id="glance" className={CARD} aria-labelledby="glance-title">
-          <h2 id="glance-title" className={H2}>
-            RBI Grade A Last Date to Apply 2026 at a Glance
-          </h2>
-          <p className={P}>
-            The last date to apply for RBI Grade A Recruitment 2026 is Thursday, 24 December 2026, and the online form
-            closes at 6:00 PM. The list below gives the facts that sit around that date.
-          </p>
-          <dl className="mt-4 grid grid-cols-1 sm:grid-cols-[16rem_1fr] gap-x-4 gap-y-2 rounded-xl border border-gray-200 bg-white p-4 text-gray-800">
-            {GLANCE.map(([k, v, bold]) => (
-              <div key={k} className="contents">
-                <dt className="text-gray-600">{k}</dt>
-                <dd>{bold ? <strong>{v}</strong> : v}</dd>
-              </div>
-            ))}
-            <dt className="text-gray-600">Extension</dt>
-            <dd>{`None announced as of ${CHECKED}, ${CHECK_TIME}`}</dd>
-          </dl>
-          <Figure
-            src="/images/how-to-check/rbi-grade-a-last-date-calendar-december-2026.png"
-            w={960}
-            h={480}
-            alt="December 2026 calendar with 1 December marked as the age cut-off, 4 to 24 December shaded as the application window and Thursday 24 December marked as the RBI Grade A last date to apply, closing at 6:00 PM"
-          >
-            December 2026: the cut-off date, the application window and the last date to apply.
-          </Figure>
-        </section>
-
+      <div className={`${WRAP} mt-5 space-y-8`}>
         <div className="lg:[&>section]:grid-cols-1 lg:[&>section>div]:col-span-1">
           <LastDateCountdown
             recruitmentId={ID}
@@ -231,22 +252,6 @@ export default function RbiGradeALastDatePage() {
             heading="RBI Grade A Last Date Countdown: Time Left Until 6:00 PM on 24 December"
           />
         </div>
-
-        <nav
-          aria-label="RBI Grade A sections"
-          className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-12"
-        >
-          <p className="text-sm text-gray-600">In this article</p>
-          <ul className="mt-2 grid grid-cols-1 sm:grid-cols-3 gap-1.5 text-sm">
-            {MENU.map(([id, t]) => (
-              <li key={id}>
-                <a href={`#${id}`} className={A}>
-                  {t}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
 
         <section id="closing-time" className={CARD} aria-labelledby="closing-title">
           <h2 id="closing-title" className={H2}>
@@ -973,5 +978,7 @@ export default function RbiGradeALastDatePage() {
         />
       </div>
     </article>
+    <RelatedAside excludeId={ID} />
+    </>
   );
 }
