@@ -5,7 +5,8 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import Breadcrumb from '@/components/Breadcrumb';
+import CenterpieceSection from '@/components/CenterpieceSection';
+import RelatedAside from '@/components/RelatedAside';
 import LastDateCountdown from '@/components/recruitment/LastDateCountdown';
 import AgeOnCutoff from '@/components/recruitment/AgeOnCutoff';
 import AtAGlance from '@/components/recruitment/AtAGlance';
@@ -35,7 +36,7 @@ const RADAR_GAIN = daysBetween(RADAR.close, RADAR.moved);
 const DELHI = { addendum: '2026-06-30', moved: '2026-07-10' };
 const OCT25 = { released: '2025-10-08', receipt: '2025-10-28', posts: 9 };
 
-const H1 = `BEL Senior Assistant Engineer Recruitment Last Date to Apply 2026`;
+const H1 = `BEL Senior Assistant Engineer Recruitment Last Date to Apply 2026: 29 Dec, 11:59 PM`;
 const TITLE = `BEL Senior Assistant Engineer Last Date to Apply 2026: 29 Dec, 11:59 PM – ${SEATS} Posts, Simple Guide`;
 const DESCRIPTION = `The BEL Senior Assistant Engineer last date to apply is ${dayOf(R.end)}, ${formatDate(R.end)}, 11:59 PM, for both the online form and the Rs 472 fee. ${SEATS} five-year jobs in BEL's Military Communication unit: B.E./B.Tech in ECE, 1 year of work, age up to 28 for General on 1 Dec 2026.`;
 
@@ -121,65 +122,134 @@ export default function BelMilComSaeLastDatePage() {
   };
 
   return (
+    <>
     <article
       data-unique-scope={`recruitment:${ID}`}
       data-names="Bharat Electronics Limited|BEL|Senior Assistant Engineer|Sr. Asst. Engineer|Sr.Asst.Engineer|Military Communication|Mil Com|MILCOM|बीईएल सीनियर असिस्टेंट इंजीनियर"
-      className="max-w-5xl mx-auto px-4 py-5"
+      className="pb-6"
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <Breadcrumb
-        items={[
+
+      <CenterpieceSection
+        breadcrumb={[
           { name: 'Home', url: '/' },
           { name: 'BEL Senior Assistant Engineer last date', url: PATH },
         ]}
+        h1={H1}
+        centerpieceText={`The BEL Senior Assistant Engineer last date 2026 (Advt 383/HR/MIL.COM.&NWCS, ${SEATS} five-year jobs) is ${dayOf(R.end)}, ${formatDate(R.end)}, at 11:59 PM IST for the online jobapply.in form and Rs 472 SBI Collect fee. The PDF gives no closing time; the portal sets 23:59. General candidates need B.E./B.Tech in ECE, 1 year of work, and age up to 28 on ${formatDate(R.eligibilityOn!)} (separate from the postal ESM notice).`}
+        figureMedia={
+          <svg
+            viewBox="0 0 540 205"
+            width="540"
+            height="205"
+            role="img"
+            aria-labelledby="bel-tl-title bel-tl-desc"
+            className="w-full h-auto block bg-white"
+          >
+            <title id="bel-tl-title">BEL Senior Assistant Engineer 2026 Key Dates Timeline</title>
+            <desc id="bel-tl-desc">
+              Eligibility cut-off on 1 December 2026, online notice and registration opened 9 December 2026, and both form and Rs 472 fee close 29 December 2026 at 11:59 PM IST.
+            </desc>
+            <text x="18" y="26" fontSize="13" fontWeight="700" fill="#111827">
+              BEL Mil Com SAE (FT) — December 2026 Timeline
+            </text>
+            <rect x="18" y="54" width="180" height="44" rx="8" fill="#fef3c7" stroke="#d97706" strokeWidth="1.5" />
+            <text x="108" y="74" textAnchor="middle" fontSize="12" fontWeight="700" fill="#92400e">Cut-off Gap</text>
+            <text x="108" y="90" textAnchor="middle" fontSize="12" fill="#92400e">8 days earlier</text>
+            <rect x="204" y="54" width="318" height="44" rx="8" fill="#dbeafe" stroke="#1d4ed8" strokeWidth="1.5" />
+            <text x="363" y="74" textAnchor="middle" fontSize="12" fontWeight="700" fill="#1e3a8a">Online Form &amp; Fee Window</text>
+            <text x="363" y="90" textAnchor="middle" fontSize="12" fill="#1e3a8a">{OPEN_DAYS} days (9 Dec – 29 Dec, 23:59)</text>
+            <line x1="18" y1="120" x2="522" y2="120" stroke="#d1d5db" strokeWidth="2" />
+            <circle cx="24" cy="120" r="6" fill="#d97706" />
+            <text x="18" y="142" fontSize="12" fontWeight="700" fill="#111827">1 Dec 2026</text>
+            <text x="18" y="158" fontSize="12" fill="#4b5563">Age &amp; work cut-off</text>
+            <circle cx="204" cy="120" r="6" fill="#1d4ed8" />
+            <text x="204" y="142" textAnchor="middle" fontSize="12" fontWeight="700" fill="#111827">9 Dec</text>
+            <text x="204" y="158" textAnchor="middle" fontSize="12" fill="#4b5563">Form opens</text>
+            <circle cx="516" cy="120" r="6" fill="#dc2626" />
+            <text x="522" y="142" textAnchor="end" fontSize="12" fontWeight="700" fill="#111827">29 Dec, 11:59 PM</text>
+            <text x="522" y="158" textAnchor="end" fontSize="12" fill="#4b5563">Form &amp; fee close</text>
+            <rect x="18" y="172" width="504" height="24" rx="12" fill="#f3f4f6" stroke="#e5e7eb" />
+            <text x="270" y="188" textAnchor="middle" fontSize="12" fill="#374151">
+              Note: a separate Ex-Servicemen paper notice also closes 29 Dec 2026
+            </text>
+          </svg>
+        }
+        figureCaption={`Advt ${R.advtNo}: age and experience count on 1 December (${CUT_GAP} days before closing); jobapply.in accepts forms for ${OPEN_DAYS} days and shuts at 23:59.`}
+        factsLabel="BEL SAE 2026 key facts"
+        facts={[
+          { label: 'Last date to apply', value: <strong>{`${dayOf(R.end)}, ${formatDate(R.end)}`}</strong> },
+          { label: 'Closing time', value: <strong>11:59 PM IST (from jobapply.in)</strong> },
+          { label: 'Total jobs', value: `${SEATS} (${MAINLAND} mainland, ${POST_CODES[1].posts} Port Blair, ${POST_CODES[2].posts} Lakshadweep)` },
+          { label: 'Fee (Gen/EWS/OBC)', value: 'Rs 472 (SC/ST/PwBD/ESM: nil)' },
+          { label: 'Age & work cut-off', value: formatDate(R.eligibilityOn!) },
+          { label: 'Job tenure', value: '5 years (+ up to 2 years extendable)' },
+        ]}
+        listTitle="Four steps before 29 Dec, 11:59 PM"
+        listItems={[
+          <>Pick the right row on bel-india.in (graduate online form, not the Ex-Servicemen postal notice).</>,
+          <>Check age and 1 full year of post-degree experience as of {formatDate(R.eligibilityOn!)}.</>,
+          <>Pay Rs 472 via SBI Collect first, then enter the payment number and upload the receipt (JPEG &lt; 250 KB).</>,
+          <>Submit all PDFs (≤ 300 KB each) and live webcam photo before 23:59 on 29 December.</>,
+        ]}
+        compactTable={
+          <table className="w-full text-xs border border-gray-200 bg-white">
+            <caption className="caption-top text-left font-semibold text-gray-700 pb-1.5">
+              Post codes &amp; vacancies (Table 1.0)
+            </caption>
+            <thead className="bg-gray-50">
+              <tr>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Code</th>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Jobs</th>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Test / interview</th>
+              </tr>
+            </thead>
+            <tbody>
+              {POST_CODES.map((p) => (
+                <tr key={p.code} className="border-t border-gray-100">
+                  <th scope="row" className="p-2 text-left font-semibold">{p.code}</th>
+                  <td className="p-2">{p.posts}</td>
+                  <td className="p-2">{p.interview}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        }
+        jumpLabel="On this page"
+        jumpLinks={[
+          { id: 'job', label: 'About this BEL job' },
+          { id: 'two-adverts', label: 'Two notices ending 29 Dec' },
+          { id: 'post-codes', label: 'Post codes & test cities' },
+          { id: 'cutoff', label: 'Age & work cut-off' },
+          { id: 'fee', label: 'Rs 472 fee & uploads' },
+          { id: 'after', label: 'After 29 December' },
+          { id: 'mismatch', label: '6 portal mismatches' },
+          { id: 'date-check', label: 'Check the date yourself' },
+          { id: 'faq', label: 'FAQ' },
+        ]}
+        checkedLine={
+          <>
+            {`Advt No. ${R.advtNo}, dated ${formatDate(R.noticeDate!)} · checked ${formatDate(R.checkedOn)}, ${CHECK_TIME}, by `}
+            <Link href={MAINTAINER_URL} className={A}>
+              {MAINTAINER}
+            </Link>
+            {', against BEL’s '}
+            <a href={DOCS.advert} target="_blank" rel="noopener noreferrer" className={A}>
+              7-page job notice
+            </a>
+            {' and '}
+            <a href={R.applyUrl} target="_blank" rel="noopener noreferrer" className={A}>
+              online form
+            </a>
+            .
+          </>
+        }
       />
 
-      <header className="mt-3">
-        <p className="text-xs font-semibold text-gray-500">
-          Advt No. {R.advtNo}, dated {formatDate(R.noticeDate!)} · checked on the day it opened, {CHECK_TIME}
-        </p>
-        <h1 className="mt-2 text-3xl sm:text-4xl font-black text-gray-900 leading-tight">{H1}</h1>
-        <p className="mt-3 text-sm text-gray-600">
-          Written by{' '}
-          <Link href={MAINTAINER_URL} className={A}>
-            {MAINTAINER}
-          </Link>{' '}
-          after reading BEL&apos;s{' '}
-          <a href={DOCS.advert} target="_blank" rel="noopener noreferrer" className={A}>
-            7-page job notice
-          </a>{' '}
-          and its{' '}
-          <a href={R.applyUrl} target="_blank" rel="noopener noreferrer" className={A}>
-            online form
-          </a>
-          .
-        </p>
-      </header>
-
-      <div className="mt-5 rounded-2xl bg-gray-900 text-white p-5 sm:p-6">
-        <p className="text-sm font-semibold text-gray-300">BEL Senior Assistant Engineer last date to apply</p>
-        <p className="mt-1 text-2xl sm:text-3xl font-black leading-snug">
-          {dayOf(R.end)}, {formatDate(R.end)}, 11:59 PM
-        </p>
-        <ul className="mt-3 space-y-1.5 text-sm text-gray-200 list-disc pl-5">
-          <li>The online form and the fee payment both close at this time.</li>
-          <li>The PDF notice gives only the date. The 11:59 PM time is written on BEL&apos;s form website.</li>
-          <li>
-            {SEATS} jobs: {MAINLAND} on the mainland, {POST_CODES[1].posts} in Port Blair and {POST_CODES[2].posts} in
-            Lakshadweep.
-          </li>
-          <li>
-            General candidates must be 28 or younger, and have 1 year of work after their degree, on{' '}
-            {formatDate(R.eligibilityOn!)}.
-          </li>
-        </ul>
-      </div>
-
-      <div className="mt-5">
+      <div className="max-w-[1120px] mx-auto px-4 sm:px-5 mt-5">
         <LastDateCountdown recruitmentId={ID} label="BEL Senior Assistant Engineer (Mil Com)" />
-      </div>
 
-      <div className="max-w-3xl">
+        <div className="max-w-[72ch]">
         <section id="job" className="mt-10 scroll-mt-6" aria-labelledby="job-title">
           <h2 id="job-title" className={H2}>
             What this BEL job is, in simple words
@@ -559,7 +629,10 @@ export default function BelMilComSaeLastDatePage() {
           ]}
           updates={R.changes}
         />
+        </div>
       </div>
     </article>
+    <RelatedAside excludeId={ID} />
+    </>
   );
 }

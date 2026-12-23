@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import CenterpieceSection from '@/components/CenterpieceSection';
 import HomeDeadlines from '@/components/home/HomeDeadlines';
 import { ClosingHourBoard, DeadlineCalendar } from '@/components/home/HomeInsights';
 import { siteConfig, REPORT_URL, MAINTAINER, MAINTAINER_URL, CONTACT_EMAIL } from '@/lib/config';
-import { RECRUITMENTS, SITE_CHECKED_AT, daysBetween, formatDate, type Recruitment } from '@/lib/recruitments';
+import { RECRUITMENTS, SITE_CHECKED_AT, daysBetween, formatDate, formatTime, type Recruitment } from '@/lib/recruitments';
 import { SBI_SCO_DEADLINES } from '@/lib/sbi-extensions';
 import { DRIVES as IPPB_DRIVES } from '@/app/(ippb)/ippb-cyber-security-expert-recruitment-last-date-2026/content';
 import { PAST_DEADLINES as NSC_PAST } from '@/app/(nsc)/national-seeds-corporation-trainee-last-date-2026/content';
@@ -32,6 +33,28 @@ const WITH_PAGE = RECRUITMENTS.filter((r) => r.pageUrl).sort((a, b) => a.end.loc
 const ORGS = new Set(RECRUITMENTS.map((r) => r.organisation)).size;
 const short = (iso: string) => formatDate(iso).replace(/ \d{4}$/, '');
 const postName = (r: Recruitment) => r.shortPost ?? r.post.split(/[:,(]/)[0].trim();
+
+// Month distribution of tracked deadlines for the centerpiece visual SVG.
+const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const monthMap = new Map<string, number>();
+for (const r of RECRUITMENTS) {
+  const ym = r.end.slice(0, 7);
+  monthMap.set(ym, (monthMap.get(ym) ?? 0) + 1);
+}
+const MONTH_BARS = [...monthMap.entries()]
+  .sort(([a], [b]) => a.localeCompare(b))
+  .slice(-5)
+  .map(([ym, count]) => ({
+    label: `${MONTH_NAMES[Number(ym.slice(5, 7)) - 1]} ${ym.slice(2, 4)}`,
+    count,
+  }));
+const MAX_BAR = Math.max(1, ...MONTH_BARS.map((b) => b.count));
+
+const CHECKED_DAY = SITE_CHECKED_AT.slice(0, 10);
+const UPCOMING = [...RECRUITMENTS]
+  .filter((r) => r.end >= CHECKED_DAY)
+  .sort((a, b) => a.end.localeCompare(b.end));
+const NEXT_FOUR = UPCOMING.slice(0, 4);
 
 // Eligibility date against the last date, for every row whose notice we have read in full.
 const CUTOFFS = WITH_PAGE.filter((r) => r.eligibilityOn)
@@ -143,13 +166,13 @@ const FAQS = [
 ];
 
 const JUMP = [
-  { href: '#closing-soon', label: 'Closing soon' },
-  { href: '#calendar', label: 'Calendar' },
-  { href: '#closing-hours', label: 'Closing times' },
-  { href: '#eligibility-dates', label: 'Eligibility dates' },
-  { href: '#extensions', label: 'Extensions' },
-  { href: '#by-organisation', label: 'By organisation' },
-  { href: '#faq', label: 'FAQ' },
+  { id: 'closing-soon', label: 'Closing soon' },
+  { id: 'calendar', label: 'Calendar' },
+  { id: 'closing-hours', label: 'Closing times' },
+  { id: 'eligibility-dates', label: 'Eligibility dates' },
+  { id: 'extensions', label: 'Extensions' },
+  { id: 'by-organisation', label: 'By organisation' },
+  { id: 'faq', label: 'FAQ' },
 ];
 
 const H2 = 'text-2xl sm:text-[28px] font-black text-gray-900 leading-tight';
@@ -177,62 +200,120 @@ export default function HomePage() {
       })),
   };
   const byType = [...new Set(WITH_PAGE.map((r) => r.orgType))].map((t) => ({ t, rows: WITH_PAGE.filter((r) => r.orgType === t) }));
+  const earliest = NEXT_FOUR[0];
 
   return (
-    <>
+    <div data-unique-scope="home" data-names="SBI|IPPB|NSC|NLC|UCO Bank|Union Bank">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c') }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(listSchema).replace(/</g, '\\u003c') }} />
 
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-gray-900 text-white">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 opacity-[0.07] [background-image:linear-gradient(white_1px,transparent_1px),linear-gradient(90deg,white_1px,transparent_1px)] [background-size:32px_32px]"
-        />
-        <div aria-hidden="true" className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-orange-500/30 blur-3xl" />
-        <div className="relative max-w-5xl mx-auto px-4 pt-7 pb-8 sm:pt-10 sm:pb-12">
-          <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-orange-200">
-            <span className="h-2 w-2 rounded-full bg-green-400" aria-hidden="true" />
-            Every date read from the official notice
-          </p>
-          <h1 className="mt-3 text-[28px] sm:text-5xl font-black leading-[1.1] tracking-tight">
-            Recruitment Last Date to Apply 2026: <span className="text-orange-400">Government Jobs Closing Soon</span>
-          </h1>
-          <p className="mt-3 max-w-2xl text-base sm:text-lg text-gray-300">
-            The recruitment last date to apply for {RECRUITMENTS.length} government job notices from {ORGS} organisations, nearest deadline
-            first, with the closing hour, the fee deadline and the date your eligibility is judged on.
-          </p>
-          <p className="mt-3 text-sm text-gray-400">
-            Checked by{' '}
-            <Link href={MAINTAINER_URL} className="font-semibold text-white underline decoration-orange-400 underline-offset-2">
-              {MAINTAINER}
-            </Link>{' '}
-            · sources last checked {formatDate(SITE_CHECKED_AT.slice(0, 10))} ·{' '}
-            <Link href="/how-we-check-dates/" className="underline decoration-gray-500 underline-offset-2 hover:text-white">
-              how we check
-            </Link>
-          </p>
-          <nav aria-label="On this page" className="mt-5 -mx-4 overflow-x-auto px-4">
-            <ul className="flex gap-2 whitespace-nowrap">
-              {JUMP.map((j) => (
-                <li key={j.href}>
-                  <a
-                    href={j.href}
-                    className="inline-flex min-h-[40px] items-center rounded-full border border-white/20 bg-white/5 px-4 text-sm font-semibold text-white hover:bg-white/15"
-                  >
-                    {j.label}
-                  </a>
-                </li>
+      <CenterpieceSection
+        h1="Recruitment Last Date to Apply 2026: Government Jobs Closing Soon"
+        centerpieceText={`Recruitment Last Date To Apply tracks ${RECRUITMENTS.length} verified Indian government job closing dates from ${ORGS} organisations, ordered nearest deadline first. Each listing links to the official notice PDF or portal, states the printed closing hour and fee deadline, flags early eligibility cut-offs, includes live IST countdowns and calendar reminders, and logs official extensions or corrigenda only.`}
+        figureMedia={
+          <svg
+            viewBox="0 0 540 215"
+            width="540"
+            height="215"
+            role="img"
+            aria-labelledby="home-dist-title home-dist-desc"
+            className="w-full h-auto block bg-white"
+          >
+            <title id="home-dist-title">Tracked recruitment last dates by closing month</title>
+            <desc id="home-dist-desc">
+              {`Bar chart showing how ${RECRUITMENTS.length} tracked government recruitment last dates fall across months: ${MONTH_BARS.map((b) => `${b.label} ${b.count}`).join(', ')}.`}
+            </desc>
+            <text x="18" y="26" fontSize="13" fontWeight="700" fill="#111827">
+              Tracked Closing Dates by Month ({RECRUITMENTS.length} notices)
+            </text>
+            {MONTH_BARS.map((b, i) => {
+              const barAreaW = 468;
+              const gap = 14;
+              const slotW = (barAreaW - gap * (MONTH_BARS.length - 1)) / MONTH_BARS.length;
+              const x = 36 + i * (slotW + gap);
+              const maxH = 112;
+              const h = Math.max(10, Math.round((b.count / MAX_BAR) * maxH));
+              const y = 166 - h;
+              return (
+                <g key={b.label}>
+                  <rect x={x} y={y} width={slotW} height={h} rx="6" fill={i === MONTH_BARS.length - 2 ? '#1d4ed8' : '#3b82f6'} opacity={0.85} />
+                  <text x={x + slotW / 2} y={y - 7} textAnchor="middle" fontSize="12" fontWeight="700" fill="#111827">
+                    {b.count}
+                  </text>
+                  <text x={x + slotW / 2} y={188} textAnchor="middle" fontSize="12" fill="#4b5563">
+                    {b.label}
+                  </text>
+                </g>
+              );
+            })}
+            <line x1="20" y1="166" x2="520" y2="166" stroke="#d1d5db" strokeWidth="1.5" />
+          </svg>
+        }
+        figureCaption={`Distribution of all ${RECRUITMENTS.length} verified recruitment last dates from ${ORGS} Indian organisations, grouped by closing month.`}
+        factsLabel="Directory snapshot"
+        facts={[
+          { label: 'Tracked notices', value: <strong>{RECRUITMENTS.length} verified notices</strong> },
+          { label: 'Organisations', value: `${ORGS} banks, PSUs, defence & ministries` },
+          { label: 'Full-notice guides', value: `${WITH_PAGE.length} dedicated pages` },
+          { label: 'Early cut-off dates', value: `${EARLY} of ${CUTOFFS.length} judge age before closing` },
+          { label: 'Nearest closing', value: earliest ? `${earliest.orgShort} (${short(earliest.end)})` : 'See list below' },
+          { label: 'Time zone', value: 'Indian Standard Time (IST)' },
+        ]}
+        listTitle="Four-step deadline routine"
+        listItems={PLAN.map((p) => (
+          <span key={p.when}>
+            <strong>{p.when}:</strong> {p.what}
+          </span>
+        ))}
+        compactTable={
+          <table className="w-full text-xs border border-gray-200 bg-white">
+            <caption className="caption-top text-left font-semibold text-gray-700 pb-1.5">
+              Next closing deadlines (from {formatDate(CHECKED_DAY)})
+            </caption>
+            <thead className="bg-gray-50">
+              <tr>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Recruitment</th>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Last date</th>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Time</th>
+              </tr>
+            </thead>
+            <tbody>
+              {NEXT_FOUR.map((r) => (
+                <tr key={r.id} className="border-t border-gray-100">
+                  <th scope="row" className="p-2 text-left font-medium">
+                    <a href={r.pageUrl ?? r.noticeUrl} className="text-blue-700 hover:underline">
+                      {r.orgShort} {postName(r)}
+                    </a>
+                  </th>
+                  <td className="p-2 whitespace-nowrap font-semibold">{short(r.end)}</td>
+                  <td className="p-2 whitespace-nowrap">{r.endTime ? formatTime(r.endTime) : 'Not stated'}</td>
+                </tr>
               ))}
-            </ul>
-          </nav>
+            </tbody>
+          </table>
+        }
+        jumpLabel="On this page"
+        jumpLinks={JUMP}
+        checkedLine={
+          <>
+            Checked by{' '}
+            <Link href={MAINTAINER_URL} className="font-semibold text-blue-700 underline">
+              {MAINTAINER}
+            </Link>
+            {` · sources last checked ${formatDate(CHECKED_DAY)} · `}
+            <Link href="/how-we-check-dates/" className="text-blue-700 underline">
+              how we check dates
+            </Link>
+          </>
+        }
+      />
+
+      <div className="max-w-[1120px] mx-auto px-4 sm:px-5 mt-6 pb-8">
+        <div data-shared="tool">
+          <HomeDeadlines />
         </div>
-      </section>
 
-      <div className="max-w-5xl mx-auto px-4 -mt-4 sm:-mt-6 relative">
-        <HomeDeadlines />
-
-        <div data-unique-scope="home" data-names="SBI|IPPB|NSC|NLC|UCO Bank|Union Bank">
+        <div>
           {/* Calendar */}
           <section id="calendar" aria-labelledby="calendar-title" className="mt-14 scroll-mt-6">
             <p className={KICKER}>Plan by month</p>
@@ -331,25 +412,6 @@ export default function HomePage() {
               <strong className="text-gray-900">What this means for you:</strong> a past pattern is not a promise. Where extensions do
               happen, the notice tends to arrive on or after the original last day, which is too late to plan around.
             </p>
-          </section>
-
-          {/* Plan */}
-          <section id="plan" aria-labelledby="plan-title" className="mt-14 scroll-mt-6">
-            <p className={KICKER}>A simple routine</p>
-            <h2 id="plan-title" className={H2}>
-              Working back from any last date
-            </h2>
-            <ol className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {PLAN.map((p, i) => (
-                <li key={p.when} className="relative rounded-2xl border border-gray-200 bg-white p-4 pt-6">
-                  <span className="absolute -top-3 left-4 flex h-7 w-7 items-center justify-center rounded-full bg-orange-600 text-sm font-black text-white">
-                    {i + 1}
-                  </span>
-                  <p className="font-black text-gray-900">{p.when}</p>
-                  <p className="mt-1 text-sm text-gray-700">{p.what}</p>
-                </li>
-              ))}
-            </ol>
           </section>
 
           {/* By organisation */}
@@ -468,6 +530,6 @@ export default function HomePage() {
           </section>
         </div>
       </div>
-    </>
+    </div>
   );
 }

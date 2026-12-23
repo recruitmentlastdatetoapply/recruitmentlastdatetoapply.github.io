@@ -5,7 +5,8 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import Breadcrumb from '@/components/Breadcrumb';
+import CenterpieceSection from '@/components/CenterpieceSection';
+import RelatedAside from '@/components/RelatedAside';
 import LastDateCountdown from '@/components/recruitment/LastDateCountdown';
 import PageTrail from '@/components/recruitment/PageTrail';
 import { siteConfig, MAINTAINER, MAINTAINER_URL } from '@/lib/config';
@@ -22,7 +23,7 @@ const weekday = (iso: string) => WEEK[new Date(`${iso}T00:00:00Z`).getUTCDay()];
 const OPEN_DAYS = daysBetween(OPENS, R.end);
 const POST_GAP = daysBetween(R.end, PRINTOUT_BY);
 
-const H1 = 'RLBCAU Recruitment Last Date 2026';
+const H1 = 'RLBCAU Recruitment Last Date 2026: 24 Dec Online, Printout by 31 Dec';
 const TITLE = 'RLBCAU Recruitment Last Date 2026:24 Dec Online, Printout by 31 Dec';
 const DESCRIPTION = `The RLBCAU recruitment last date for Advt 09/2026 is ${formatDate(R.end)}, 5 PM, online. The signed printout must then reach Jhansi by India Post by ${formatDate(PRINTOUT_BY)}. Both dates, the 7-day gap and the rules they fix.`;
 
@@ -35,11 +36,11 @@ export const metadata: Metadata = {
 };
 
 const H2 = 'text-2xl sm:text-3xl font-bold text-gray-900';
-const CARD = 'scroll-mt-6 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-12 sm:py-8';
-const WRAP = 'max-w-[1200px] mx-auto px-4 sm:px-8';
+const CARD = 'scroll-mt-[84px] rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-10 sm:py-7';
+const WRAP = 'max-w-[1120px] mx-auto px-4 sm:px-5';
 const A = 'text-blue-700 underline';
-const P = 'mt-3 text-gray-800 leading-relaxed';
-const UL = 'mt-3 space-y-1.5 text-gray-800 list-disc pl-5 leading-relaxed';
+const P = 'mt-3 text-gray-800 leading-relaxed max-w-[72ch]';
+const UL = 'mt-3 space-y-1.5 text-gray-800 list-disc pl-5 leading-relaxed max-w-[72ch]';
 const TH = 'p-2 border-b text-left font-semibold';
 const TD = 'p-2 border-b';
 
@@ -93,89 +94,110 @@ export default function RlbcauRecruitmentLastDatePage() {
   };
 
   return (
+    <>
     <article
       data-unique-scope={`recruitment:${ID}`}
       data-names="Rani Lakshmi Bai Central Agricultural University|Rani Lakshmi Bai|RLBCAU|Jhansi|Comptroller|Professor|Associate Professor|Assistant Professor|Samarth|रानी लक्ष्मी बाई केंद्रीय कृषि विश्वविद्यालय"
-      className="pb-12"
+      className="pb-6"
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
-      <div className="border-b border-gray-200 bg-white">
-        <div className={WRAP}>
-          <Breadcrumb
-            items={[
-              { name: 'Home', url: '/' },
-              { name: 'RLBCAU recruitment last date', url: PATH },
-            ]}
-          />
-        </div>
-      </div>
-
-      <header className="bg-gradient-to-br from-blue-600 to-blue-900 py-12 text-white sm:py-16">
-        <div className={`${WRAP} text-center`}>
-          <h1 className="text-3xl sm:text-5xl font-extrabold leading-tight">{H1}</h1>
-          <p className="mx-auto mt-5 max-w-[800px] text-lg leading-relaxed text-blue-50">
-            {`Rani Lakshmi Bai Central Agricultural University (RLBCAU), Jhansi, is hiring for 82 posts under Advt No. RLBCAU/09/2026. The RLBCAU recruitment last date for the online form is ${weekday(R.end)}, ${formatDate(R.end)}, at 5 PM. After that, your signed printout must reach the university by India Post by ${weekday(PRINTOUT_BY)}, ${formatDate(PRINTOUT_BY)}.`}
-          </p>
-          <p className="mt-6">
-            <a
-              href="#dates"
-              className="inline-flex min-h-[48px] items-center rounded-full bg-orange-500 px-7 text-base font-medium text-white hover:bg-orange-600"
-            >
-              See both dates ↓
-            </a>
-          </p>
-          <p className="mx-auto mt-6 max-w-[800px] text-sm text-blue-100">
+      <CenterpieceSection
+        breadcrumb={[
+          { name: 'Home', url: '/' },
+          { name: 'RLBCAU recruitment last date', url: PATH },
+        ]}
+        h1={H1}
+        centerpieceText={`The RLBCAU recruitment last date 2026 for Advt No. RLBCAU/09/2026 (82 posts at Rani Lakshmi Bai Central Agricultural University, Jhansi) is ${weekday(R.end)}, ${formatDate(R.end)}, at 5:00 PM IST for the online Samarth form and fee payment. Your signed printout must then reach the Registrar, Jhansi, via India Post by ${weekday(PRINTOUT_BY)}, ${formatDate(PRINTOUT_BY)} (no time printed), leaving ${POST_GAP} calendar days including Christmas Day.`}
+        figureMedia={
+          <a
+            href="/images/how-to-check/rlbcau-09-2026-last-dates-timeline.png"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block"
+          >
+            <Image
+              src="/images/how-to-check/rlbcau-09-2026-last-dates-timeline.png"
+              width={760}
+              height={300}
+              priority
+              alt="Timeline of RLBCAU Advt 09/2026: online form open 36 days from 18 November 2026 to 24 December, 5 PM; then 7 days for the printout to reach Jhansi by 31 December"
+              className="w-full h-auto"
+            />
+          </a>
+        }
+        figureCaption={`RLBCAU Advt 09/2026 timeline to scale: the Samarth form stays open for ${OPEN_DAYS} days until 5 PM on 24 December, then the signed printout has ${POST_GAP} days to reach Jhansi.`}
+        factsLabel="Key RLBCAU Advt 09/2026 facts"
+        facts={[
+          { label: 'Online form opened', value: `${weekday(OPENS)}, ${formatDate(OPENS)}, 10 AM` },
+          { label: 'Online form closes', value: <strong>{`${weekday(R.end)}, ${formatDate(R.end)}, 5 PM`}</strong> },
+          { label: 'Printout must reach', value: <strong>{`${weekday(PRINTOUT_BY)}, ${formatDate(PRINTOUT_BY)}`}</strong> },
+          { label: 'Paper closing time', value: 'No time printed in notice' },
+          { label: 'Total posts', value: '82 posts (online + printout required)' },
+          { label: 'Delivery mode', value: 'India Post only (post code on cover)' },
+        ]}
+        listTitle="Four steps for both RLBCAU deadlines"
+        listItems={[
+          <>Finish one Samarth form per post code and pay online before <strong>5 PM, 24 December</strong>.</>,
+          <>Upload NOC or forwarding letter plus OBC-NCL/EWS certificate issued from 1 April 2026.</>,
+          <>Print the submitted form, sign every page, and attach all uploaded documents.</>,
+          <>Post via India Post to the Registrar, Jhansi-284003, so it reaches by <strong>31 December</strong>.</>,
+        ]}
+        compactTable={
+          <table className="w-full text-xs border border-gray-200 bg-white">
+            <caption className="caption-top text-left font-semibold text-gray-700 pb-1.5">
+              Key dates: Advt 01/2026 vs 09/2026 (page 1)
+            </caption>
+            <thead className="bg-gray-50">
+              <tr>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Date item</th>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Advt 01/2026</th>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Advt 09/2026</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">Online close</th>
+                <td className="p-2 border-b">21 Feb 2026, 5 PM</td>
+                <td className="p-2 border-b font-semibold">24 Dec 2026, 5 PM</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 text-left font-normal">Printout due</th>
+                <td className="p-2">28 Feb 2026, till 5 PM</td>
+                <td className="p-2 font-semibold">31 Dec 2026, no time</td>
+              </tr>
+            </tbody>
+          </table>
+        }
+        jumpLabel="On this page"
+        jumpLinks={[
+          { id: 'online', label: 'Online step by 24 December' },
+          { id: 'printout', label: 'Printout step by 31 December' },
+          { id: 'cut-off', label: 'Age, NOC and certificate cut-offs' },
+          { id: 'january', label: 'January 2026 dates compared' },
+          { id: 'check', label: 'Checking the date yourself' },
+          { id: 'faq', label: 'Date questions' },
+        ]}
+        checkedLine={
+          <>
             {`Advt dated ${formatDate(R.noticeDate!)}. Last checked ${formatDate(R.checkedOn)}, 8:31 AM IST, by `}
-            <Link href={MAINTAINER_URL} className="text-white underline">
+            <Link href={MAINTAINER_URL} className={A}>
               {MAINTAINER}
             </Link>
             {', against the '}
-            <a href={DOCS.advt} target="_blank" rel="noopener noreferrer" className="text-white underline">
+            <a href={DOCS.advt} target="_blank" rel="noopener noreferrer" className={A}>
               31-page advertisement
             </a>
             {' and the '}
-            <a href={DOCS.list} target="_blank" rel="noopener noreferrer" className="text-white underline">
+            <a href={DOCS.list} target="_blank" rel="noopener noreferrer" className={A}>
               Regular list
             </a>
             {' on rlbcau.ac.in.'}
-          </p>
-        </div>
-      </header>
+          </>
+        }
+      />
 
-      <div className={`${WRAP} mt-8 space-y-8`}>
-        <section id="dates" className={CARD} aria-labelledby="dates-title">
-          <h2 id="dates-title" className={H2}>
-            Dates: the RLBCAU recruitment last date, then the printout date
-          </h2>
-          <p className={P}>
-            The notice prints three dates on page 1. Two of them are deadlines, and you must meet both.
-          </p>
-          <dl className="mt-4 grid grid-cols-1 sm:grid-cols-[14rem_1fr] gap-x-4 gap-y-2 rounded-xl border border-gray-200 bg-white p-4 text-gray-800">
-            <dt className="text-gray-600">Online form opened</dt>
-            <dd>{`${weekday(OPENS)}, ${formatDate(OPENS)}, 10 AM`}</dd>
-            <dt className="text-gray-600">Online form closes</dt>
-            <dd>
-              <strong>{`${weekday(R.end)}, ${formatDate(R.end)}, 5 PM`}</strong>
-            </dd>
-            <dt className="text-gray-600">Printout must reach Jhansi</dt>
-            <dd>
-              <strong>{`${weekday(PRINTOUT_BY)}, ${formatDate(PRINTOUT_BY)}`}</strong> (no time printed)
-            </dd>
-          </dl>
-          <p className={P}>
-            {`The timeline below shows both deadlines to scale. The online form is open for ${OPEN_DAYS} days. Then you get ${POST_GAP} days for your envelope to travel to Jhansi.`}
-          </p>
-          <Figure
-            src="/images/how-to-check/rlbcau-09-2026-last-dates-timeline.png"
-            w={760}
-            h={300}
-            alt="Timeline of RLBCAU Advt 09/2026: online form open 36 days from 18 November 2026 to 24 December, 5 PM; then 7 days for the printout to reach Jhansi by 31 December"
-          >
-            {`The RLBCAU timeline, drawn to scale. The online form closes at 5 PM on 24 December; the printout is due ${POST_GAP} days later.`}
-          </Figure>
-        </section>
-
+      <div className={`${WRAP} mt-5 space-y-8`}>
         <div className="lg:[&>section]:grid-cols-1 lg:[&>section>div]:col-span-1">
           <LastDateCountdown
             recruitmentId={ID}
@@ -183,42 +205,6 @@ export default function RlbcauRecruitmentLastDatePage() {
             heading="RLBCAU Recruitment Last Date Countdown: Time Left Until 24 Dec, 5 PM"
           />
         </div>
-
-        <nav aria-label="On this page" className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-12">
-          <p className="text-sm text-gray-600">On this page</p>
-          <ul className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-sm">
-            <li>
-              <a href="#online" className={A}>
-                Online step by 24 December
-              </a>
-            </li>
-            <li>
-              <a href="#printout" className={A}>
-                Printout step by 31 December
-              </a>
-            </li>
-            <li>
-              <a href="#cut-off" className={A}>
-                Age, NOC and certificate cut-offs
-              </a>
-            </li>
-            <li>
-              <a href="#january" className={A}>
-                January 2026 dates compared
-              </a>
-            </li>
-            <li>
-              <a href="#check" className={A}>
-                Checking the date yourself
-              </a>
-            </li>
-            <li>
-              <a href="#faq" className={A}>
-                Date questions
-              </a>
-            </li>
-          </ul>
-        </nav>
 
         <section id="online" className={CARD} aria-labelledby="online-title">
           <h2 id="online-title" className={H2}>
@@ -459,5 +445,7 @@ export default function RlbcauRecruitmentLastDatePage() {
         />
       </div>
     </article>
+    <RelatedAside excludeId={ID} />
+    </>
   );
 }
