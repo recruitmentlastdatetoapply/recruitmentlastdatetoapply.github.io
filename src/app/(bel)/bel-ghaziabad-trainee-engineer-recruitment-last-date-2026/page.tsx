@@ -4,10 +4,12 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import Breadcrumb from '@/components/Breadcrumb';
+import CenterpieceSection from '@/components/CenterpieceSection';
+import RelatedAside from '@/components/RelatedAside';
 import LastDateCountdown from '@/components/recruitment/LastDateCountdown';
 import AgeOnCutoff from '@/components/recruitment/AgeOnCutoff';
 import PageTrail from '@/components/recruitment/PageTrail';
+import RecruitmentTimelineSvg from '@/components/recruitment/RecruitmentTimelineSvg';
 import { siteConfig, MAINTAINER, MAINTAINER_URL } from '@/lib/config';
 import { RECRUITMENTS, daysBetween, formatDate } from '@/lib/recruitments';
 import { DOCS, FAQ, PANCHKULA, PAY, PLACES, SEATS } from './content';
@@ -43,10 +45,12 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 };
 
-const H2 = 'text-2xl font-black text-gray-900';
+const WRAP = 'max-w-[1120px] mx-auto px-4 sm:px-5';
+const CARD = 'scroll-mt-[84px] rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-10 sm:py-7';
+const H2 = 'text-2xl sm:text-3xl font-bold text-gray-900';
 const A = 'text-blue-700 underline';
-const P = 'mt-3 text-gray-800 leading-relaxed';
-const UL = 'mt-2 space-y-1.5 text-gray-800 list-disc pl-5 leading-relaxed';
+const P = 'mt-3 text-gray-800 leading-relaxed max-w-[72ch]';
+const UL = 'mt-2 space-y-1.5 text-gray-800 list-disc pl-5 leading-relaxed max-w-[72ch]';
 
 function Shot({
   src,
@@ -106,62 +110,113 @@ export default function BelGhaziabadTraineeEngineerLastDatePage() {
   };
 
   return (
-    <article
-      data-unique-scope={`recruitment:${ID}`}
-      data-names="Bharat Electronics Limited|Bharat Electronics|BEL|BEL-Ghaziabad|BEL Ghaziabad|Trainee Engineer-I|Trainee Officer-I|Trainee Engineer|भारत इलेक्ट्रॉनिक्स लिमिटेड गाज़ियाबाद ट्रेनी इंजीनियर"
-      className="max-w-5xl mx-auto px-4 py-5"
-    >
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <Breadcrumb
-        items={[
-          { name: 'Home', url: '/' },
-          { name: 'BEL Ghaziabad Trainee Engineer last date', url: PATH },
-        ]}
-      />
+    <>
+      <article
+        data-unique-scope={`recruitment:${ID}`}
+        data-names="Bharat Electronics Limited|Bharat Electronics|BEL|BEL-Ghaziabad|BEL Ghaziabad|Trainee Engineer-I|Trainee Officer-I|Trainee Engineer|भारत इलेक्ट्रॉनिक्स लिमिटेड गाज़ियाबाद ट्रेनी इंजीनियर"
+        className="pb-6"
+      >
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
-      <header className="mt-3">
-        <p className="text-xs font-semibold text-gray-500">
-          Advt {R.advtNo} of {formatDate(R.noticeDate!)} · BEL page and jobapply.in form opened{' '}
-          {formatDate(R.checkedOn)}, {CHECK_TIME}
-        </p>
-        <h1 className="mt-2 text-3xl sm:text-4xl font-black text-gray-900 leading-tight">{H1}</h1>
-        <p className="mt-3 text-sm text-gray-600">
-          Every figure below comes from the{' '}
-          <a href={DOCS.advt} target="_blank" rel="noopener noreferrer" className={A}>
-            7-page BEL Ghaziabad advertisement
-          </a>{' '}
-          or the{' '}
-          <a href={DOCS.schedule} target="_blank" rel="noopener noreferrer" className={A}>
-            form&apos;s Schedule of Selection
-          </a>
-          . Page put together by{' '}
-          <Link href={MAINTAINER_URL} className={A}>
-            {MAINTAINER}
-          </Link>
-          .
-        </p>
-      </header>
+        <CenterpieceSection
+          breadcrumb={[
+            { name: 'Home', url: '/' },
+            { name: 'BEL Ghaziabad Trainee Engineer last date', url: PATH },
+          ]}
+          h1={H1}
+          centerpieceText="Bharat Electronics Limited (BEL) Ghaziabad closes pre-registration and fee payment for Advt 12949/HR/GAD/TE/09 at 11:59 PM IST on Sunday, 20 December 2026. All 155 temporary seats (110 Electronics, just 9 UR) feed a walk-in written test in Sahibabad on 27 December with no call letters issued. Non-exempt applicants pay ₹177 via SBI Collect; age freezes on 1 December 2026 at 28 years for UR and EWS."
+          figureMedia={
+            <RecruitmentTimelineSvg
+              id={ID}
+              title="BEL Ghaziabad TE-I / TO-I timeline"
+              start={R.start}
+              end={R.end}
+              endTime={R.endTime ?? undefined}
+              eligibilityOn={R.eligibilityOn}
+              noticeDate={R.noticeDate}
+              note="Pre-registration ends 20 Dec; walk-in test on 27 Dec"
+            />
+          }
+          figureCaption="BEL Ghaziabad Advt 12949/HR/GAD/TE/09 schedule: age locks on 1 December, online registration runs 10 to 20 December (11:59 PM IST), and the Sahibabad walk-in test takes place on 27 December."
+          factsLabel="BEL Ghaziabad trainee drive summary"
+          facts={[
+            { label: 'Pre-registration ends', value: <strong>{`${weekday(R.end)}, ${formatDate(R.end)}, 11:59 PM`}</strong> },
+            { label: 'Walk-in written test', value: `${weekday(TEST_DAY)}, ${formatDate(TEST_DAY)} (gate shuts 9 AM)` },
+            { label: 'Total vacancies', value: `${TOTAL} (${TE} TE-I, ${TO} TO-I)` },
+            { label: 'SBI Collect fee', value: `Rs ${FEE} incl. GST (SC/ST/PwBD exempt)` },
+            { label: 'Age cut-off', value: `${formatDate(R.eligibilityOn!)} (UR/EWS max 28)` },
+            { label: 'Contract length', value: '2 years (extendable by 1 year)' },
+          ]}
+          listTitle="Before the 11:59 PM deadline on 20 December"
+          listItems={[
+            <>Pay Rs 177 on SBI Collect under &quot;Recruitment of Trainee Engineer-I BEL-GAD&quot; using the same phone and email as your form.</>,
+            <>Paste the SBI Collect reference number and attach the e-challan inside jobapply.in/bel2026gzbteto.</>,
+            <>Print the submitted form — no separate admit card arrives for the 27 December Sahibabad test.</>,
+            <>Carry original photo ID and (if employed in a PSU or government office) an NOC to Indraprastha Engineering College.</>,
+          ]}
+          compactTable={
+            <table className="w-full text-xs border border-gray-200 bg-white">
+              <caption className="caption-top text-left font-semibold text-gray-700 pb-1.5">
+                Ghaziabad selection &amp; stipend breakdown
+              </caption>
+              <thead className="bg-gray-50">
+                <tr>
+                  <th scope="col" className="p-2 border-b text-left font-semibold">Item</th>
+                  <th scope="col" className="p-2 border-b text-left font-semibold">Detail</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" className="p-2 border-b text-left font-normal">Electronics seats</th>
+                  <td className="p-2 border-b">{`${ELEC.total} total (${ELEC.split.UR} UR, backlog incl.)`}</td>
+                </tr>
+                <tr>
+                  <th scope="row" className="p-2 border-b text-left font-normal">Written exam weight</th>
+                  <td className="p-2 border-b">100 marks, 0.25 negative, no interview</td>
+                </tr>
+                <tr>
+                  <th scope="row" className="p-2 border-b text-left font-normal">Year 1 fixed pay</th>
+                  <td className="p-2 border-b">{`${rs(40000)}/mo + ${rs(12000)}/yr allowance`}</td>
+                </tr>
+                <tr>
+                  <th scope="row" className="p-2 text-left font-normal">Sahibabad reporting</th>
+                  <td className="p-2">8:30 AM (27 Dec 2026)</td>
+                </tr>
+              </tbody>
+            </table>
+          }
+          jumpLabel="In this BEL Ghaziabad guide"
+          jumpLinks={[
+            { id: 'walk-in', label: 'Walk-in test' },
+            { id: 'seats', label: '155 seats' },
+            { id: 'age', label: 'Age on 1 Dec' },
+            { id: 'pay', label: 'Pay & postings' },
+            { id: 'fee', label: 'SBI Collect fee' },
+            { id: 'test', label: '100-mark exam' },
+            { id: 'panchkula', label: 'vs Panchkula' },
+            { id: 'date-check', label: 'BEL row proof' },
+            { id: 'faq', label: 'FAQ' },
+          ]}
+          checkedLine={
+            <>
+              {`Advt ${R.advtNo} · Last checked ${formatDate(R.checkedOn)}, ${CHECK_TIME} by `}
+              <Link href={MAINTAINER_URL} className={A}>
+                {MAINTAINER}
+              </Link>
+              {' · '}
+              <a href="#sources-trail" className={A}>
+                Official sources &amp; update log ↓
+              </a>
+            </>
+          }
+        />
 
-      <div className="mt-5 rounded-2xl bg-gray-900 text-white p-5 sm:p-6">
-        <p className="text-sm font-semibold text-gray-300">Register and pay before midnight on</p>
-        <p className="mt-1 text-2xl sm:text-3xl font-black leading-snug">
-          {weekday(R.end)}, {formatDate(R.end)}, 11:59 PM
-        </p>
-        <ul className="mt-3 space-y-1.5 text-sm text-gray-200 list-disc pl-5">
-          <li>{`The form opened on ${formatDate(R.start)}, the same day the advertisement is dated. That gives ${WINDOW} days.`}</li>
-          <li>
-            {`Written test: ${weekday(TEST_DAY)}, ${formatDate(TEST_DAY)}, in Sahibabad, Ghaziabad. Report at 8:30 AM. The gate shuts at 9:00 AM.`}
-          </li>
-          <li>{`${TOTAL} posts: ${TE} Trainee Engineer-I and ${TO} Trainee Officer-I.`}</li>
-        </ul>
-      </div>
+        <div className={`${WRAP} mt-5 space-y-8`}>
+          <div className="lg:[&>section]:grid-cols-1 lg:[&>section>div]:col-span-1">
+            <LastDateCountdown recruitmentId={ID} label="BEL Ghaziabad Trainee Engineer-I / Trainee Officer-I" />
+          </div>
 
-      <div className="mt-5">
-        <LastDateCountdown recruitmentId={ID} label="BEL Ghaziabad Trainee Engineer-I / Trainee Officer-I" />
-      </div>
-
-      <div className="max-w-3xl">
-        <section id="walk-in" className="mt-10 scroll-mt-6" aria-labelledby="walk-in-title">
+          <section id="walk-in" className={CARD} aria-labelledby="walk-in-title">
           <h2 id="walk-in-title" className={H2}>
             The BEL Ghaziabad Trainee Engineer last date is for signing up to a walk-in test
           </h2>
@@ -181,7 +236,7 @@ export default function BelGhaziabadTraineeEngineerLastDatePage() {
           </p>
         </section>
 
-        <section id="seats" className="mt-10 scroll-mt-6" aria-labelledby="seats-title">
+        <section id="seats" className={CARD} aria-labelledby="seats-title">
           <h2 id="seats-title" className={H2}>
             {`${ELEC.total} Electronics seats, and only ${ELEC.split.UR} of them are unreserved`}
           </h2>
@@ -210,7 +265,7 @@ export default function BelGhaziabadTraineeEngineerLastDatePage() {
           <p className={P}>Page 2 also says 4% of these posts are kept for people with disabilities (PwBD).</p>
         </section>
 
-        <section id="age" className="mt-10 scroll-mt-6" aria-labelledby="age-title">
+        <section id="age" className={CARD} aria-labelledby="age-title">
           <h2 id="age-title" className={H2}>
             Age 28 on 1 December 2026, nine days before the form opened
           </h2>
@@ -233,7 +288,7 @@ export default function BelGhaziabadTraineeEngineerLastDatePage() {
           </p>
         </section>
 
-        <section id="pay" className="mt-10 scroll-mt-6" aria-labelledby="pay-title">
+        <section id="pay" className={CARD} aria-labelledby="pay-title">
           <h2 id="pay-title" className={H2}>
             Rs 40,000 a month, posted far from Ghaziabad
           </h2>
@@ -252,7 +307,7 @@ export default function BelGhaziabadTraineeEngineerLastDatePage() {
           </p>
         </section>
 
-        <section id="fee" className="mt-10 scroll-mt-6" aria-labelledby="fee-title">
+        <section id="fee" className={CARD} aria-labelledby="fee-title">
           <h2 id="fee-title" className={H2}>
             {`Rs ${FEE} through SBI Collect, under the "BEL-GAD" trainee category`}
           </h2>
@@ -277,7 +332,7 @@ export default function BelGhaziabadTraineeEngineerLastDatePage() {
           </p>
         </section>
 
-        <section id="test" className="mt-10 scroll-mt-6" aria-labelledby="test-title">
+        <section id="test" className={CARD} aria-labelledby="test-title">
           <h2 id="test-title" className={H2}>
             100 marks on 27 December, with a quarter mark cut for each wrong answer
           </h2>
@@ -293,7 +348,7 @@ export default function BelGhaziabadTraineeEngineerLastDatePage() {
           </ul>
         </section>
 
-        <section id="panchkula" className="mt-10 scroll-mt-6" aria-labelledby="panchkula-title">
+        <section id="panchkula" className={CARD} aria-labelledby="panchkula-title">
           <h2 id="panchkula-title" className={H2}>
             BEL&apos;s Panchkula trainee drive, closed on 10 December, set beside this one
           </h2>
@@ -339,7 +394,7 @@ export default function BelGhaziabadTraineeEngineerLastDatePage() {
           </p>
         </section>
 
-        <section id="date-check" className="mt-10 scroll-mt-6" aria-labelledby="date-check-title">
+        <section id="date-check" className={CARD} aria-labelledby="date-check-title">
           <h2 id="date-check-title" className={H2}>
             Two places show the BEL Trainee Engineer-I last date: the BEL row and the form&apos;s schedule
           </h2>
@@ -372,18 +427,9 @@ export default function BelGhaziabadTraineeEngineerLastDatePage() {
             The test on 27-Dec-2026, a Sunday, reporting at 8:30 AM. (3) Bring a printed copy of your form; no call
             letter is sent.
           </Shot>
-
-          <h3 className="mt-6 text-lg font-bold text-gray-900">What we saw on 10 December</h3>
-          <ul className="mt-2 space-y-2 text-sm text-gray-700">
-            {R.changes.map((c) => (
-              <li key={c.date + c.text.slice(0, 16)}>
-                <span className="font-semibold">{formatDate(c.date)}:</span> {c.text}
-              </li>
-            ))}
-          </ul>
         </section>
 
-        <section id="faq" className="mt-10 scroll-mt-6" aria-labelledby="faq-title">
+        <section id="faq" className={CARD} aria-labelledby="faq-title">
           <h2 id="faq-title" className={H2}>
             Admit card, BEL staff, ex-servicemen and joining-day insurance
           </h2>
@@ -412,5 +458,7 @@ export default function BelGhaziabadTraineeEngineerLastDatePage() {
         />
       </div>
     </article>
+    <RelatedAside excludeId={ID} />
+    </>
   );
 }

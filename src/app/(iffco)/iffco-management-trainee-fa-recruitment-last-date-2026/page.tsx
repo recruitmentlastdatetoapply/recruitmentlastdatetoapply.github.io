@@ -4,8 +4,10 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import Breadcrumb from '@/components/Breadcrumb';
+import CenterpieceSection from '@/components/CenterpieceSection';
+import RelatedAside from '@/components/RelatedAside';
 import LastDateCountdown from '@/components/recruitment/LastDateCountdown';
+import RecruitmentTimelineSvg from '@/components/recruitment/RecruitmentTimelineSvg';
 import AgeOnCutoff from '@/components/recruitment/AgeOnCutoff';
 import PageTrail from '@/components/recruitment/PageTrail';
 import { siteConfig, MAINTAINER, MAINTAINER_URL } from '@/lib/config';
@@ -16,6 +18,7 @@ const ID = 'iffco-mt-fa-2026';
 const R = RECRUITMENTS.find((x) => x.id === ID)!;
 const PATH = R.pageUrl!;
 const JOB_CREATED = '2026-12-09';
+const CHECK_TIME = '1:47 PM IST';
 
 const WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const weekday = (iso: string) => WEEK[new Date(`${iso}T00:00:00Z`).getUTCDay()];
@@ -37,10 +40,12 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 };
 
-const H2 = 'text-2xl font-black text-gray-900';
+const WRAP = 'max-w-[1120px] mx-auto px-4 sm:px-5';
+const CARD = 'scroll-mt-[84px] rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-10 sm:py-7';
+const H2 = 'text-2xl sm:text-3xl font-bold text-gray-900';
 const A = 'text-blue-700 underline';
-const P = 'mt-3 text-gray-800 leading-relaxed';
-const UL = 'mt-2 space-y-1.5 text-gray-800 list-disc pl-5 leading-relaxed';
+const P = 'mt-3 text-gray-800 leading-relaxed max-w-[72ch]';
+const UL = 'mt-2 space-y-1.5 text-gray-800 list-disc pl-5 leading-relaxed max-w-[72ch]';
 
 function Shot({
   src,
@@ -92,59 +97,106 @@ export default function IffcoMtFaLastDatePage() {
   };
 
   return (
+    <>
     <article
       data-unique-scope={`recruitment:${ID}`}
       data-names="Indian Farmers Fertiliser Cooperative Limited|IFFCO|Management Trainee (F&A)|Management Trainee|MT (F&A)|MT|इफको मैनेजमेंट ट्रेनी"
-      className="max-w-5xl mx-auto px-4 py-5"
+      className="pb-6"
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <Breadcrumb
-        items={[
+
+      <CenterpieceSection
+        breadcrumb={[
           { name: 'Home', url: '/' },
           { name: 'IFFCO Management Trainee (F&A) last date', url: PATH },
         ]}
+        h1={H1}
+        centerpieceText={`Indian Farmers Fertiliser Cooperative Limited accepts online applications on careers.iffco-recruitments.in for Management Trainee (F&A) under Advertisement-MT-FA-11-12-2026 (no printed number). Filing ends ${weekday(R.end)}, ${formatDate(R.end)}—Christmas Day—with no printed hour, though backend settings expire at midnight IST. Zero fee applies; CA Final plus 60% graduation is mandatory, and age caps at 30 on 1 November.`}
+        figureMedia={
+          <RecruitmentTimelineSvg
+            id={ID}
+            title="IFFCO MT (F&A) Application Timeline"
+            start={R.start}
+            end={R.end}
+            endTime={R.endTime ?? undefined}
+            eligibilityOn={R.eligibilityOn}
+            note="No printed hour; careers site ends at 00:00 IST on 26 Dec"
+          />
+        }
+        figureCaption={`IFFCO fixes the 30-year upper age on ${formatDate(R.eligibilityOn!)}, ${daysBetween(R.eligibilityOn!, R.start)} days prior to publishing the PDF on ${formatDate(R.start)}, with Christmas Day (${formatDate(R.end)}) as the final day.`}
+        factsLabel="IFFCO MT (F&A) basics"
+        facts={[
+          { label: 'File / ref', value: 'Advertisement-MT-FA-11-12-2026 (unnumbered)' },
+          { label: 'Stipend & scale', value: `${rs(65000)}/mo; post-training Rs 55,000–1,30,000` },
+          { label: 'Closing day', value: <strong>{`${weekday(R.end)}, ${formatDate(R.end)} (Christmas)`}</strong> },
+          { label: 'Closing hour', value: 'None printed (site ends 26 Dec 00:00 IST)' },
+          { label: 'Age cut-off', value: `${formatDate(R.eligibilityOn!)} (max 30 UR, +3 OBC, +5 SC/ST)` },
+          { label: 'Application fee', value: 'Zero (IFFCO takes no money at any stage)' },
+        ]}
+        listTitle="Upload checklist on careers.iffco-recruitments.in"
+        listItems={[
+          <>Create an account on the new careers portal before starting; the April site aavedan.iffco.coop is not used.</>,
+          <>Confirm CA (Final) pass and enter your ICAI membership number (or student registration number).</>,
+          <>Upload Aadhaar, graduation sheets and all four CA Intermediate &amp; Final group mark sheets.</>,
+          <>Submit before Christmas Day ends; keep ERP/SAP YES/NO accurate and note the 3-year bond after training.</>,
+        ]}
+        compactTable={
+          <table className="w-full text-xs border border-gray-200 bg-white">
+            <caption className="caption-top text-left font-semibold text-gray-700 pb-1.5">
+              2026 IFFCO trainee drives compared
+            </caption>
+            <thead className="bg-gray-50">
+              <tr>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Drive</th>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Stipend &amp; window</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">Trainee (Accounts), Apr</th>
+                <td className="p-2 border-b">{`${rs(48000)} · open ${daysBetween(ACCOUNTS.posted, ACCOUNTS.last)} days`}</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">MT (HR), Apr</th>
+                <td className="p-2 border-b">{`${rs(55000)} · open ${daysBetween(DRIVES[1].posted, DRIVES[1].last)} days`}</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 text-left font-normal">MT (F&amp;A), Dec</th>
+                <td className="p-2 font-semibold">{`${rs(65000)} · open ${OPEN_DAYS} days`}</td>
+              </tr>
+            </tbody>
+          </table>
+        }
+        jumpLabel="Guide contents"
+        jumpLinks={[
+          { id: 'window', label: 'Holiday deadline' },
+          { id: 'portal', label: 'New portal' },
+          { id: 'eligible', label: 'CA & age rule' },
+          { id: 'pay', label: 'April comparison' },
+          { id: 'selection', label: 'Selection steps' },
+          { id: 'date-check', label: 'Check IFFCO sites' },
+          { id: 'faq', label: 'FAQ' },
+        ]}
+        checkedLine={
+          <>
+            {`File Advertisement-MT-FA-11-12-2026 · Last checked ${formatDate(R.checkedOn)}, ${CHECK_TIME} by `}
+            <Link href={MAINTAINER_URL} className={A}>
+              {MAINTAINER}
+            </Link>
+            {' · '}
+            <a href="#sources-trail" className={A}>
+              Official sources &amp; update log ↓
+            </a>
+          </>
+        }
       />
 
-      <header className="mt-3">
-        <p className="text-xs font-semibold text-gray-500">
-          {`Advertisement file of 11-12-2026 · careers site read ${formatDate(R.checkedOn)}, 1:47 PM IST`}
-        </p>
-        <h1 className="mt-2 text-3xl sm:text-4xl font-black text-gray-900 leading-tight">{H1}</h1>
-        <p className="mt-3 text-sm text-gray-600">
-          Built from the{' '}
-          <a href={DOCS.advt} target="_blank" rel="noopener noreferrer" className={A}>
-            IFFCO advertisement
-          </a>
-          , the{' '}
-          <a href={DOCS.job} target="_blank" rel="noopener noreferrer" className={A}>
-            job page on IFFCO&apos;s careers site
-          </a>{' '}
-          and two older IFFCO notices. Compiled by{' '}
-          <Link href={MAINTAINER_URL} className={A}>
-            {MAINTAINER}
-          </Link>
-          .
-        </p>
-      </header>
+      <div className={`${WRAP} mt-5 space-y-8`}>
+        <div className="lg:[&>section]:grid-cols-1 lg:[&>section>div]:col-span-1">
+          <LastDateCountdown recruitmentId={ID} label="IFFCO Management Trainee (F&A) 2026" />
+        </div>
 
-      <div className="mt-5 rounded-2xl bg-gray-900 text-white p-5 sm:p-6">
-        <p className="text-sm font-semibold text-gray-300">Online form, last day</p>
-        <p className="mt-1 text-2xl sm:text-3xl font-black leading-snug">
-          {weekday(R.end)}, {formatDate(R.end)} (Christmas Day)
-        </p>
-        <ul className="mt-3 space-y-1.5 text-sm text-gray-200 list-disc pl-5">
-          <li>No hour is printed. The careers site is set to take the post down at midnight IST that night.</li>
-          <li>Four CA mark sheets must be uploaded: both groups of Intermediate and of Final.</li>
-          <li>{`Age limit 30 on ${formatDate(R.eligibilityOn!)}. OBC up to 33, SC and ST up to 35.`}</li>
-        </ul>
-      </div>
-
-      <div className="mt-5">
-        <LastDateCountdown recruitmentId={ID} label="IFFCO Management Trainee (F&A) 2026" />
-      </div>
-
-      <div className="max-w-3xl">
-        <section id="window" className="mt-10 scroll-mt-6" aria-labelledby="window-title">
+        <section id="window" className={CARD} aria-labelledby="window-title">
           <h2 id="window-title" className={H2}>
             {`IFFCO Management Trainee recruitment last date: ${OPEN_DAYS} days, ending on a holiday`}
           </h2>
@@ -164,7 +216,7 @@ export default function IffcoMtFaLastDatePage() {
           </p>
         </section>
 
-        <section id="portal" className="mt-10 scroll-mt-6" aria-labelledby="portal-title">
+        <section id="portal" className={CARD} aria-labelledby="portal-title">
           <h2 id="portal-title" className={H2}>
             A new IFFCO careers website, with an account to make
           </h2>
@@ -194,7 +246,7 @@ export default function IffcoMtFaLastDatePage() {
           </p>
         </section>
 
-        <section id="eligible" className="mt-10 scroll-mt-6" aria-labelledby="eligible-title">
+        <section id="eligible" className={CARD} aria-labelledby="eligible-title">
           <h2 id="eligible-title" className={H2}>
             CA Final, a 60% degree, and 30 on 1 November
           </h2>
@@ -224,7 +276,7 @@ export default function IffcoMtFaLastDatePage() {
           </div>
         </section>
 
-        <section id="pay" className="mt-10 scroll-mt-6" aria-labelledby="pay-title">
+        <section id="pay" className={CARD} aria-labelledby="pay-title">
           <h2 id="pay-title" className={H2}>
             How this drive compares with IFFCO&apos;s April trainee posts
           </h2>
@@ -268,7 +320,7 @@ export default function IffcoMtFaLastDatePage() {
           </p>
         </section>
 
-        <section id="selection" className="mt-10 scroll-mt-6" aria-labelledby="selection-title">
+        <section id="selection" className={CARD} aria-labelledby="selection-title">
           <h2 id="selection-title" className={H2}>
             After the IFFCO MT (F&amp;A) last date: online test, interview, medical
           </h2>
@@ -285,7 +337,7 @@ export default function IffcoMtFaLastDatePage() {
           </p>
         </section>
 
-        <section id="date-check" className="mt-10 scroll-mt-6" aria-labelledby="date-check-title">
+        <section id="date-check" className={CARD} aria-labelledby="date-check-title">
           <h2 id="date-check-title" className={H2}>
             The IFFCO Management Trainee recruitment last date sits on only one of two IFFCO sites
           </h2>
@@ -320,18 +372,9 @@ export default function IffcoMtFaLastDatePage() {
             Picture 2, the job page on careers.iffco-recruitments.in. (1) &quot;latest by 25th December, 2026&quot;. (2)
             The mark-sheet rule that the PDF leaves out.
           </Shot>
-
-          <h3 className="mt-6 text-lg font-bold text-gray-900">Pages opened for this check</h3>
-          <ul className="mt-2 space-y-2 text-sm text-gray-700">
-            {R.changes.map((c) => (
-              <li key={c.date + c.text.slice(0, 16)}>
-                <span className="font-semibold">{formatDate(c.date)}:</span> {c.text}
-              </li>
-            ))}
-          </ul>
         </section>
 
-        <section id="faq" className="mt-10 scroll-mt-6" aria-labelledby="faq-title">
+        <section id="faq" className={CARD} aria-labelledby="faq-title">
           <h2 id="faq-title" className={H2}>
             ICAI numbers, 57% degrees, SAP and fee calls
           </h2>
@@ -360,5 +403,7 @@ export default function IffcoMtFaLastDatePage() {
         />
       </div>
     </article>
+    <RelatedAside excludeId={ID} />
+    </>
   );
 }

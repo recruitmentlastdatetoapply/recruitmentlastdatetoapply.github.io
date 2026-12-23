@@ -5,8 +5,10 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import Breadcrumb from '@/components/Breadcrumb';
+import CenterpieceSection from '@/components/CenterpieceSection';
+import RelatedAside from '@/components/RelatedAside';
 import LastDateCountdown from '@/components/recruitment/LastDateCountdown';
+import RecruitmentTimelineSvg from '@/components/recruitment/RecruitmentTimelineSvg';
 import KeyDatesTimeline from '@/components/recruitment/KeyDatesTimeline';
 import ApplicationWindowBar from '@/components/recruitment/ApplicationWindowBar';
 import PriorityTracker from '@/components/recruitment/PriorityTracker';
@@ -55,7 +57,10 @@ const NO_SHORTLIST = DRIVES.filter((d) => d.outcome.includes('nobody shortlisted
 
 const DESCRIPTION = `UCO Bank Chief Risk Officer (${R.advtNo}): apply and pay online by ${END_DAY} ${LAST}; eligibility, including age ${MIN_AGE}–${MAX_AGE}, counted on ${formatDate(ELIGIBILITY_ON)}. The apply-link status, what your uploads must prove, and what UCO's five earlier CRO drives show.`;
 
+const WRAP = 'max-w-[1120px] mx-auto px-4 sm:px-5';
+const CARD = 'scroll-mt-[84px] rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-10 sm:py-7';
 const H2 = 'text-2xl font-black text-gray-900';
+const A = 'text-blue-700 underline';
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -96,73 +101,122 @@ export default function UcoCroLastDatePage() {
   };
 
   return (
+    <>
     <article
       data-unique-scope={`recruitment:${ID}`}
       data-names="UCO Bank|UCO|Chief Risk Officer|Chief Risk Officers|CRO"
-      className="max-w-5xl mx-auto px-4 py-5"
+      className="pb-6"
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(toolSchema).replace(/</g, '\\u003c') }} />
-      <Breadcrumb
-        items={[
+
+      <CenterpieceSection
+        breadcrumb={[
           { name: 'Last dates', url: '/' },
           { name: H1, url: PATH },
         ]}
+        h1={H1}
+        centerpieceText={`UCO Bank’s Chief Risk Officer drive (Advt. ${R.advtNo}, one fixed-term Kolkata post) closes online registration and payment on ${END_DAY}, ${LAST} at 11:59 PM IST—date from the PDF, hour from the live form after its afternoon 404 cleared. Age ${MIN_AGE}–${MAX_AGE}, FRM/PRM and five years’ credit-risk experience count on ${formatDate(ELIGIBILITY_ON)}; fees are ₹1,000 (SC/ST/PwBD ₹500).`}
+        figureMedia={
+          <RecruitmentTimelineSvg
+            id={ID}
+            title="UCO Bank CRO 2026 application window"
+            start={R.start}
+            end={R.end}
+            endTime={R.endTime ?? undefined}
+            eligibilityOn={ELIGIBILITY_ON}
+            noticeDate={R.noticeDate}
+            note="Closes Christmas Eve; 11:59 PM shown on form, not PDF"
+          />
+        }
+        figureCaption="UCO Bank fixes CRO eligibility on 1 December 2026, opens COM-03 on 3 December, and shuts the portal at 11:59 PM IST on Christmas Eve, 24 December."
+        factsLabel="UCO Bank CRO COM-03 facts"
+        facts={[
+          { label: 'Last date & hour', value: <strong>{`${END_DAY}, ${LAST}, 11:59 PM IST`}</strong> },
+          { label: 'Window length', value: `${WINDOW} calendar days (${WEEKENDS} weekend days)` },
+          { label: 'Age & work cut-off', value: `${formatDate(ELIGIBILITY_ON)} (age ${MIN_AGE}–${MAX_AGE})` },
+          { label: 'Fee (online only)', value: '₹1,000 (SC/ST/PwBD ₹500)' },
+          { label: 'Edits / print date', value: 'No edits post-submit; no print date given' },
+          { label: 'Form status', value: LINK_CHECK.works ? 'Working (banner slips COM-02; quote COM-03)' : `404 seen at ${LINK_CHECK.when}` },
+        ]}
+        listTitle="Finish ahead of Christmas Eve"
+        listItems={[
+          <>Merge degree plus FRM/PRM (or 2-year CRO proof) and experience letters into 1 MB PDFs.</>,
+          <>Compress birth proof and ID/address scans under the tight 100 KB PDF limit.</>,
+          <>Use only the uco.bank.in careers link (target {short(addDays(R.end, -2))} before the Christmas holiday).</>,
+          <>Verify payment confirmation email arrives—later duplicate applications forfeit the prior fee.</>,
+        ]}
+        compactTable={
+          <table className="w-full text-xs border border-gray-200 bg-white">
+            <caption className="caption-top text-left font-semibold text-gray-700 pb-1.5">
+              COM-03 key benchmarks vs COM-02 (2025)
+            </caption>
+            <thead className="bg-gray-50">
+              <tr>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Item</th>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Detail</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">Eligibility cut-off</th>
+                <td className="p-2 border-b">{formatDate(ELIGIBILITY_ON)}</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">COM-03 fee (Gen / SC-ST-PwBD)</th>
+                <td className="p-2 border-b font-semibold">₹1,000 / ₹500</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">Prior COM-02 fee (Aug 2025)</th>
+                <td className="p-2 border-b">₹800 / ₹100</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 text-left font-normal">Day after closing</th>
+                <td className="p-2">{`${formatDate(DAY_AFTER)} (Christmas holiday)`}</td>
+              </tr>
+            </tbody>
+          </table>
+        }
+        jumpLinks={[
+          { id: 'dates', label: 'Printed dates' },
+          { id: 'apply-link', label: 'Apply link' },
+          { id: 'window', label: 'Window' },
+          { id: 'final', label: 'No second draft' },
+          { id: 'eligible', label: '1 Dec cut-off' },
+          { id: 'proof', label: 'Uploads proof' },
+          { id: 'history', label: '5 past drives' },
+          { id: 'changed', label: 'Vs Aug 2025' },
+          { id: 'employed', label: 'NOC & contract' },
+          { id: 'date-check', label: 'Careers check' },
+          { id: 'after', label: 'After closing' },
+          { id: 'checklist', label: 'Checklist' },
+          { id: 'faq', label: 'FAQ' },
+        ]}
+        checkedLine={
+          <>
+            {`Advt. ${R.advtNo} · Last checked ${ROW_CHECK} by `}
+            <Link href={MAINTAINER_URL} className={A}>
+              {MAINTAINER}
+            </Link>
+            {' · '}
+            <a href="#sources-trail" className={A}>
+              Official sources &amp; update log ↓
+            </a>
+          </>
+        }
       />
 
-      <header className="mb-4">
-        <p className="text-xs font-bold uppercase tracking-wide text-orange-700">
-          Advt. {R.advtNo} · careers page checked {ROW_CHECK}
-        </p>
-        <h1 className="text-[26px] sm:text-4xl font-black text-gray-900 leading-tight mt-1">{H1}</h1>
-        <p className="text-sm text-gray-600 mt-2">
-          <a href={R.noticeUrl} target="_blank" rel="noopener noreferrer" className="text-blue-700 underline">
-            advertisement PDF (9 pages)
-          </a>{' '}
-          ·{' '}
-          <a href={R.sourcePage} target="_blank" rel="noopener noreferrer" className="text-blue-700 underline">
-            UCO careers list
-          </a>{' '}
-          · by{' '}
-          <Link href={MAINTAINER_URL} className="text-blue-700 underline">
-            {MAINTAINER}
-          </Link>
-        </p>
-      </header>
-
-      <div className="rounded-2xl bg-gray-900 text-white p-4 sm:p-5 mb-5">
-        <p className="text-xs font-bold uppercase tracking-wide text-orange-300">UCO Bank CRO last date to apply</p>
-        <p className="text-2xl sm:text-3xl font-black mt-1">
-          {END_DAY}, {LAST}, 11:59 PM IST
-        </p>
-        <p className="text-xs text-gray-400 mt-1">Date: advertisement page 1 and part J · Time: the online application form</p>
-        <ul className="mt-3 space-y-1 text-gray-100 text-base leading-relaxed">
-          <li>
-            <strong className="text-green-300">No extension.</strong> Careers page checked {ROW_CHECK}.
-          </li>
-          <li>Registration and fee payment close together. An application counts only once the fee is paid.</li>
-          <li>
-            It is Christmas Eve: {short(DAY_AFTER)} is a bank holiday, then a weekend. Age and experience are judged on{' '}
-            {short(ELIGIBILITY_ON)}, not on the last date.
-          </li>
-          {!LINK_CHECK.works && (
-            <li className="text-amber-200">
-              The official apply link showed a “404 – Not Found” page at {LINK_CHECK.when}.{' '}
-              <a href="#apply-link" className="underline">
-                What to do
-              </a>
-            </li>
-          )}
-        </ul>
-        <div className="mt-3">
-          <AddToCalendar recruitmentId={ID} label="UCO Bank CRO" remindOn={addDays(R.end, -1)} />
+      <div className={`${WRAP} mt-5 space-y-8`}>
+        <div>
+          <div className="lg:[&>section]:grid-cols-1 lg:[&>section>div]:col-span-1">
+            <LastDateCountdown recruitmentId={ID} label="UCO Bank CRO" />
+          </div>
+          <div className="mt-3">
+            <AddToCalendar recruitmentId={ID} label="UCO Bank CRO" remindOn={addDays(R.end, -1)} />
+          </div>
         </div>
-      </div>
 
-      <LastDateCountdown recruitmentId={ID} label="UCO Bank CRO" />
-
-      <div className="max-w-3xl">
         {/* 1 */}
-        <section id="dates" className="mt-10 scroll-mt-6" aria-labelledby="dates-title">
+        <section id="dates" className={CARD} aria-labelledby="dates-title">
           <h2 id="dates-title" className={H2}>
             UCO Bank CRO dates: what is printed and what is not
           </h2>
@@ -226,7 +280,7 @@ export default function UcoCroLastDatePage() {
         </section>
 
         {/* 2 */}
-        <section id="apply-link" className="mt-10 scroll-mt-6" aria-labelledby="link-title">
+        <section id="apply-link" className={CARD} aria-labelledby="link-title">
           <h2 id="link-title" className={H2}>
             The apply link: 404 in the afternoon, working by evening
           </h2>
@@ -300,7 +354,7 @@ export default function UcoCroLastDatePage() {
         </section>
 
         {/* 3 */}
-        <section id="window" className="mt-10 scroll-mt-6" aria-labelledby="window-title">
+        <section id="window" className={CARD} aria-labelledby="window-title">
           <h2 id="window-title" className={H2}>
             Three weeks that end on Christmas Eve
           </h2>
@@ -319,7 +373,7 @@ export default function UcoCroLastDatePage() {
         </section>
 
         {/* 4 */}
-        <section id="final" className="mt-10 scroll-mt-6" aria-labelledby="final-title">
+        <section id="final" className={CARD} aria-labelledby="final-title">
           <h2 id="final-title" className={H2}>
             No second draft: when the UCO form becomes final
           </h2>
@@ -363,7 +417,7 @@ export default function UcoCroLastDatePage() {
         </section>
 
         {/* 5 */}
-        <section id="eligible" className="mt-10 scroll-mt-6" aria-labelledby="eligible-title">
+        <section id="eligible" className={CARD} aria-labelledby="eligible-title">
           <h2 id="eligible-title" className={H2}>
             What UCO measures on {formatDate(ELIGIBILITY_ON)}
           </h2>
@@ -403,7 +457,7 @@ export default function UcoCroLastDatePage() {
         </section>
 
         {/* 6 */}
-        <section id="proof" className="mt-10 scroll-mt-6" aria-labelledby="proof-title">
+        <section id="proof" className={CARD} aria-labelledby="proof-title">
           <h2 id="proof-title" className={H2}>
             What your uploads must prove to the screening committee
           </h2>
@@ -426,7 +480,7 @@ export default function UcoCroLastDatePage() {
         </section>
 
         {/* 7 */}
-        <section id="history" className="mt-10 scroll-mt-6" aria-labelledby="history-title">
+        <section id="history" className={CARD} aria-labelledby="history-title">
           <h2 id="history-title" className={H2}>
             Sixth time advertised: UCO Bank’s CRO drives since 2023
           </h2>
@@ -489,7 +543,7 @@ export default function UcoCroLastDatePage() {
         </section>
 
         {/* 8 */}
-        <section id="changed" className="mt-10 scroll-mt-6" aria-labelledby="changed-title">
+        <section id="changed" className={CARD} aria-labelledby="changed-title">
           <h2 id="changed-title" className={H2}>
             What changed since the August 2025 advertisement
           </h2>
@@ -527,7 +581,7 @@ export default function UcoCroLastDatePage() {
         </section>
 
         {/* 9 */}
-        <section id="employed" className="mt-10 scroll-mt-6" aria-labelledby="employed-title">
+        <section id="employed" className={CARD} aria-labelledby="employed-title">
           <h2 id="employed-title" className={H2}>
             Applying while serving in a PSB, PSU or government office
           </h2>
@@ -549,7 +603,7 @@ export default function UcoCroLastDatePage() {
         </section>
 
         {/* 10 */}
-        <section id="date-check" className="mt-10 scroll-mt-6" aria-labelledby="check-title">
+        <section id="date-check" className={CARD} aria-labelledby="check-title">
           <h2 id="check-title" className={H2}>
             UCO hosts revisions on its own website, whatever newspapers carry
           </h2>
@@ -599,19 +653,10 @@ export default function UcoCroLastDatePage() {
               </ul>
             </div>
           </div>
-          <h3 className="text-lg font-black text-gray-900 mt-6">Our checks</h3>
-          <ul className="mt-2 space-y-2 text-sm">
-            {[...R.changes].reverse().map((c) => (
-              <li key={c.text} className="rounded-lg border border-gray-200 bg-white p-3">
-                <span className="font-semibold text-gray-900">{formatDate(c.date)}:</span>{' '}
-                <span className="text-gray-700">{c.text}</span>
-              </li>
-            ))}
-          </ul>
         </section>
 
         {/* 11 */}
-        <section id="after" className="mt-10 scroll-mt-6" aria-labelledby="after-title">
+        <section id="after" className={CARD} aria-labelledby="after-title">
           <h2 id="after-title" className={H2}>
             Once the window shuts: screening, interview, outcome notice
           </h2>
@@ -630,7 +675,7 @@ export default function UcoCroLastDatePage() {
         </section>
 
         {/* 12 */}
-        <section id="checklist" className="mt-10 scroll-mt-6" aria-labelledby="checklist-title">
+        <section id="checklist" className={CARD} aria-labelledby="checklist-title">
           <h2 id="checklist-title" className={H2}>
             UCO Bank CRO application checklist
           </h2>
@@ -641,7 +686,7 @@ export default function UcoCroLastDatePage() {
         </section>
 
         {/* FAQ */}
-        <section id="faq" className="mt-10 scroll-mt-6" aria-labelledby="faq-title">
+        <section id="faq" className={CARD} aria-labelledby="faq-title">
           <h2 id="faq-title" className={H2}>
             Four details from the advertisement’s small print
           </h2>
@@ -664,6 +709,7 @@ export default function UcoCroLastDatePage() {
             { label: 'Outcome notices for COM-60, COM-01 and COM-02 (PDFs, linked in the history table)', href: DRIVES[2].href },
           ]}
           updates={[
+            ...R.changes,
             { date: '2026-12-04', text: 'Page published; apply-link status and form closing time added the same evening.' },
             {
               date: '2026-12-05',
@@ -673,5 +719,7 @@ export default function UcoCroLastDatePage() {
         />
       </div>
     </article>
+    <RelatedAside excludeId={ID} />
+    </>
   );
 }

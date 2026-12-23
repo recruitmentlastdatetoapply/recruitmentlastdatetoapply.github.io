@@ -5,8 +5,10 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import Breadcrumb from '@/components/Breadcrumb';
+import CenterpieceSection from '@/components/CenterpieceSection';
+import RelatedAside from '@/components/RelatedAside';
 import LastDateCountdown from '@/components/recruitment/LastDateCountdown';
+import RecruitmentTimelineSvg from '@/components/recruitment/RecruitmentTimelineSvg';
 import KeyDatesTimeline from '@/components/recruitment/KeyDatesTimeline';
 import AgeOnCutoff from '@/components/recruitment/AgeOnCutoff';
 import AddToCalendar from '@/components/recruitment/AddToCalendar';
@@ -20,7 +22,6 @@ const ID = 'nlc-nurse-paramedics-2026';
 const R = RECRUITMENTS.find((x) => x.id === ID)!;
 const PATH = R.pageUrl!;
 const LAST = formatDate(R.end);
-const START = formatDate(R.start);
 const CHECKED = formatDate(R.checkedOn);
 const CHECK_TIME = '3:04 PM IST';
 const CRUCIAL = '2026-12-01';
@@ -37,7 +38,6 @@ const rupees = (n: number) => `₹${n.toLocaleString('en-IN')}`;
 
 // Computed so the text stays right if NLC moves a date.
 const WINDOW = daysBetween(R.start, R.end) + 1;
-const OPEN_BEFORE_OPENING = daysBetween(CRUCIAL, R.start);
 const SEATS = POSTS.reduce((a, p) => a + p.seats, 0);
 const SEATS_23 = POSTS.reduce((a, p) => a + p.s23, 0);
 const SEL_23 = POSTS.reduce((a, p) => a + p.sel23, 0);
@@ -56,7 +56,9 @@ const AGE_POSTS = [
 
 const DESCRIPTION = `NLC India Advt. 09/2026: register by ${weekday(R.end)} ${LAST}, 5 PM; pay by 11:45 PM; submit by 6 Jan 2027, 5 PM. ${SEATS} Nurse and paramedic posts at Neyveli for 3 years; age and qualification counted on 1 Dec 2026; how the 2021 and 2023 drives went.`;
 
-const H2 = 'text-2xl font-black text-gray-900';
+const WRAP = 'max-w-[1120px] mx-auto px-4 sm:px-5';
+const CARD = 'scroll-mt-[84px] rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-10 sm:py-7';
+const H2 = 'text-2xl sm:text-3xl font-bold text-gray-900';
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -97,63 +99,125 @@ export default function NlcNurseParamedicsLastDatePage() {
   };
 
   return (
+    <>
     <article
       data-unique-scope={`recruitment:${ID}`}
       data-names="NLC India Limited|NLC India|NLCIL|NLC|Neyveli|Nurse|Nurses|Paramedics|Paramedic"
-      className="max-w-5xl mx-auto px-4 py-5"
+      className="pb-6"
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(toolSchema).replace(/</g, '\\u003c') }} />
-      <Breadcrumb
-        items={[
+
+      <CenterpieceSection
+        breadcrumb={[
           { name: 'Last dates', url: '/' },
           { name: H1, url: PATH },
         ]}
+        h1={H1}
+        centerpieceText={`NLC India Limited Advt ${R.advtNo} (${SEATS} three-year fixed-term Nurse and paramedic posts at Neyveli's 350-bed hospital) shuts new registrations on ${weekday(R.end)}, ${LAST}, at 5:00 PM IST on web.nlcindia.in/rec092026. Fees end at 11:45 PM that night, while registered-and-paid applicants submit until 6 Jan 2027, 5:00 PM. Age, degree and council registration lock on 1 Dec 2026; Tamil is required.`}
+        figureMedia={
+          <RecruitmentTimelineSvg
+            id={ID}
+            title="NLC Advt 09/2026 registration & crucial date"
+            start={R.start}
+            end={R.end}
+            endTime={R.endTime ?? undefined}
+            eligibilityOn={R.eligibilityOn}
+            noticeDate={R.noticeDate}
+            note="Fee ends 4 Jan 11:45 PM; final submit 6 Jan 5:00 PM IST."
+          />
+        }
+        figureCaption="NLC Advt 09/2026 schedule: eligibility fixes on 1 December 2026, new registration closes 4 January 2027 at 5:00 PM IST, fees end at 11:45 PM, and submission shuts 6 January."
+        factsLabel="NLC Advt 09/2026 key facts"
+        facts={[
+          { label: 'Vacancies', value: `${SEATS} fixed-term posts (3 years, Neyveli)` },
+          {
+            label: 'Registration closes',
+            value: (
+              <>
+                <strong>{`${weekday(R.end)}, ${LAST}, 5:00 PM`}</strong>
+              </>
+            ),
+          },
+          { label: 'Fee payment closes', value: `${LAST}, 11:45 PM IST (SBI Collect)` },
+          { label: 'Final submission', value: '6 Jan 2027, 5:00 PM IST (if registered & paid)' },
+          { label: 'Crucial cut-off', value: '1 Dec 2026 (age 30 UR, qual, council)' },
+          { label: 'Fee & language', value: '₹486 or ₹236; Tamil study required' },
+        ]}
+        listTitle="Complete registration before 4 Jan, 5 PM"
+        listItems={[
+          <>Register on web.nlcindia.in/rec092026 early—login stays locked until you click the activation email link.</>,
+          <>Combine multi-page PDFs in date order; uploading a second file overwrites the first copy kept on file.</>,
+          <>Pay through SBI Collect by 11:45 PM on 4 Jan 2027; bank charges are extra and non-refundable.</>,
+          <>Finish final submission by 5:00 PM on 6 Jan 2027 using a desktop Chrome browser and print your copy.</>,
+        ]}
+        compactTable={
+          <table className="w-full text-xs border border-gray-200 bg-white">
+            <caption className="caption-top text-left font-semibold text-gray-700 pb-1.5">
+              NLC Advt 09/2026 three closing times
+            </caption>
+            <thead className="bg-gray-50">
+              <tr>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Step</th>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Date &amp; time (IST)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">Registration opens</th>
+                <td className="p-2 border-b">{`${short(R.start)}, 10:00 AM`}</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">New registrations stop</th>
+                <td className="p-2 border-b font-semibold">{`${short(R.end)} 2027, 5:00 PM`}</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">Online fee closes</th>
+                <td className="p-2 border-b font-semibold">{`${short(R.end)} 2027, 11:45 PM`}</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 text-left font-normal">Final submission</th>
+                <td className="p-2">{`${short(SUBMIT_END)} 2027, 5:00 PM`}</td>
+              </tr>
+            </tbody>
+          </table>
+        }
+        jumpLabel="Sections in this NLC 09/2026 guide"
+        jumpLinks={[
+          { id: 'closing-times', label: 'Three closing times' },
+          { id: 'crucial-date', label: '1 Dec crucial date' },
+          { id: 'posts', label: '56 posts & pay' },
+          { id: 'earlier-drives', label: '2021 & 2023 drives' },
+          { id: 'cbt', label: 'CBT pattern' },
+          { id: 'after', label: 'After 6 January' },
+          { id: 'portal', label: 'Portal uploads' },
+          { id: 'date-check', label: 'Checking nlcindia.in' },
+          { id: 'checklist', label: 'Checklist' },
+          { id: 'faq', label: 'FAQ' },
+        ]}
+        checkedLine={
+          <>
+            {`Advt. No. ${R.advtNo} · Last checked ${CHECKED}, ${CHECK_TIME} by `}
+            <Link href={MAINTAINER_URL} className="text-blue-700 underline">
+              {MAINTAINER}
+            </Link>
+            {' · '}
+            <a href="#sources-trail" className="text-blue-700 underline">
+              Official sources &amp; update log ↓
+            </a>
+          </>
+        }
       />
 
-      <header className="mb-4">
-        <p className="text-xs font-bold uppercase tracking-wide text-orange-700">
-          Advt. No. {R.advtNo} · portal checked {CHECKED}, {CHECK_TIME}
-        </p>
-        <h1 className="text-[26px] sm:text-4xl font-black text-gray-900 leading-tight mt-1">{H1}</h1>
-        <p className="text-sm text-gray-600 mt-2">
-          <a href={R.noticeUrl} target="_blank" rel="noopener noreferrer" className="text-blue-700 underline">
-            detailed advertisement (17 pages)
-          </a>{' '}
-          ·{' '}
-          <a href={R.applyUrl} target="_blank" rel="noopener noreferrer" className="text-blue-700 underline">
-            apply online
-          </a>{' '}
-          · by{' '}
-          <Link href={MAINTAINER_URL} className="text-blue-700 underline">
-            {MAINTAINER}
-          </Link>
-        </p>
-      </header>
-
-      <div className="rounded-2xl bg-gray-900 text-white p-4 sm:p-5 mb-5">
-        <p className="text-xs font-bold uppercase tracking-wide text-orange-300">Registration deadline, Advt 09/2026</p>
-        <p className="text-2xl sm:text-3xl font-black mt-1">
-          {weekday(R.end)}, {LAST}, 5 PM
-        </p>
-        <p className="text-xs text-gray-400 mt-1">Clause 19 of the advertisement; the portal’s Important Dates table says the same</p>
-        <ul className="mt-3 space-y-1 text-gray-100 text-base leading-relaxed">
-          <li>The fee can be paid until 11:45 PM that night. Registered and paid by then? You have until {weekday(SUBMIT_END)} 6 Jan, 5 PM, to submit.</li>
-          <li>Age, qualification and council registration are judged on {short(CRUCIAL)} 2026, {OPEN_BEFORE_OPENING} days before the form opened.</li>
-          <li>{SEATS} posts at NLC’s 350-bed General Hospital in Neyveli, for three years. You must have studied Tamil.</li>
-          <li>
-            Registration opened {START}, 10 AM, and NLC had issued nothing new by {CHECKED}, {CHECK_TIME}.
-          </li>
-        </ul>
-        <div className="mt-3">
-          <AddToCalendar recruitmentId={ID} label="NLC Nurse & Paramedics" remindOn={addDays(R.end, -1)} />
+      <div className={`${WRAP} mt-5 space-y-8`}>
+        <div className="lg:[&>section]:grid-cols-1 lg:[&>section>div]:col-span-1">
+          <LastDateCountdown recruitmentId={ID} label="NLC Nurse & Paramedics" />
+          <div className="mt-3 rounded-xl bg-gray-900 px-4 py-2.5">
+            <AddToCalendar recruitmentId={ID} label="NLC Nurse & Paramedics" remindOn={addDays(R.end, -1)} />
+          </div>
         </div>
-      </div>
 
-      <LastDateCountdown recruitmentId={ID} label="NLC Nurse & Paramedics" />
-
-      <div className="max-w-3xl">
         {/* 1 */}
-        <section id="closing-times" className="mt-10 scroll-mt-6" aria-labelledby="closing-title">
+        <section id="closing-times" className={CARD} aria-labelledby="closing-title">
           <h2 id="closing-title" className={H2}>
             One last date, three closing times
           </h2>
@@ -202,7 +266,7 @@ export default function NlcNurseParamedicsLastDatePage() {
         </section>
 
         {/* 2 */}
-        <section id="crucial-date" className="mt-10 scroll-mt-6" aria-labelledby="crucial-title">
+        <section id="crucial-date" className={CARD} aria-labelledby="crucial-title">
           <h2 id="crucial-title" className={H2}>
             1 December 2026 decides who is eligible
           </h2>
@@ -244,7 +308,7 @@ export default function NlcNurseParamedicsLastDatePage() {
         </section>
 
         {/* 3 */}
-        <section id="posts" className="mt-10 scroll-mt-6" aria-labelledby="posts-title">
+        <section id="posts" className={CARD} aria-labelledby="posts-title">
           <h2 id="posts-title" className={H2}>
             The {SEATS} posts, their pay and reserved seats
           </h2>
@@ -303,7 +367,7 @@ export default function NlcNurseParamedicsLastDatePage() {
         </section>
 
         {/* 4 */}
-        <section id="earlier-drives" className="mt-10 scroll-mt-6" aria-labelledby="earlier-title">
+        <section id="earlier-drives" className={CARD} aria-labelledby="earlier-title">
           <h2 id="earlier-title" className={H2}>
             The same drive in 2021 and 2023, and what changed
           </h2>
@@ -381,7 +445,7 @@ export default function NlcNurseParamedicsLastDatePage() {
         </section>
 
         {/* 5 */}
-        <section id="cbt" className="mt-10 scroll-mt-6" aria-labelledby="cbt-title">
+        <section id="cbt" className={CARD} aria-labelledby="cbt-title">
           <h2 id="cbt-title" className={H2}>
             The CBT is the only stage that ranks you
           </h2>
@@ -403,7 +467,7 @@ export default function NlcNurseParamedicsLastDatePage() {
         </section>
 
         {/* 6 */}
-        <section id="after" className="mt-10 scroll-mt-6" aria-labelledby="after-title">
+        <section id="after" className={CARD} aria-labelledby="after-title">
           <h2 id="after-title" className={H2}>
             After 6 January: how long NLC has taken before
           </h2>
@@ -449,7 +513,7 @@ export default function NlcNurseParamedicsLastDatePage() {
         </section>
 
         {/* 7 */}
-        <section id="portal" className="mt-10 scroll-mt-6" aria-labelledby="portal-title">
+        <section id="portal" className={CARD} aria-labelledby="portal-title">
           <h2 id="portal-title" className={H2}>
             On the portal: register, activate, upload, pay, submit
           </h2>
@@ -502,7 +566,7 @@ export default function NlcNurseParamedicsLastDatePage() {
         </section>
 
         {/* 8 */}
-        <section id="date-check" className="mt-10 scroll-mt-6" aria-labelledby="check-title">
+        <section id="date-check" className={CARD} aria-labelledby="check-title">
           <h2 id="check-title" className={H2}>
             Corrigenda for Advt 09/2026 would sit under its own careers row
           </h2>
@@ -551,19 +615,10 @@ export default function NlcNurseParamedicsLastDatePage() {
               {CHECKED}, {CHECK_TIME}. 1: 05-DEC-26 start · 2: new registrations end at 17.00 · 3: fee cut-off at 23.45 · 4: the 6 January submission time.
             </figcaption>
           </figure>
-          <h3 className="text-lg font-black text-gray-900 mt-6">Dates NLC’s portal showed on each visit</h3>
-          <ul className="mt-2 space-y-2 text-sm">
-            {[...R.changes].reverse().map((c) => (
-              <li key={c.text} className="rounded-lg border border-gray-200 bg-white p-3">
-                <span className="font-semibold text-gray-900">{formatDate(c.date)}:</span>{' '}
-                <span className="text-gray-700">{c.text}</span>
-              </li>
-            ))}
-          </ul>
         </section>
 
         {/* 9 */}
-        <section id="checklist" className="mt-10 scroll-mt-6" aria-labelledby="checklist-title">
+        <section id="checklist" className={CARD} aria-labelledby="checklist-title">
           <h2 id="checklist-title" className={H2}>
             From Tamil proof to the printout: NLC 09/2026 to-do list
           </h2>
@@ -572,7 +627,7 @@ export default function NlcNurseParamedicsLastDatePage() {
         </section>
 
         {/* FAQ */}
-        <section id="faq" className="mt-10 scroll-mt-6" aria-labelledby="faq-title">
+        <section id="faq" className={CARD} aria-labelledby="faq-title">
           <h2 id="faq-title" className={H2}>
             Questions nurses and paramedics ask about Advt. 09/2026
           </h2>
@@ -596,9 +651,11 @@ export default function NlcNurseParamedicsLastDatePage() {
             { label: 'Advt. 03/2023 advertisement and 08 Oct 2023 result (PDFs)', href: `${A}35504` },
             { label: 'Advt. 02/2021 advertisement, corrigendum and result (PDFs)', href: `${A}35751` },
           ]}
-          updates={[{ date: R.checkedOn, text: 'Page published on the day the application window opened.' }]}
+          updates={R.changes}
         />
       </div>
     </article>
+    <RelatedAside excludeId={ID} />
+    </>
   );
 }

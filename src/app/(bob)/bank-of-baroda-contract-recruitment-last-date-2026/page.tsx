@@ -3,10 +3,12 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import Breadcrumb from '@/components/Breadcrumb';
+import CenterpieceSection from '@/components/CenterpieceSection';
+import RelatedAside from '@/components/RelatedAside';
 import LastDateCountdown from '@/components/recruitment/LastDateCountdown';
 import AgeOnCutoff from '@/components/recruitment/AgeOnCutoff';
 import PageTrail from '@/components/recruitment/PageTrail';
+import RecruitmentTimelineSvg from '@/components/recruitment/RecruitmentTimelineSvg';
 import { siteConfig, MAINTAINER, MAINTAINER_URL } from '@/lib/config';
 import { RECRUITMENTS, daysBetween, formatDate } from '@/lib/recruitments';
 import { AGE_POSTS, AI_TWINS, ALL_UR, CONTRACT_2026, DOCS, REPEATS, UNMOVED_2026, type Turn } from './content';
@@ -40,7 +42,9 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 };
 
-const H2 = 'text-2xl font-black text-gray-900';
+const WRAP = 'max-w-[1120px] mx-auto px-4 sm:px-5';
+const CARD = 'scroll-mt-[84px] rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-10 sm:py-7';
+const H2 = 'text-2xl sm:text-3xl font-bold text-gray-900';
 const A = 'text-blue-700 underline';
 const TH = 'text-left font-bold text-gray-700 p-2 sm:p-3';
 const TD = 'p-2 sm:p-3 align-top';
@@ -114,50 +118,115 @@ export default function BankOfBarodaContractPage() {
   };
 
   return (
-    <article
-      data-unique-scope={`recruitment:${ID}`}
-      data-names="Bank of Baroda|BOB|बैंक ऑफ बड़ौदा|Deputy Vice President|Deputy Manager|Assistant Vice President I|AVP I"
-      className="max-w-5xl mx-auto px-4 py-5"
-    >
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(toolSchema).replace(/</g, '\\u003c') }} />
-      <Breadcrumb
-        items={[
-          { name: 'Last dates', url: '/' },
-          { name: H1, url: PATH },
-        ]}
-      />
+    <>
+      <article
+        data-unique-scope={`recruitment:${ID}`}
+        data-names="Bank of Baroda|BOB|बैंक ऑफ बड़ौदा|Deputy Vice President|Deputy Manager|Assistant Vice President I|AVP I"
+        className="pb-6"
+      >
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(toolSchema).replace(/</g, '\\u003c') }} />
 
-      <header className="mb-4">
-        <p className="text-xs font-bold uppercase tracking-wide text-orange-700">BOB/HRM/REC/ADVT/2026/21 · contract, not regular</p>
-        <h1 className="text-[26px] sm:text-4xl font-black text-gray-900 leading-tight mt-1">{H1}</h1>
-        <p className="text-sm text-gray-600 mt-2">
-          <Out href={R.noticeUrl}>Advt 21 (33 pages)</Out> · <Out href={R.applyUrl!}>contract form</Out> · by{' '}
-          <Link href={MAINTAINER_URL} className={A}>
-            {MAINTAINER}
-          </Link>
-        </p>
-      </header>
+        <CenterpieceSection
+          breadcrumb={[
+            { name: 'Last dates', url: '/' },
+            { name: H1, url: PATH },
+          ]}
+          h1={H1}
+          centerpieceText="Bank of Baroda stops accepting contract applications and fees for Advt BOB/HRM/REC/ADVT/2026/21 (138 vacancies across 27 roles, from Deputy Manager to DVP) on Monday, 28 December 2026, with no hour specified. Seventy-five seats repeat earlier drives, eleven rows offer zero age relaxation, and fees run ₹850 or ₹175 plus gateway charges. Eligibility locks on 1 December 2026."
+          figureMedia={
+            <RecruitmentTimelineSvg
+              id={ID}
+              title="BoB Advt 21 contract recruitment window"
+              start={R.start}
+              end={R.end}
+              endTime={R.endTime ?? undefined}
+              eligibilityOn={R.eligibilityOn}
+              noticeDate={R.noticeDate}
+              note="No closing hour printed; 75 seats carried from earlier drives"
+            />
+          }
+          figureCaption="Bank of Baroda Advt 2026/21 timeline: age and experience lock on 1 December 2026, registration runs from 8 December, and contract applications close Monday, 28 December with no hour given."
+          factsLabel="BoB Advt 2026/21 contract snapshot"
+          facts={[
+            { label: 'Last date (no hour)', value: <strong>{`${weekday}, ${formatDate(R.end)}`}</strong> },
+            { label: 'Total vacancies', value: `${R.vacancies} across 27 roles (${LEFTOVER} unfilled)` },
+            { label: 'Cut-off date', value: formatDate(R.eligibilityOn!) },
+            { label: 'Application fee', value: '₹850 / ₹175 + gateway charges' },
+            { label: 'Contract term', value: 'DM/AVP: 5+5 yrs · DVP: 3+2 yrs (max age 60)' },
+            { label: 'Single-post rule', value: '1 post only (new form forfeits old fee)' },
+          ]}
+          listTitle="Before locking one of the 27 contract roles"
+          listItems={[
+            <>Confirm the careers card ends in /21 and the dropdown reads &quot;Professional Recruitment- December 2026&quot; rather than Regular.</>,
+            <>Check grade titles carefully: fifteen entries in Select Post omit Deputy Vice President or AVP rank labels.</>,
+            <>Bundle all degrees and marksheets into one A4 PDF (≤500 KB), plus CTC break-up and latest salary slips.</>,
+            <>Do not retry payment on a failed registration number — page 13 instructs registering afresh.</>,
+          ]}
+          compactTable={
+            <table className="w-full text-xs border border-gray-200 bg-white">
+              <caption className="caption-top text-left font-semibold text-gray-700 pb-1.5">
+                Advt 21 carry-over split &amp; past drive lags
+              </caption>
+              <thead className="bg-gray-50">
+                <tr>
+                  <th scope="col" className="p-2 border-b text-left font-semibold">Category / benchmark</th>
+                  <th scope="col" className="p-2 border-b text-left font-semibold">Count / days</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" className="p-2 border-b text-left font-normal">Leftover seats asking for less</th>
+                  <td className="p-2 border-b">{`${EASIER} of ${LEFTOVER} unfilled`}</td>
+                </tr>
+                <tr>
+                  <th scope="row" className="p-2 border-b text-left font-normal">Wholly unreserved (no relaxation)</th>
+                  <td className="p-2 border-b">{`${ALL_UR.length} posts`}</td>
+                </tr>
+                <tr>
+                  <th scope="row" className="p-2 border-b text-left font-normal">Nov 2024 close → select list</th>
+                  <td className="p-2 border-b">{`${daysBetween(D24.close, D24.result)} days`}</td>
+                </tr>
+                <tr>
+                  <th scope="row" className="p-2 text-left font-normal">Aug 2025 close → select list</th>
+                  <td className="p-2">{`${daysBetween(D25.close, D25.result)} days`}</td>
+                </tr>
+              </tbody>
+            </table>
+          }
+          jumpLabel="In this BoB contract guide"
+          jumpLinks={[
+            { id: 'unfilled', label: '75 repeat seats' },
+            { id: 'ai-engineer', label: 'AI: Advt 21 vs 22' },
+            { id: 'age', label: 'Age & UR rows' },
+            { id: 'confirm', label: 'Know More check' },
+            { id: 'moved', label: '2026 extensions' },
+            { id: 'form', label: 'Form uploads' },
+            { id: 'faq', label: 'FAQ' },
+          ]}
+          checkedLine={
+            <>
+              {`${R.advtNo} · Last checked ${formatDate(R.checkedOn)}, ${CHECK_TIME} by `}
+              <Link href={MAINTAINER_URL} className={A}>
+                {MAINTAINER}
+              </Link>
+              {' · '}
+              <a href="#sources-trail" className={A}>
+                Official sources &amp; update log ↓
+              </a>
+            </>
+          }
+        />
 
-      <div className="rounded-2xl bg-gray-900 text-white p-4 sm:p-5 mb-5">
-        <p className="text-2xl sm:text-3xl font-black">
-          {weekday}, {formatDate(R.end)}
-        </p>
-        <p className="mt-1 text-orange-200 font-semibold">Form and fee share this one date. Page 1 gives no hour.</p>
-        <ul className="mt-3 space-y-1 text-gray-100 text-base leading-relaxed list-disc pl-5">
-          <li>You get one of 27 posts. A later completed form replaces the earlier one and its fee is forfeited (page 6).</li>
-          <li>Age and experience freeze on 1 December, a week before the form opened.</li>
-          <li>₹850, or ₹175 for women, SC, ST, PwBD, ex-servicemen and their dependants, plus gateway charges (page 9).</li>
-        </ul>
-      </div>
+        <div className={`${WRAP} mt-5 space-y-8`}>
+          <div className="lg:[&>section]:grid-cols-1 lg:[&>section>div]:col-span-1">
+            <LastDateCountdown recruitmentId={ID} label="Bank of Baroda Advt 21" />
+          </div>
 
-      <LastDateCountdown recruitmentId={ID} label="Bank of Baroda Advt 21" />
-
-      <div className="max-w-3xl">
-        <section id="unfilled" className="mt-10 scroll-mt-6" aria-labelledby="unfilled-title">
+          <section id="unfilled" className={CARD} aria-labelledby="unfilled-title">
           <h2 id="unfilled-title" className={H2}>
             {LEFTOVER} seats earlier drives left empty, and {EASIER} of them now ask for less
           </h2>
-          <p className="text-gray-700 mt-2">
+          <p className="text-gray-700 mt-2 max-w-[72ch]">
             Page 7 sorts the {R.vacancies} vacancies into {FRESH} new ones and {LEFTOVER} tagged “Unfilled Vacancies^”. It does not say which drives
             left them. The same titles do appear in <Out href={DOCS.advt2406}>2024/06</Out>, <Out href={DOCS.advt2509}>2025/09</Out> and{' '}
             <Out href={DOCS.advt2405}>2024/05</Out>, so those older demands are shown next to this month’s.
@@ -192,7 +261,7 @@ export default function BankOfBarodaContractPage() {
               ))}
             </table>
           </div>
-          <p className="text-gray-700 mt-3">
+          <p className="text-gray-700 mt-3 max-w-[72ch]">
             Being picked in 2025 did not settle those seats. Testing Specialist had five selections with a dozen people in reserve, yet three
             seats are back, and the bank offers no explanation. Select lists: <Out href={DOCS.result0107}>1 July</Out>,{' '}
             <Out href={DOCS.result1607}>16 July</Out>, <Out href={DOCS.result3007}>30 July</Out> and{' '}
@@ -200,11 +269,11 @@ export default function BankOfBarodaContractPage() {
           </p>
         </section>
 
-        <section id="ai-engineer" className="mt-10 scroll-mt-6" aria-labelledby="ai-title">
+        <section id="ai-engineer" className={CARD} aria-labelledby="ai-title">
           <h2 id="ai-title" className={H2}>
             AI Engineer is advertised twice: 15 contract seats here, 103 permanent ones in Advt 22
           </h2>
-          <p className="text-gray-700 mt-2">
+          <p className="text-gray-700 mt-2 max-w-[72ch]">
             <Out href={DOCS.advt22}>Advt 22</Out> came out on the same Tuesday with the same 28 December finish. An AI applicant with three
             years’ work fits only that one; a General applicant aged 34 or 35 fits only this one.
           </p>
@@ -228,7 +297,7 @@ export default function BankOfBarodaContractPage() {
               </tbody>
             </table>
           </div>
-          <p className="text-gray-700 mt-3">
+          <p className="text-gray-700 mt-3 max-w-[72ch]">
             Mind the form. Both portals greet you with “Bank of Baroda Recruitment - 2026” and a one-entry list. Here the entry is “Professional
             Recruitment- December 2026”, with no mention of contract; the <Out href={DOCS.form22}>other portal</Out> says “Professional
             Recruitment-Regular”. Each notice limits you to one position “under this advertisement”, and neither says whether the pair may be
@@ -236,11 +305,11 @@ export default function BankOfBarodaContractPage() {
           </p>
         </section>
 
-        <section id="age" className="mt-10 scroll-mt-6" aria-labelledby="age-title">
+        <section id="age" className={CARD} aria-labelledby="age-title">
           <h2 id="age-title" className={H2}>
             An OBC or SC certificate adds no years in eleven posts
           </h2>
-          <p className="text-gray-700 mt-2">
+          <p className="text-gray-700 mt-2 max-w-[72ch]">
             Page 8 lists the usual extra years (OBC 3, SC/ST 5, PwBD 10 or more), then limits them to “posts where reservation roster points are
             available”. Eleven rows on page 7 are wholly unreserved, so the printed maximum binds everyone:
           </p>
@@ -265,11 +334,11 @@ export default function BankOfBarodaContractPage() {
           />
         </section>
 
-        <section id="confirm" className="mt-10 scroll-mt-6" aria-labelledby="confirm-title">
+        <section id="confirm" className={CARD} aria-labelledby="confirm-title">
           <h2 id="confirm-title" className={H2}>
             The careers card shows 8 December; 28 December is one tap behind it
           </h2>
-          <p className="text-gray-700 mt-2">
+          <p className="text-gray-700 mt-2 max-w-[72ch]">
             “Dated : 08 Dec 2026” on the card is the day the notice was issued. The form carries no dates either, so{' '}
             <Out href={DOCS.entry21}>Advt 21’s own entry</Out> is the place to look. On {formatDate(R.checkedOn)} ({CHECK_TIME}) it agreed with
             page 1.
@@ -311,16 +380,9 @@ export default function BankOfBarodaContractPage() {
               Dec 2026.
             </figcaption>
           </figure>
-          <ul className="mt-4 space-y-2 text-sm text-gray-700">
-            {R.changes.map((c) => (
-              <li key={c.text} className="rounded-xl bg-gray-50 border border-gray-200 p-3">
-                <strong>{formatDate(c.date)}:</strong> {c.text}
-              </li>
-            ))}
-          </ul>
         </section>
 
-        <section id="moved" className="mt-10 scroll-mt-6" aria-labelledby="moved-title">
+        <section id="moved" className={CARD} aria-labelledby="moved-title">
           <h2 id="moved-title" className={H2}>
             {CONTRACT_2026.length} of {CONTRACT_2026.length + UNMOVED_2026.length} contract notices this year moved, each time on closing day itself
           </h2>
@@ -349,18 +411,18 @@ export default function BankOfBarodaContractPage() {
               </tbody>
             </table>
           </div>
-          <p className="text-gray-700 mt-3">
+          <p className="text-gray-700 mt-3 max-w-[72ch]">
             Those are the moved ones among the {CONTRACT_2026.length + UNMOVED_2026.length} we could find on the bank’s careers list. Nos. {UNMOVED_2026.join(', ')} closed as printed, and two of those five (02 and 14) were refills of old seats like most of Advt 21. No. 02
             was then reopened in March for two posts. Neither group says
             what Advt 21 will do.
           </p>
         </section>
 
-        <section id="form" className="mt-10 scroll-mt-6" aria-labelledby="form-title">
+        <section id="form" className={CARD} aria-labelledby="form-title">
           <h2 id="form-title" className={H2}>
             Screen one asks for your post, and fifteen of the names there have lost their grade
           </h2>
-          <p className="text-gray-700 mt-2">
+          <p className="text-gray-700 mt-2 max-w-[72ch]">
             “Head - Merchant Business Acquiring” and “Digital Partnership Lead” are Deputy Vice President jobs, but the Select Post list shows them
             like any other, and “Testing Specialist” sits directly above “Testing Specialist for Digital Products”. The SUBMIT
             button locks whichever you picked (page 13). Alongside the post, the portal collects:
@@ -379,12 +441,12 @@ export default function BankOfBarodaContractPage() {
               Details of any FIR, court case or departmental action. Page 14 says disclosing one does not by itself rule you out; hiding one can.
             </li>
           </ul>
-          <p className="text-gray-700 mt-3">
+          <p className="text-gray-700 mt-3 max-w-[72ch]">
             If the gateway fails, page 13 has you register afresh instead of paying again on the old number.
           </p>
         </section>
 
-        <section id="faq" className="mt-10 scroll-mt-6" aria-labelledby="faq-title">
+        <section id="faq" className={CARD} aria-labelledby="faq-title">
           <h2 id="faq-title" className={H2}>
             Clerical service, short stints, contract length, pay and past waiting times
           </h2>
@@ -412,5 +474,7 @@ export default function BankOfBarodaContractPage() {
         />
       </div>
     </article>
+    <RelatedAside excludeId={ID} />
+    </>
   );
 }

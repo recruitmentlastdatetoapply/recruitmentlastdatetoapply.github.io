@@ -4,10 +4,12 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import Breadcrumb from '@/components/Breadcrumb';
+import CenterpieceSection from '@/components/CenterpieceSection';
+import RelatedAside from '@/components/RelatedAside';
 import LastDateCountdown from '@/components/recruitment/LastDateCountdown';
 import BirthWindowCheck from '@/components/recruitment/BirthWindowCheck';
 import PageTrail from '@/components/recruitment/PageTrail';
+import RecruitmentTimelineSvg from '@/components/recruitment/RecruitmentTimelineSvg';
 import { siteConfig, MAINTAINER, MAINTAINER_URL } from '@/lib/config';
 import { RECRUITMENTS, formatDate } from '@/lib/recruitments';
 import { ADDRESS, DOCS, FAQ, MEN_HEIGHT, RANKS, SPORTS, TRIAL_DOCS } from './content';
@@ -34,10 +36,12 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 };
 
-const H2 = 'text-2xl font-black text-gray-900';
+const WRAP = 'max-w-[1120px] mx-auto px-4 sm:px-5';
+const CARD = 'scroll-mt-[84px] rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-10 sm:py-7';
+const H2 = 'text-2xl sm:text-3xl font-bold text-gray-900';
 const A = 'text-blue-700 underline';
-const P = 'mt-3 text-gray-800 leading-relaxed';
-const UL = 'mt-2 space-y-1.5 text-gray-800 list-disc pl-5 leading-relaxed';
+const P = 'mt-3 text-gray-800 leading-relaxed max-w-[72ch]';
+const UL = 'mt-2 space-y-1.5 text-gray-800 list-disc pl-5 leading-relaxed max-w-[72ch]';
 
 function Shot({
   src,
@@ -89,55 +93,110 @@ export default function ArmySportsQuotaLastDatePage() {
   };
 
   return (
-    <article
-      data-unique-scope={`recruitment:${ID}`}
-      data-names="Indian Army|Army Sports Control Board|ASCB|Army|Direct Entry Havildar|Naib Subedar|Havildar|Direct Entry Havildar and Naib Subedar (Sports)|Sports Quota|भारतीय सेना खेल कोटा हवलदार नायब सूबेदार"
-      className="max-w-5xl mx-auto px-4 py-5"
-    >
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <Breadcrumb
-        items={[
-          { name: 'Home', url: '/' },
-          { name: 'Indian Army sports quota last date', url: PATH },
-        ]}
-      />
+    <>
+      <article
+        data-unique-scope={`recruitment:${ID}`}
+        data-names="Indian Army|Army Sports Control Board|ASCB|Army|Direct Entry Havildar|Naib Subedar|Havildar|Direct Entry Havildar and Naib Subedar (Sports)|Sports Quota|भारतीय सेना खेल कोटा हवलदार नायब सूबेदार"
+        className="pb-6"
+      >
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
-      <header className="mt-3">
-        <p className="text-xs font-semibold text-gray-500">
-          {`Intake Ser No 07/2026 · 15-page notice read on ${formatDate(R.checkedOn)}`}
-        </p>
-        <h1 className="mt-2 text-3xl sm:text-4xl font-black text-gray-900 leading-tight">{H1}</h1>
-        <p className="mt-3 text-sm text-gray-600">
-          Based on the Army&apos;s{' '}
-          <a href={DOCS.advt} target="_blank" rel="noopener noreferrer" className={A}>
-            Intake 07/2026 advertisement
-          </a>
-          , paragraph by paragraph. Researched and written by{' '}
-          <Link href={MAINTAINER_URL} className={A}>
-            {MAINTAINER}
-          </Link>
-          .
-        </p>
-      </header>
+        <CenterpieceSection
+          breadcrumb={[
+            { name: 'Home', url: '/' },
+            { name: 'Indian Army sports quota last date', url: PATH },
+          ]}
+          h1={H1}
+          centerpieceText="The Indian Army closes paper intake for Direct Entry Havildar and Naib Subedar (Sports), Intake Ser No 07/2026, at 5:00 PM on Thursday, 31 December 2026. No online portal exists; mail the A4 form by Registered post to the Army Sports Control Board, Delhi Cantt, as Speed Post is declined. Unmarried Class 10 passers born 31 March 2002 to 1 April 2009 with medals from 1 October 2024 onward qualify."
+          figureMedia={
+            <RecruitmentTimelineSvg
+              id={ID}
+              title="Army Sports Quota Intake 07/2026 window"
+              start={R.start}
+              end={R.end}
+              endTime={R.endTime ?? undefined}
+              note="Registered post only; Speed Post refused at Delhi Cantt"
+            />
+          }
+          figureCaption="Army Sports Quota Intake 07/2026 timeline: PDF uploaded 30 November 2026, with paper applications closing at 5:00 PM IST on Thursday, 31 December 2026."
+          factsLabel="Intake 07/2026 key details"
+          facts={[
+            { label: 'Paper intake closes', value: <strong>{`${weekday(R.end)}, ${formatDate(R.end)}, 5:00 PM`}</strong> },
+            { label: 'Mode', value: 'Registered post only (no Speed Post or hand delivery)' },
+            { label: 'Recipient', value: 'Army Sports Control Board, Delhi Cantt' },
+            { label: 'Birth-date block', value: `${formatDate(BORN_FROM)} to ${formatDate(BORN_TO)}` },
+            { label: 'Eligible medal period', value: `${formatDate(ACHIEVED_FROM)} onward` },
+            { label: 'Probation', value: '3 years after enrolment' },
+          ]}
+          listTitle="Checklist before posting the A4 envelope"
+          listItems={[
+            <>Print the form from the end of the 15-page PDF on A4 paper, fill by hand, thumb-print and paste (never staple) a colour photo.</>,
+            <>Enclose self-attested copies of Class 10 certificate, Aadhaar and sports certificates from October 2024 onward.</>,
+            <>Send one envelope only via Registered post to Delhi Cantt well before 31 December; avoid Speed Post.</>,
+            <>Prepare originals plus a fresh character certificate under six months old for trial day.</>,
+          ]}
+          compactTable={
+            <table className="w-full text-xs border border-gray-200 bg-white">
+              <caption className="caption-top text-left font-semibold text-gray-700 pb-1.5">
+                Army sports quota trial benchmarks &amp; key rules
+              </caption>
+              <thead className="bg-gray-50">
+                <tr>
+                  <th scope="col" className="p-2 border-b text-left font-semibold">Trial / item</th>
+                  <th scope="col" className="p-2 border-b text-left font-semibold">Standard</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" className="p-2 border-b text-left font-normal">Men 1.6 km run</th>
+                  <td className="p-2 border-b">5 min 45 sec + 9-ft ditch</td>
+                </tr>
+                <tr>
+                  <th scope="row" className="p-2 border-b text-left font-normal">Women 1.6 km run</th>
+                  <td className="p-2 border-b">8 min + 10-ft long, 3-ft high jump</td>
+                </tr>
+                <tr>
+                  <th scope="row" className="p-2 border-b text-left font-normal">Reporting time (trials)</th>
+                  <td className="p-2 border-b">8:00 AM via redsports.01@gov.in email</td>
+                </tr>
+                <tr>
+                  <th scope="row" className="p-2 text-left font-normal">Sports disciplines</th>
+                  <td className="p-2">{`${SPORTS.length} listed (numbered to 23)`}</td>
+                </tr>
+              </tbody>
+            </table>
+          }
+          jumpLabel="In this Army sports guide"
+          jumpLinks={[
+            { id: 'by-post', label: 'Registered post' },
+            { id: 'birth', label: 'Birth-date block' },
+            { id: 'rank', label: 'Ranks & medals' },
+            { id: 'trials', label: 'Trial standards' },
+            { id: 'documents', label: 'Originals' },
+            { id: 'after', label: 'Probation' },
+            { id: 'date-check', label: 'Notice proof' },
+            { id: 'faq', label: 'FAQ' },
+          ]}
+          checkedLine={
+            <>
+              {`${R.advtNo} · Last checked ${formatDate(R.checkedOn)} by `}
+              <Link href={MAINTAINER_URL} className={A}>
+                {MAINTAINER}
+              </Link>
+              {' · '}
+              <a href="#sources-trail" className={A}>
+                Official sources &amp; update log ↓
+              </a>
+            </>
+          }
+        />
 
-      <div className="mt-5 rounded-2xl bg-gray-900 text-white p-5 sm:p-6">
-        <p className="text-sm font-semibold text-gray-300">Paper forms stop being taken at</p>
-        <p className="mt-1 text-2xl sm:text-3xl font-black leading-snug">
-          {weekday(R.end)}, {formatDate(R.end)}, 5:00 PM
-        </p>
-        <ul className="mt-3 space-y-1.5 text-sm text-gray-200 list-disc pl-5">
-          <li>Send it by Registered post to the Army Sports Control Board in Delhi Cantt. Speed Post is refused.</li>
-          <li>{`Birth date on or after ${formatDate(BORN_FROM)} and on or before ${formatDate(BORN_TO)}. Unmarried. Class 10 pass.`}</li>
-          <li>{`Only results from ${formatDate(ACHIEVED_FROM)} onward count.`}</li>
-        </ul>
-      </div>
+        <div className={`${WRAP} mt-5 space-y-8`}>
+          <div className="lg:[&>section]:grid-cols-1 lg:[&>section>div]:col-span-1">
+            <LastDateCountdown recruitmentId={ID} label="Army Direct Entry Havildar / Naib Subedar (Sports) 07/2026" />
+          </div>
 
-      <div className="mt-5">
-        <LastDateCountdown recruitmentId={ID} label="Army Direct Entry Havildar / Naib Subedar (Sports) 07/2026" />
-      </div>
-
-      <div className="max-w-3xl">
-        <section id="by-post" className="mt-10 scroll-mt-6" aria-labelledby="by-post-title">
+          <section id="by-post" className={CARD} aria-labelledby="by-post-title">
           <h2 id="by-post-title" className={H2}>
             The Indian Army sports quota last date is for a letter, not a website
           </h2>
@@ -173,7 +232,7 @@ export default function ArmySportsQuotaLastDatePage() {
           </p>
         </section>
 
-        <section id="birth" className="mt-10 scroll-mt-6" aria-labelledby="birth-title">
+        <section id="birth" className={CARD} aria-labelledby="birth-title">
           <h2 id="birth-title" className={H2}>
             A birth-date block that ends on 1 April 2009
           </h2>
@@ -201,7 +260,7 @@ export default function ArmySportsQuotaLastDatePage() {
           </p>
         </section>
 
-        <section id="rank" className="mt-10 scroll-mt-6" aria-labelledby="rank-title">
+        <section id="rank" className={CARD} aria-labelledby="rank-title">
           <h2 id="rank-title" className={H2}>
             Your best result decides the rank: Havildar or Naib Subedar
           </h2>
@@ -232,7 +291,7 @@ export default function ArmySportsQuotaLastDatePage() {
           </p>
         </section>
 
-        <section id="trials" className="mt-10 scroll-mt-6" aria-labelledby="trials-title">
+        <section id="trials" className={CARD} aria-labelledby="trials-title">
           <h2 id="trials-title" className={H2}>
             At the trials: 1.6 km in 5:45 for men, 8 minutes for women
           </h2>
@@ -264,7 +323,7 @@ export default function ArmySportsQuotaLastDatePage() {
           </p>
         </section>
 
-        <section id="documents" className="mt-10 scroll-mt-6" aria-labelledby="documents-title">
+        <section id="documents" className={CARD} aria-labelledby="documents-title">
           <h2 id="documents-title" className={H2}>
             Originals to carry on trial day, from para 29
           </h2>
@@ -285,7 +344,7 @@ export default function ArmySportsQuotaLastDatePage() {
           </p>
         </section>
 
-        <section id="after" className="mt-10 scroll-mt-6" aria-labelledby="after-title">
+        <section id="after" className={CARD} aria-labelledby="after-title">
           <h2 id="after-title" className={H2}>
             After selection: three years on probation
           </h2>
@@ -303,7 +362,7 @@ export default function ArmySportsQuotaLastDatePage() {
           </ul>
         </section>
 
-        <section id="date-check" className="mt-10 scroll-mt-6" aria-labelledby="date-check-title">
+        <section id="date-check" className={CARD} aria-labelledby="date-check-title">
           <h2 id="date-check-title" className={H2}>
             Seeing the Army sports quota closing date in the notice yourself
           </h2>
@@ -324,18 +383,9 @@ export default function ArmySportsQuotaLastDatePage() {
             Picture 1, taken from notice page 3. (1) Para 4: forms close at &quot;1700h on 31 Dec 2026&quot;, and late
             ones are not taken. (2) The birth-date block, 31 Mar 2002 to 01 Apr 2009.
           </Shot>
-
-          <h3 className="mt-6 text-lg font-bold text-gray-900">Our reading log</h3>
-          <ul className="mt-2 space-y-2 text-sm text-gray-700">
-            {R.changes.map((c) => (
-              <li key={c.date + c.text.slice(0, 16)}>
-                <span className="font-semibold">{formatDate(c.date)}:</span> {c.text}
-              </li>
-            ))}
-          </ul>
         </section>
 
-        <section id="faq" className="mt-10 scroll-mt-6" aria-labelledby="faq-title">
+        <section id="faq" className={CARD} aria-labelledby="faq-title">
           <h2 id="faq-title" className={H2}>
             Women players, unlisted sports, ex-soldiers and tattoos
           </h2>
@@ -363,5 +413,7 @@ export default function ArmySportsQuotaLastDatePage() {
         />
       </div>
     </article>
+    <RelatedAside excludeId={ID} />
+    </>
   );
 }

@@ -4,8 +4,10 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import Breadcrumb from '@/components/Breadcrumb';
+import CenterpieceSection from '@/components/CenterpieceSection';
+import RelatedAside from '@/components/RelatedAside';
 import LastDateCountdown from '@/components/recruitment/LastDateCountdown';
+import RecruitmentTimelineSvg from '@/components/recruitment/RecruitmentTimelineSvg';
 import PageTrail from '@/components/recruitment/PageTrail';
 import { siteConfig, MAINTAINER, MAINTAINER_URL } from '@/lib/config';
 import { RECRUITMENTS, daysBetween, formatDate } from '@/lib/recruitments';
@@ -16,6 +18,7 @@ const R = RECRUITMENTS.find((x) => x.id === ID)!;
 const PATH = R.pageUrl!;
 const ROW_DATE = '2026-12-30';
 const PAPER_DATE = '2026-11-29';
+const CHECK_TIME = '2:42 PM IST';
 
 const WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const weekday = (iso: string) => WEEK[new Date(`${iso}T00:00:00Z`).getUTCDay()];
@@ -38,10 +41,12 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 };
 
-const H2 = 'text-2xl font-black text-gray-900';
+const WRAP = 'max-w-[1120px] mx-auto px-4 sm:px-5';
+const CARD = 'scroll-mt-[84px] rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-10 sm:py-7';
+const H2 = 'text-2xl sm:text-3xl font-bold text-gray-900';
 const A = 'text-blue-700 underline';
-const P = 'mt-3 text-gray-800 leading-relaxed';
-const UL = 'mt-2 space-y-1.5 text-gray-800 list-disc pl-5 leading-relaxed';
+const P = 'mt-3 text-gray-800 leading-relaxed max-w-[72ch]';
+const UL = 'mt-2 space-y-1.5 text-gray-800 list-disc pl-5 leading-relaxed max-w-[72ch]';
 
 function Shot({
   src,
@@ -93,59 +98,106 @@ export default function EchsBhubaneswarLastDatePage() {
   };
 
   return (
+    <>
     <article
       data-unique-scope={`recruitment:${ID}`}
       data-names="Ex-Servicemen Contributory Health Scheme|ECHS|ECHS Polyclinic Bhubaneswar|Station Headquarters Bhubaneswar|ECHS Cell|Bhubaneswar|BBSR|पूर्व सैनिक अंशदायी स्वास्थ्य योजना भुवनेश्वर"
-      className="max-w-5xl mx-auto px-4 py-5"
+      className="pb-6"
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <Breadcrumb
-        items={[
+
+      <CenterpieceSection
+        breadcrumb={[
           { name: 'Home', url: '/' },
           { name: 'ECHS Bhubaneswar last date', url: PATH },
         ]}
+        h1={H1}
+        centerpieceText={`Station HQ (ECHS Cell) Bhubaneswar fills ${SEATS} contractual jobs—one Clerk at MH Gopalpur and ${SEATS - 1} posts at BBSR—paying ${rs(Math.min(...PAYS))} to ${rs(Math.max(...PAYS))} fixed per month. Paper envelopes must land in Bhubaneswar by ${weekday(R.end)}, ${formatDate(R.end)}, with no hour printed. Paragraph 3 refuses mail received from 30 December onward even though echs.gov.in lists that later date; civilians get 11-month terms.`}
+        figureMedia={
+          <RecruitmentTimelineSvg
+            id={ID}
+            title="ECHS Bhubaneswar Receipt Timeline"
+            start={R.start}
+            end={R.end}
+            endTime={R.endTime ?? undefined}
+            noticeDate={PAPER_DATE}
+            note="Para 3 rejects 30 Dec mail despite the 30 Dec website row"
+          />
+        }
+        figureCaption={`Sunday Times of India printed the notice on ${formatDate(PAPER_DATE)}; echs.gov.in posted the PDF on ${formatDate(R.start)}, leaving ${WEB_DAYS} web days until ${formatDate(R.end)}.`}
+        factsLabel="Bhubaneswar notice facts"
+        facts={[
+          { label: 'Contract seats', value: `${SEATS} (${SEATS - 1} BBSR, 1 Clerk at MH Gopalpur)` },
+          { label: 'Monthly pay', value: `${rs(Math.min(...PAYS))} to ${rs(Math.max(...PAYS))} fixed` },
+          { label: 'Notice deadline', value: <strong>{`${weekday(R.end)}, ${formatDate(R.end)} (no hour)`}</strong> },
+          { label: 'Website row date', value: `${formatDate(ROW_DATE)} (one day later; avoid)` },
+          { label: 'Tenure', value: '2 yrs ex-servicemen; 11 mos civilians' },
+          { label: 'Delivery mode', value: 'Paper ECHS form to Station HQ, Bidyut Marg' },
+        ]}
+        listTitle="Mailing steps for Bidyut Marg"
+        listItems={[
+          <>Download the 9-page ECHS form from echs.gov.in; ignore its leftover 2023 Delhi Cantt line.</>,
+          <>Attach self-attested educational, experience, Aadhaar and PAN copies plus the medical fitness sheet.</>,
+          <>Address the cover to Station Headquarters, Unit-04, Bidyut Marg, Bhubaneswar-751001.</>,
+          <>Ensure physical arrival by 29 December 2026—anything arriving 30 December onward is rejected.</>,
+        ]}
+        compactTable={
+          <table className="w-full text-xs border border-gray-200 bg-white">
+            <caption className="caption-top text-left font-semibold text-gray-700 pb-1.5">
+              Publication vs receipt dates for ECHS Bhubaneswar
+            </caption>
+            <thead className="bg-gray-50">
+              <tr>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Milestone</th>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Date / note</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">Newspaper clipping</th>
+                <td className="p-2 border-b">{`${formatDate(PAPER_DATE)} (${PAPER_DAYS} days to close)`}</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">PDF uploaded online</th>
+                <td className="p-2 border-b">{`${formatDate(R.start)} (${WEB_DAYS} days left)`}</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 text-left font-normal">Para 3 vs website</th>
+                <td className="p-2 font-semibold">{`${formatDate(R.end)} (rule) vs ${formatDate(ROW_DATE)} (row)`}</td>
+              </tr>
+            </tbody>
+          </table>
+        }
+        jumpLabel="Jump to a section"
+        jumpLinks={[
+          { id: 'two-dates', label: '29 vs 30 Dec' },
+          { id: 'posts', label: 'Posts and pay' },
+          { id: 'age', label: 'Form age limits' },
+          { id: 'envelope', label: 'Envelope & address' },
+          { id: 'interview', label: 'Interview process' },
+          { id: 'date-check', label: 'Check echs.gov.in' },
+          { id: 'faq', label: 'FAQ' },
+        ]}
+        checkedLine={
+          <>
+            {`Station HQ Bhubaneswar notice · Last checked ${formatDate(R.checkedOn)}, ${CHECK_TIME} by `}
+            <Link href={MAINTAINER_URL} className={A}>
+              {MAINTAINER}
+            </Link>
+            {' · '}
+            <a href="#sources-trail" className={A}>
+              Official sources &amp; update log ↓
+            </a>
+          </>
+        }
       />
 
-      <header className="mt-3">
-        <p className="text-xs font-semibold text-gray-500">
-          {`Station HQ (ECHS Cell) Bhubaneswar · 3-page scanned notice, read ${formatDate(R.checkedOn)}`}
-        </p>
-        <h1 className="mt-2 text-3xl sm:text-4xl font-black text-gray-900 leading-tight">{H1}</h1>
-        <p className="mt-3 text-sm text-gray-600">
-          Read from the scanned{' '}
-          <a href={DOCS.advt} target="_blank" rel="noopener noreferrer" className={A}>
-            ECHS Bhubaneswar notice
-          </a>
-          , the{' '}
-          <a href={DOCS.page} target="_blank" rel="noopener noreferrer" className={A}>
-            echs.gov.in advertisement list
-          </a>{' '}
-          and the ECHS form. Typed up and checked by{' '}
-          <Link href={MAINTAINER_URL} className={A}>
-            {MAINTAINER}
-          </Link>
-          .
-        </p>
-      </header>
+      <div className={`${WRAP} mt-5 space-y-8`}>
+        <div className="lg:[&>section]:grid-cols-1 lg:[&>section>div]:col-span-1">
+          <LastDateCountdown recruitmentId={ID} label="ECHS Polyclinic Bhubaneswar contract staff (Dec 2026)" />
+        </div>
 
-      <div className="mt-5 rounded-2xl bg-gray-900 text-white p-5 sm:p-6">
-        <p className="text-sm font-semibold text-gray-300">Your form must be in Bhubaneswar by</p>
-        <p className="mt-1 text-2xl sm:text-3xl font-black leading-snug">
-          {weekday(R.end)}, {formatDate(R.end)}
-        </p>
-        <ul className="mt-3 space-y-1.5 text-sm text-gray-200 list-disc pl-5">
-          <li>{`Para 3 refuses anything received on or after ${formatDate(ROW_DATE)}. The ECHS website shows ${formatDate(ROW_DATE)}.`}</li>
-          <li>{`${SEATS} contract seats, mostly at ECHS Polyclinic Bhubaneswar. Pay ${rs(Math.min(...PAYS))} to ${rs(Math.max(...PAYS))} a month.`}</li>
-          <li>No hour is printed. Interview dates come by phone after shortlisting.</li>
-        </ul>
-      </div>
-
-      <div className="mt-5">
-        <LastDateCountdown recruitmentId={ID} label="ECHS Polyclinic Bhubaneswar contract staff (Dec 2026)" />
-      </div>
-
-      <div className="max-w-3xl">
-        <section id="two-dates" className="mt-10 scroll-mt-6" aria-labelledby="two-dates-title">
+        <section id="two-dates" className={CARD} aria-labelledby="two-dates-title">
           <h2 id="two-dates-title" className={H2}>
             ECHS Bhubaneswar recruitment last date: 29 December in the notice, 30 online
           </h2>
@@ -172,7 +224,7 @@ export default function EchsBhubaneswarLastDatePage() {
           </p>
         </section>
 
-        <section id="posts" className="mt-10 scroll-mt-6" aria-labelledby="posts-title">
+        <section id="posts" className={CARD} aria-labelledby="posts-title">
           <h2 id="posts-title" className={H2}>
             {`${SEATS} seats in ${POSTS.length} rows, from Safaiwala to Radiologist`}
           </h2>
@@ -213,7 +265,7 @@ export default function EchsBhubaneswarLastDatePage() {
           </p>
         </section>
 
-        <section id="age" className="mt-10 scroll-mt-6" aria-labelledby="age-title">
+        <section id="age" className={CARD} aria-labelledby="age-title">
           <h2 id="age-title" className={H2}>
             No age limit in the notice; the ECHS form has them
           </h2>
@@ -232,7 +284,7 @@ export default function EchsBhubaneswarLastDatePage() {
           </p>
         </section>
 
-        <section id="envelope" className="mt-10 scroll-mt-6" aria-labelledby="envelope-title">
+        <section id="envelope" className={CARD} aria-labelledby="envelope-title">
           <h2 id="envelope-title" className={H2}>
             Copies, form and address for Station HQ, Bidyut Marg
           </h2>
@@ -262,7 +314,7 @@ export default function EchsBhubaneswarLastDatePage() {
           </p>
         </section>
 
-        <section id="interview" className="mt-10 scroll-mt-6" aria-labelledby="interview-title">
+        <section id="interview" className={CARD} aria-labelledby="interview-title">
           <h2 id="interview-title" className={H2}>
             A phone call for the interview, and a reserve list after it
           </h2>
@@ -278,7 +330,7 @@ export default function EchsBhubaneswarLastDatePage() {
           </p>
         </section>
 
-        <section id="date-check" className="mt-10 scroll-mt-6" aria-labelledby="date-check-title">
+        <section id="date-check" className={CARD} aria-labelledby="date-check-title">
           <h2 id="date-check-title" className={H2}>
             Checking the ECHS Bhubaneswar closing date yourself
           </h2>
@@ -308,18 +360,9 @@ export default function EchsBhubaneswarLastDatePage() {
             Picture 2, from the scanned notice, para 3. (1) &quot;by 29 Dec 2026&quot;. (2) &quot;received on or after
             30 Dec 2026 will not be accepted&quot;.
           </Shot>
-
-          <h3 className="mt-6 text-lg font-bold text-gray-900">Our 14 December reading of the notice and row</h3>
-          <ul className="mt-2 space-y-2 text-sm text-gray-700">
-            {R.changes.map((c) => (
-              <li key={c.date + c.text.slice(0, 16)}>
-                <span className="font-semibold">{formatDate(c.date)}:</span> {c.text}
-              </li>
-            ))}
-          </ul>
         </section>
 
-        <section id="faq" className="mt-10 scroll-mt-6" aria-labelledby="faq-title">
+        <section id="faq" className={CARD} aria-labelledby="faq-title">
           <h2 id="faq-title" className={H2}>
             The 30th, civilians, Cuttack and the right form
           </h2>
@@ -347,5 +390,7 @@ export default function EchsBhubaneswarLastDatePage() {
         />
       </div>
     </article>
+    <RelatedAside excludeId={ID} />
+    </>
   );
 }

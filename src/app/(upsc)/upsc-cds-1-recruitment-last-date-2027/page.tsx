@@ -4,8 +4,10 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import Breadcrumb from '@/components/Breadcrumb';
+import CenterpieceSection from '@/components/CenterpieceSection';
+import RelatedAside from '@/components/RelatedAside';
 import LastDateCountdown from '@/components/recruitment/LastDateCountdown';
+import RecruitmentTimelineSvg from '@/components/recruitment/RecruitmentTimelineSvg';
 import BirthWindowCheck from '@/components/recruitment/BirthWindowCheck';
 import PriorityTracker from '@/components/recruitment/PriorityTracker';
 import PageTrail from '@/components/recruitment/PageTrail';
@@ -41,6 +43,8 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 };
 
+const WRAP = 'max-w-[1120px] mx-auto px-4 sm:px-5';
+const CARD = 'scroll-mt-[84px] rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-10 sm:py-7';
 const H2 = 'text-2xl font-black text-gray-900';
 const LINK = 'text-blue-700 underline';
 const CELL = 'px-3 py-2 align-top';
@@ -82,53 +86,110 @@ export default function UpscCdsOneLastDatePage() {
   };
 
   return (
+    <>
     <article
       data-unique-scope={`recruitment:${ID}`}
       data-names="Union Public Service Commission|UPSC|Combined Defence Services Examination (I), 2027|Combined Defence Services Examination|CDS (I) 2027|CDS (I)|CDSE|CDS|सीडीएस"
-      className="max-w-5xl mx-auto px-4 py-5"
+      className="pb-6"
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(toolSchema).replace(/</g, '\\u003c') }} />
-      <Breadcrumb
-        items={[
+
+      <CenterpieceSection
+        breadcrumb={[
           { name: 'Last dates', url: '/' },
           { name: H1, url: PATH },
         ]}
+        h1={H1}
+        centerpieceText={`Notice No. 4/2027-CDS-I fills ${TOTAL} seats across IMA, INA, AFA and OTA, and UPSC locks the online portal on ${wd(R.end)}, ${formatDate(R.end)} (6:00 PM) with no post-submission correction window. AFA is valid only as choice one, while OTA always defaults last for men. Capped centres fill quickly; fee is ₹200 (women and SC/ST free), and the written paper takes place on ${formatDate(EXAM)}.`}
+        figureMedia={
+          <RecruitmentTimelineSvg
+            id={ID}
+            title="UPSC CDS (I) 2027 form window"
+            start={R.start}
+            end={R.end}
+            endTime={R.endTime ?? undefined}
+            noticeDate={R.noticeDate}
+            note="Exam 11 Apr 2027; zero correction window after 22 Dec"
+          />
+        }
+        figureCaption={`Notice 4/2027-CDS-I runs 20 days from 2 December to 6:00 PM IST on 22 December 2026, ${CLOSE_TO_EXAM} days before the 11 April 2027 written examination.`}
+        factsLabel="CDS (I) 2027 key numbers"
+        facts={[
+          { label: 'Portal closes', value: <strong>{`${wd(R.end)}, ${formatDate(R.end)}, 6:00 PM IST`}</strong> },
+          { label: 'Written exam', value: `${wd(EXAM)}, ${formatDate(EXAM)}` },
+          { label: 'Total seats', value: `${TOTAL} (${PC} permanent, 293 OTA SSC)` },
+          { label: 'NCC ‘C’ quota', value: `${NCC} seats (IMA 13, INA 6, AFA 3)` },
+          { label: 'Application fee', value: '₹200 (women and SC/ST exempt)' },
+          { label: 'Correction window', value: 'None after final submission' },
+        ]}
+        listTitle="Check before locking CDS preferences"
+        listItems={[
+          <>Pick your exam centre early—only Chennai, Dispur, Kolkata and Nagpur stay uncapped.</>,
+          <>Put AFA strictly at choice 1 if eligible; men listing OTA alongside PC courses get OTA last.</>,
+          <>Match DOB on your matriculation certificate to the academy’s exact birth-date band.</>,
+          <>Upload live photo, three-signature sheet, pay ₹200 (if due) and save your URN + App No.</>,
+        ]}
+        compactTable={
+          <table className="w-full text-xs border border-gray-200 bg-white">
+            <caption className="caption-top text-left font-semibold text-gray-700 pb-1.5">
+              Academy seats (CDS (I) 2027)
+            </caption>
+            <thead className="bg-gray-50">
+              <tr>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Academy</th>
+                <th scope="col" className="p-2 border-b text-right font-semibold">Seats</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">IMA Dehradun (Jan 2028)</th>
+                <td className="p-2 border-b text-right font-semibold">100</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">INA Ezhimala (Jan 2028)</th>
+                <td className="p-2 border-b text-right font-semibold">26</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">AFA Hyderabad (Jan 2028)</th>
+                <td className="p-2 border-b text-right font-semibold">32</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 text-left font-normal">OTA Chennai (Apr 2028)</th>
+                <td className="p-2 text-right font-semibold">275 men + 18 women</td>
+              </tr>
+            </tbody>
+          </table>
+        }
+        jumpLinks={[
+          { id: 'seats', label: '451 seats' },
+          { id: 'order', label: 'Preference order' },
+          { id: 'birth', label: 'DOB checker' },
+          { id: 'degree', label: 'Degree proof' },
+          { id: 'archive', label: 'Past cycles' },
+          { id: 'on-upsc', label: 'UPSC check' },
+          { id: 'before-six', label: 'Checklist' },
+          { id: 'faq', label: 'FAQ' },
+        ]}
+        checkedLine={
+          <>
+            {`${R.advtNo} · Last checked ${formatDate(R.checkedOn)}, ${TABLE_READ} by `}
+            <Link href={MAINTAINER_URL} className={LINK}>
+              {MAINTAINER}
+            </Link>
+            {' · '}
+            <a href="#sources-trail" className={LINK}>
+              Official sources &amp; update log ↓
+            </a>
+          </>
+        }
       />
 
-      <header className="mb-4">
-        <p className="text-xs font-bold uppercase tracking-wide text-orange-700">
-          {R.advtNo} · notified {formatDate(R.noticeDate!)} · paper on {wd(EXAM)} {formatDate(EXAM)}
-        </p>
-        <h1 className="text-[26px] sm:text-4xl font-black text-gray-900 leading-tight mt-1">{H1}</h1>
-        <p className="text-sm text-gray-600 mt-2">
-          <a href={LINKS.notice} target="_blank" rel="noopener noreferrer" className={LINK}>
-            Notice PDF (42 pages)
-          </a>{' '}
-          ·{' '}
-          <a href={LINKS.portal} target="_blank" rel="noopener noreferrer" className={LINK}>
-            upsconline.nic.in
-          </a>{' '}
-          · by{' '}
-          <Link href={MAINTAINER_URL} className={LINK}>
-            {MAINTAINER}
-          </Link>
-        </p>
-      </header>
+      <div className={`${WRAP} mt-5 space-y-8`}>
+        <div className="lg:[&>section]:grid-cols-1 lg:[&>section>div]:col-span-1">
+          <LastDateCountdown recruitmentId={ID} label="UPSC CDS (I) 2027" />
+        </div>
 
-      <div className="rounded-2xl bg-gray-900 text-white p-4 sm:p-5 mb-5">
-        <p className="text-sm text-orange-300 font-bold">The link is disabled after</p>
-        <p className="text-2xl sm:text-3xl font-black mt-1">{wd(R.end)}, {formatDate(R.end)}, 6:00 PM</p>
-        <ul className="mt-3 space-y-1 text-gray-100 text-base leading-relaxed list-disc pl-5">
-          <li>UPSC has ruled out a correction facility for any field once this window shuts, so what you submit is final.</li>
-          <li>Your academy order is locked the same way: AFA counts only as first choice, and OTA is always read as last.</li>
-          <li>Every centre except Chennai, Dispur, Kolkata and Nagpur has a cap and freezes when full.</li>
-        </ul>
-      </div>
-
-      <LastDateCountdown recruitmentId={ID} label="UPSC CDS (I) 2027" />
-
-      <div className="max-w-3xl">
-        <section id="seats" className="mt-10 scroll-mt-6" aria-labelledby="seats-title">
+        <section id="seats" className={CARD} aria-labelledby="seats-title">
           <h2 id="seats-title" className={H2}>
             {TOTAL} seats across five courses, {PC} of them permanent commission
           </h2>
@@ -167,7 +228,7 @@ export default function UpscCdsOneLastDatePage() {
           </p>
         </section>
 
-        <section id="order" className="mt-10 scroll-mt-6" aria-labelledby="order-title">
+        <section id="order" className={CARD} aria-labelledby="order-title">
           <h2 id="order-title" className={H2}>
             How UPSC reads your academy order, and why it cannot be fixed later
           </h2>
@@ -192,7 +253,7 @@ export default function UpscCdsOneLastDatePage() {
           </p>
         </section>
 
-        <section id="birth" className="mt-10 scroll-mt-6" aria-labelledby="birth-title">
+        <section id="birth" className={CARD} aria-labelledby="birth-title">
           <h2 id="birth-title" className={H2}>
             Five birth-date ranges, one per entry
           </h2>
@@ -205,7 +266,7 @@ export default function UpscCdsOneLastDatePage() {
           </div>
         </section>
 
-        <section id="degree" className="mt-10 scroll-mt-6" aria-labelledby="degree-title">
+        <section id="degree" className={CARD} aria-labelledby="degree-title">
           <h2 id="degree-title" className={H2}>
             Final-year students: the degree deadline depends on your first choice
           </h2>
@@ -234,7 +295,7 @@ export default function UpscCdsOneLastDatePage() {
           </p>
         </section>
 
-        <section id="archive" className="mt-10 scroll-mt-6" aria-labelledby="archive-title">
+        <section id="archive" className={CARD} aria-labelledby="archive-title">
           <h2 id="archive-title" className={H2}>
             The archive&apos;s last date differs from the printed one in {MOVED.length} of the last {CYCLES.length} CDS cycles
           </h2>
@@ -277,7 +338,7 @@ export default function UpscCdsOneLastDatePage() {
           </p>
         </section>
 
-        <section id="on-upsc" className="mt-10 scroll-mt-6" aria-labelledby="on-upsc-title">
+        <section id="on-upsc" className={CARD} aria-labelledby="on-upsc-title">
           <h2 id="on-upsc-title" className={H2}>
             Two UPSC sites, one date, and only one of them prints the hour
           </h2>
@@ -327,7 +388,7 @@ export default function UpscCdsOneLastDatePage() {
           </p>
         </section>
 
-        <section id="before-six" className="mt-10 scroll-mt-6" aria-labelledby="before-six-title">
+        <section id="before-six" className={CARD} aria-labelledby="before-six-title">
           <h2 id="before-six-title" className={H2}>
             URN, CAF, exam module: what has to be in place by 6 PM
           </h2>
@@ -336,7 +397,7 @@ export default function UpscCdsOneLastDatePage() {
           </div>
         </section>
 
-        <section id="faq" className="mt-10 scroll-mt-6" aria-labelledby="faq-title">
+        <section id="faq" className={CARD} aria-labelledby="faq-title">
           <h2 id="faq-title" className={H2}>
             Preference order, marriage, final-year results and the answer key
           </h2>
@@ -363,5 +424,7 @@ export default function UpscCdsOneLastDatePage() {
         />
       </div>
     </article>
+    <RelatedAside excludeId={ID} />
+    </>
   );
 }

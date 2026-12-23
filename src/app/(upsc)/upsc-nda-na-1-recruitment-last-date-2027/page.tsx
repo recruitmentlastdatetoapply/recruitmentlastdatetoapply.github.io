@@ -3,8 +3,10 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import Breadcrumb from '@/components/Breadcrumb';
+import CenterpieceSection from '@/components/CenterpieceSection';
+import RelatedAside from '@/components/RelatedAside';
 import LastDateCountdown from '@/components/recruitment/LastDateCountdown';
+import RecruitmentTimelineSvg from '@/components/recruitment/RecruitmentTimelineSvg';
 import BirthWindowCheck from '@/components/recruitment/BirthWindowCheck';
 import PriorityTracker from '@/components/recruitment/PriorityTracker';
 import PageTrail from '@/components/recruitment/PageTrail';
@@ -42,6 +44,8 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 };
 
+const WRAP = 'max-w-[1120px] mx-auto px-4 sm:px-5';
+const CARD = 'scroll-mt-[84px] rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-10 sm:py-7';
 const H2 = 'text-2xl font-black text-gray-900';
 const LINK = 'text-blue-700 underline';
 const CELL = 'px-3 py-2 align-top';
@@ -83,58 +87,109 @@ export default function UpscNdaOneLastDatePage() {
   };
 
   return (
+    <>
     <article
       data-unique-scope={`recruitment:${ID}`}
       data-names="Union Public Service Commission|UPSC|National Defence Academy and Naval Academy Examination (I), 2027|National Defence Academy and Naval Academy Examination|National Defence Academy & Naval Academy Examination|NDA & NA (I) 2027|NDA & NA|NDA (I) 2027|NDA|एनडीए"
-      className="max-w-5xl mx-auto px-4 py-5"
+      className="pb-6"
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(toolSchema).replace(/</g, '\\u003c') }} />
-      <Breadcrumb
-        items={[
+
+      <CenterpieceSection
+        breadcrumb={[
           { name: 'Last dates', url: '/' },
           { name: H1, url: PATH },
         ]}
+        h1={H1}
+        centerpieceText={`UPSC’s Notice No. 3/2027 NDA-I offers ${TOTAL} seats (${WOMEN} reserved for women) across NDA 159th course and 121st INAC, ending online intake at 6:00 PM on ${wd(R.end)}, ${formatDate(R.end)}. Only unmarried candidates born ${formatDate(NOW.from)} to ${formatDate(NOW.to)} may apply. Fee is ₹100 (exempt for women, SC/ST and eligible school wards), Class 12 certificates are due ${formatDate(PASS_PROOF)}, and the written test runs ${formatDate(EXAM)}.`}
+        figureMedia={
+          <RecruitmentTimelineSvg
+            id={ID}
+            title="UPSC NDA & NA (I) 2027 timeline"
+            start={R.start}
+            end={R.end}
+            endTime={R.endTime ?? undefined}
+            noticeDate={R.noticeDate}
+            note="Written exam 11 Apr 2027; Class 12 proof due 24 Dec 2027"
+          />
+        }
+        figureCaption="Notice 3/2027 NDA-I runs from 2 December to 6:00 PM IST on 22 December 2026 (hour listed on upsc.gov.in only), ahead of the 11 April 2027 written test."
+        factsLabel="NDA & NA (I) 2027 summary"
+        facts={[
+          { label: 'Last date', value: <strong>{`${wd(R.end)}, ${formatDate(R.end)}, 6:00 PM IST`}</strong> },
+          { label: 'DOB window', value: `${formatDate(NOW.from)} – ${formatDate(NOW.to)} (inclusive)` },
+          { label: 'Vacancies', value: `${TOTAL} (${MEN} men, ${WOMEN} women)` },
+          { label: 'PCM requirement', value: `${PCM_SEATS} seats (Navy, Air Force, NA)` },
+          { label: 'Application fee', value: '₹100 (women, SC/ST, eligible wards nil)' },
+          { label: 'Course start / proof', value: `${formatDate(COURSE_START)} (Class 12 due ${formatDate(PASS_PROOF)})` },
+        ]}
+        listTitle="Verify before submitting NDA form"
+        listItems={[
+          <>Use an email address you will keep for joinindianarmy.nic.in SSB registration after May 2027.</>,
+          <>Rank wings 1–4 accurately; pick Air Force, Navy or NA only with Physics, Chemistry and Maths.</>,
+          <>Cadets of Sainik/Military Schools or RIMC must notify their principal in writing.</>,
+          <>Lock your URN and CAF, pay ₹100 (if applicable) and save confirmation before 6:00 PM.</>,
+        ]}
+        compactTable={
+          <table className="w-full text-xs border border-gray-200 bg-white">
+            <caption className="caption-top text-left font-semibold text-gray-700 pb-1.5">
+              Wing-wise seats (men + women)
+            </caption>
+            <thead className="bg-gray-50">
+              <tr>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Wing</th>
+                <th scope="col" className="p-2 border-b text-right font-semibold">Seats</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">NDA Army (any Class 12)</th>
+                <td className="p-2 border-b text-right font-semibold">198 + 10</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">NDA Air Force (3 branches, PCM)</th>
+                <td className="p-2 border-b text-right font-semibold">114 + 6</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">NDA Navy Executive (PCM)</th>
+                <td className="p-2 border-b text-right font-semibold">37 + 5</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 text-left font-normal">Naval Academy 10+2 (PCM)</th>
+                <td className="p-2 text-right font-semibold">21 + 3</td>
+              </tr>
+            </tbody>
+          </table>
+        }
+        jumpLinks={[
+          { id: 'dob', label: 'DOB check' },
+          { id: 'drift', label: '5-cycle range' },
+          { id: 'wings', label: 'Wings & PCM' },
+          { id: 'after', label: 'After exam' },
+          { id: 'on-upsc', label: 'UPSC check' },
+          { id: 'six-pm', label: 'Checklist' },
+          { id: 'faq', label: 'FAQ' },
+        ]}
+        checkedLine={
+          <>
+            {`${R.advtNo} · Last checked ${formatDate(R.checkedOn)}, ${ROW_READ} by `}
+            <Link href={MAINTAINER_URL} className={LINK}>
+              {MAINTAINER}
+            </Link>
+            {' · '}
+            <a href="#sources-trail" className={LINK}>
+              Official sources &amp; update log ↓
+            </a>
+          </>
+        }
       />
 
-      <header className="mb-4">
-        <p className="text-xs font-bold uppercase tracking-wide text-orange-700">
-          NDA 159th course · 121st INAC · both from {formatDate(COURSE_START)}
-        </p>
-        <h1 className="text-[26px] sm:text-4xl font-black text-gray-900 leading-tight mt-1">{H1}</h1>
-        <p className="text-sm text-gray-600 mt-2">
-          <a href={LINKS.notice} target="_blank" rel="noopener noreferrer" className={LINK}>
-            {R.advtNo} (PDF)
-          </a>{' '}
-          · by{' '}
-          <Link href={MAINTAINER_URL} className={LINK}>
-            {MAINTAINER}
-          </Link>
-        </p>
-      </header>
+      <div className={`${WRAP} mt-5 space-y-8`}>
+        <div className="lg:[&>section]:grid-cols-1 lg:[&>section>div]:col-span-1">
+          <LastDateCountdown recruitmentId={ID} label="UPSC NDA & NA (I) 2027" />
+        </div>
 
-      <div className="rounded-2xl bg-gray-900 text-white p-4 sm:p-5 mb-5">
-        <p className="text-sm text-orange-300 font-bold">upsconline stops taking NDA forms at</p>
-        <p className="text-2xl sm:text-3xl font-black mt-1">
-          6:00 PM, {wd(R.end)} {formatDate(R.end)}
-        </p>
-        <ul className="mt-3 space-y-1 text-gray-100 text-base leading-relaxed list-disc pl-5">
-          <li>
-            Eligible births: {formatDate(NOW.from)} to {formatDate(NOW.to)}, both days counted, boys and girls alike.
-          </li>
-          <li>
-            Still in Class 12? You can apply; the pass certificate is due by {formatDate(PASS_PROOF)}, and that date will
-            not move for late board results.
-          </li>
-          <li>
-            {WOMEN} of the {TOTAL} seats are for women, spread over every wing and the Naval Academy.
-          </li>
-        </ul>
-      </div>
-
-      <LastDateCountdown recruitmentId={ID} label="UPSC NDA & NA (I) 2027" />
-
-      <div className="max-w-3xl">
-        <section id="dob" className="mt-10 scroll-mt-6" aria-labelledby="dob-title">
+        <section id="dob" className={CARD} aria-labelledby="dob-title">
           <h2 id="dob-title" className={H2}>
             Is your birthday inside the range?
           </h2>
@@ -147,7 +202,7 @@ export default function UpscNdaOneLastDatePage() {
           </p>
         </section>
 
-        <section id="drift" className="mt-10 scroll-mt-6" aria-labelledby="drift-title">
+        <section id="drift" className={CARD} aria-labelledby="drift-title">
           <h2 id="drift-title" className={H2}>
             The range slides six months each cycle; this one starts at 1 July 2008
           </h2>
@@ -196,7 +251,7 @@ export default function UpscNdaOneLastDatePage() {
           </p>
         </section>
 
-        <section id="wings" className="mt-10 scroll-mt-6" aria-labelledby="wings-title">
+        <section id="wings" className={CARD} aria-labelledby="wings-title">
           <h2 id="wings-title" className={H2}>
             {PCM_SEATS} of the {TOTAL} seats need Physics, Chemistry and Maths in Class 12
           </h2>
@@ -230,7 +285,7 @@ export default function UpscNdaOneLastDatePage() {
           </p>
         </section>
 
-        <section id="after" className="mt-10 scroll-mt-6" aria-labelledby="after-title">
+        <section id="after" className={CARD} aria-labelledby="after-title">
           <h2 id="after-title" className={H2}>
             After the {formatDate(EXAM)} paper: Mathematics 300, GAT 600, then SSB 900
           </h2>
@@ -245,7 +300,7 @@ export default function UpscNdaOneLastDatePage() {
           </p>
         </section>
 
-        <section id="on-upsc" className="mt-10 scroll-mt-6" aria-labelledby="on-upsc-title">
+        <section id="on-upsc" className={CARD} aria-labelledby="on-upsc-title">
           <h2 id="on-upsc-title" className={H2}>
             Finding the NDA row on upsc.gov.in and upsconline
           </h2>
@@ -291,7 +346,7 @@ export default function UpscNdaOneLastDatePage() {
           </p>
         </section>
 
-        <section id="six-pm" className="mt-10 scroll-mt-6" aria-labelledby="six-pm-title">
+        <section id="six-pm" className={CARD} aria-labelledby="six-pm-title">
           <h2 id="six-pm-title" className={H2}>
             Exam-module items that trip up NDA applicants
           </h2>
@@ -300,7 +355,7 @@ export default function UpscNdaOneLastDatePage() {
           </div>
         </section>
 
-        <section id="faq" className="mt-10 scroll-mt-6" aria-labelledby="faq-title">
+        <section id="faq" className={CARD} aria-labelledby="faq-title">
           <h2 id="faq-title" className={H2}>
             Class 11, Commerce, Sainik School fees and marriage
           </h2>
@@ -327,5 +382,7 @@ export default function UpscNdaOneLastDatePage() {
         />
       </div>
     </article>
+    <RelatedAside excludeId={ID} />
+    </>
   );
 }

@@ -5,8 +5,10 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import Breadcrumb from '@/components/Breadcrumb';
+import CenterpieceSection from '@/components/CenterpieceSection';
+import RelatedAside from '@/components/RelatedAside';
 import LastDateCountdown from '@/components/recruitment/LastDateCountdown';
+import RecruitmentTimelineSvg from '@/components/recruitment/RecruitmentTimelineSvg';
 import PageTrail from '@/components/recruitment/PageTrail';
 import { siteConfig, MAINTAINER, MAINTAINER_URL } from '@/lib/config';
 import { RECRUITMENTS, addDays, daysBetween, formatDate } from '@/lib/recruitments';
@@ -38,9 +40,11 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 };
 
-const H2 = 'text-2xl font-black text-gray-900';
+const WRAP = 'max-w-[1120px] mx-auto px-4 sm:px-5';
+const CARD = 'scroll-mt-[84px] rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-10 sm:py-7';
+const H2 = 'text-2xl sm:text-3xl font-bold text-gray-900';
 const A = 'text-blue-700 underline';
-const P = 'mt-3 text-gray-800 leading-relaxed';
+const P = 'mt-3 text-gray-800 leading-relaxed max-w-[72ch]';
 
 function Snap({
   src,
@@ -92,64 +96,116 @@ export default function ItatMemberLastDatePage() {
   };
 
   return (
+    <>
     <article
       data-unique-scope={`recruitment:${ID}`}
       data-names="Income Tax Appellate Tribunal|ITAT|Member (Judicial)|Member (Accountant)|Judicial Member|Accountant Member|आयकर अपीलीय अधिकरण सदस्य"
-      className="max-w-5xl mx-auto px-4 py-5"
+      className="pb-6"
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <Breadcrumb
-        items={[
+
+      <CenterpieceSection
+        breadcrumb={[
           { name: 'Home', url: '/' },
           { name: 'ITAT Member recruitment last date', url: PATH },
         ]}
+        h1={H1}
+        centerpieceText={`The Income Tax Appellate Tribunal (ITAT) Member recruitment 2026 (Circular ${R.advtNo}, ${SEATS} posts: 10 Judicial and 11 Accountant) closes online on ${weekday(R.end)}, ${formatDate(R.end)}, on limbs.gov.in/ITAT with no closing hour printed. Serving judges, Members and government staff get till ${formatDate(OFFICER_END)} for proper-channel papers. Pay is Rs 2.25 lakh monthly; no fee is stated.`}
+        figureMedia={
+          <RecruitmentTimelineSvg
+            id={ID}
+            title="ITAT Member 2026 circular and online deadline"
+            start={R.start}
+            end={R.end}
+            endTime={R.endTime ?? undefined}
+            noticeDate={R.noticeDate}
+            note="Officers’ proper-channel papers due 10 Jan 2027 (+14 days)."
+          />
+        }
+        figureCaption="ITAT Member 2026 timeline: circular dated 27 November, online form shuts 27 December (no hour printed), and serving officers’ papers arrive by 10 January 2027."
+        factsLabel="ITAT Member 2026 key facts"
+        facts={[
+          { label: 'Vacancies', value: `${SEATS} (10 Judicial, 11 Accountant)` },
+          {
+            label: 'Online last date',
+            value: (
+              <>
+                <strong>{`${weekday(R.end)}, ${formatDate(R.end)}`}</strong> (no hour)
+              </>
+            ),
+          },
+          { label: 'Officers’ papers', value: `${formatDate(OFFICER_END)} (proper channel)` },
+          { label: 'Application portal', value: 'limbs.gov.in/ITAT' },
+          { label: 'Monthly pay', value: 'Rs 2,25,000 (minus prior pension)' },
+          { label: 'Fee & age cap', value: 'No fee stated; no age limit printed' },
+        ]}
+        listTitle="Before submitting on limbs.gov.in/ITAT"
+        listItems={[
+          <>Pick Judicial or Accountant Member carefully; a submitted ITAT form cannot be edited afterwards.</>,
+          <>Draft the 200-word judging note, five 200-word achievements, annual income and latest ITR details.</>,
+          <>Review Annexure I promises before Final Submit—backing out later risks a 3-year bar outside your service.</>,
+          <>Serving officers: add Annexures II and III under Employer Annexures and route APARs by 10 Jan 2027.</>,
+        ]}
+        compactTable={
+          <table className="w-full text-xs border border-gray-200 bg-white">
+            <caption className="caption-top text-left font-semibold text-gray-700 pb-1.5">
+              Key ITAT Member 2026 dates &amp; milestones
+            </caption>
+            <thead className="bg-gray-50">
+              <tr>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Milestone</th>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Date / rule</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">Online form closes</th>
+                <td className="p-2 border-b font-semibold">27 Dec 2026 (Sunday)</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">Uploaded on itat.gov.in</th>
+                <td className="p-2 border-b">{`${formatDate(UPLOADED)} (${LATE_UPLOAD} days later)`}</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">Proper-channel bundle</th>
+                <td className="p-2 border-b font-semibold">{formatDate(OFFICER_END)}</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 text-left font-normal">Selection method</th>
+                <td className="p-2">Committee shortlist + interaction</td>
+              </tr>
+            </tbody>
+          </table>
+        }
+        jumpLabel="In this ITAT Member guide"
+        jumpLinks={[
+          { id: 'what', label: 'Tribunal & pay' },
+          { id: 'who', label: 'Eligibility routes' },
+          { id: 'two-dates', label: '10 Jan officers’ date' },
+          { id: 'declaration', label: 'Annexure I rules' },
+          { id: 'date-check', label: 'Checking both portals' },
+          { id: 'faq', label: 'FAQ' },
+        ]}
+        checkedLine={
+          <>
+            {`Circular No. ${R.advtNo} · Last checked ${formatDate(R.checkedOn)}, ${CHECK_TIME} by `}
+            <Link href={MAINTAINER_URL} className={A}>
+              {MAINTAINER}
+            </Link>
+            {' · '}
+            <a href="#sources-trail" className={A}>
+              Official sources &amp; update log ↓
+            </a>
+          </>
+        }
       />
 
-      <header className="mt-3">
-        <p className="text-xs font-semibold text-gray-500">
-          Circular No. {R.advtNo}, dated {formatDate(R.noticeDate!)} · looked at {formatDate(R.checkedOn)}, {CHECK_TIME}
-        </p>
-        <h1 className="mt-2 text-3xl sm:text-4xl font-black text-gray-900 leading-tight">{H1}</h1>
-        <p className="mt-3 text-sm text-gray-600">
-          Prepared by{' '}
-          <Link href={MAINTAINER_URL} className={A}>
-            {MAINTAINER}
-          </Link>{' '}
-          using the{' '}
-          <a href={DOCS.circular} target="_blank" rel="noopener noreferrer" className={A}>
-            vacancy circular
-          </a>{' '}
-          and the{' '}
-          <a href={DOCS.portal} target="_blank" rel="noopener noreferrer" className={A}>
-            ITAT online portal
-          </a>
-          .
-        </p>
-      </header>
+      <div className={`${WRAP} mt-5 space-y-8`}>
+        <div className="lg:[&>section]:grid-cols-1 lg:[&>section>div]:col-span-1">
+          <LastDateCountdown recruitmentId={ID} label="ITAT Member (Judicial / Accountant)" />
+        </div>
 
-      <div className="mt-5 rounded-2xl bg-gray-900 text-white p-5 sm:p-6">
-        <p className="text-sm font-semibold text-gray-300">ITAT Member recruitment last date</p>
-        <p className="mt-1 text-2xl sm:text-3xl font-black leading-snug">
-          {weekday(R.end)}, {formatDate(R.end)}
-        </p>
-        <ul className="mt-3 space-y-1.5 text-sm text-gray-200 list-disc pl-5">
-          <li>
-            This is the last day for the online form on limbs.gov.in/ITAT. It falls on a Sunday, and no time is given.
-          </li>
-          <li>
-            Judges, government officers and serving Members get until {formatDate(OFFICER_END)} for papers their office
-            sends. They must still apply online by 27 Dec.
-          </li>
-          <li>{SEATS} posts: 10 Judicial Members and 11 Accountant Members.</li>
-        </ul>
-      </div>
-
-      <div className="mt-5">
-        <LastDateCountdown recruitmentId={ID} label="ITAT Member (Judicial / Accountant)" />
-      </div>
-
-      <div className="max-w-3xl">
-        <section id="what" className="mt-10 scroll-mt-6" aria-labelledby="what-title">
+        <section id="what" className={CARD} aria-labelledby="what-title">
           <h2 id="what-title" className={H2}>
             What an ITAT Member does, and who is hiring
           </h2>
@@ -170,7 +226,7 @@ export default function ItatMemberLastDatePage() {
           </p>
         </section>
 
-        <section id="who" className="mt-10 scroll-mt-6" aria-labelledby="who-title">
+        <section id="who" className={CARD} aria-labelledby="who-title">
           <h2 id="who-title" className={H2}>
             Three ways to be a Judicial Member, two ways to be an Accountant Member
           </h2>
@@ -193,7 +249,7 @@ export default function ItatMemberLastDatePage() {
           </p>
         </section>
 
-        <section id="two-dates" className="mt-10 scroll-mt-6" aria-labelledby="two-dates-title">
+        <section id="two-dates" className={CARD} aria-labelledby="two-dates-title">
           <h2 id="two-dates-title" className={H2}>
             ITAT Member recruitment last date for officers: a second date, 10 January 2027
           </h2>
@@ -219,7 +275,7 @@ export default function ItatMemberLastDatePage() {
           </p>
         </section>
 
-        <section id="declaration" className="mt-10 scroll-mt-6" aria-labelledby="declaration-title">
+        <section id="declaration" className={CARD} aria-labelledby="declaration-title">
           <h2 id="declaration-title" className={H2}>
             Read the Annexure I promises before you press Final Submit
           </h2>
@@ -240,7 +296,7 @@ export default function ItatMemberLastDatePage() {
           </p>
         </section>
 
-        <section id="date-check" className="mt-10 scroll-mt-6" aria-labelledby="date-check-title">
+        <section id="date-check" className={CARD} aria-labelledby="date-check-title">
           <h2 id="date-check-title" className={H2}>
             Two websites show the ITAT Member recruitment last date; check both
           </h2>
@@ -283,18 +339,9 @@ export default function ItatMemberLastDatePage() {
           >
             Picture 3, page 2 of the circular: (1) the online date for everyone; (2) the two extra weeks for officers.
           </Snap>
-
-          <h3 className="mt-6 text-lg font-bold text-gray-900">When we looked</h3>
-          <ul className="mt-2 space-y-2 text-sm text-gray-700">
-            {R.changes.map((c) => (
-              <li key={c.date + c.text.slice(0, 16)}>
-                <span className="font-semibold">{formatDate(c.date)}:</span> {c.text}
-              </li>
-            ))}
-          </ul>
         </section>
 
-        <section id="faq" className="mt-10 scroll-mt-6" aria-labelledby="faq-title">
+        <section id="faq" className={CARD} aria-labelledby="faq-title">
           <h2 id="faq-title" className={H2}>
             Fee, travel costs, a wrong post and the officers&apos; date
           </h2>
@@ -325,5 +372,7 @@ export default function ItatMemberLastDatePage() {
         />
       </div>
     </article>
+    <RelatedAside excludeId={ID} />
+    </>
   );
 }

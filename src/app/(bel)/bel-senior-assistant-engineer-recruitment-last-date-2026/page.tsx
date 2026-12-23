@@ -229,28 +229,23 @@ export default function BelMilComSaeLastDatePage() {
         ]}
         checkedLine={
           <>
-            {`Advt No. ${R.advtNo}, dated ${formatDate(R.noticeDate!)} · checked ${formatDate(R.checkedOn)}, ${CHECK_TIME}, by `}
+            {`Advt No. ${R.advtNo} · Last checked ${formatDate(R.checkedOn)}, ${CHECK_TIME} by `}
             <Link href={MAINTAINER_URL} className={A}>
               {MAINTAINER}
             </Link>
-            {', against BEL’s '}
-            <a href={DOCS.advert} target="_blank" rel="noopener noreferrer" className={A}>
-              7-page job notice
+            {' · '}
+            <a href="#sources-trail" className={A}>
+              Official sources &amp; update log ↓
             </a>
-            {' and '}
-            <a href={R.applyUrl} target="_blank" rel="noopener noreferrer" className={A}>
-              online form
-            </a>
-            .
           </>
         }
       />
 
-      <div className="max-w-[1120px] mx-auto px-4 sm:px-5 mt-5">
-        <LastDateCountdown recruitmentId={ID} label="BEL Senior Assistant Engineer (Mil Com)" />
-
-        <div className="max-w-[72ch]">
-        <section id="job" className="mt-10 scroll-mt-6" aria-labelledby="job-title">
+      <div className="max-w-[1120px] mx-auto px-4 sm:px-5 mt-5 space-y-8">
+        <div className="lg:[&>section]:grid-cols-1 lg:[&>section>div]:col-span-1">
+          <LastDateCountdown recruitmentId={ID} label="BEL Senior Assistant Engineer (Mil Com)" />
+        </div>
+        <section id="job" className="scroll-mt-[84px] rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-10 sm:py-7" aria-labelledby="job-title">
           <h2 id="job-title" className={H2}>
             What this BEL job is, in simple words
           </h2>
@@ -270,7 +265,7 @@ export default function BelMilComSaeLastDatePage() {
           </p>
         </section>
 
-        <section id="two-adverts" className="mt-10 scroll-mt-6" aria-labelledby="two-adverts-title">
+        <section id="two-adverts" className="scroll-mt-[84px] rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-10 sm:py-7" aria-labelledby="two-adverts-title">
           <h2 id="two-adverts-title" className={H2}>
             BEL closing date 2026: two notices end on 29 December, so pick the right one
           </h2>
@@ -314,7 +309,7 @@ export default function BelMilComSaeLastDatePage() {
           </p>
         </section>
 
-        <section id="post-codes" className="mt-10 scroll-mt-6" aria-labelledby="post-codes-title">
+        <section id="post-codes" className="scroll-mt-[84px] rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-10 sm:py-7" aria-labelledby="post-codes-title">
           <h2 id="post-codes-title" className={H2}>
             Your post code decides where you take the test
           </h2>
@@ -356,7 +351,7 @@ export default function BelMilComSaeLastDatePage() {
           </p>
         </section>
 
-        <section id="cutoff" className="mt-10 scroll-mt-6" aria-labelledby="cutoff-title">
+        <section id="cutoff" className="scroll-mt-[84px] rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-10 sm:py-7" aria-labelledby="cutoff-title">
           <h2 id="cutoff-title" className={H2}>
             BEL measures your age and job experience on 1 December 2026
           </h2>
@@ -391,7 +386,7 @@ export default function BelMilComSaeLastDatePage() {
           </div>
         </section>
 
-        <section id="fee" className="mt-10 scroll-mt-6" aria-labelledby="fee-title">
+        <section id="fee" className="scroll-mt-[84px] rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-10 sm:py-7" aria-labelledby="fee-title">
           <h2 id="fee-title" className={H2}>
             Pay the Rs 472 fee before the BEL last date, then add the receipt to your form
           </h2>
@@ -427,7 +422,7 @@ export default function BelMilComSaeLastDatePage() {
           </p>
         </section>
 
-        <section id="after" className="mt-10 scroll-mt-6" aria-labelledby="after-title">
+        <section id="after" className="scroll-mt-[84px] rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-10 sm:py-7" aria-labelledby="after-title">
           <h2 id="after-title" className={H2}>
             What happens after 29 December
           </h2>
@@ -478,7 +473,7 @@ export default function BelMilComSaeLastDatePage() {
           </div>
         </section>
 
-        <section id="mismatch" className="mt-10 scroll-mt-6" aria-labelledby="mismatch-title">
+        <section id="mismatch" className="scroll-mt-[84px] rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-10 sm:py-7" aria-labelledby="mismatch-title">
           <h2 id="mismatch-title" className={H2}>
             Six things BEL&apos;s form pages say differently from the notice
           </h2>
@@ -521,7 +516,7 @@ export default function BelMilComSaeLastDatePage() {
           </ul>
         </section>
 
-        <section id="date-check" className="mt-10 scroll-mt-6" aria-labelledby="date-check-title">
+        <section id="date-check" className="scroll-mt-[84px] rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-10 sm:py-7" aria-labelledby="date-check-title">
           <h2 id="date-check-title" className={H2}>
             How to check the BEL Senior Assistant Engineer last date yourself
           </h2>
@@ -588,17 +583,9 @@ export default function BelMilComSaeLastDatePage() {
             date; (2) the form and the fee payment both ending at 23:59 on 29-Dec-2026.
           </Figure>
 
-          <h3 className="mt-6 text-lg font-bold text-gray-900">Changes to this page</h3>
-          <ul className="mt-2 space-y-2 text-sm text-gray-700">
-            {R.changes.map((c) => (
-              <li key={c.date + c.text.slice(0, 12)}>
-                <span className="font-semibold">{formatDate(c.date)}:</span> {c.text}
-              </li>
-            ))}
-          </ul>
         </section>
 
-        <section id="faq" className="mt-10 scroll-mt-6" aria-labelledby="faq-title">
+        <section id="faq" className="scroll-mt-[84px] rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-10 sm:py-7" aria-labelledby="faq-title">
           <h2 id="faq-title" className={H2}>
             Short answers about fees, the right notice, travel and who can apply
           </h2>
@@ -606,7 +593,7 @@ export default function BelMilComSaeLastDatePage() {
             {FAQ.map((f) => (
               <details key={f.q} className="rounded-xl border border-gray-200 bg-white p-4">
                 <summary className="font-semibold text-gray-900 cursor-pointer">{f.q}</summary>
-                <p className="mt-2 text-gray-800 leading-relaxed">{f.a}</p>
+                <p className="mt-2 text-gray-800 leading-relaxed max-w-[72ch]">{f.a}</p>
               </details>
             ))}
           </div>
@@ -629,7 +616,6 @@ export default function BelMilComSaeLastDatePage() {
           ]}
           updates={R.changes}
         />
-        </div>
       </div>
     </article>
     <RelatedAside excludeId={ID} />

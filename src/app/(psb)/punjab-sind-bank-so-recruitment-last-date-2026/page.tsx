@@ -5,8 +5,10 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import Breadcrumb from '@/components/Breadcrumb';
+import CenterpieceSection from '@/components/CenterpieceSection';
+import RelatedAside from '@/components/RelatedAside';
 import LastDateCountdown from '@/components/recruitment/LastDateCountdown';
+import RecruitmentTimelineSvg from '@/components/recruitment/RecruitmentTimelineSvg';
 import KeyDatesTimeline from '@/components/recruitment/KeyDatesTimeline';
 import ApplicationWindowBar from '@/components/recruitment/ApplicationWindowBar';
 import PriorityTracker from '@/components/recruitment/PriorityTracker';
@@ -51,7 +53,9 @@ const CLOSE_TO_RESULT = daysBetween(L_CLOSE.date, L_CREDIT.date);
 
 const DESCRIPTION = `Punjab & Sind Bank lateral SO 2026, ${TOTAL} posts in MMGS II–SMGS IV: apply, edit and pay by ${weekday(R.end)} ${LAST}; print till ${PRINT}. Age counted on 1 Dec but experience to 15 Dec, the PDFs screening reads, and how the last SO drive ran.`;
 
-const H2 = 'text-2xl font-black text-gray-900';
+const WRAP = 'max-w-[1120px] mx-auto px-4 sm:px-5';
+const CARD = 'scroll-mt-[84px] rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-10 sm:py-7';
+const H2 = 'text-2xl sm:text-3xl font-bold text-gray-900';
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -92,59 +96,122 @@ export default function PsbSoLastDatePage() {
   };
 
   return (
+    <>
     <article
       data-unique-scope={`recruitment:${ID}`}
       data-names="Punjab & Sind Bank|Punjab and Sind Bank|PSB|SO|Specialist Officer|Specialist Officers|IBPS"
-      className="max-w-5xl mx-auto px-4 py-5"
+      className="pb-6"
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(toolSchema).replace(/</g, '\\u003c') }} />
-      <Breadcrumb
-        items={[
+
+      <CenterpieceSection
+        breadcrumb={[
           { name: 'Last dates', url: '/' },
           { name: H1, url: PATH },
         ]}
+        h1={H1}
+        centerpieceText={`Punjab & Sind Bank lateral Specialist Officer recruitment (dated 30.11.2026, ${TOTAL} posts in MMGS II, MMGS III and SMGS IV across ${POSTS.length} roles) ends registration, editing and fee payment together on ${weekday(R.end)}, ${LAST} (the notice states no closing time). IBPS keeps printing open until ${PRINT}. Age counts on ${formatDate(AGE_ON)}, while experience runs to ${LAST}.`}
+        figureMedia={
+          <RecruitmentTimelineSvg
+            id={ID}
+            title="Punjab & Sind Bank SO 2026 window & cut-offs"
+            start={R.start}
+            end={R.end}
+            endTime={R.endTime ?? undefined}
+            eligibilityOn={R.eligibilityOn}
+            noticeDate={R.noticeDate}
+            note="Experience counts to 15 Dec; printout open until 30 Dec."
+          />
+        }
+        figureCaption="Punjab & Sind Bank SO timeline: notice dated 30 November, age fixed on 1 December, combined apply/edit/fee deadline on 15 December, and IBPS printing open until 30 December 2026."
+        factsLabel="Punjab & Sind Bank SO 2026 facts"
+        facts={[
+          { label: 'Vacancies', value: `${TOTAL} across ${POSTS.length} roles (MMGS II–SMGS IV)` },
+          {
+            label: 'Combined last date',
+            value: (
+              <>
+                <strong>{`${weekday(R.end)}, ${LAST}`}</strong> (no hour)
+              </>
+            ),
+          },
+          { label: 'Printout deadline', value: `${PRINT} (IBPS form only)` },
+          { label: 'Age cut-off', value: `${formatDate(AGE_ON)} (para 2.2)` },
+          { label: 'Experience cut-off', value: `${LAST} (post-qualification)` },
+          { label: 'Applications', value: 'Separate form & fee per role' },
+        ]}
+        listTitle="Before 15 December on the IBPS form"
+        listItems={[
+          <>Check mandatory certifications are valid on the cut-off and post-qualification experience completes by 15 Dec.</>,
+          <>Self-attest and scan resume, ID, degrees, Annexure I experience proofs and caste PDFs up to 500 KB each.</>,
+          <>Finish all edits before 15 December—there is no separate correction window after registration closes.</>,
+          <>Download the application printout before 30 Dec 2026 and keep your email and phone active through interviews.</>,
+        ]}
+        compactTable={
+          <table className="w-full text-xs border border-gray-200 bg-white">
+            <caption className="caption-top text-left font-semibold text-gray-700 pb-1.5">
+              Punjab &amp; Sind Bank SO deadlines &amp; test rules
+            </caption>
+            <thead className="bg-gray-50">
+              <tr>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Item</th>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Date / rule</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">Apply, edit &amp; pay close</th>
+                <td className="p-2 border-b font-semibold">{`${LAST} (no hour printed)`}</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">Printout last date</th>
+                <td className="p-2 border-b">{`${PRINT} (IBPS form)`}</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">Scored test section</th>
+                <td className="p-2 border-b">60/100 (Professional Knowledge)</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 text-left font-normal">Service bond</th>
+                <td className="p-2">2 yrs (3 months&apos; gross salary)</td>
+              </tr>
+            </tbody>
+          </table>
+        }
+        jumpLabel="Sections in this PSB SO guide"
+        jumpLinks={[
+          { id: 'deadline', label: '15 Dec & 30 Dec' },
+          { id: 'cut-offs', label: 'Two cut-off dates' },
+          { id: 'posts', label: '171 posts by scale' },
+          { id: 'pdfs', label: 'Self-attested PDFs' },
+          { id: 'test', label: '60-mark test' },
+          { id: 'last-drive', label: 'Sep 2025 SO drive' },
+          { id: 'later', label: 'NOC, certs & bond' },
+          { id: 'date-check', label: 'Checking bank site' },
+          { id: 'checklist', label: 'Checklist' },
+          { id: 'faq', label: 'FAQ' },
+        ]}
+        checkedLine={
+          <>
+            {`Advertisement dated 30.11.2026 · Last checked ${CHECKED}, ${CHECK_TIME} by `}
+            <Link href={MAINTAINER_URL} className="text-blue-700 underline">
+              {MAINTAINER}
+            </Link>
+            {' · '}
+            <a href="#sources-trail" className="text-blue-700 underline">
+              Official sources &amp; update log ↓
+            </a>
+          </>
+        }
       />
 
-      <header className="mb-4">
-        <p className="text-xs font-bold uppercase tracking-wide text-orange-700">
-          Advertisement dated 30.11.2026 · read {CHECKED}, {CHECK_TIME}
-        </p>
-        <h1 className="text-[26px] sm:text-4xl font-black text-gray-900 leading-tight mt-1">{H1}</h1>
-        <p className="text-sm text-gray-600 mt-2">
-          <a href={R.noticeUrl} target="_blank" rel="noopener noreferrer" className="text-blue-700 underline">
-            advertisement PDF (46 pages)
-          </a>{' '}
-          ·{' '}
-          <a href={R.applyUrl} target="_blank" rel="noopener noreferrer" className="text-blue-700 underline">
-            application form
-          </a>{' '}
-          · by{' '}
-          <Link href={MAINTAINER_URL} className="text-blue-700 underline">
-            {MAINTAINER}
-          </Link>
-        </p>
-      </header>
+      <div className={`${WRAP} mt-5 space-y-8`}>
+        <div className="lg:[&>section]:grid-cols-1 lg:[&>section>div]:col-span-1">
+          <LastDateCountdown recruitmentId={ID} label="Punjab & Sind Bank SO" />
+        </div>
 
-      <div className="rounded-2xl bg-gray-900 text-white p-4 sm:p-5 mb-5">
-        <p className="text-xs font-bold uppercase tracking-wide text-orange-300">Punjab &amp; Sind Bank SO: last date</p>
-        <p className="text-2xl sm:text-3xl font-black mt-1">
-          {weekday(R.end)}, {LAST}
-        </p>
-        <ul className="mt-2 space-y-1 text-gray-100 text-base leading-relaxed">
-          <li>Applying, editing and paying the fee all end that day. No closing hour is given.</li>
-          <li>Age is checked on {formatDate(AGE_ON)}; qualifications and experience on {LAST}.</li>
-          <li>
-            {TOTAL} posts across {POSTS.length} roles; the IBPS form allows a printout until {PRINT}.
-          </li>
-          <li>No corrigendum or extension as of {CHECKED}, {CHECK_TIME}.</li>
-        </ul>
-      </div>
-
-      <LastDateCountdown recruitmentId={ID} label="Punjab & Sind Bank SO" />
-
-      <div className="max-w-3xl">
         {/* 1 */}
-        <section id="deadline" className="mt-10 scroll-mt-6" aria-labelledby="deadline-title">
+        <section id="deadline" className={CARD} aria-labelledby="deadline-title">
           <h2 id="deadline-title" className={H2}>
             What 15 December covers, and what runs on after it
           </h2>
@@ -186,7 +253,7 @@ export default function PsbSoLastDatePage() {
         </section>
 
         {/* 2 */}
-        <section id="cut-offs" className="mt-10 scroll-mt-6" aria-labelledby="cutoffs-title">
+        <section id="cut-offs" className={CARD} aria-labelledby="cutoffs-title">
           <h2 id="cutoffs-title" className={H2}>
             Two cut-off dates: age on 1 December, experience up to 15 December
           </h2>
@@ -220,7 +287,7 @@ export default function PsbSoLastDatePage() {
         </section>
 
         {/* 3 */}
-        <section id="posts" className="mt-10 scroll-mt-6" aria-labelledby="posts-title">
+        <section id="posts" className={CARD} aria-labelledby="posts-title">
           <h2 id="posts-title" className={H2}>
             {TOTAL} posts in three scales: where you fit
           </h2>
@@ -259,7 +326,7 @@ export default function PsbSoLastDatePage() {
         </section>
 
         {/* 4 */}
-        <section id="pdfs" className="mt-10 scroll-mt-6" aria-labelledby="pdfs-title">
+        <section id="pdfs" className={CARD} aria-labelledby="pdfs-title">
           <h2 id="pdfs-title" className={H2}>
             The PDFs that do the talking at shortlisting
           </h2>
@@ -285,7 +352,7 @@ export default function PsbSoLastDatePage() {
         </section>
 
         {/* 5 */}
-        <section id="test" className="mt-10 scroll-mt-6" aria-labelledby="test-title">
+        <section id="test" className={CARD} aria-labelledby="test-title">
           <h2 id="test-title" className={H2}>
             Only 60 of the 100 test marks decide who reaches interview
           </h2>
@@ -328,7 +395,7 @@ export default function PsbSoLastDatePage() {
         </section>
 
         {/* 6 */}
-        <section id="last-drive" className="mt-10 scroll-mt-6" aria-labelledby="lastdrive-title">
+        <section id="last-drive" className={CARD} aria-labelledby="lastdrive-title">
           <h2 id="lastdrive-title" className={H2}>
             How the bank’s September 2025 SO drive ran after its deadline
           </h2>
@@ -360,7 +427,7 @@ export default function PsbSoLastDatePage() {
         </section>
 
         {/* 7 */}
-        <section id="later" className="mt-10 scroll-mt-6" aria-labelledby="later-title">
+        <section id="later" className={CARD} aria-labelledby="later-title">
           <h2 id="later-title" className={H2}>
             Certificates, NOC and the bond: due later, decided now
           </h2>
@@ -387,7 +454,7 @@ export default function PsbSoLastDatePage() {
         </section>
 
         {/* 8 */}
-        <section id="date-check" className="mt-10 scroll-mt-6" aria-labelledby="check-title">
+        <section id="date-check" className={CARD} aria-labelledby="check-title">
           <h2 id="check-title" className={H2}>
             Where a Punjab &amp; Sind Bank revision would appear: the recruitment list itself
           </h2>
@@ -437,19 +504,10 @@ export default function PsbSoLastDatePage() {
               Form dates, {CHECKED}. 1: SO advertisement name · 2 and 3: registration and edits both end 15/12 · 4: printout possible to 30/12 · 5: fee dates.
             </figcaption>
           </figure>
-          <h3 className="text-lg font-black text-gray-900 mt-6">Checks so far</h3>
-          <ul className="mt-2 space-y-2 text-sm">
-            {[...R.changes].reverse().map((c) => (
-              <li key={c.text} className="rounded-lg border border-gray-200 bg-white p-3">
-                <span className="font-semibold text-gray-900">{formatDate(c.date)}:</span>{' '}
-                <span className="text-gray-700">{c.text}</span>
-              </li>
-            ))}
-          </ul>
         </section>
 
         {/* 9 */}
-        <section id="checklist" className="mt-10 scroll-mt-6" aria-labelledby="checklist-title">
+        <section id="checklist" className={CARD} aria-labelledby="checklist-title">
           <h2 id="checklist-title" className={H2}>
             Before 15 December: what a Punjab &amp; Sind Bank SO applicant must have ready
           </h2>
@@ -461,7 +519,7 @@ export default function PsbSoLastDatePage() {
         </section>
 
         {/* FAQ */}
-        <section id="faq" className="mt-10 scroll-mt-6" aria-labelledby="faq-title">
+        <section id="faq" className={CARD} aria-labelledby="faq-title">
           <h2 id="faq-title" className={H2}>
             Four more answers from the advertisement
           </h2>
@@ -484,9 +542,11 @@ export default function PsbSoLastDatePage() {
             { label: 'Official application form (IBPS-hosted)', href: R.applyUrl! },
             { label: 'September 2025 SO drive: advertisement, corrigendum and results (PDFs, linked in the timeline)', href: LAST_DRIVE[0].href },
           ]}
-          updates={[{ date: R.checkedOn, text: 'Page published.' }]}
+          updates={R.changes}
         />
       </div>
     </article>
+    <RelatedAside excludeId={ID} />
+    </>
   );
 }

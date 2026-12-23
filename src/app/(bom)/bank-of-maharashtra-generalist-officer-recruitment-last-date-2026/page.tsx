@@ -4,7 +4,8 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import Breadcrumb from '@/components/Breadcrumb';
+import CenterpieceSection from '@/components/CenterpieceSection';
+import RelatedAside from '@/components/RelatedAside';
 import AgeOnCutoff from '@/components/recruitment/AgeOnCutoff';
 import LastDateCountdown from '@/components/recruitment/LastDateCountdown';
 import PageTrail from '@/components/recruitment/PageTrail';
@@ -41,13 +42,12 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 };
 
-const WRAP = 'max-w-[1200px] mx-auto px-4 sm:px-8';
-const CARD = 'scroll-mt-6 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-12 sm:py-8';
+const WRAP = 'max-w-[1120px] mx-auto px-4 sm:px-5';
+const CARD = 'scroll-mt-[84px] rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-10 sm:py-7';
 const H2 = 'text-2xl sm:text-3xl font-bold text-gray-900';
-const H3 = 'text-xl font-bold text-gray-900';
 const A = 'text-blue-700 underline';
-const P = 'mt-3 text-gray-800 leading-relaxed';
-const UL = 'mt-3 space-y-1.5 text-gray-800 list-disc pl-5 leading-relaxed';
+const P = 'mt-3 text-gray-800 leading-relaxed max-w-[72ch]';
+const UL = 'mt-3 space-y-1.5 text-gray-800 list-disc pl-5 leading-relaxed max-w-[72ch]';
 const TH = 'p-2 border-b text-left font-semibold';
 const TD = 'p-2 border-b align-top';
 
@@ -101,132 +101,120 @@ export default function BankOfMaharashtraGeneralistOfficerPage() {
   };
 
   return (
-    <article
-      data-unique-scope={`recruitment:${ID}`}
-      data-names="Bank of Maharashtra|BoM|Mahabank|Generalist Officer|Generalist Officers|Scale II|बैंक ऑफ महाराष्ट्र"
-      className="pb-12"
-    >
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+    <>
+      <article
+        data-unique-scope={`recruitment:${ID}`}
+        data-names="Bank of Maharashtra|BoM|Mahabank|Generalist Officer|Generalist Officers|Scale II|बैंक ऑफ महाराष्ट्र"
+        className="pb-6"
+      >
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
-      <div className="border-b border-gray-200 bg-white">
-        <div className={WRAP}>
-          <Breadcrumb
-            items={[
-              { name: 'Home', url: '/' },
-              { name: 'Bank of Maharashtra Generalist Officer last date', url: PATH },
-            ]}
-          />
-        </div>
-      </div>
-
-      <header className="bg-gradient-to-br from-blue-600 to-blue-900 py-12 text-white sm:py-16">
-        <div className={`${WRAP} text-center`}>
-          <h1 className="text-3xl sm:text-5xl font-extrabold leading-tight">{H1}</h1>
-          <p className="mx-auto mt-5 max-w-[820px] text-lg leading-relaxed text-blue-50">
-            {`Bank of Maharashtra wants ${TOTAL} Generalist Officers in Scale II. The Bank of Maharashtra Generalist Officer recruitment last date is ${weekday(R.end)}, ${formatDate(R.end)}. The form opens on ${formatDate(R.start)}. But your age, degree and bank experience are judged on ${formatDate(R.eligibilityOn!)}, two months earlier.`}
-          </p>
-          <p className="mt-6">
+        <CenterpieceSection
+          breadcrumb={[
+            { name: 'Home', url: '/' },
+            { name: 'Bank of Maharashtra Generalist Officer last date', url: PATH },
+          ]}
+          h1={H1}
+          centerpieceText="Bank of Maharashtra opens applications for 500 Generalist Officer Scale II seats (AX1/HRM/Generalist Officer/Phase II/2026-27) from 16 December through Thursday, 31 December 2026, with no closing hour printed. Fees including 18% GST total ₹1,180 for UR/EWS/OBC and ₹118 for SC/ST/PwBD. Age (22–35), graduation and three years of permanent bank officer service are checked on 31 October 2026."
+          figureMedia={
             <a
-              href="#dates"
-              className="inline-flex min-h-[48px] items-center rounded-full bg-orange-500 px-7 text-base font-medium text-white hover:bg-orange-600"
+              href="/images/how-to-check/bom-generalist-officer-2025-vs-2026-timeline.png"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block"
             >
-              See the dates ↓
+              <Image
+                src="/images/how-to-check/bom-generalist-officer-2025-vs-2026-timeline.png"
+                width={800}
+                height={360}
+                priority
+                alt="Timeline: August 2025 drive with cut-off 31 Jul, form 13 to 30 Aug, exam 12 Oct, result 21 Nov, interviews 27 Nov to 3 Dec, 420 selected on 26 Dec; December 2026 drive with cut-off 31 Oct, form 16 to 31 Dec, exam date not announced"
+                className="w-full h-auto"
+              />
             </a>
-          </p>
-          <p className="mx-auto mt-6 max-w-[820px] text-sm text-blue-100">
-            {''}
-            <Link href={MAINTAINER_URL} className="text-white underline">
-              {MAINTAINER}
-            </Link>
-            {` went through every page on ${formatDate(R.checkedOn)}, the day the notice is dated. Sources: the `}
-            <a href={DOCS.notice} target="_blank" rel="noopener noreferrer" className="text-white underline">
-              23-page notice
-            </a>
-            {' and the bank’s '}
-            <a href={DOCS.openings} target="_blank" rel="noopener noreferrer" className="text-white underline">
-              Current Openings page
-            </a>
-            .
-          </p>
-        </div>
-      </header>
+          }
+          figureCaption={`August 2025 vs December 2026 Scale II drives: both share a 500-seat split, while the 2026 eligibility cut-off (31 October) sits ${CUT_TO_CLOSE} days before the 31 December close.`}
+          factsLabel="Scale II Phase II (2026-27) at a glance"
+          facts={[
+            { label: 'Online form & fee', value: `${formatDate(R.start)} to ${formatDate(R.end)} (no hour)` },
+            { label: 'Last date', value: <strong>{`${weekday(R.end)}, ${formatDate(R.end)}`}</strong> },
+            { label: 'Eligibility cut-off', value: `${weekday(R.eligibilityOn!)}, ${formatDate(R.eligibilityOn!)}` },
+            { label: 'Vacancies', value: `${TOTAL} (SC ${SEATS.SC}, ST ${SEATS.ST}, OBC ${SEATS.OBC}, EWS ${SEATS.EWS}, UR ${SEATS.UR})` },
+            { label: 'Payment modes', value: 'Cards & net banking only (no refund, clause 9)' },
+            { label: 'Exam & interview', value: 'Will be informed separately' },
+          ]}
+          listTitle="Ready your files before 16–31 December"
+          listItems={[
+            <>Check that your degree result and 3 years of permanent bank officer service finished on or before 31 October 2026.</>,
+            <>Scan photo, signature, left thumb print and the clause Q.4 handwritten declaration (non-capitals, English).</>,
+            <>Keep a webcam or QR-linked phone ready for the section T live photo capture plus document PDFs.</>,
+            <>Review every field carefully — clause R.4 freezes edits after clicking COMPLETE REGISTRATION.</>,
+          ]}
+          compactTable={
+            <table className="w-full text-xs border border-gray-200 bg-white">
+              <caption className="caption-top text-left font-semibold text-gray-700 pb-1.5">
+                Phase II Scale II fees (incl. 18% GST) &amp; 2025 pace
+              </caption>
+              <thead className="bg-gray-50">
+                <tr>
+                  <th scope="col" className="p-2 border-b text-left font-semibold">Category / step</th>
+                  <th scope="col" className="p-2 border-b text-left font-semibold">Amount / days</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" className="p-2 border-b text-left font-normal">UR, EWS, OBC (Rs 1,000 + GST)</th>
+                  <td className="p-2 border-b font-semibold">Rs 1,180 (non-refundable)</td>
+                </tr>
+                <tr>
+                  <th scope="row" className="p-2 border-b text-left font-normal">SC, ST, PwBD (Rs 100 + GST)</th>
+                  <td className="p-2 border-b font-semibold">Rs 118 (non-refundable)</td>
+                </tr>
+                <tr>
+                  <th scope="row" className="p-2 border-b text-left font-normal">2025 close → online exam</th>
+                  <td className="p-2 border-b">{`${TO_EXAM} days`}</td>
+                </tr>
+                <tr>
+                  <th scope="row" className="p-2 text-left font-normal">2025 close → selection list</th>
+                  <td className="p-2">{`${TO_LIST} days (${Y2025.selectedCount} picked)`}</td>
+                </tr>
+              </tbody>
+            </table>
+          }
+          jumpLabel="Jump to a part of this Scale II guide"
+          jumpLinks={[
+            { id: 'cut-off', label: '31 Oct cut-off' },
+            { id: 'certificates', label: 'Certificate dates' },
+            { id: 'form', label: 'Form & uploads' },
+            { id: 'history', label: '2025 vs 2026' },
+            { id: 'slips', label: 'Notice clashes' },
+            { id: 'check', label: 'Site link check' },
+            { id: 'faq', label: 'FAQ' },
+          ]}
+          checkedLine={
+            <>
+              {`${R.advtNo} · Last checked ${formatDate(R.checkedOn)}, 10:45 AM IST by `}
+              <Link href={MAINTAINER_URL} className={A}>
+                {MAINTAINER}
+              </Link>
+              {' · '}
+              <a href="#sources-trail" className={A}>
+                Official sources &amp; update log ↓
+              </a>
+            </>
+          }
+        />
 
-      <div className={`${WRAP} mt-8 space-y-8`}>
-        <section id="dates" className={CARD} aria-labelledby="dates-title">
-          <h2 id="dates-title" className={H2}>
-            Form and fee, 16 to 31 December: the Bank of Maharashtra Generalist Officer recruitment last date
-          </h2>
-          <p className={P}>
-            The dates table on notice page 14 has just three rows. Clause 12(a) opens and shuts the fee window on the
-            same two days. Note C.6 adds that your registration is not finished until that fee is deposited online.
-          </p>
-          <dl className="mt-4 grid grid-cols-1 sm:grid-cols-[15rem_1fr] gap-x-4 gap-y-2 rounded-xl border border-gray-200 bg-white p-4 text-gray-800">
-            <dt className="text-gray-600">Eligibility cut-off</dt>
-            <dd>{`${weekday(R.eligibilityOn!)}, ${formatDate(R.eligibilityOn!)}`}</dd>
-            <dt className="text-gray-600">Online form and fee open</dt>
-            <dd>{`${weekday(R.start)}, ${formatDate(R.start)}`}</dd>
-            <dt className="text-gray-600">Last date, form and fee</dt>
-            <dd>
-              <strong>{`${weekday(R.end)}, ${formatDate(R.end)}`}</strong> (no hour printed)
-            </dd>
-            <dt className="text-gray-600">Online test and interview</dt>
-            <dd>&quot;Will be informed separately&quot;</dd>
-          </dl>
-          <p className={P}>
-            {`The fee table on page 13 adds 18% GST: Rs 1,000 + Rs 180 = Rs 1,180 for UR, EWS and OBC, and Rs 100 + Rs 18 = Rs 118 for SC, ST and PwBD. Cards and net banking are the only ways to pay, and clause 9 rules out any refund.`}
-          </p>
-        </section>
+        <div className={`${WRAP} mt-5 space-y-8`}>
+          <div className="lg:[&>section]:grid-cols-1 lg:[&>section>div]:col-span-1">
+            <LastDateCountdown
+              recruitmentId={ID}
+              label="Bank of Maharashtra Generalist Officer Scale II"
+              heading="Bank of Maharashtra Generalist Officer last date countdown: days until 31 December"
+            />
+          </div>
 
-        <div className="lg:[&>section]:grid-cols-1 lg:[&>section>div]:col-span-1">
-          <LastDateCountdown
-            recruitmentId={ID}
-            label="Bank of Maharashtra Generalist Officer Scale II"
-            heading="Bank of Maharashtra Generalist Officer last date countdown: days until 31 December"
-          />
-        </div>
-
-        <nav aria-label="On this page" className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-12">
-          <p className="text-sm text-gray-600">Jump to a part of this Scale II guide</p>
-          <ul className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-sm">
-            <li>
-              <a href="#cut-off" className={A}>
-                31 October: age, degree, experience
-              </a>
-            </li>
-            <li>
-              <a href="#certificates" className={A}>
-                Certificate dates and the six-month rule
-              </a>
-            </li>
-            <li>
-              <a href="#form" className={A}>
-                Finishing the form before 31 December
-              </a>
-            </li>
-            <li>
-              <a href="#history" className={A}>
-                The August 2025 drive, compared
-              </a>
-            </li>
-            <li>
-              <a href="#slips" className={A}>
-                Lines in the notice that clash
-              </a>
-            </li>
-            <li>
-              <a href="#check" className={A}>
-                Checking the row on the bank&apos;s site
-              </a>
-            </li>
-            <li>
-              <a href="#faq" className={A}>
-                Questions about the dates
-              </a>
-            </li>
-          </ul>
-        </nav>
-
-        <section id="cut-off" className={CARD} aria-labelledby="cut-off-title">
+          <section id="cut-off" className={CARD} aria-labelledby="cut-off-title">
           <h2 id="cut-off-title" className={H2}>
             31 October 2026 decides your age, degree and experience
           </h2>
@@ -303,17 +291,10 @@ export default function BankOfMaharashtraGeneralistOfficerPage() {
             {`The bank's last Scale II call was notice ${Y2025.ref}, dated 13 August 2025. In 2025 the Bank of Maharashtra Generalist Officer recruitment last date was ${formatDate(Y2025.closes)}. Its seat split, ${SEATS.SC} SC, ${SEATS.ST} ST, ${SEATS.OBC} OBC, ${SEATS.EWS} EWS and ${SEATS.UR} UR, is the same as now.`}
           </p>
           <p className={P}>
-            The timeline below puts both drives on one scale, starting at each cut-off date. It shows how long the 2025
-            steps took after the form closed.
+            The timeline at the top of this page puts both drives on one scale, starting at each cut-off date. It shows
+            how long the 2025 steps took after the form closed: the test came {TO_EXAM} days after closing, the result{' '}
+            {TO_RESULT} days after, and the selection list {TO_LIST} days after.
           </p>
-          <Figure
-            src="/images/how-to-check/bom-generalist-officer-2025-vs-2026-timeline.png"
-            w={800}
-            h={360}
-            alt="Timeline: August 2025 drive with cut-off 31 Jul, form 13 to 30 Aug, exam 12 Oct, result 21 Nov, interviews 27 Nov to 3 Dec, 420 selected on 26 Dec; December 2026 drive with cut-off 31 Oct, form 16 to 31 Dec, exam date not announced"
-          >
-            {`Both drives, one scale. In 2025 the test came ${TO_EXAM} days after closing, the result ${TO_RESULT} days after, and the selection list ${TO_LIST} days after.`}
-          </Figure>
           <ul className={UL}>
             <li>
               {`Marks were published for ${Y2025.marksListed.toLocaleString('en-IN')} candidates. ${Y2025.firstCall} were called for interview on 21 November, and ${Y2025.extraCall} more three days later: ${CALLED.toLocaleString('en-IN')} in all.`}
@@ -441,15 +422,6 @@ export default function BankOfMaharashtraGeneralistOfficerPage() {
             Picture 2, notice page 14. (1) &quot;Last Date of online application&quot;, 31.12.2026. (2) Test and
             interview dates &quot;Will be informed separately&quot;. (3) Fee payment from 16.12.2026 to 31.12.2026.
           </Figure>
-
-          <h3 className={`${H3} mt-6`}>What each check of the bank&apos;s files found</h3>
-          <ul className="mt-2 space-y-2 text-gray-700">
-            {R.changes.map((c) => (
-              <li key={c.date + c.text.slice(0, 16)}>
-                {formatDate(c.date)}: {c.text}
-              </li>
-            ))}
-          </ul>
         </section>
 
         <section id="faq" className={CARD} aria-labelledby="faq-title">
@@ -482,5 +454,7 @@ export default function BankOfMaharashtraGeneralistOfficerPage() {
         />
       </div>
     </article>
+    <RelatedAside excludeId={ID} />
+    </>
   );
 }

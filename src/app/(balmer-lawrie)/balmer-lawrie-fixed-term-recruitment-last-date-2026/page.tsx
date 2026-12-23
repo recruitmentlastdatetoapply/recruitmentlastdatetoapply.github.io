@@ -4,10 +4,12 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import Breadcrumb from '@/components/Breadcrumb';
+import CenterpieceSection from '@/components/CenterpieceSection';
+import RelatedAside from '@/components/RelatedAside';
 import LastDateCountdown from '@/components/recruitment/LastDateCountdown';
 import AgeOnCutoff from '@/components/recruitment/AgeOnCutoff';
 import PageTrail from '@/components/recruitment/PageTrail';
+import RecruitmentTimelineSvg from '@/components/recruitment/RecruitmentTimelineSvg';
 import { siteConfig, MAINTAINER, MAINTAINER_URL } from '@/lib/config';
 import { RECRUITMENTS, daysBetween, formatDate } from '@/lib/recruitments';
 import { DOCS, FAQ, POSTS, RESERVATION, STEPS } from './content';
@@ -44,10 +46,12 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 };
 
-const H2 = 'text-2xl font-black text-gray-900';
+const WRAP = 'max-w-[1120px] mx-auto px-4 sm:px-5';
+const CARD = 'scroll-mt-[84px] rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-10 sm:py-7';
+const H2 = 'text-2xl sm:text-3xl font-bold text-gray-900';
 const A = 'text-blue-700 underline';
-const P = 'mt-3 text-gray-800 leading-relaxed';
-const UL = 'mt-2 space-y-1.5 text-gray-800 list-disc pl-5 leading-relaxed';
+const P = 'mt-3 text-gray-800 leading-relaxed max-w-[72ch]';
+const UL = 'mt-2 space-y-1.5 text-gray-800 list-disc pl-5 leading-relaxed max-w-[72ch]';
 
 function Shot({
   src,
@@ -110,59 +114,113 @@ export default function BalmerLawrieFixedTermLastDatePage() {
   };
 
   return (
-    <article
-      data-unique-scope={`recruitment:${ID}`}
-      data-names="Balmer Lawrie & Co. Ltd.|Balmer Lawrie & Co Ltd|Balmer Lawrie|BALMER LAWRIE & CO LTD|BL|बामर लॉरी एंड कं. लिमिटेड"
-      className="max-w-5xl mx-auto px-4 py-5"
-    >
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <Breadcrumb
-        items={[
-          { name: 'Home', url: '/' },
-          { name: 'Balmer Lawrie recruitment last date', url: PATH },
-        ]}
-      />
+    <>
+      <article
+        data-unique-scope={`recruitment:${ID}`}
+        data-names="Balmer Lawrie & Co. Ltd.|Balmer Lawrie & Co Ltd|Balmer Lawrie|BALMER LAWRIE & CO LTD|BL|बामर लॉरी एंड कं. लिमिटेड"
+        className="pb-6"
+      >
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
-      <header className="mt-3">
-        <p className="text-xs font-semibold text-gray-500">
-          Ref {R.advtNo}, dated {formatDate(R.noticeDate!)} · Current Openings table read {formatDate(R.checkedOn)},{' '}
-          {CHECK_TIME}
-        </p>
-        <h1 className="mt-2 text-3xl sm:text-4xl font-black text-gray-900 leading-tight">{H1}</h1>
-        <p className="mt-3 text-sm text-gray-600">
-          <Link href={MAINTAINER_URL} className={A}>
-            {MAINTAINER}
-          </Link>{' '}
-          went through all 12 pages of the{' '}
-          <a href={DOCS.advt} target="_blank" rel="noopener noreferrer" className={A}>
-            fixed-term advertisement
-          </a>{' '}
-          and the{' '}
-          <a href={DOCS.openings} target="_blank" rel="noopener noreferrer" className={A}>
-            Current Openings table
-          </a>{' '}
-          to write this.
-        </p>
-      </header>
+        <CenterpieceSection
+          breadcrumb={[
+            { name: 'Home', url: '/' },
+            { name: 'Balmer Lawrie recruitment last date', url: PATH },
+          ]}
+          h1={H1}
+          centerpieceText="Balmer Lawrie & Co. Ltd. shuts SAP e-recruitment for 13 fixed-term roles (Ref BL/HR/CHR/RECT/RECFT/202627/0004) at 11:59 PM on Friday, 25 December 2026, a public holiday on Christmas night. Age and experience both lock on that exact closing date, with one vacancy per post on a 3-year contract and no fee listed. Receipt emails can lag 30 minutes, while two Chittoor roles pay below Chennai grades."
+          figureMedia={
+            <RecruitmentTimelineSvg
+              id={ID}
+              title="Balmer Lawrie FTC 0004 deadline"
+              start={R.start}
+              end={R.end}
+              endTime={R.endTime ?? undefined}
+              eligibilityOn={R.eligibilityOn}
+              noticeDate={R.noticeDate}
+              note="PDF dated 9 Dec; age & work years freeze on closing day"
+            />
+          }
+          figureCaption="Balmer Lawrie Ref 0004 window: listed as 2 to 25 December 2026 (11:59 PM IST), Christmas Day, though the linked PDF carries a 9 December file date."
+          factsLabel="Balmer Lawrie Ref 0004 summary"
+          facts={[
+            { label: 'Portal closes', value: <strong>{`${weekday(R.end)}, ${formatDate(R.end)}, 11:59 PM`}</strong> },
+            { label: 'Vacancies', value: '13 posts (1 seat each, 3-year contract)' },
+            { label: 'Monthly take-home', value: `${rs(LOW)} to ${rs(HIGH)} (pre-tax max)` },
+            { label: 'Age & work cut-off', value: `${formatDate(R.eligibilityOn!)} (closing day)` },
+            { label: 'Application fee', value: 'None mentioned in notice' },
+            { label: 'Portal host', value: 'careers.balmerlawrie.com (SAP)' },
+          ]}
+          listTitle="Steps on the SAP portal before Christmas night"
+          listItems={[
+            <>Register an account on careers.balmerlawrie.com, noting that a profile alone does not submit an application.</>,
+            <>Locate the exact Ref 0004 fixed-term role (do not mix it up with regular-post Ref 0003).</>,
+            <>Finish well ahead of 11:30 PM on 25 December because confirmation emails may take up to 30 minutes.</>,
+            <>Check the Current Openings Corrigendum column for any extension or cancellation notice.</>,
+          ]}
+          compactTable={
+            <table className="w-full text-xs border border-gray-200 bg-white">
+              <caption className="caption-top text-left font-semibold text-gray-700 pb-1.5">
+                Upper age caps &amp; Chittoor pay difference
+              </caption>
+              <thead className="bg-gray-50">
+                <tr>
+                  <th scope="col" className="p-2 border-b text-left font-semibold">Grade / comparison</th>
+                  <th scope="col" className="p-2 border-b text-left font-semibold">Limit / gap</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" className="p-2 border-b text-left font-normal">Deputy Manager (FTE-2)</th>
+                  <td className="p-2 border-b">UR up to 35 years</td>
+                </tr>
+                <tr>
+                  <th scope="row" className="p-2 border-b text-left font-normal">Assistant Manager (FTE-1)</th>
+                  <td className="p-2 border-b">UR up to 32 years</td>
+                </tr>
+                <tr>
+                  <th scope="row" className="p-2 border-b text-left font-normal">Officer / Jr Officer (FTO)</th>
+                  <td className="p-2 border-b">UR up to 30 years</td>
+                </tr>
+                <tr>
+                  <th scope="row" className="p-2 text-left font-normal">Chittoor vs Chennai (FTE-1)</th>
+                  <td className="p-2">{`${rs(HR_GAP)} lower take-home/mo`}</td>
+                </tr>
+              </tbody>
+            </table>
+          }
+          jumpLabel="In this Balmer Lawrie guide"
+          jumpLinks={[
+            { id: 'window', label: 'Christmas deadline' },
+            { id: 'posts', label: '13 FTC posts' },
+            { id: 'chittoor', label: 'Chittoor pay gap' },
+            { id: 'age', label: 'Age on 25 Dec' },
+            { id: 'seats', label: 'SC seat pool' },
+            { id: 'apply', label: 'SAP portal steps' },
+            { id: 'two-ads', label: 'Ref 0003 vs 0004' },
+            { id: 'date-check', label: 'Openings table' },
+            { id: 'faq', label: 'FAQ' },
+          ]}
+          checkedLine={
+            <>
+              {`Ref ${R.advtNo} · Last checked ${formatDate(R.checkedOn)}, ${CHECK_TIME} by `}
+              <Link href={MAINTAINER_URL} className={A}>
+                {MAINTAINER}
+              </Link>
+              {' · '}
+              <a href="#sources-trail" className={A}>
+                Official sources &amp; update log ↓
+              </a>
+            </>
+          }
+        />
 
-      <div className="mt-5 rounded-2xl bg-gray-900 text-white p-5 sm:p-6">
-        <p className="text-sm font-semibold text-gray-300">Online forms shut at</p>
-        <p className="mt-1 text-2xl sm:text-3xl font-black leading-snug">
-          {weekday(R.end)}, {formatDate(R.end)}, 11:59 PM
-        </p>
-        <ul className="mt-3 space-y-1.5 text-sm text-gray-200 list-disc pl-5">
-          <li>That is Christmas Day, a public holiday.</li>
-          <li>Your age and work years are both counted on that same day.</li>
-          <li>13 posts with one seat each, on a 3-year contract. No fee is mentioned.</li>
-        </ul>
-      </div>
+        <div className={`${WRAP} mt-5 space-y-8`}>
+          <div className="lg:[&>section]:grid-cols-1 lg:[&>section>div]:col-span-1">
+            <LastDateCountdown recruitmentId={ID} label="Balmer Lawrie fixed-term posts (Ref 0004)" />
+          </div>
 
-      <div className="mt-5">
-        <LastDateCountdown recruitmentId={ID} label="Balmer Lawrie fixed-term posts (Ref 0004)" />
-      </div>
-
-      <div className="max-w-3xl">
-        <section id="window" className="mt-10 scroll-mt-6" aria-labelledby="window-title">
+          <section id="window" className={CARD} aria-labelledby="window-title">
           <h2 id="window-title" className={H2}>
             The Balmer Lawrie recruitment last date falls on Christmas night
           </h2>
@@ -179,7 +237,7 @@ export default function BalmerLawrieFixedTermLastDatePage() {
           </p>
         </section>
 
-        <section id="posts" className="mt-10 scroll-mt-6" aria-labelledby="posts-title">
+        <section id="posts" className={CARD} aria-labelledby="posts-title">
           <h2 id="posts-title" className={H2}>
             {`13 posts, one seat each, paying ${rs(LOW)} to ${rs(HIGH)} a month`}
           </h2>
@@ -205,7 +263,7 @@ export default function BalmerLawrieFixedTermLastDatePage() {
           </p>
         </section>
 
-        <section id="chittoor" className="mt-10 scroll-mt-6" aria-labelledby="chittoor-title">
+        <section id="chittoor" className={CARD} aria-labelledby="chittoor-title">
           <h2 id="chittoor-title" className={H2}>
             Same grade, lower pay at Chittoor
           </h2>
@@ -218,7 +276,7 @@ export default function BalmerLawrieFixedTermLastDatePage() {
           </p>
         </section>
 
-        <section id="age" className="mt-10 scroll-mt-6" aria-labelledby="age-title">
+        <section id="age" className={CARD} aria-labelledby="age-title">
           <h2 id="age-title" className={H2}>
             Age limits of 35, 32 and 30, counted on 25 December itself
           </h2>
@@ -241,7 +299,7 @@ export default function BalmerLawrieFixedTermLastDatePage() {
           </div>
         </section>
 
-        <section id="seats" className="mt-10 scroll-mt-6" aria-labelledby="seats-title">
+        <section id="seats" className={CARD} aria-labelledby="seats-title">
           <h2 id="seats-title" className={H2}>
             One SC seat, shared by three Officer posts
           </h2>
@@ -259,7 +317,7 @@ export default function BalmerLawrieFixedTermLastDatePage() {
           </p>
         </section>
 
-        <section id="apply" className="mt-10 scroll-mt-6" aria-labelledby="apply-title">
+        <section id="apply" className={CARD} aria-labelledby="apply-title">
           <h2 id="apply-title" className={H2}>
             Applying on the SAP careers portal
           </h2>
@@ -278,7 +336,7 @@ export default function BalmerLawrieFixedTermLastDatePage() {
           </p>
         </section>
 
-        <section id="two-ads" className="mt-10 scroll-mt-6" aria-labelledby="two-ads-title">
+        <section id="two-ads" className={CARD} aria-labelledby="two-ads-title">
           <h2 id="two-ads-title" className={H2}>
             Two Balmer Lawrie advertisements close on 25 December
           </h2>
@@ -298,7 +356,7 @@ export default function BalmerLawrieFixedTermLastDatePage() {
           </p>
         </section>
 
-        <section id="date-check" className="mt-10 scroll-mt-6" aria-labelledby="date-check-title">
+        <section id="date-check" className={CARD} aria-labelledby="date-check-title">
           <h2 id="date-check-title" className={H2}>
             Where an extension of the Balmer Lawrie last date would show
           </h2>
@@ -331,18 +389,9 @@ export default function BalmerLawrieFixedTermLastDatePage() {
             (2) Point 5: the window, which the PDF itself marks in yellow. (3) Point 9: any change goes on the company
             website only.
           </Shot>
-
-          <h3 className="mt-6 text-lg font-bold text-gray-900">Our record for this page</h3>
-          <ul className="mt-2 space-y-2 text-sm text-gray-700">
-            {R.changes.map((c) => (
-              <li key={c.date + c.text.slice(0, 16)}>
-                <span className="font-semibold">{formatDate(c.date)}:</span> {c.text}
-              </li>
-            ))}
-          </ul>
         </section>
 
-        <section id="faq" className="mt-10 scroll-mt-6" aria-labelledby="faq-title">
+        <section id="faq" className={CARD} aria-labelledby="faq-title">
           <h2 id="faq-title" className={H2}>
             Fee, scribe help, posting place and the waiting list
           </h2>
@@ -371,5 +420,7 @@ export default function BalmerLawrieFixedTermLastDatePage() {
         />
       </div>
     </article>
+    <RelatedAside excludeId={ID} />
+    </>
   );
 }

@@ -5,7 +5,8 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import Breadcrumb from '@/components/Breadcrumb';
+import CenterpieceSection from '@/components/CenterpieceSection';
+import RelatedAside from '@/components/RelatedAside';
 import LastDateCountdown from '@/components/recruitment/LastDateCountdown';
 import PageTrail from '@/components/recruitment/PageTrail';
 import { siteConfig, MAINTAINER, MAINTAINER_URL } from '@/lib/config';
@@ -39,13 +40,12 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 };
 
-const WRAP = 'max-w-[1200px] mx-auto px-4 sm:px-8';
-const CARD = 'scroll-mt-6 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-12 sm:py-8';
+const WRAP = 'max-w-[1120px] mx-auto px-4 sm:px-5';
+const CARD = 'scroll-mt-[84px] rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-10 sm:py-7';
 const H2 = 'text-2xl sm:text-3xl font-bold text-gray-900';
-const H3 = 'text-xl font-bold text-gray-900';
 const A = 'text-blue-700 underline';
-const P = 'mt-3 text-gray-800 leading-relaxed';
-const UL = 'mt-3 space-y-1.5 text-gray-800 list-disc pl-5 leading-relaxed';
+const P = 'mt-3 text-gray-800 leading-relaxed max-w-[72ch]';
+const UL = 'mt-3 space-y-1.5 text-gray-800 list-disc pl-5 leading-relaxed max-w-[72ch]';
 const TH = 'p-2 border-b text-left font-semibold';
 const TD = 'p-2 border-b align-top';
 
@@ -99,94 +99,111 @@ export default function UpscCbiDspLdcePage() {
   };
 
   return (
+    <>
     <article
       data-unique-scope={`recruitment:${ID}`}
       data-names="Union Public Service Commission|UPSC|Central Bureau of Investigation|CBI|Deputy Superintendent of Police|DSP|Limited Departmental Competitive Examination|LDCE|संघ लोक सेवा आयोग"
-      className="pb-12"
+      className="pb-6"
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
-      <div className="border-b border-gray-200 bg-white">
-        <div className={WRAP}>
-          <Breadcrumb
-            items={[
-              { name: 'Home', url: '/' },
-              { name: 'UPSC CBI DSP LDCE 2027 last date', url: PATH },
-            ]}
-          />
-        </div>
-      </div>
-
-      <header className="bg-gradient-to-br from-blue-600 to-blue-900 py-12 text-white sm:py-16">
-        <div className={`${WRAP} text-center`}>
-          <h1 className="text-3xl sm:text-5xl font-extrabold leading-tight">{H1}</h1>
-          <p className="mx-auto mt-5 max-w-[820px] text-lg leading-relaxed text-blue-50">
-            {`UPSC will hold this exam on 27 and 28 February 2027 for ${TOTAL} Deputy Superintendent of Police posts in CBI. The CBI DSP LDCE last date for the online form is ${weekday(R.end)}, ${formatDate(R.end)}, at 6 PM. After that, a signed hard copy must reach CBI HQ through your office by ${formatDate(STEPS.hardCopyAtCbi)}.`}
-          </p>
-          <p className="mt-6">
-            <a
-              href="#dates"
-              className="inline-flex min-h-[48px] items-center rounded-full bg-orange-500 px-7 text-base font-medium text-white hover:bg-orange-600"
-            >
-              See every date ↓
-            </a>
-          </p>
-          <p className="mx-auto mt-6 max-w-[820px] text-sm text-blue-100">
-            <Link href={MAINTAINER_URL} className="text-white underline">
+      <CenterpieceSection
+        breadcrumb={[
+          { name: 'Home', url: '/' },
+          { name: 'UPSC CBI DSP LDCE 2027 last date', url: PATH },
+        ]}
+        h1={H1}
+        centerpieceText={`For ${TOTAL} tentative Deputy Superintendent of Police posts in CBI, UPSC ${R.advtNo} shuts its upsconline.nic.in window at 18:00 hrs on ${weekday(R.end)}, ${formatDate(R.end)}. Departmental candidates must then send a certified hard copy through proper channel to CBI HQ, New Delhi by ${formatDate(STEPS.hardCopyAtCbi)} (CBI forwards to UPSC by ${formatDate(STEPS.cbiToUpsc)}). New Delhi hosts exams on 27–28 Feb 2027; the PDF prints no rupee fee.`}
+        figureMedia={
+          <a
+            href="/images/how-to-check/upsc-cbi-dsp-ldce-2027-deadline-timeline.png"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block"
+          >
+            <Image
+              src="/images/how-to-check/upsc-cbi-dsp-ldce-2027-deadline-timeline.png"
+              width={820}
+              height={330}
+              priority
+              alt="Timeline: online form 16 December to 5 January 6 PM; hard copy at CBI HQ by 20 January; CBI HQ to UPSC by 11 February; e-admit card possibly 19 February; exam 27 and 28 February in New Delhi; answer-key window 1 to 5 or 2 to 6 March"
+              className="w-full h-auto"
+            />
+          </a>
+        }
+        figureCaption={`CBI DSP LDCE 2027 spans 16 December to 5 January (6:00 PM IST) online, allows ${TO_CBI} days to reach CBI HQ on paper, ${CBI_HOLD} more to UPSC, and holds exams on 27–28 February.`}
+        factsLabel="CBI DSP LDCE 2027 dates"
+        facts={[
+          { label: 'Online close', value: <strong>{`${weekday(R.end)}, ${formatDate(R.end)}, 6:00 PM IST`}</strong> },
+          { label: 'Hard copy at CBI HQ', value: <strong>{`${weekday(STEPS.hardCopyAtCbi)}, ${formatDate(STEPS.hardCopyAtCbi)}`}</strong> },
+          { label: 'CBI HQ to UPSC', value: `${weekday(STEPS.cbiToUpsc)}, ${formatDate(STEPS.cbiToUpsc)}` },
+          { label: 'Exam days', value: '27 & 28 Feb 2027 (New Delhi only)' },
+          { label: 'Tentative posts', value: `${TOTAL} (UR ${SEATS.UR}, SC ${SEATS.SC}, ST ${SEATS.ST})` },
+          { label: 'Eligibility rules', value: 'Set in DoPT Gazette (16 Dec), not notice' },
+        ]}
+        listTitle="Clear both online and paper stages"
+        listItems={[
+          <>Finish any one-time URN profile edit before submitting the CBI DSP exam module.</>,
+          <>Upload a live webcam photo plus a sheet holding three black-ink signatures.</>,
+          <>Submit online before 6:00 PM on 5 January 2027—edits lock permanently afterwards.</>,
+          <>Route the signed printout through your office early enough to reach CBI HQ by 20 January.</>,
+        ]}
+        compactTable={
+          <table className="w-full text-xs border border-gray-200 bg-white">
+            <caption className="caption-top text-left font-semibold text-gray-700 pb-1.5">
+              Para 4.1 &amp; 4.2 dual-stage schedule
+            </caption>
+            <thead className="bg-gray-50">
+              <tr>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Stage</th>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Deadline</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">Online window</th>
+                <td className="p-2 border-b font-semibold">16 Dec – 5 Jan, 6 PM</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">Paper at CBI HQ</th>
+                <td className="p-2 border-b">{`By ${formatDate(STEPS.hardCopyAtCbi)}`}</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">CBI HQ → UPSC</th>
+                <td className="p-2 border-b">{`By ${formatDate(STEPS.cbiToUpsc)}`}</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 text-left font-normal">Written exam (Delhi)</th>
+                <td className="p-2">27–28 Feb 2027</td>
+              </tr>
+            </tbody>
+          </table>
+        }
+        jumpLabel="Go to a section on the DSP exam dates"
+        jumpLinks={[
+          { id: 'hard-copy', label: 'Hard copy & channel' },
+          { id: 'form', label: 'upsconline form' },
+          { id: 'after', label: 'Admit card & exam' },
+          { id: 'round-2023', label: '2023 round' },
+          { id: 'gaps', label: 'Notice gaps' },
+          { id: 'check', label: 'Checking UPSC' },
+          { id: 'faq', label: 'FAQ' },
+        ]}
+        checkedLine={
+          <>
+            {`${R.advtNo} · Last checked ${formatDate(R.checkedOn)}, 12:07 PM IST by `}
+            <Link href={MAINTAINER_URL} className={A}>
               {MAINTAINER}
             </Link>
-            {` compared the `}
-            <a href={DOCS.notice} target="_blank" rel="noopener noreferrer" className="text-white underline">
-              UPSC notice
+            {' · '}
+            <a href="#sources-trail" className={A}>
+              Official sources &amp; update log ↓
             </a>
-            {' with the '}
-            <a href={DOCS.examPage} target="_blank" rel="noopener noreferrer" className="text-white underline">
-              exam page
-            </a>
-            {` on ${formatDate(R.checkedOn)}.`}
-          </p>
-        </div>
-      </header>
+          </>
+        }
+      />
 
-      <div className={`${WRAP} mt-8 space-y-8`}>
-        <section id="dates" className={CARD} aria-labelledby="dates-title">
-          <h2 id="dates-title" className={H2}>
-            Online by 5 January, paper by 20 January: the UPSC CBI DSP LDCE 2027 last date and the steps after it
-          </h2>
-          <p className={P}>
-            Para 4 splits the deadline in two. Para 4.1 closes the online form, and para 4.2 sets two later dates for
-            the paper copy.
-          </p>
-          <dl className="mt-4 grid grid-cols-1 sm:grid-cols-[17rem_1fr] gap-x-4 gap-y-2 rounded-xl border border-gray-200 bg-white p-4 text-gray-800">
-            <dt className="text-gray-600">Online form opened</dt>
-            <dd>{`${weekday(R.start)}, ${formatDate(R.start)}`}</dd>
-            <dt className="text-gray-600">Online form closes (para 4.1)</dt>
-            <dd>
-              <strong>{`${weekday(R.end)}, ${formatDate(R.end)}, 6 PM`}</strong>
-            </dd>
-            <dt className="text-gray-600">Hard copy must reach CBI HQ</dt>
-            <dd>
-              <strong>{`${weekday(STEPS.hardCopyAtCbi)}, ${formatDate(STEPS.hardCopyAtCbi)}`}</strong>
-            </dd>
-            <dt className="text-gray-600">CBI HQ sends it to UPSC by</dt>
-            <dd>{`${weekday(STEPS.cbiToUpsc)}, ${formatDate(STEPS.cbiToUpsc)}`} (CBI&apos;s step, not yours)</dd>
-            <dt className="text-gray-600">Exam, New Delhi only</dt>
-            <dd>{`${weekday(STEPS.examFrom)} ${formatDate(STEPS.examFrom)} and ${weekday(STEPS.examTo)} ${formatDate(STEPS.examTo)}`}</dd>
-          </dl>
-          <p className={P}>
-            The timeline below draws these dates to scale. It also marks two dates the notice gives only as rules, in
-            grey.
-          </p>
-          <Figure
-            src="/images/how-to-check/upsc-cbi-dsp-ldce-2027-deadline-timeline.png"
-            w={820}
-            h={330}
-            alt="Timeline: online form 16 December to 5 January 6 PM; hard copy at CBI HQ by 20 January; CBI HQ to UPSC by 11 February; e-admit card possibly 19 February; exam 27 and 28 February in New Delhi; answer-key window 1 to 5 or 2 to 6 March"
-          >
-            {`The paper copy gets ${TO_CBI} days to reach CBI HQ after the form closes. CBI then has ${CBI_HOLD} days to pass it on to UPSC.`}
-          </Figure>
-        </section>
-
+      <div className={`${WRAP} mt-5 space-y-8`}>
         <div className="lg:[&>section]:grid-cols-1 lg:[&>section>div]:col-span-1">
           <LastDateCountdown
             recruitmentId={ID}
@@ -194,50 +211,6 @@ export default function UpscCbiDspLdcePage() {
             heading="CBI DSP LDCE last date countdown: time left until 6 PM on 5 January"
           />
         </div>
-
-        <nav
-          aria-label="Sections of this CBI DSP LDCE page"
-          className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-12"
-        >
-          <p className="text-sm text-gray-600">Go to a section on the DSP exam dates</p>
-          <ul className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-sm">
-            <li>
-              <a href="#hard-copy" className={A}>
-                The hard copy and proper channel
-              </a>
-            </li>
-            <li>
-              <a href="#form" className={A}>
-                upsconline.nic.in before 6 PM
-              </a>
-            </li>
-            <li>
-              <a href="#after" className={A}>
-                Admit card, exam days, answer keys
-              </a>
-            </li>
-            <li>
-              <a href="#round-2023" className={A}>
-                The 2023 round in numbers
-              </a>
-            </li>
-            <li>
-              <a href="#gaps" className={A}>
-                What the notice leaves out
-              </a>
-            </li>
-            <li>
-              <a href="#check" className={A}>
-                Checking UPSC&apos;s exam page
-              </a>
-            </li>
-            <li>
-              <a href="#faq" className={A}>
-                Date questions from CBI staff
-              </a>
-            </li>
-          </ul>
-        </nav>
 
         <section id="hard-copy" className={CARD} aria-labelledby="hard-copy-title">
           <h2 id="hard-copy-title" className={H2}>
@@ -436,15 +409,6 @@ export default function UpscCbiDspLdcePage() {
             Paras 4.1 and 4.2 on page 4. (1) Para 4.1: online from 16.12.2026 to 05.01.2027, &quot;till 06:00
             P.M.&quot;. (2) Para 4.2: hard copy at CBI Headquarter by 20.01.2027, and on to UPSC by 11.02.2027.
           </Figure>
-
-          <h3 className={`${H3} mt-6`}>What each look at UPSC&apos;s pages found</h3>
-          <ul className="mt-2 space-y-2 text-gray-700">
-            {R.changes.map((c) => (
-              <li key={c.date + c.text.slice(0, 16)}>
-                {formatDate(c.date)}: {c.text}
-              </li>
-            ))}
-          </ul>
         </section>
 
         <section id="faq" className={CARD} aria-labelledby="faq-title">
@@ -476,5 +440,7 @@ export default function UpscCbiDspLdcePage() {
         />
       </div>
     </article>
+    <RelatedAside excludeId={ID} />
+    </>
   );
 }

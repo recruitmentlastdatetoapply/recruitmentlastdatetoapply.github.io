@@ -5,8 +5,10 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import Breadcrumb from '@/components/Breadcrumb';
+import CenterpieceSection from '@/components/CenterpieceSection';
+import RelatedAside from '@/components/RelatedAside';
 import LastDateCountdown from '@/components/recruitment/LastDateCountdown';
+import RecruitmentTimelineSvg from '@/components/recruitment/RecruitmentTimelineSvg';
 import KeyDatesTimeline from '@/components/recruitment/KeyDatesTimeline';
 import ApplicationWindowBar from '@/components/recruitment/ApplicationWindowBar';
 import AgeOnCutoff from '@/components/recruitment/AgeOnCutoff';
@@ -71,7 +73,10 @@ const AGE_BANDS = [
   { ages: `${MGR.max.UR + 1} and above`, open: 'Neither post' },
 ];
 
-const H2 = 'text-2xl font-black text-gray-900';
+const WRAP = 'max-w-[1120px] mx-auto px-4 sm:px-5';
+const CARD = 'scroll-mt-[84px] rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-10 sm:py-7';
+const H2 = 'text-2xl sm:text-3xl font-bold text-gray-900';
+const A = 'text-blue-700 underline';
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -112,67 +117,114 @@ export default function EximBankLastDatePage() {
   };
 
   return (
+    <>
     <article
       data-unique-scope={`recruitment:${ID}`}
       data-names="Exim Bank|Export-Import Bank of India|India Exim Bank|Exim|MT|Management Trainee|Management Trainees|Manager|Managers|IBPS"
-      className="max-w-5xl mx-auto px-4 py-5"
+      className="pb-6"
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(toolSchema).replace(/</g, '\\u003c') }} />
-      <Breadcrumb
-        items={[
+
+      <CenterpieceSection
+        breadcrumb={[
           { name: 'Last dates', url: '/' },
           { name: H1, url: PATH },
         ]}
+        h1={H1}
+        centerpieceText={`Export-Import Bank of India closes ${R.advtNo} (90 Management Trainees, 30 Managers) on ${END_DAY}, ${LAST}, ending registration, edits and fee payment together with no closing hour printed by IBPS or Exim. Printouts stay open until ${PRINT}. General and OBC pay ₹600; SC, ST, PwBD, EWS and women pay ₹100. Age freezes on ${formatDate(AGE_CUTOFF)}; the tentative exam falls in December.`}
+        figureMedia={
+          <RecruitmentTimelineSvg
+            id={ID}
+            title="Exim Bank MT & Manager Schedule"
+            start={R.start}
+            end={R.end}
+            endTime={R.endTime ?? undefined}
+            eligibilityOn={R.eligibilityOn}
+            note="Print-only till 26 Dec 2026; second Saturday bank holiday follows close"
+          />
+        }
+        figureCaption={`Age stops on ${formatDate(AGE_CUTOFF)}, the IBPS portal accepts paid forms ${short(R.start)} through ${LAST}, and printouts remain live till ${PRINT}.`}
+        factsLabel="Exim drive key numbers"
+        facts={[
+          { label: 'Advt number', value: R.advtNo },
+          { label: 'Positions', value: '90 Management Trainees, 30 Managers' },
+          { label: 'Registration & fee', value: <strong>{`${END_DAY}, ${LAST} (no hour)`}</strong> },
+          { label: 'Print window', value: `Until ${PRINT}` },
+          { label: 'Application fee', value: '₹600 (Gen/OBC); ₹100 (SC/ST/PwBD/EWS/women)' },
+          { label: 'Age cut-off', value: formatDate(AGE_CUTOFF) },
+        ]}
+        listTitle="Finish before the Saturday bank holiday"
+        listItems={[
+          <>Pick one post only—submitting both forfeits the earlier fee under p. 1(e).</>,
+          <>Upload photo, signature, left thumbprint and declaration before pressing COMPLETE REGISTRATION.</>,
+          <>Pay inside the same session and keep the e-Receipt; debit SMS alone fails verification.</>,
+          <>Download your application PDF before 26 December 2026 for call-letter records.</>,
+        ]}
+        compactTable={
+          <table className="w-full text-xs border border-gray-200 bg-white">
+            <caption className="caption-top text-left font-semibold text-gray-700 pb-1.5">
+              Exim Bank deadlines &amp; OBC window
+            </caption>
+            <thead className="bg-gray-50">
+              <tr>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Item</th>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Date / rule</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">Application &amp; editing</th>
+                <td className="p-2 border-b font-semibold">{`${short(R.start)} – ${LAST} (no hour)`}</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">OBC certificate window</th>
+                <td className="p-2 border-b">{`Issued on or after ${OBC_FROM}`}</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 text-left font-normal">Tentative written test</th>
+                <td className="p-2">December 2026 (date on call letter)</td>
+              </tr>
+            </tbody>
+          </table>
+        }
+        jumpLabel="Sections in this guide"
+        jumpLinks={[
+          { id: 'official-dates', label: 'Official dates' },
+          { id: 'what-closes', label: 'What closes' },
+          { id: 'counted', label: 'When it counts' },
+          { id: 'before-form', label: 'Uploads ready' },
+          { id: 'payment-problems', label: 'Payment issues' },
+          { id: 'choose-post', label: 'Pick one post' },
+          { id: 'known', label: 'Confirmed vs open' },
+          { id: 'date-change', label: 'Addendum check' },
+          { id: 'after', label: 'After 11 Dec' },
+          { id: 'checklist', label: 'Checklist' },
+        ]}
+        checkedLine={
+          <>
+            {`Advt ${R.advtNo} · Last checked ${CHECKED}, ${CHECK_TIME} by `}
+            <Link href={MAINTAINER_URL} className={A}>
+              {MAINTAINER}
+            </Link>
+            {' · '}
+            <a href="#sources-trail" className={A}>
+              Official sources &amp; update log ↓
+            </a>
+          </>
+        }
       />
 
-      <header className="mb-4">
-        <p className="text-xs font-bold uppercase tracking-wide text-orange-700">
-          Advt. {R.advtNo} · official pages re-read {CHECKED}, {CHECK_TIME}
-        </p>
-        <h1 className="text-[26px] sm:text-4xl font-black text-gray-900 leading-tight mt-1">{H1}</h1>
-        <p className="text-sm text-gray-600 mt-2">
-          <a href={R.noticeUrl} target="_blank" rel="noopener noreferrer" className="text-blue-700 underline">
-            advertisement PDF
-          </a>{' '}
-          ·{' '}
-          <a href={ADDENDUM} target="_blank" rel="noopener noreferrer" className="text-blue-700 underline">
-            20 Nov addendum
-          </a>{' '}
-          ·{' '}
-          <a href={R.applyUrl} target="_blank" rel="noopener noreferrer" className="text-blue-700 underline">
-            application form
-          </a>{' '}
-          · by{' '}
-          <Link href={MAINTAINER_URL} className="text-blue-700 underline">
-            {MAINTAINER}
-          </Link>
-        </p>
-      </header>
+      <div className={`${WRAP} mt-5 space-y-8`}>
+        <div className="lg:[&>section]:grid-cols-1 lg:[&>section>div]:col-span-1">
+          <LastDateCountdown recruitmentId={ID} label="Exim Bank MT and Manager" />
+        </div>
 
-      <div className="rounded-2xl bg-gray-900 text-white p-4 sm:p-5 mb-5">
-        <p className="text-xs font-bold uppercase tracking-wide text-orange-300">Last date for Exim Bank MT and Manager</p>
-        <p className="text-2xl sm:text-3xl font-black mt-1">
-          {END_DAY}, {LAST}
-        </p>
-        <ul className="mt-2 space-y-1 text-gray-100 text-base leading-relaxed">
-          <li>Registration, fee payment and edits all end that day.</li>
-          <li>Printing your submitted application continues until {PRINT}.</li>
-          <li>Neither Exim nor IBPS gives a closing hour.</li>
-          <li>
-            No extension or date change as of {CHECKED}, {CHECK_TIME}.
-          </li>
-        </ul>
-      </div>
-
-      <LastDateCountdown recruitmentId={ID} label="Exim Bank MT and Manager" />
-
-      <div className="max-w-3xl">
         {/* 1 */}
-        <section id="official-dates" className="mt-10 scroll-mt-6" aria-labelledby="official-title">
+        <section id="official-dates" className={CARD} aria-labelledby="official-title">
           <h2 id="official-title" className={H2}>
             Official dates and where each is printed
           </h2>
-          <p className="text-gray-700 mt-2">
+          <p className="text-gray-700 mt-2 max-w-[72ch]">
             Exim’s advertisement gives only the opening day, one combined closing day and a month for the test. The editing and
             printing dates exist only on the IBPS form, which most summaries skip.
           </p>
@@ -215,11 +267,11 @@ export default function EximBankLastDatePage() {
         </section>
 
         {/* 2 */}
-        <section id="what-closes" className="mt-10 scroll-mt-6" aria-labelledby="closes-title">
+        <section id="what-closes" className={CARD} aria-labelledby="closes-title">
           <h2 id="closes-title" className={H2}>
             What 11 December actually closes
           </h2>
-          <p className="text-gray-700 mt-2">
+          <p className="text-gray-700 mt-2 max-w-[72ch]">
             From {START} the form stays open for {OPEN_DAYS} days, the first and last included; {OPEN_WEEKENDS} of those are a
             Saturday or Sunday. Then the form goes print-only for another {PRINT_ONLY_DAYS} days.
           </p>
@@ -268,11 +320,11 @@ export default function EximBankLastDatePage() {
         </section>
 
         {/* 3 */}
-        <section id="counted" className="mt-10 scroll-mt-6" aria-labelledby="counted-title">
+        <section id="counted" className={CARD} aria-labelledby="counted-title">
           <h2 id="counted-title" className={H2}>
             Started is not completed: when Exim counts your application
           </h2>
-          <p className="text-gray-700 mt-2">
+          <p className="text-gray-700 mt-2 max-w-[72ch]">
             Exim’s form locks first, at COMPLETE REGISTRATION, and only then opens the Payment tab. That creates a stage where you can no longer fix anything and have still not
             applied.
           </p>
@@ -296,11 +348,11 @@ export default function EximBankLastDatePage() {
         </section>
 
         {/* 4 */}
-        <section id="before-form" className="mt-10 scroll-mt-6" aria-labelledby="before-title">
+        <section id="before-form" className={CARD} aria-labelledby="before-title">
           <h2 id="before-title" className={H2}>
             Before you open the form
           </h2>
-          <p className="text-gray-700 mt-2">
+          <p className="text-gray-700 mt-2 max-w-[72ch]">
             The application is not registered until the photo, signature, thumb impression and declaration are uploaded, and
             the Preview tab is your last look before the lock. Having these ready turns a two-sitting job into one.
           </p>
@@ -319,11 +371,11 @@ export default function EximBankLastDatePage() {
         </section>
 
         {/* 5 */}
-        <section id="payment-problems" className="mt-10 scroll-mt-6" aria-labelledby="payment-title">
+        <section id="payment-problems" className={CARD} aria-labelledby="payment-title">
           <h2 id="payment-title" className={H2}>
             When payment and confirmation disagree
           </h2>
-          <p className="text-gray-700 mt-2">
+          <p className="text-gray-700 mt-2 max-w-[72ch]">
             The e-Receipt is the one signal Exim treats as success. A bank SMS, a registration email or a filled form is not.
             When those disagree with each other, this is what the official documents say to do.
           </p>
@@ -363,11 +415,11 @@ export default function EximBankLastDatePage() {
         </section>
 
         {/* 6 */}
-        <section id="choose-post" className="mt-10 scroll-mt-6" aria-labelledby="choose-title">
+        <section id="choose-post" className={CARD} aria-labelledby="choose-title">
           <h2 id="choose-title" className={H2}>
             One deadline, two posts: choose once
           </h2>
-          <p className="text-gray-700 mt-2">
+          <p className="text-gray-700 mt-2 max-w-[72ch]">
             The advertisement allows one post per person. Register for both and Exim keeps only your latest completed
             registration, the one with the higher number; the fee on the other is forfeited. <Ref>p. 1(e)</Ref> Decide before
             you lock the form, not after.
@@ -403,7 +455,7 @@ export default function EximBankLastDatePage() {
         </section>
 
         {/* 7 */}
-        <section id="known" className="mt-10 scroll-mt-6" aria-labelledby="known-title">
+        <section id="known" className={CARD} aria-labelledby="known-title">
           <h2 id="known-title" className={H2}>
             Confirmed, tentative and not yet known
           </h2>
@@ -442,7 +494,7 @@ export default function EximBankLastDatePage() {
         </section>
 
         {/* 8 */}
-        <section id="date-change" className="mt-10 scroll-mt-6" aria-labelledby="change-title">
+        <section id="date-change" className={CARD} aria-labelledby="change-title">
           <h2 id="change-title" className={H2}>
             Exim’s 20 November addendum changed a post, not 11 December
           </h2>
@@ -518,11 +570,11 @@ export default function EximBankLastDatePage() {
         </section>
 
         {/* 9 */}
-        <section id="after" className="mt-10 scroll-mt-6" aria-labelledby="after-title">
+        <section id="after" className={CARD} aria-labelledby="after-title">
           <h2 id="after-title" className={H2}>
             After 11 December
           </h2>
-          <p className="text-gray-700 mt-2">
+          <p className="text-gray-700 mt-2 max-w-[72ch]">
             The form stops taking applications, payments and edits. Until {PRINT} you can still log in to re-print. Then the
             wait is for the written test call letter, which you download yourself from Exim’s website; an email or SMS alert
             may also come, so check junk folders. <Ref>Important Points 6 and 8</Ref>
@@ -552,7 +604,7 @@ export default function EximBankLastDatePage() {
         </section>
 
         {/* 10 */}
-        <section id="checklist" className="mt-10 scroll-mt-6" aria-labelledby="checklist-title">
+        <section id="checklist" className={CARD} aria-labelledby="checklist-title">
           <h2 id="checklist-title" className={H2}>
             Exim Bank to-do, ending with the 26 December printout
           </h2>
@@ -587,5 +639,7 @@ export default function EximBankLastDatePage() {
         />
       </div>
     </article>
+    <RelatedAside excludeId={ID} />
+    </>
   );
 }

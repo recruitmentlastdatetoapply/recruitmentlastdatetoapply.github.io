@@ -5,8 +5,10 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import Breadcrumb from '@/components/Breadcrumb';
+import CenterpieceSection from '@/components/CenterpieceSection';
+import RelatedAside from '@/components/RelatedAside';
 import LastDateCountdown from '@/components/recruitment/LastDateCountdown';
+import RecruitmentTimelineSvg from '@/components/recruitment/RecruitmentTimelineSvg';
 import KeyDatesTimeline from '@/components/recruitment/KeyDatesTimeline';
 import ApplicationWindowBar from '@/components/recruitment/ApplicationWindowBar';
 import PriorityTracker from '@/components/recruitment/PriorityTracker';
@@ -40,7 +42,10 @@ const PRINT_TAIL = daysBetween(R.end, R.printEnd!);
 const END_DAY = weekday(R.end);
 const DESCRIPTION = `SBI Rajbhasha Adhikari 2026 closes on ${END_DAY} ${LAST} for registration, fee and edits together; printing runs to ${PRINT}. What the date means, how to verify an extension, and a deadline checklist.`;
 
+const WRAP = 'max-w-[1120px] mx-auto px-4 sm:px-5';
+const CARD = 'scroll-mt-[84px] rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-10 sm:py-7';
 const H2 = 'text-2xl font-black text-gray-900';
+const A = 'text-blue-700 underline';
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -123,65 +128,119 @@ export default function SbiRajbhashaAdhikariLastDatePage() {
   };
 
   return (
+    <>
     <article
       data-unique-scope={`recruitment:${ID}`}
       data-names="SBI|State Bank of India|Rajbhasha Adhikari|राजभाषा अधिकारी|IBPS"
-      className="max-w-5xl mx-auto px-4 py-5"
+      className="pb-6"
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(toolSchema).replace(/</g, '\\u003c') }} />
-      <Breadcrumb
-        items={[
+
+      <CenterpieceSection
+        breadcrumb={[
           { name: 'Last dates', url: '/' },
           { name: H1, url: PATH },
         ]}
+        h1={H1}
+        centerpieceText={`State Bank of India’s Rajbhasha Adhikari (JMGS-I, Advt. ${R.advtNo}, 21 posts) closes registration, fee payment and edits together on ${END_DAY}, ${LAST}, with no closing hour printed on sbi.bank.in or the IBPS form. Fee is ₹750 (SC/ST/PwBD nil), age and degree count on 31 October 2026, printing stays open till ${PRINT}, and no extension appeared as of ${CHECKED}.`}
+        figureMedia={
+          <RecruitmentTimelineSvg
+            id={ID}
+            title="SBI Rajbhasha Adhikari 2026 dates"
+            start={R.start}
+            end={R.end}
+            endTime={R.endTime ?? undefined}
+            eligibilityOn={R.eligibilityOn}
+            noticeDate={R.noticeDate}
+            note="No closing hour printed; print copy open until 4 Jan 2027"
+          />
+        }
+        figureCaption="SBI Rajbhasha Adhikari 2026 counts age and degree on 31 October, runs 21 calendar days from 30 November to 20 December with no printed hour, and ends printing on 4 January 2027."
+        factsLabel="CRPD/SCO/2026-27/32 key dates"
+        facts={[
+          { label: 'Last date', value: <strong>{`${END_DAY}, ${LAST} (no hour printed)`}</strong> },
+          { label: 'Application opens', value: START },
+          { label: 'Fee & edit close', value: `${LAST} (same day)` },
+          { label: 'Print-only end', value: PRINT },
+          { label: 'Age & degree cut-off', value: '31 Oct 2026 (OBC-NCL on last date)' },
+          { label: 'Vacancies & fee', value: '21 posts · ₹750 (SC/ST/PwBD nil)' },
+        ]}
+        listTitle="Wrap up before Sunday 20 December"
+        listItems={[
+          <>Prepare JPG scans and up to 10 A4 PDFs under 500 KB before opening IBPS (only 3 draft reopens).</>,
+          <>Pay ₹750 on Saturday 19 December while bank branches are open to handle failed debits.</>,
+          <>Verify Re-Print inside the IBPS login shows your fee e-receipt—saved drafts do not count.</>,
+          <>Download the final form and e-receipt before {PRINT} for interview verification.</>,
+        ]}
+        compactTable={
+          <table className="w-full text-xs border border-gray-200 bg-white">
+            <caption className="caption-top text-left font-semibold text-gray-700 pb-1.5">
+              SBI Rajbhasha Adhikari 2026 milestones
+            </caption>
+            <thead className="bg-gray-50">
+              <tr>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Stage</th>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Date / note</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">Form &amp; fee window</th>
+                <td className="p-2 border-b font-semibold">{`${START} – ${LAST}`}</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">Edit unpaid draft</th>
+                <td className="p-2 border-b">{`Closes ${LAST}`}</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">Re-print copy</th>
+                <td className="p-2 border-b">{`Till ${PRINT}`}</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 text-left font-normal">Online test (tentative)</th>
+                <td className="p-2">January 2027</td>
+              </tr>
+            </tbody>
+          </table>
+        }
+        jumpLinks={[
+          { id: 'closing-date', label: 'Closing date' },
+          { id: 'window', label: 'Window length' },
+          { id: 'meaning', label: 'What it means' },
+          { id: 'submission', label: 'Four stages' },
+          { id: 'extension', label: 'Extension record' },
+          { id: 'verify', label: 'Verify online' },
+          { id: 'after-close', label: 'After closing' },
+          { id: 'dates', label: 'Timeline' },
+          { id: 'checklist', label: 'Checklist' },
+        ]}
+        checkedLine={
+          <>
+            {`Advt. ${R.advtNo} · Last checked ${CHECKED}, 10:40 AM IST by `}
+            <Link href={MAINTAINER_URL} className={A}>
+              {MAINTAINER}
+            </Link>
+            {' · '}
+            <a href="#sources-trail" className={A}>
+              Official sources &amp; update log ↓
+            </a>
+          </>
+        }
       />
 
-      <header className="mb-4">
-        <p className="text-xs font-bold uppercase tracking-wide text-orange-700">
-          Advt. {R.advtNo} · sources re-checked {CHECKED}, 10:40 AM IST
-        </p>
-        <h1 className="text-[26px] sm:text-4xl font-black text-gray-900 leading-tight mt-1">{H1}</h1>
-        <p className="text-gray-700 mt-1" lang="hi">
-          SBI {R.hindiName} अंतिम तिथि 2026: {LAST}
-        </p>
-        <p className="text-sm text-gray-600 mt-2">
-          <a href={R.noticeUrl} target="_blank" rel="noopener noreferrer" className="text-blue-700 underline">
-            English PDF
-          </a>{' '}
-          ·{' '}
-          <a href={HINDI_NOTICE} target="_blank" rel="noopener noreferrer" className="text-blue-700 underline">
-            हिंदी PDF
-          </a>{' '}
-          ·{' '}
-          <a href={R.applyUrl} target="_blank" rel="noopener noreferrer" className="text-blue-700 underline">
-            official application page
-          </a>{' '}
-          · by{' '}
-          <Link href={MAINTAINER_URL} className="text-blue-700 underline">
-            {MAINTAINER}
-          </Link>
-        </p>
-      </header>
+      <div className={`${WRAP} mt-5 space-y-8`}>
+        <div className="lg:[&>section]:grid-cols-1 lg:[&>section>div]:col-span-1">
+          <LastDateCountdown recruitmentId={ID} label="SBI Rajbhasha Adhikari" />
+        </div>
 
-      <div className="rounded-2xl bg-gray-900 text-white p-4 sm:p-5 mb-5">
-        <p className="text-xs font-bold uppercase tracking-wide text-orange-300">Official application closing date</p>
-        <p className="text-2xl sm:text-3xl font-black mt-1">
-          {END_DAY}, {LAST}
-        </p>
-        <p className="text-base leading-relaxed mt-2 text-gray-100">
-          One date closes three things at once: registration, fee payment and editing. No closing hour is printed. Only
-          printing continues, until {PRINT}. No extension has been announced.
-        </p>
-      </div>
-
-      <LastDateCountdown recruitmentId={ID} label="SBI Rajbhasha Adhikari" />
-
-      <div className="max-w-3xl">
         {/* 1 */}
-        <section id="closing-date" className="mt-10 scroll-mt-6" aria-labelledby="closing-title">
+        <section id="closing-date" className={CARD} aria-labelledby="closing-title">
           <h2 id="closing-title" className={H2}>
             SBI Rajbhasha Adhikari 2026 – Official Application Closing Date
           </h2>
+          <p className="text-gray-700 mt-2" lang="hi">
+            SBI {R.hindiName} अंतिम तिथि 2026: {LAST}
+          </p>
           <p className="text-gray-700 mt-2">
             The dates are split across three official places, and two of them appear only on the IBPS form. This is where each
             one is printed.
@@ -216,7 +275,7 @@ export default function SbiRajbhashaAdhikariLastDatePage() {
         </section>
 
         {/* 2 */}
-        <section id="window" className="mt-10 scroll-mt-6" aria-labelledby="window-title">
+        <section id="window" className={CARD} aria-labelledby="window-title">
           <h2 id="window-title" className={H2}>
             How Long Is the SBI Rajbhasha Adhikari Application Window Open?
           </h2>
@@ -246,7 +305,7 @@ export default function SbiRajbhashaAdhikariLastDatePage() {
         </section>
 
         {/* 3 */}
-        <section id="meaning" className="mt-10 scroll-mt-6" aria-labelledby="meaning-title">
+        <section id="meaning" className={CARD} aria-labelledby="meaning-title">
           <h2 id="meaning-title" className={H2}>
             What Does the Application Closing Date Actually Mean?
           </h2>
@@ -281,7 +340,7 @@ export default function SbiRajbhashaAdhikariLastDatePage() {
         </section>
 
         {/* 4 */}
-        <section id="submission" className="mt-10 scroll-mt-6" aria-labelledby="submission-title">
+        <section id="submission" className={CARD} aria-labelledby="submission-title">
           <h2 id="submission-title" className={H2}>
             Application Deadline vs Final Submission – Understand the Difference
           </h2>
@@ -317,7 +376,7 @@ export default function SbiRajbhashaAdhikariLastDatePage() {
         </section>
 
         {/* 5 */}
-        <section id="extension" className="mt-10 scroll-mt-6" aria-labelledby="ext-title">
+        <section id="extension" className={CARD} aria-labelledby="ext-title">
           <h2 id="ext-title" className={H2}>
             Has SBI Extended the Rajbhasha Adhikari Last Date 2026?
           </h2>
@@ -416,20 +475,10 @@ export default function SbiRajbhashaAdhikariLastDatePage() {
             </li>
           </ol>
           <p className="text-sm text-gray-700 mt-2">This page would update the countdown and add the source and time to the log below.</p>
-
-          <h3 className="text-lg font-black text-gray-900 mt-6">Verification log</h3>
-          <ul className="mt-2 space-y-2 text-sm">
-            {[...R.changes].reverse().map((c) => (
-              <li key={c.text} className="rounded-lg border border-gray-200 bg-white p-3">
-                <span className="font-semibold text-gray-900">{formatDate(c.date)}:</span>{' '}
-                <span className="text-gray-700">{c.text}</span>
-              </li>
-            ))}
-          </ul>
         </section>
 
         {/* 6 */}
-        <section id="verify" className="mt-10 scroll-mt-6" aria-labelledby="verify-title">
+        <section id="verify" className={CARD} aria-labelledby="verify-title">
           <h2 id="verify-title" className={H2}>
             How to Verify the Latest Official Application Deadline
           </h2>
@@ -493,7 +542,7 @@ export default function SbiRajbhashaAdhikariLastDatePage() {
         </section>
 
         {/* 7 */}
-        <section id="after-close" className="mt-10 scroll-mt-6" aria-labelledby="after-title">
+        <section id="after-close" className={CARD} aria-labelledby="after-title">
           <h2 id="after-title" className={H2}>
             What Happens When the SBI Rajbhasha Adhikari Application Window Closes?
           </h2>
@@ -521,7 +570,7 @@ export default function SbiRajbhashaAdhikariLastDatePage() {
         </section>
 
         {/* 8 */}
-        <section id="dates" className="mt-10 scroll-mt-6" aria-labelledby="dates-title">
+        <section id="dates" className={CARD} aria-labelledby="dates-title">
           <h2 id="dates-title" className={H2}>
             Important Dates Before and After the Application Deadline
           </h2>
@@ -546,7 +595,7 @@ export default function SbiRajbhashaAdhikariLastDatePage() {
         </section>
 
         {/* 9 */}
-        <section id="checklist" className="mt-10 scroll-mt-6" aria-labelledby="checklist-title">
+        <section id="checklist" className={CARD} aria-labelledby="checklist-title">
           <h2 id="checklist-title" className={H2}>
             SBI Rajbhasha Adhikari Last Date 2026 – Final Deadline Checklist
           </h2>
@@ -570,6 +619,7 @@ export default function SbiRajbhashaAdhikariLastDatePage() {
             },
           ]}
           updates={[
+            ...R.changes,
             { date: '2026-12-02', text: 'Page published.' },
             { date: '2026-12-02', text: 'Correction: added the 4 Jan 2027 print deadline, which was missing.' },
             {
@@ -580,5 +630,7 @@ export default function SbiRajbhashaAdhikariLastDatePage() {
         />
       </div>
     </article>
+    <RelatedAside excludeId={ID} />
+    </>
   );
 }

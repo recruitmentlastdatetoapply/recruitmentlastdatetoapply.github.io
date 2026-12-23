@@ -4,8 +4,10 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import Breadcrumb from '@/components/Breadcrumb';
+import CenterpieceSection from '@/components/CenterpieceSection';
+import RelatedAside from '@/components/RelatedAside';
 import LastDateCountdown from '@/components/recruitment/LastDateCountdown';
+import RecruitmentTimelineSvg from '@/components/recruitment/RecruitmentTimelineSvg';
 import AgeOnCutoff from '@/components/recruitment/AgeOnCutoff';
 import PriorityTracker from '@/components/recruitment/PriorityTracker';
 import PageTrail from '@/components/recruitment/PageTrail';
@@ -20,7 +22,6 @@ import {
   HELPDESK,
   JK_DISTRICTS,
   LADAKH,
-  NAPS_LOGIN,
   ROI_APRIL,
   STEPS,
   STIPEND,
@@ -85,7 +86,9 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 };
 
-const H2 = 'text-2xl font-black text-gray-900';
+const WRAP = 'max-w-[1120px] mx-auto px-4 sm:px-5';
+const CARD = 'scroll-mt-[84px] rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-10 sm:py-7';
+const H2 = 'text-2xl sm:text-3xl font-bold text-gray-900';
 const LINK = 'text-blue-700 underline';
 const CELL = 'px-3 py-2 align-top';
 
@@ -127,65 +130,124 @@ export default function JkBankApprenticeLastDatePage() {
   };
 
   return (
+    <>
     <article
       data-unique-scope={`recruitment:${ID}`}
       data-names="Jammu & Kashmir Bank Limited|Jammu and Kashmir Bank Limited|Jammu & Kashmir Bank|Jammu and Kashmir Bank|J&K Bank|JK Bank|JKB|Apprentices|Apprentice"
-      className="max-w-5xl mx-auto px-4 py-5"
+      className="pb-6"
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(toolSchema).replace(/</g, '\\u003c') }} />
-      <Breadcrumb
-        items={[
+
+      <CenterpieceSection
+        breadcrumb={[
           { name: 'Last dates', url: '/' },
           { name: H1, url: PATH },
         ]}
+        h1={H1}
+        centerpieceText={`J&K Bank's apprentice drive (${R.advtNo}, ${TOTAL_DEC} NAPS seats in J&K and Ladakh) shuts Step A on apprenticeshipindia.gov.in on ${wd(NAPS_END)}, ${formatDate(NAPS_END)}, with no hour printed. Step B—an emailed Additional Application Form—runs ${short(FORM_FROM)} to ${formatDate(R.end)}. No fee or written test applies; district rank uses degree marks, and UR age 20–28 is judged on ${formatDate(CUTOFF)}.`}
+        figureMedia={
+          <RecruitmentTimelineSvg
+            id={ID}
+            title="J&K Bank Apprentice 2026 cut-off and form window"
+            start={R.start}
+            end={R.end}
+            endTime={R.endTime ?? undefined}
+            eligibilityOn={R.eligibilityOn}
+            noticeDate={R.noticeDate}
+            note="Step A on NAPS shuts 21 Dec; emailed Step B runs 22–26 Dec."
+          />
+        }
+        figureCaption="J&K Bank Apprentice timeline: age cut-off falls on 1 October 2026, Step A closes on NAPS on 21 December, and the emailed Step B form runs through 26 December."
+        factsLabel="J&K Bank Apprentice 2026 facts"
+        facts={[
+          { label: 'Total seats', value: `${TOTAL_DEC} (${JK_DEC} J&K, ${LA_DEC} Ladakh)` },
+          {
+            label: 'Step A (NAPS)',
+            value: (
+              <>
+                <strong>{`${wd(NAPS_END)}, ${formatDate(NAPS_END)}`}</strong> (no hour)
+              </>
+            ),
+          },
+          { label: 'Step B (emailed form)', value: `${short(FORM_FROM)}–${formatDate(R.end)} (no hour)` },
+          { label: 'Age cut-off', value: `${formatDate(CUTOFF)} (20–28 UR; 35 cap)` },
+          { label: 'Selection & fee', value: 'Graduation % merit; no test, no fee' },
+          { label: 'Monthly stipend', value: `${inr(PAY_DEC)} + up to ${inr(STIPEND.conveyance)} conveyance` },
+        ]}
+        listTitle="Complete both steps in sequence"
+        listItems={[
+          <>Link Aadhaar, mobile and bank account with DBT active, generate a Beneficiary ID, and hit 100% on NAPS.</>,
+          <>Combine domicile and category PDFs under Supporting Document; add graduation marks sheet and Class X copy.</>,
+          <>Search and apply to the December NAPS opportunity (not April&apos;s IBPS jkbamar26 link) before 21 December.</>,
+          <>Open the emailed Step B form link from 22 December and enter exact aggregate graduation percentage by 26 Dec.</>,
+        ]}
+        compactTable={
+          <table className="w-full text-xs border border-gray-200 bg-white">
+            <caption className="caption-top text-left font-semibold text-gray-700 pb-1.5">
+              J&amp;K Bank Apprentice two-step dates &amp; stipend
+            </caption>
+            <thead className="bg-gray-50">
+              <tr>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Stage / item</th>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Date / figure</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">Step A (NAPS portal)</th>
+                <td className="p-2 border-b font-semibold">{`7–21 Dec 2026 (${NAPS_DAYS} days)`}</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">Step B (emailed form)</th>
+                <td className="p-2 border-b font-semibold">{`22–26 Dec 2026 (${FORM_DAYS} days)`}</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">Outside-UT seats</th>
+                <td className="p-2 border-b">{`0 (down from ${ROI_APR} in April)`}</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 text-left font-normal">Monthly stipend split</th>
+                <td className="p-2">{`${inr(STIPEND.dec.bank)} bank + ${inr(STIPEND.dec.govt)} DBT`}</td>
+              </tr>
+            </tbody>
+          </table>
+        }
+        jumpLabel="Sections in this J&K Bank guide"
+        jumpLinks={[
+          { id: 'two-steps', label: 'Step A & Step B' },
+          { id: 'districts', label: 'District seats' },
+          { id: 'merit', label: 'Graduation % merit' },
+          { id: 'age', label: 'Age on 1 Oct' },
+          { id: 'stipend', label: 'Monthly stipend' },
+          { id: 'april', label: 'April 2026 drive' },
+          { id: 'on-jkb', label: 'Checking jkb.bank.in' },
+          { id: 'tick-off', label: 'Checklist' },
+          { id: 'faq', label: 'FAQ' },
+        ]}
+        checkedLine={
+          <>
+            {`Ref. ${R.advtNo} · Last checked ${formatDate(R.checkedOn)}, ${TAB_READ} by `}
+            <Link href={MAINTAINER_URL} className={LINK}>
+              {MAINTAINER}
+            </Link>
+            {' · '}
+            <a href="#sources-trail" className={LINK}>
+              Official sources &amp; update log ↓
+            </a>
+          </>
+        }
       />
 
-      <header className="mb-4">
-        <p className="text-xs font-bold uppercase tracking-wide text-orange-700">
-          Ref. {R.advtNo} · Apprentices Act, 1961 · signed {formatDate(R.noticeDate!)}
-        </p>
-        <h1 className="text-[26px] sm:text-4xl font-black text-gray-900 leading-tight mt-1">{H1}</h1>
-        <p className="text-sm text-gray-600 mt-2">
-          <a href={R.noticeUrl} target="_blank" rel="noopener noreferrer" className={LINK}>
-            Annexure-B.pdf (7 pages)
-          </a>{' '}
-          ·{' '}
-          <a href={NAPS_LOGIN} target="_blank" rel="noopener noreferrer" className={LINK}>
-            NAPS candidate login
-          </a>{' '}
-          · by{' '}
-          <Link href={MAINTAINER_URL} className={LINK}>
-            {MAINTAINER}
-          </Link>
-        </p>
-      </header>
+      <div className={`${WRAP} mt-5 space-y-8`}>
+        <div className="lg:[&>section]:grid-cols-1 lg:[&>section>div]:col-span-1">
+          <LastDateCountdown recruitmentId={ID} label="J&K Bank apprentice Step B form" />
+        </div>
 
-      <div className="rounded-2xl bg-gray-900 text-white p-4 sm:p-5 mb-5">
-        <p className="text-sm text-orange-300 font-bold">Apply on NAPS no later than</p>
-        <p className="text-2xl sm:text-3xl font-black mt-1">
-          {wd(NAPS_END)}, {formatDate(NAPS_END)}
-        </p>
-        <p className="text-base text-gray-100 mt-1">
-          The {formatDate(R.end)} on page 1 closes Step B, a form whose link J&K Bank emails from {short(FORM_FROM)} only to
-          people who already applied to its NAPS opportunity. Neither step has a printed closing hour.
-        </p>
-        <ul className="mt-3 space-y-1 text-gray-100 text-base leading-relaxed list-disc pl-5">
-          <li>No written test and no fee appear anywhere in the notice: rank is graduation percentage, district by district.</li>
-          <li>
-            Domiciles of J&K and Ladakh only; April&apos;s {ROI_APR} seats in Delhi, Mumbai, Lucknow, Bangalore and Mohali are gone.
-          </li>
-          <li>Age 20–28 is counted on {formatDate(CUTOFF)}, a date that passed before the notice was signed.</li>
-        </ul>
-      </div>
-
-      <LastDateCountdown recruitmentId={ID} label="J&K Bank apprentice Step B form" />
-
-      <div className="max-w-3xl">
-        <section id="two-steps" className="mt-10 scroll-mt-6" aria-labelledby="two-steps-title">
+        <section id="two-steps" className={CARD} aria-labelledby="two-steps-title">
           <h2 id="two-steps-title" className={H2}>
             Step A closes {daysBetween(NAPS_END, R.end)} days before the date everyone quotes
           </h2>
-          <p className="mt-3 text-gray-800 leading-relaxed">
+          <p className="mt-3 text-gray-800 leading-relaxed max-w-[72ch]">
             Page 5 of the notice splits one application between the NAPS portal and a second form, and page 1 prints only the outer dates. Step A gets{' '}
             {NAPS_DAYS} days; Step B gets {FORM_DAYS}. The bank states that both are compulsory, in that order.
           </p>
@@ -213,23 +275,23 @@ export default function JkBankApprenticeLastDatePage() {
               </tbody>
             </table>
           </div>
-          <p className="mt-4 text-gray-800 leading-relaxed">
+          <p className="mt-4 text-gray-800 leading-relaxed max-w-[72ch]">
             The NAPS side can stall on things the bank does not control. Page 6 wants your mobile, Aadhaar and bank account
             linked to one another with DBT switched on, a Beneficiary ID generated on the portal and the profile at 100%. If
             any of those is pending, sort it out in the first week, not on {short(NAPS_END)}.
           </p>
-          <p className="mt-3 text-gray-800 leading-relaxed">
+          <p className="mt-3 text-gray-800 leading-relaxed max-w-[72ch]">
             Two uploads are easy to get wrong. The Step A note asks for domicile and category certificates as a single PDF under
             the Supporting Document tab, while page 6 separately lists the graduation marks sheet and the Class X certificate as
             uploads whose absence means outright rejection.
           </p>
         </section>
 
-        <section id="districts" className="mt-10 scroll-mt-6" aria-labelledby="districts-title">
+        <section id="districts" className={CARD} aria-labelledby="districts-title">
           <h2 id="districts-title" className={H2}>
             Same {TOTAL_DEC} as April, drawn on a different map
           </h2>
-          <p className="mt-3 text-gray-800 leading-relaxed">
+          <p className="mt-3 text-gray-800 leading-relaxed max-w-[72ch]">
             April&apos;s notice also offered {TOTAL_APR} seats. This time J&K&apos;s districts hold {JK_DEC} (up from {JK_APR})
             and Ladakh {LA_DEC} (up from {LA_APR}), because the {ROI_APR} outside-UT seats were not carried over. {GAINED} of
             the 20 J&K districts gained.{' '}
@@ -289,16 +351,16 @@ export default function JkBankApprenticeLastDatePage() {
           </p>
         </section>
 
-        <section id="merit" className="mt-10 scroll-mt-6" aria-labelledby="merit-title">
+        <section id="merit" className={CARD} aria-labelledby="merit-title">
           <h2 id="merit-title" className={H2}>
             Ranked on your degree marks, to two decimals
           </h2>
-          <p className="mt-3 text-gray-800 leading-relaxed">
+          <p className="mt-3 text-gray-800 leading-relaxed max-w-[72ch]">
             Clause 04 replaces April&apos;s 100-question online test with a district-wise list in descending order of graduation
             percentage. The percentage is total marks in all subjects of all semesters or years, divided by the aggregate
             maximum, times 100. Where two candidates tie, the older one goes first.
           </p>
-          <ul className="mt-3 space-y-2 text-gray-800 leading-relaxed list-disc pl-5">
+          <ul className="mt-3 space-y-2 text-gray-800 leading-relaxed max-w-[72ch] list-disc pl-5">
             <li>
               CGPA or OGPA holders convert it themselves, enter the result, and later show a certificate from the university
               stating its conversion rule.
@@ -309,7 +371,7 @@ export default function JkBankApprenticeLastDatePage() {
             </li>
             <li>A wait list of half the seats lasts a year, or until the next engagement exercise if that comes sooner.</li>
           </ul>
-          <p className="mt-3 text-gray-800 leading-relaxed">
+          <p className="mt-3 text-gray-800 leading-relaxed max-w-[72ch]">
             For comparison, April&apos;s candidates paid {inr(700)} (UR) or {inr(500)} (reserved) and sat &quot;General Awareness & English Comprehension&quot; and &quot;Quantitative Aptitude & Reasoning Ability&quot;, 50
             marks each, on{' '}
             {formatDate(A.exam)}. The{' '}
@@ -320,11 +382,11 @@ export default function JkBankApprenticeLastDatePage() {
           </p>
         </section>
 
-        <section id="age" className="mt-10 scroll-mt-6" aria-labelledby="age-title">
+        <section id="age" className={CARD} aria-labelledby="age-title">
           <h2 id="age-title" className={H2}>
             Born between 2 Oct 1997 and 1 Oct 2006? That is the UR band on {formatDate(CUTOFF)}
           </h2>
-          <p className="mt-3 text-gray-800 leading-relaxed">
+          <p className="mt-3 text-gray-800 leading-relaxed max-w-[72ch]">
             April&apos;s drive counted age on {formatDate(APRIL_CUTOFF)}; this one moves the date {CUTOFF_SHIFT_MONTHS} months
             on. April also required a degree passed on or after 01.01.2022 and the local language studied in Class 10 or 12;
             neither rule is in the December notice. You must simply be a graduate on the day you apply.
@@ -340,11 +402,11 @@ export default function JkBankApprenticeLastDatePage() {
           </div>
         </section>
 
-        <section id="stipend" className="mt-10 scroll-mt-6" aria-labelledby="stipend-title">
+        <section id="stipend" className={CARD} aria-labelledby="stipend-title">
           <h2 id="stipend-title" className={H2}>
             {inr(PAY_DEC)} a month, {inr(PAY_APR - PAY_DEC)} below April&apos;s figure
           </h2>
-          <p className="mt-3 text-gray-800 leading-relaxed">
+          <p className="mt-3 text-gray-800 leading-relaxed max-w-[72ch]">
             The bank&apos;s own share rose from {inr(STIPEND.apr.bank)} to {inr(STIPEND.dec.bank)}, but the Government&apos;s DBT
             part fell from {inr(STIPEND.apr.govt)} to {inr(STIPEND.dec.govt)}. That DBT part is paid only to first-time
             apprentices under 35. Up to {inr(STIPEND.conveyance)} conveyance is added on self-declaration. Training runs 10 AM to
@@ -352,11 +414,11 @@ export default function JkBankApprenticeLastDatePage() {
           </p>
         </section>
 
-        <section id="april" className="mt-10 scroll-mt-6" aria-labelledby="april-title">
+        <section id="april" className={CARD} aria-labelledby="april-title">
           <h2 id="april-title" className={H2}>
             What happened after April&apos;s window shut
           </h2>
-          <p className="mt-3 text-gray-800 leading-relaxed">
+          <p className="mt-3 text-gray-800 leading-relaxed max-w-[72ch]">
             The last apprentice drive is the only record J&K Bank has on this careers tab. It is history, and the December
             process has no exam, so the later stages will not repeat as they were.
           </p>
@@ -400,11 +462,11 @@ export default function JkBankApprenticeLastDatePage() {
           </ol>
         </section>
 
-        <section id="on-jkb" className="mt-10 scroll-mt-6" aria-labelledby="on-jkb-title">
+        <section id="on-jkb" className={CARD} aria-labelledby="on-jkb-title">
           <h2 id="on-jkb-title" className={H2}>
             Reading jkb.bank.in: a filter, an April button, and a file called Annexure-B
           </h2>
-          <p className="mt-3 text-gray-800 leading-relaxed">
+          <p className="mt-3 text-gray-800 leading-relaxed max-w-[72ch]">
             The careers tab mixes auditors, security officers and football players. Its drop-down has an{' '}
             <a href={FILTER_URL} target="_blank" rel="noopener noreferrer" className={LINK}>
               Engagement of Apprentices
@@ -461,7 +523,7 @@ export default function JkBankApprenticeLastDatePage() {
               </figcaption>
             </figure>
           </div>
-          <p className="mt-4 text-gray-800 leading-relaxed">
+          <p className="mt-4 text-gray-800 leading-relaxed max-w-[72ch]">
             Where a change would show: in April the extension came as a separate card, &quot;Extension Notice : Engagement of
             Apprentices&quot;, in the same category. Do not read anything into this notice&apos;s file name. J&K Bank has used
             &quot;Annexure-B (Extension Advertisement)&quot; for extensions of other drives, such as Medical Consultants in
@@ -470,7 +532,7 @@ export default function JkBankApprenticeLastDatePage() {
           </p>
         </section>
 
-        <section id="tick-off" className="mt-10 scroll-mt-6" aria-labelledby="tick-off-title">
+        <section id="tick-off" className={CARD} aria-labelledby="tick-off-title">
           <h2 id="tick-off-title" className={H2}>
             Two deadlines, two lists
           </h2>
@@ -479,7 +541,7 @@ export default function JkBankApprenticeLastDatePage() {
           </div>
         </section>
 
-        <section id="faq" className="mt-10 scroll-mt-6" aria-labelledby="faq-title">
+        <section id="faq" className={CARD} aria-labelledby="faq-title">
           <h2 id="faq-title" className={H2}>
             NAPS, domicile and the Banking Associate bonus
           </h2>
@@ -508,5 +570,7 @@ export default function JkBankApprenticeLastDatePage() {
         />
       </div>
     </article>
+    <RelatedAside excludeId={ID} />
+    </>
   );
 }

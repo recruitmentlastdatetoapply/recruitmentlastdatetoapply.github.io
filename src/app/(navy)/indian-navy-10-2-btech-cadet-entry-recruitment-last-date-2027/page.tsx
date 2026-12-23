@@ -5,7 +5,8 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import Breadcrumb from '@/components/Breadcrumb';
+import CenterpieceSection from '@/components/CenterpieceSection';
+import RelatedAside from '@/components/RelatedAside';
 import BirthWindowCheck from '@/components/recruitment/BirthWindowCheck';
 import LastDateCountdown from '@/components/recruitment/LastDateCountdown';
 import PageTrail from '@/components/recruitment/PageTrail';
@@ -37,13 +38,12 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 };
 
-const WRAP = 'max-w-[1200px] mx-auto px-4 sm:px-8';
-const CARD = 'scroll-mt-6 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-12 sm:py-8';
+const WRAP = 'max-w-[1120px] mx-auto px-4 sm:px-5';
+const CARD = 'scroll-mt-[84px] rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-10 sm:py-7';
 const H2 = 'text-2xl sm:text-3xl font-bold text-gray-900';
-const H3 = 'text-xl font-bold text-gray-900';
 const A = 'text-blue-700 underline';
-const P = 'mt-3 text-gray-800 leading-relaxed';
-const UL = 'mt-3 space-y-1.5 text-gray-800 list-disc pl-5 leading-relaxed';
+const P = 'mt-3 text-gray-800 leading-relaxed max-w-[72ch]';
+const UL = 'mt-3 space-y-1.5 text-gray-800 list-disc pl-5 leading-relaxed max-w-[72ch]';
 const TH = 'p-2 border-b text-left font-semibold';
 const TD = 'p-2 border-b align-top';
 
@@ -97,80 +97,118 @@ export default function NavyBtechCadetEntryPage() {
   };
 
   return (
+    <>
     <article
       data-unique-scope={`recruitment:${ID}`}
       data-names="Indian Navy|Navy|10+2 B.Tech|10+2 (B.Tech)|B.Tech Cadet Entry|Cadet Entry Scheme|Indian Naval Academy|INA|Ezhimala|भारतीय नौसेना"
-      className="pb-12"
+      className="pb-6"
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
-      <div className="border-b border-gray-200 bg-white">
-        <div className={WRAP}>
-          <Breadcrumb
-            items={[
-              { name: 'Home', url: '/' },
-              { name: 'Indian Navy 10+2 B.Tech Cadet Entry last date', url: PATH },
-            ]}
-          />
-        </div>
-      </div>
-
-      <header className="bg-gradient-to-br from-blue-600 to-blue-900 py-12 text-white sm:py-16">
-        <div className={`${WRAP} text-center`}>
-          <h1 className="text-3xl sm:text-5xl font-extrabold leading-tight">{H1}</h1>
-          <p className="mx-auto mt-5 max-w-[820px] text-lg leading-relaxed text-blue-50">
-            {`The Indian Navy 10+2 B.Tech last date for the July 2027 course is ${weekday(R.end)}, ${formatDate(R.end)}. Applications started on ${weekday(R.start)}, ${formatDate(R.start)}. There are ${TOTAL} cadet seats at the Indian Naval Academy, Ezhimala. You need a JEE (Main) 2026 rank to be called for the SSB interview.`}
-          </p>
-          <p className="mt-6">
-            <a
-              href="#dates"
-              className="inline-flex min-h-[48px] items-center rounded-full bg-orange-500 px-7 text-base font-medium text-white hover:bg-orange-600"
-            >
-              Dates and seats ↓
-            </a>
-          </p>
-          <p className="mx-auto mt-6 max-w-[820px] text-sm text-blue-100">
-            <Link href={MAINTAINER_URL} className="text-white underline">
+      <CenterpieceSection
+        breadcrumb={[
+          { name: 'Home', url: '/' },
+          { name: 'Indian Navy 10+2 B.Tech Cadet Entry last date', url: PATH },
+        ]}
+        h1={H1}
+        centerpieceText={`The Indian Navy 10+2 (B.Tech) Cadet Entry for the July 2027 Permanent Commission course (${TOTAL} INA Ezhimala seats: ${SEATS.ME} ME, ${SEATS.ECE} ECE; max ${SEATS.womenMax} women) closes online on ${weekday(R.end)}, ${formatDate(R.end)}, on joinindiannavy.gov.in with no time printed. Births span 2 Jan 2008 to 1 Jul 2010; SSB calls from March 2027 use JEE (Main) 2026 CRL ranks, and no fee is stated.`}
+        figureMedia={
+          <a
+            href="/images/how-to-check/navy-btech-jan-vs-jul-2027.png"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block"
+          >
+            <Image
+              src="/images/how-to-check/navy-btech-jan-vs-jul-2027.png"
+              width={820}
+              height={400}
+              priority
+              alt="Two charts: application windows (Jan 2027 course 29 May to 18 Jun 2026, extended to 29 Jun; Jul 2027 course 18 Dec 2026 to 11 Jan 2027) and allowed birth dates (02 Jul 2007 to 01 Jan 2010, and 02 Jan 2008 to 01 Jul 2010), with the overlap shaded"
+              className="w-full h-auto"
+            />
+          </a>
+        }
+        figureCaption="Jan 2027 vs Jul 2027 Navy B.Tech Cadet Entry: application windows (Jan extended 11 days to 29 Jun 2026) and allowed birth dates with the overlap shaded."
+        factsLabel="Navy 10+2 B.Tech Jul 2027 facts"
+        facts={[
+          { label: 'Application window', value: `${formatDate(R.start)} – ${formatDate(R.end)} (${WINDOW} days)` },
+          {
+            label: 'Last date',
+            value: (
+              <>
+                <strong>{`${weekday(R.end)}, ${formatDate(R.end)}`}</strong> (no hour)
+              </>
+            ),
+          },
+          { label: 'Cadet seats', value: `${TOTAL} (${SEATS.ME} ME, ${SEATS.ECE} ECE; max ${SEATS.womenMax} women)` },
+          { label: 'Birth-date window', value: '2 Jan 2008 to 1 Jul 2010 (inclusive)' },
+          { label: 'Rank basis', value: 'JEE (Main) 2026 CRL (not 2027)' },
+          { label: 'Course & SSB', value: 'INA Ezhimala Jul 2027; SSB from Mar 2027' },
+        ]}
+        listTitle="Before submitting on joinindiannavy.gov.in"
+        listItems={[
+          <>Confirm your Class 10/12 birthday falls from 2 Jan 2008 to 1 Jul 2010, with 70% PCM and 50% English.</>,
+          <>Enter your JEE (Main) 2026 CRL rank and choose ME or ECE—sending two forms cancels both.</>,
+          <>Upload legible JPG/TIFF scans of birth proof, Class 10/12 mark sheets, and a recent colour photo.</>,
+          <>Keep your registered email and phone working until selection ends; submitted forms cannot be edited.</>,
+        ]}
+        compactTable={
+          <table className="w-full text-xs border border-gray-200 bg-white">
+            <caption className="caption-top text-left font-semibold text-gray-700 pb-1.5">
+              Navy 10+2 B.Tech Jul 2027 milestones &amp; prior cycle
+            </caption>
+            <thead className="bg-gray-50">
+              <tr>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Milestone</th>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Detail</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">SSB centres</th>
+                <td className="p-2 border-b">Bengaluru, Bhopal, Kolkata, Visakhapatnam</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">Course begins</th>
+                <td className="p-2 border-b font-semibold">July 2027 (JNU 4-year B.Tech)</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">Fee in advertisement</th>
+                <td className="p-2 border-b">None mentioned</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 text-left font-normal">Jan 2027 cycle window</th>
+                <td className="p-2">{`Extended ${EXTRA_JAN} days to 29 Jun 2026`}</td>
+              </tr>
+            </tbody>
+          </table>
+        }
+        jumpLabel="Sections in this Navy B.Tech guide"
+        jumpLinks={[
+          { id: 'born', label: 'Birth-date window' },
+          { id: 'jee', label: 'JEE (Main) 2026' },
+          { id: 'jan-course', label: 'Jan vs Jul 2027' },
+          { id: 'form', label: 'Scans & form rules' },
+          { id: 'gaps', label: 'Notice gaps' },
+          { id: 'check', label: 'Upcoming Events box' },
+          { id: 'faq', label: 'FAQ' },
+        ]}
+        checkedLine={
+          <>
+            {`Jul 2027 10+2 (B.Tech) Notice · Last checked ${formatDate(R.checkedOn)}, 12:34 PM IST by `}
+            <Link href={MAINTAINER_URL} className={A}>
               {MAINTAINER}
             </Link>
-            {` read the `}
-            <a href={DOCS.advert} target="_blank" rel="noopener noreferrer" className="text-white underline">
-              July 2027 advertisement
+            {' · '}
+            <a href="#sources-trail" className={A}>
+              Official sources &amp; update log ↓
             </a>
-            {' against the January one on '}
-            <a href={DOCS.home} target="_blank" rel="noopener noreferrer" className="text-white underline">
-              joinindiannavy.gov.in
-            </a>
-            {`, ${formatDate(R.checkedOn)}.`}
-          </p>
-        </div>
-      </header>
+          </>
+        }
+      />
 
-      <div className={`${WRAP} mt-8 space-y-8`}>
-        <section id="dates" className={CARD} aria-labelledby="dates-title">
-          <h2 id="dates-title" className={H2}>
-            The Indian Navy 10+2 B.Tech last date on the advertisement: 11 January, after an 18 December start
-          </h2>
-          <p className={P}>
-            {`Both dates sit in a box at the top of the one-page advertisement. The form stays open ${WINDOW} days, counting both ends. The box gives no time of day for closing.`}
-          </p>
-          <dl className="mt-4 grid grid-cols-1 sm:grid-cols-[17rem_1fr] gap-x-4 gap-y-2 rounded-xl border border-gray-200 bg-white p-4 text-gray-800">
-            <dt className="text-gray-600">Date of Opening</dt>
-            <dd>{`${weekday(R.start)}, ${formatDate(R.start)}`}</dd>
-            <dt className="text-gray-600">Last Date for Online Application</dt>
-            <dd>
-              <strong>{`${weekday(R.end)}, ${formatDate(R.end)}`}</strong> (no hour printed)
-            </dd>
-            <dt className="text-gray-600">SSB interviews</dt>
-            <dd>From March 2027, at Bengaluru, Bhopal, Kolkata or Visakhapatnam (para 6.1)</dd>
-            <dt className="text-gray-600">Course starts</dt>
-            <dd>July 2027, a four-year B.Tech at INA Ezhimala; degree from JNU (para 8.1)</dd>
-          </dl>
-          <p className={P}>
-            {`Seats: ${SEATS.ME} in Mechanical Engineering (ME) and ${SEATS.ECE} in Electronics & Communication Engineering (ECE). Women can take at most ${SEATS.womenMax}, four in each branch.`}
-          </p>
-        </section>
-
+      <div className={`${WRAP} mt-5 space-y-8`}>
         <div className="lg:[&>section]:grid-cols-1 lg:[&>section>div]:col-span-1">
           <LastDateCountdown
             recruitmentId={ID}
@@ -178,50 +216,6 @@ export default function NavyBtechCadetEntryPage() {
             heading="Navy 10+2 B.Tech Cadet Entry last date countdown: days left until 11 January"
           />
         </div>
-
-        <nav
-          aria-label="Sections on the Navy B.Tech entry"
-          className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-12"
-        >
-          <p className="text-sm text-gray-600">Jump within this Navy cadet entry guide</p>
-          <ul className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-sm">
-            <li>
-              <a href="#born" className={A}>
-                The birth-date window
-              </a>
-            </li>
-            <li>
-              <a href="#jee" className={A}>
-                Why only JEE (Main) 2026 counts
-              </a>
-            </li>
-            <li>
-              <a href="#jan-course" className={A}>
-                The Jan 2027 course and its extension
-              </a>
-            </li>
-            <li>
-              <a href="#form" className={A}>
-                Scans and rules for the form
-              </a>
-            </li>
-            <li>
-              <a href="#gaps" className={A}>
-                Gaps in the July advertisement
-              </a>
-            </li>
-            <li>
-              <a href="#check" className={A}>
-                Watching the Navy site
-              </a>
-            </li>
-            <li>
-              <a href="#faq" className={A}>
-                Five date questions
-              </a>
-            </li>
-          </ul>
-        </nav>
 
         <section id="born" className={CARD} aria-labelledby="born-title">
           <h2 id="born-title" className={H2}>
@@ -267,16 +261,9 @@ export default function NavyBtechCadetEntryPage() {
             {`The site's events list then posted "extended upto 29 Jun 26". That gave ${EXTRA_JAN} more days. The Navy's SSC June 2027 window was extended the same summer, to 3 August 2026. This is a record of 2026, not a forecast for this course.`}
           </p>
           <p className={P}>
-            The picture below puts both courses on one scale: when each took forms, and which birth dates each allowed.
+            The chart at the top of this page puts both courses on one scale: when each took forms, and which birth dates each allowed.
+            {` Births from ${formatDate(BIRTH[0].from)} to ${formatDate(JAN27.bornTo)} fit both courses' age rule.`}
           </p>
-          <Figure
-            src="/images/how-to-check/navy-btech-jan-vs-jul-2027.png"
-            w={820}
-            h={400}
-            alt="Two charts: application windows (Jan 2027 course 29 May to 18 Jun 2026, extended to 29 Jun; Jul 2027 course 18 Dec 2026 to 11 Jan 2027) and allowed birth dates (02 Jul 2007 to 01 Jan 2010, and 02 Jan 2008 to 01 Jul 2010), with the overlap shaded"
-          >
-            {`Births from ${formatDate(BIRTH[0].from)} to ${formatDate(JAN27.bornTo)} fit both courses' age rule.`}
-          </Figure>
           <div className="mt-4 overflow-x-auto">
             <table className="w-full text-sm border border-gray-200 bg-white">
               <caption className="caption-top text-left text-sm text-gray-700 pb-2">
@@ -403,15 +390,6 @@ export default function NavyBtechCadetEntryPage() {
             Picture 2, the advertisement. (1) &quot;Date of Opening - 18 Dec 2026&quot;. (2) &quot;Last Date for Online
             Application - 11 Jan 2027&quot;. (3) The birth window in the Age column.
           </Figure>
-
-          <h3 className={`${H3} mt-6`}>What each visit to the Navy site found</h3>
-          <ul className="mt-2 space-y-2 text-gray-700">
-            {R.changes.map((c) => (
-              <li key={c.date + c.text.slice(0, 16)}>
-                {formatDate(c.date)}: {c.text}
-              </li>
-            ))}
-          </ul>
         </section>
 
         <section id="faq" className={CARD} aria-labelledby="faq-title">
@@ -443,5 +421,7 @@ export default function NavyBtechCadetEntryPage() {
         />
       </div>
     </article>
+    <RelatedAside excludeId={ID} />
+    </>
   );
 }

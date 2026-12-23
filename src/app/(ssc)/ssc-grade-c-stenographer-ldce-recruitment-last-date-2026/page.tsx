@@ -4,8 +4,10 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import Breadcrumb from '@/components/Breadcrumb';
+import CenterpieceSection from '@/components/CenterpieceSection';
+import RelatedAside from '@/components/RelatedAside';
 import LastDateCountdown from '@/components/recruitment/LastDateCountdown';
+import RecruitmentTimelineSvg from '@/components/recruitment/RecruitmentTimelineSvg';
 import PriorityTracker from '@/components/recruitment/PriorityTracker';
 import PageTrail from '@/components/recruitment/PageTrail';
 import { siteConfig, MAINTAINER, MAINTAINER_URL } from '@/lib/config';
@@ -29,7 +31,6 @@ const SEATS = CADRES.map((c) => ({ ...c, total: c.seats.ur + c.seats.sc + c.seat
 const TOTAL = SEATS.reduce((a, c) => a + c.total, 0);
 const CSSS_SHARE = Math.round((SEATS[0].total / TOTAL) * 100);
 const EARLY = daysBetween(CORRIGENDUM, R.extendedFrom!);
-const ADDED = daysBetween(R.extendedFrom!, R.end);
 const PAPER_GAP = daysBetween(R.end, PAPER_DUE);
 const P = RUN_2025;
 
@@ -45,6 +46,8 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 };
 
+const WRAP = 'max-w-[1120px] mx-auto px-4 sm:px-5';
+const CARD = 'scroll-mt-[84px] rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-10 sm:py-7';
 const H2 = 'text-2xl font-black text-gray-900';
 const LINK = 'text-blue-700 underline';
 const CELL = 'px-3 py-2 align-top';
@@ -86,61 +89,104 @@ export default function SscStenoLdceLastDatePage() {
   };
 
   return (
+    <>
     <article
       data-unique-scope={`recruitment:${ID}`}
       data-names="Staff Selection Commission|SSC|Grade ‘C’ Stenographers Limited Departmental Competitive Examination, 2026|Grade 'C' Stenographers Limited Departmental Competitive Examination|Grade C Stenographers LDCE|Grade C Stenographer LDCE|Steno Grade C LDCE|Grade C Steno LDCE|LDCE|स्टेनोग्राफर"
-      className="max-w-5xl mx-auto px-4 py-5"
+      className="pb-6"
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(toolSchema).replace(/</g, '\\u003c') }} />
-      <Breadcrumb
-        items={[
+
+      <CenterpieceSection
+        breadcrumb={[
           { name: 'Last dates', url: '/' },
           { name: H1, url: PATH },
         ]}
+        h1={H1}
+        centerpieceText={`SSC’s 4 December corrigendum extends the Grade ‘C’ Stenographers LDCE 2026 (${R.advtNo}, ${TOTAL} departmental seats across six cadres) to ${wd(R.end)}, ${formatDate(R.end)} at 11:00 PM IST on ssc.gov.in, up from 8 December. HoD-forwarded printouts must then reach SSC (NR), New Delhi by ${formatDate(PAPER_DUE)} at 6:00 PM (${formatDate(PAPER_FAR)} from abroad, A&N or Lakshadweep); AFHQ’s crucial date moved to 1 July 2026.`}
+        figureMedia={
+          <RecruitmentTimelineSvg
+            id={ID}
+            title="SSC Steno C LDCE 2026 online window"
+            start={R.start}
+            end={R.end}
+            endTime={R.endTime ?? undefined}
+            noticeDate={R.noticeDate}
+            note="Extended from 8 Dec; HoD paper copy due 5 Jan 2027, 6 PM"
+          />
+        }
+        figureCaption="Corrigendum of 4 December extended the SSC Steno Grade C LDCE online window from 8 December to 22 December 2026 at 11:00 PM IST, followed by HoD-forwarded paper receipt on 5 January 2027."
+        factsLabel="Corrigendum-updated deadlines"
+        facts={[
+          { label: 'Online close', value: <strong>{`${wd(R.end)}, ${formatDate(R.end)}, 11:00 PM IST`}</strong> },
+          { label: 'Previous online close', value: `${formatDate(R.extendedFrom!)} (superseded 4 Dec)` },
+          { label: 'Paper copy at SSC (NR)', value: `${formatDate(PAPER_DUE)}, 6:00 PM IST` },
+          { label: 'Distant / abroad paper', value: `${formatDate(PAPER_FAR)}, 6:00 PM IST` },
+          { label: 'Total seats', value: `${TOTAL} across 6 cadres (${SEATS[0].total} CSSS)` },
+          { label: 'Eligibility', value: 'Regular Grade ‘D’ stenographers only' },
+        ]}
+        listTitle="Two-stage departmental submission"
+        listItems={[
+          <>Use the fresh OTR on ssc.gov.in; older ssc.nic.in registrations do not transfer.</>,
+          <>Upload attested Service Book page 1, service particulars, and any skill-test exemption certificate.</>,
+          <>Submit online before 11:00 PM on 22 December and hand the printout to your office promptly.</>,
+          <>Ensure your HoD signs Annexure-VI and delivers the packet to SSC (NR), New Delhi by 5 January 2027.</>,
+        ]}
+        compactTable={
+          <table className="w-full text-xs border border-gray-200 bg-white">
+            <caption className="caption-top text-left font-semibold text-gray-700 pb-1.5">
+              Old vs corrigendum dates (4 Dec 2026)
+            </caption>
+            <thead className="bg-gray-50">
+              <tr>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Stage</th>
+                <th scope="col" className="p-2 border-b text-left font-semibold">New date</th>
+              </tr>
+            </thead>
+            <tbody>
+              {MOVED.map((m, i) => (
+                <tr key={m.step}>
+                  <th scope="row" className={`p-2 text-left font-normal ${i < MOVED.length - 1 ? 'border-b' : ''}`}>
+                    {m.step}
+                  </th>
+                  <td className={`p-2 ${i < MOVED.length - 1 ? 'border-b' : ''}`}>
+                    <span className="font-semibold">{m.now}</span>
+                    <span className="block text-gray-500 line-through">{m.was}</span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        }
+        jumpLinks={[
+          { id: 'moved', label: 'Corrigendum dates' },
+          { id: 'cadres', label: '6 cadres & seats' },
+          { id: 'scheme', label: 'Exam scheme' },
+          { id: 'last-year', label: '2025 timeline' },
+          { id: 'on-ssc', label: 'SSC notice board' },
+          { id: 'two-parts', label: 'Checklist' },
+          { id: 'faq', label: 'FAQ' },
+        ]}
+        checkedLine={
+          <>
+            {`${R.advtNo} · Last checked ${formatDate(R.checkedOn)}, ${BOARD_READ} by `}
+            <Link href={MAINTAINER_URL} className={LINK}>
+              {MAINTAINER}
+            </Link>
+            {' · '}
+            <a href="#sources-trail" className={LINK}>
+              Official sources &amp; update log ↓
+            </a>
+          </>
+        }
       />
 
-      <header className="mb-4">
-        <p className="text-xs font-bold uppercase tracking-wide text-orange-700">
-          {R.advtNo} · departmental exam · Grade ‘D’ stenographers only
-        </p>
-        <h1 className="text-[26px] sm:text-4xl font-black text-gray-900 leading-tight mt-1">{H1}</h1>
-        <p className="text-sm text-gray-600 mt-2">
-          <a href={DOCS.notice} target="_blank" rel="noopener noreferrer" className={LINK}>
-            Notice (39 pages)
-          </a>{' '}
-          ·{' '}
-          <a href={DOCS.corrigendum} target="_blank" rel="noopener noreferrer" className={LINK}>
-            Corrigendum of 04.12.2026
-          </a>{' '}
-          · by{' '}
-          <Link href={MAINTAINER_URL} className={LINK}>
-            {MAINTAINER}
-          </Link>
-        </p>
-      </header>
+      <div className={`${WRAP} mt-5 space-y-8`}>
+        <div className="lg:[&>section]:grid-cols-1 lg:[&>section>div]:col-span-1">
+          <LastDateCountdown recruitmentId={ID} label="SSC Grade C Steno LDCE 2026 online form" />
+        </div>
 
-      <div className="rounded-2xl bg-gray-900 text-white p-4 sm:p-5 mb-5">
-        <p className="text-sm text-orange-300 font-bold">Extended: submit online by</p>
-        <p className="text-2xl sm:text-3xl font-black mt-1">
-          {wd(R.end)}, {formatDate(R.end)}, 11:00 PM
-        </p>
-        <ul className="mt-3 space-y-1 text-gray-100 text-base leading-relaxed list-disc pl-5">
-          <li>
-            The {formatDate(R.extendedFrom!)} close printed on page 1 of the notice no longer applies; the corrigendum added{' '}
-            {ADDED} days.
-          </li>
-          <li>
-            Then your office must get the signed printout to SSC (NR), New Delhi by 6 PM on {wd(PAPER_DUE)}{' '}
-            {`${formatDate(PAPER_DUE)}, or ${formatDate(PAPER_FAR)} from abroad, the Andaman & Nicobar Islands or Lakshadweep.`}
-          </li>
-          <li>Only regularly appointed Grade ‘D’ stenographers of the six listed cadres can sit it; the test is in Delhi-NCR.</li>
-        </ul>
-      </div>
-
-      <LastDateCountdown recruitmentId={ID} label="SSC Grade C Steno LDCE 2026 online form" />
-
-      <div className="max-w-3xl">
-        <section id="moved" className="mt-10 scroll-mt-6" aria-labelledby="moved-title">
+        <section id="moved" className={CARD} aria-labelledby="moved-title">
           <h2 id="moved-title" className={H2}>
             All three dates moved on 4 December, {EARLY} days before the old close
           </h2>
@@ -173,7 +219,7 @@ export default function SscStenoLdceLastDatePage() {
           </p>
         </section>
 
-        <section id="cadres" className="mt-10 scroll-mt-6" aria-labelledby="cadres-title">
+        <section id="cadres" className={CARD} aria-labelledby="cadres-title">
           <h2 id="cadres-title" className={H2}>
             Six cadres, two crucial dates, three different service lengths
           </h2>
@@ -218,7 +264,7 @@ export default function SscStenoLdceLastDatePage() {
           </p>
         </section>
 
-        <section id="scheme" className="mt-10 scroll-mt-6" aria-labelledby="scheme-title">
+        <section id="scheme" className={CARD} aria-labelledby="scheme-title">
           <h2 id="scheme-title" className={H2}>
             200 marks on screen, 100 wpm dictation, then 100 for your APARs
           </h2>
@@ -242,7 +288,7 @@ export default function SscStenoLdceLastDatePage() {
           </p>
         </section>
 
-        <section id="last-year" className="mt-10 scroll-mt-6" aria-labelledby="last-year-title">
+        <section id="last-year" className={CARD} aria-labelledby="last-year-title">
           <h2 id="last-year-title" className={H2}>
             How the 2025 edition ran, from its own notices
           </h2>
@@ -289,7 +335,7 @@ export default function SscStenoLdceLastDatePage() {
           <p className="mt-3 text-sm text-gray-600">A record of last year, not a schedule for this one.</p>
         </section>
 
-        <section id="on-ssc" className="mt-10 scroll-mt-6" aria-labelledby="on-ssc-title">
+        <section id="on-ssc" className={CARD} aria-labelledby="on-ssc-title">
           <h2 id="on-ssc-title" className={H2}>
             On ssc.gov.in the corrigendum sits under Departmental Exams, not STENOLDC
           </h2>
@@ -334,7 +380,7 @@ export default function SscStenoLdceLastDatePage() {
           </div>
         </section>
 
-        <section id="two-parts" className="mt-10 scroll-mt-6" aria-labelledby="two-parts-title">
+        <section id="two-parts" className={CARD} aria-labelledby="two-parts-title">
           <h2 id="two-parts-title" className={H2}>
             What you upload, and what your office signs
           </h2>
@@ -343,7 +389,7 @@ export default function SscStenoLdceLastDatePage() {
           </div>
         </section>
 
-        <section id="faq" className="mt-10 scroll-mt-6" aria-labelledby="faq-title">
+        <section id="faq" className={CARD} aria-labelledby="faq-title">
           <h2 id="faq-title" className={H2}>
             Deputation, postings abroad, Hindi shorthand and the skill-test rule
           </h2>
@@ -371,5 +417,7 @@ export default function SscStenoLdceLastDatePage() {
         />
       </div>
     </article>
+    <RelatedAside excludeId={ID} />
+    </>
   );
 }

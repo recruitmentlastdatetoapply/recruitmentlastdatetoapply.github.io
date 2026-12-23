@@ -19,7 +19,11 @@ export default function PageTrail({
   formHost?: string;
 }) {
   return (
-    <footer data-shared="trail" className="mt-10 rounded-2xl border border-gray-200 bg-gray-50 p-5 text-sm text-gray-700">
+    <footer
+      id="sources-trail"
+      data-shared="trail"
+      className="scroll-mt-[84px] mt-10 rounded-2xl border border-gray-200 bg-gray-50 p-5 sm:px-10 sm:py-7 text-sm text-gray-700"
+    >
       <p>
         Checked by{' '}
         <Link href={MAINTAINER_URL} className="text-blue-700 underline">
