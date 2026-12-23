@@ -4,8 +4,10 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import Breadcrumb from '@/components/Breadcrumb';
+import CenterpieceSection from '@/components/CenterpieceSection';
+import RelatedAside from '@/components/RelatedAside';
 import LastDateCountdown from '@/components/recruitment/LastDateCountdown';
+import RecruitmentTimelineSvg from '@/components/recruitment/RecruitmentTimelineSvg';
 import PageTrail from '@/components/recruitment/PageTrail';
 import { siteConfig, MAINTAINER, MAINTAINER_URL } from '@/lib/config';
 import { RECRUITMENTS, daysBetween, formatDate } from '@/lib/recruitments';
@@ -41,10 +43,12 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 };
 
-const H2 = 'text-2xl font-black text-gray-900';
+const WRAP = 'max-w-[1120px] mx-auto px-4 sm:px-5';
+const CARD = 'scroll-mt-[84px] rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-10 sm:py-7';
+const H2 = 'text-2xl sm:text-3xl font-bold text-gray-900';
 const A = 'text-blue-700 underline';
-const P = 'mt-3 text-gray-800 leading-relaxed';
-const UL = 'mt-2 space-y-1.5 text-gray-800 list-disc pl-5 leading-relaxed';
+const P = 'mt-3 text-gray-800 leading-relaxed max-w-[72ch]';
+const UL = 'mt-2 space-y-1.5 text-gray-800 list-disc pl-5 leading-relaxed max-w-[72ch]';
 
 function Shot({
   src,
@@ -96,64 +100,118 @@ export default function MoefIfsDeputationLastDatePage() {
   };
 
   return (
+    <>
     <article
       data-unique-scope={`recruitment:${ID}`}
       data-names="Ministry of Environment, Forest and Climate Change|MoEFCC|MoEF&CC|MoEF|Indian Forest Service|IFS|पर्यावरण, वन और जलवायु परिवर्तन मंत्रालय भारतीय वन सेवा प्रतिनियुक्ति"
-      className="max-w-5xl mx-auto px-4 py-5"
+      className="pb-6"
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <Breadcrumb
-        items={[
+
+      <CenterpieceSection
+        breadcrumb={[
           { name: 'Home', url: '/' },
           { name: 'MoEFCC IFS deputation last date', url: PATH },
         ]}
+        h1={H1}
+        centerpieceText={`The Ministry of Environment, Forest and Climate Change (MoEFCC) IFS deputation circular (${R.advtNo}, ${TOTAL} tentative ADGF to AIGF posts at ${STATIONS} stations for 2027) now closes ${weekday(R.end)}, ${formatDate(R.end)}, moved by a 30 Nov letter from ${formatDate(R.extendedFrom!)} with no closing time printed. States/UTs email packs to ifs@nic.in; service counts on 1 Jan 2027.`}
+        figureMedia={
+          <RecruitmentTimelineSvg
+            id={ID}
+            title="MoEFCC IFS deputation 2027 extension timeline"
+            start={R.start}
+            end={R.end}
+            endTime={R.endTime ?? undefined}
+            eligibilityOn={R.eligibilityOn}
+            noticeDate={R.noticeDate}
+            note="Original close 1 Dec 2026 extended +31 days to 1 Jan 2027."
+          />
+        }
+        figureCaption="MoEFCC IFS circular timeline: issued 13 October 2026 with a 1 December deadline, then extended by the 30 November letter to 1 January 2027 (no hour printed)."
+        factsLabel="MoEFCC IFS 2027 key facts"
+        facts={[
+          { label: 'Tentative posts', value: `${TOTAL} across ${STATIONS} stations` },
+          {
+            label: 'Extended last date',
+            value: (
+              <>
+                <strong>{`${weekday(R.end)}, ${formatDate(R.end)}`}</strong> (no hour)
+              </>
+            ),
+          },
+          { label: 'Original last date', value: `${formatDate(R.extendedFrom!)} (+${ADDED} days)` },
+          { label: 'Submission mode', value: 'Email to ifs@nic.in via State/UT' },
+          { label: 'Service cut-off', value: '1 January 2027 (para 3)' },
+          { label: 'Station choices', value: 'Up to 3 ordered preferences (para 5)' },
+        ]}
+        listTitle="Required in the State/UT email to ifs@nic.in"
+        listItems={[
+          <>Ensure your State or UT government forwards the nomination with its formal consent before 1 January.</>,
+          <>Include vigilance clearance, penalty status, and attested APARs matching Annexure-III.</>,
+          <>Attach Annexure-I (up to three ordered stations) plus Part II, Part III and the Executive Record Sheet.</>,
+          <>Applying for NTCA posts (Delhi, Nagpur, Bangalore, Guwahati)? Record wildlife years in Part I item 14.</>,
+        ]}
+        compactTable={
+          <table className="w-full text-xs border border-gray-200 bg-white">
+            <caption className="caption-top text-left font-semibold text-gray-700 pb-1.5">
+              MoEFCC IFS 2027 circular revisions &amp; ranks
+            </caption>
+            <thead className="bg-gray-50">
+              <tr>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Item</th>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Detail</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">First circular (Archive)</th>
+                <td className="p-2 border-b">13 Oct 2026 (closed 1 Dec 2026)</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">Extension letter (Active)</th>
+                <td className="p-2 border-b">{formatDate(LETTER_DATE)}</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">Revised deadline</th>
+                <td className="p-2 border-b font-semibold">1 Jan 2027 (no hour printed)</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 text-left font-normal">CSS ranks covered</th>
+                <td className="p-2">ADGF, DDGF, IGF, DIGF, AIGF</td>
+              </tr>
+            </tbody>
+          </table>
+        }
+        jumpLabel="In this MoEFCC IFS guide"
+        jumpLinks={[
+          { id: 'what', label: '81 posts & stations' },
+          { id: 'moved', label: '1 Dec → 1 Jan move' },
+          { id: 'email', label: 'Email pack' },
+          { id: 'ntca', label: 'NTCA wildlife rules' },
+          { id: 'history', label: '2026 cycle changes' },
+          { id: 'date-check', label: 'Two moef.gov.in tabs' },
+          { id: 'faq', label: 'FAQ' },
+        ]}
+        checkedLine={
+          <>
+            {`Circular ${R.advtNo} · Last checked ${formatDate(R.checkedOn)}, ${CHECK_TIME} by `}
+            <Link href={MAINTAINER_URL} className={A}>
+              {MAINTAINER}
+            </Link>
+            {' · '}
+            <a href="#sources-trail" className={A}>
+              Official sources &amp; update log ↓
+            </a>
+          </>
+        }
       />
 
-      <header className="mt-3">
-        <p className="text-xs font-semibold text-gray-500">
-          Circular {R.advtNo} · moef.gov.in opened {formatDate(R.checkedOn)}, {CHECK_TIME}
-        </p>
-        <h1 className="mt-2 text-3xl sm:text-4xl font-black text-gray-900 leading-tight">{H1}</h1>
-        <p className="mt-3 text-sm text-gray-600">
-          <Link href={MAINTAINER_URL} className={A}>
-            {MAINTAINER}
-          </Link>{' '}
-          read the{' '}
-          <a href={DOCS.circular} target="_blank" rel="noopener noreferrer" className={A}>
-            circular of 13 October 2026
-          </a>
-          , the{' '}
-          <a href={DOCS.extension} target="_blank" rel="noopener noreferrer" className={A}>
-            extension letter of 30 November 2026
-          </a>{' '}
-          and both tabs of the{' '}
-          <a href={DOCS.active} target="_blank" rel="noopener noreferrer" className={A}>
-            MoEFCC recruitment page
-          </a>{' '}
-          for this guide.
-        </p>
-      </header>
+      <div className={`${WRAP} mt-5 space-y-8`}>
+        <div className="lg:[&>section]:grid-cols-1 lg:[&>section>div]:col-span-1">
+          <LastDateCountdown recruitmentId={ID} label="MoEFCC IFS deputation, vacancy year 2027" />
+        </div>
 
-      <div className="mt-5 rounded-2xl bg-gray-900 text-white p-5 sm:p-6">
-        <p className="text-sm font-semibold text-gray-300">Forms must reach ifs@nic.in by</p>
-        <p className="mt-1 text-2xl sm:text-3xl font-black leading-snug">
-          {weekday(R.end)}, {formatDate(R.end)}
-        </p>
-        <ul className="mt-3 space-y-1.5 text-sm text-gray-200 list-disc pl-5">
-          <li>
-            {`The first date was ${weekday(R.extendedFrom!)}, ${formatDate(R.extendedFrom!)}. A letter dated ${formatDate(LETTER_DATE)} added ${ADDED} days. Nothing else changed.`}
-          </li>
-          <li>Your State or UT government sends the form, with its consent. No hour is printed.</li>
-          <li>{`${TOTAL} posts at ${STATIONS} stations. The Ministry calls the numbers tentative.`}</li>
-        </ul>
-      </div>
-
-      <div className="mt-5">
-        <LastDateCountdown recruitmentId={ID} label="MoEFCC IFS deputation, vacancy year 2027" />
-      </div>
-
-      <div className="max-w-3xl">
-        <section id="what" className="mt-10 scroll-mt-6" aria-labelledby="what-title">
+        <section id="what" className={CARD} aria-labelledby="what-title">
           <h2 id="what-title" className={H2}>
             {TOTAL} forest posts in central offices for vacancy year 2027
           </h2>
@@ -187,7 +245,7 @@ export default function MoefIfsDeputationLastDatePage() {
           </p>
         </section>
 
-        <section id="moved" className="mt-10 scroll-mt-6" aria-labelledby="moved-title">
+        <section id="moved" className={CARD} aria-labelledby="moved-title">
           <h2 id="moved-title" className={H2}>
             How the MoEFCC IFS deputation last date moved from 1 December to 1 January
           </h2>
@@ -201,7 +259,7 @@ export default function MoefIfsDeputationLastDatePage() {
           </p>
         </section>
 
-        <section id="email" className="mt-10 scroll-mt-6" aria-labelledby="email-title">
+        <section id="email" className={CARD} aria-labelledby="email-title">
           <h2 id="email-title" className={H2}>
             One email to ifs@nic.in, sent with your state&apos;s consent
           </h2>
@@ -223,7 +281,7 @@ export default function MoefIfsDeputationLastDatePage() {
           </p>
         </section>
 
-        <section id="ntca" className="mt-10 scroll-mt-6" aria-labelledby="ntca-title">
+        <section id="ntca" className={CARD} aria-labelledby="ntca-title">
           <h2 id="ntca-title" className={H2}>
             Tiger authority (NTCA) posts need wildlife years
           </h2>
@@ -243,7 +301,7 @@ export default function MoefIfsDeputationLastDatePage() {
           </p>
         </section>
 
-        <section id="history" className="mt-10 scroll-mt-6" aria-labelledby="history-title">
+        <section id="history" className={CARD} aria-labelledby="history-title">
           <h2 id="history-title" className={H2}>
             Last year&apos;s numbers changed in the middle of the window
           </h2>
@@ -255,7 +313,7 @@ export default function MoefIfsDeputationLastDatePage() {
           </p>
         </section>
 
-        <section id="date-check" className="mt-10 scroll-mt-6" aria-labelledby="date-check-title">
+        <section id="date-check" className={CARD} aria-labelledby="date-check-title">
           <h2 id="date-check-title" className={H2}>
             Check the MoEFCC IFS deputation last date on moef.gov.in in two tabs
           </h2>
@@ -295,18 +353,9 @@ export default function MoefIfsDeputationLastDatePage() {
             Picture 3, the Archive tab, searched for &quot;Vacancy Year: 2027&quot;. (1) The first circular of 13
             October. (2) Its old closing date, 2026-12-01. Go by picture 1, not this row.
           </Shot>
-
-          <h3 className="mt-6 text-lg font-bold text-gray-900">Our visits to moef.gov.in</h3>
-          <ul className="mt-2 space-y-2 text-sm text-gray-700">
-            {R.changes.map((c) => (
-              <li key={c.date + c.text.slice(0, 16)}>
-                <span className="font-semibold">{formatDate(c.date)}:</span> {c.text}
-              </li>
-            ))}
-          </ul>
         </section>
 
-        <section id="faq" className="mt-10 scroll-mt-6" aria-labelledby="faq-title">
+        <section id="faq" className={CARD} aria-labelledby="faq-title">
           <h2 id="faq-title" className={H2}>
             State consent, not joining, cooling-off and SFS officers
           </h2>
@@ -337,5 +386,7 @@ export default function MoefIfsDeputationLastDatePage() {
         />
       </div>
     </article>
+    <RelatedAside excludeId={ID} />
+    </>
   );
 }

@@ -5,8 +5,10 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import Breadcrumb from '@/components/Breadcrumb';
+import CenterpieceSection from '@/components/CenterpieceSection';
+import RelatedAside from '@/components/RelatedAside';
 import LastDateCountdown from '@/components/recruitment/LastDateCountdown';
+import RecruitmentTimelineSvg from '@/components/recruitment/RecruitmentTimelineSvg';
 import PageTrail from '@/components/recruitment/PageTrail';
 import { siteConfig, MAINTAINER, MAINTAINER_URL } from '@/lib/config';
 import { RECRUITMENTS, daysBetween, formatDate } from '@/lib/recruitments';
@@ -40,10 +42,12 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 };
 
-const H2 = 'text-2xl font-black text-gray-900';
+const WRAP = 'max-w-[1120px] mx-auto px-4 sm:px-5';
+const CARD = 'scroll-mt-[84px] rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-10 sm:py-7';
+const H2 = 'text-2xl sm:text-3xl font-bold text-gray-900';
 const A = 'text-blue-700 underline';
-const P = 'mt-3 text-gray-800 leading-relaxed';
-const UL = 'mt-2 space-y-1.5 text-gray-800 list-disc pl-5 leading-relaxed';
+const P = 'mt-3 text-gray-800 leading-relaxed max-w-[72ch]';
+const UL = 'mt-2 space-y-1.5 text-gray-800 list-disc pl-5 leading-relaxed max-w-[72ch]';
 
 function Shot({
   src,
@@ -95,59 +99,107 @@ export default function CrpfAsiStenoHcMinCompassionateLastDatePage() {
   };
 
   return (
+    <>
     <article
       data-unique-scope={`recruitment:${ID}`}
       data-names="Central Reserve Police Force|CRPF|Assistant Sub Inspector (Stenographer)|Assistant Sub-Inspector (Stenographer)|ASI (Steno)|ASI Steno|Head Constable (Ministerial)|HC (Ministerial)|HC Ministerial|HC (Min)|केन्द्रीय रिजर्व पुलिस बल सहायक उप निरीक्षक (आशुलिपिक) और हेड कांस्टेबल (मंत्रालयिक) अनुकंपा"
-      className="max-w-5xl mx-auto px-4 py-5"
+      className="pb-6"
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <Breadcrumb
-        items={[
+
+      <CenterpieceSection
+        breadcrumb={[
           { name: 'Home', url: '/' },
           { name: 'CRPF ASI Steno and HC Ministerial last date', url: PATH },
         ]}
+        h1={H1}
+        centerpieceText={`Central Reserve Police Force invites dependants of deceased, missing or medically boarded-out personnel via its 3 December 2026 compassionate-ground notice: ${POSTS[0].seats} ASI (Stenographer) and ${POSTS[1].seats} HC (Ministerial) seats. Paper forms go by speed post, registered post or hand to the employee's last unit, due by ${weekday(R.end)}, ${formatDate(R.end)}, with no hour given; age 18–25 counts on the day you apply.`}
+        figureMedia={
+          <RecruitmentTimelineSvg
+            id={ID}
+            title="CRPF Compassionate Drive Timeline"
+            start={R.start}
+            end={R.end}
+            endTime={R.endTime ?? undefined}
+            noticeDate={R.noticeDate}
+            note="Offline form to the last unit; age checked on application date"
+          />
+        }
+        figureCaption={`CRPF compassionate notice dated ${formatDate(R.noticeDate!)} opens ${formatDate(R.start)} and runs ${WINDOW} days until ${formatDate(R.end)}, when former units must hold the paper form.`}
+        factsLabel="Compassionate drive snapshot"
+        facts={[
+          { label: 'Posts', value: `${TOTAL} (${POSTS[0].seats} ASI Steno, ${POSTS[1].seats} HC Min)` },
+          { label: 'Opening date', value: formatDate(R.start) },
+          { label: 'Last date', value: <strong>{`${weekday(R.end)}, ${formatDate(R.end)} (no hour)`}</strong> },
+          { label: 'How to apply', value: 'Offline paper form (Annexure A, Part A) to last unit' },
+          { label: 'Age cut-off', value: '18–25 on application date (up to 38; widow 40)' },
+          { label: 'Qualification', value: 'Class 12 (10+2); post-10th diploma excluded' },
+        ]}
+        listTitle="Submit before 7 January reaches the unit"
+        listItems={[
+          <>Confirm dependant eligibility under para 4.2 and gather NOCs on stamp paper from other dependants.</>,
+          <>Fill Annexure A (Part A), marking the nearest pre-assessment centre: Delhi, Guwahati, Lucknow or Hyderabad.</>,
+          <>Attach the 18 Appendix A documents, including death certificate, property details and dependant certificate.</>,
+          <>Send by registered post, speed post or hand delivery to the last unit served—not to Delhi HQ.</>,
+        ]}
+        compactTable={
+          <table className="w-full text-xs border border-gray-200 bg-white">
+            <caption className="caption-top text-left font-semibold text-gray-700 pb-1.5">
+              CRPF compassionate posts &amp; written paper
+            </caption>
+            <thead className="bg-gray-50">
+              <tr>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Post / stage</th>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Seats / requirement</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">ASI (Stenographer)</th>
+                <td className="p-2 border-b font-semibold">4 seats · Level 5 · 80 wpm shorthand</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">HC (Ministerial)</th>
+                <td className="p-2 border-b font-semibold">26 seats · Level 4 · 35/30 wpm typing</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 text-left font-normal">Written paper</th>
+                <td className="p-2">100 marks · 1 hr 40 min (45% UR, 40% SC/ST)</td>
+              </tr>
+            </tbody>
+          </table>
+        }
+        jumpLabel="In this guide"
+        jumpLinks={[
+          { id: 'who', label: 'Eligible dependants' },
+          { id: 'route', label: 'Where forms go' },
+          { id: 'posts', label: 'Seats and pay' },
+          { id: 'age', label: 'Age cut-off' },
+          { id: 'tests', label: 'Tests and paper' },
+          { id: '2024', label: '2024 drive dates' },
+          { id: 'date-check', label: 'Check rect.crpf.gov.in' },
+          { id: 'faq', label: 'FAQ' },
+        ]}
+        checkedLine={
+          <>
+            {`Notice dated ${formatDate(R.noticeDate!)} · Last checked ${formatDate(R.checkedOn)}, ${CHECK_TIME} by `}
+            <Link href={MAINTAINER_URL} className={A}>
+              {MAINTAINER}
+            </Link>
+            {' · '}
+            <a href="#sources-trail" className={A}>
+              Official sources &amp; update log ↓
+            </a>
+          </>
+        }
       />
 
-      <header className="mt-3">
-        <p className="text-xs font-semibold text-gray-500">
-          Notice signed by DIG (Recruitment) on {formatDate(R.noticeDate!)} · rect.crpf.gov.in opened{' '}
-          {formatDate(R.checkedOn)}, {CHECK_TIME}
-        </p>
-        <h1 className="mt-2 text-3xl sm:text-4xl font-black text-gray-900 leading-tight">{H1}</h1>
-        <p className="mt-3 text-sm text-gray-600">
-          <Link href={MAINTAINER_URL} className={A}>
-            {MAINTAINER}
-          </Link>{' '}
-          read the{' '}
-          <a href={DOCS.notice} target="_blank" rel="noopener noreferrer" className={A}>
-            11-page CRPF notice
-          </a>{' '}
-          and the 2024 drive on the{' '}
-          <a href={DOCS.archived} target="_blank" rel="noopener noreferrer" className={A}>
-            Archived page
-          </a>{' '}
-          to put this together.
-        </p>
-      </header>
+      <div className={`${WRAP} mt-5 space-y-8`}>
+        <div className="lg:[&>section]:grid-cols-1 lg:[&>section>div]:col-span-1">
+          <LastDateCountdown recruitmentId={ID} label="CRPF ASI (Steno) / HC (Ministerial), compassionate" />
+        </div>
 
-      <div className="mt-5 rounded-2xl bg-gray-900 text-white p-5 sm:p-6">
-        <p className="text-sm font-semibold text-gray-300">The unit must receive your form by</p>
-        <p className="mt-1 text-2xl sm:text-3xl font-black leading-snug">
-          {weekday(R.end)}, {formatDate(R.end)}
-        </p>
-        <ul className="mt-3 space-y-1.5 text-sm text-gray-200 list-disc pl-5">
-          <li>Only for family members of CRPF staff who died, went missing, or left on medical grounds before 55.</li>
-          <li>Paper form only, by registered post, speed post or by hand. No hour is given.</li>
-          <li>{`${TOTAL} posts: ${POSTS.map((p) => `${p.seats} ${p.name}`).join(', ')}.`}</li>
-        </ul>
-      </div>
-
-      <div className="mt-5">
-        <LastDateCountdown recruitmentId={ID} label="CRPF ASI (Steno) / HC (Ministerial), compassionate" />
-      </div>
-
-      <div className="max-w-3xl">
-        <section id="who" className="mt-10 scroll-mt-6" aria-labelledby="who-title">
+        <section id="who" className={CARD} aria-labelledby="who-title">
           <h2 id="who-title" className={H2}>
             This CRPF compassionate recruitment is for one group of families
           </h2>
@@ -170,7 +222,7 @@ export default function CrpfAsiStenoHcMinCompassionateLastDatePage() {
           </p>
         </section>
 
-        <section id="route" className="mt-10 scroll-mt-6" aria-labelledby="route-title">
+        <section id="route" className={CARD} aria-labelledby="route-title">
           <h2 id="route-title" className={H2}>
             Your form goes to the last unit, not to Delhi
           </h2>
@@ -189,7 +241,7 @@ export default function CrpfAsiStenoHcMinCompassionateLastDatePage() {
           </p>
         </section>
 
-        <section id="posts" className="mt-10 scroll-mt-6" aria-labelledby="posts-title">
+        <section id="posts" className={CARD} aria-labelledby="posts-title">
           <h2 id="posts-title" className={H2}>
             {`${TOTAL} seats: ${POSTS[0].seats} for shorthand, ${POSTS[1].seats} for typing`}
           </h2>
@@ -212,7 +264,7 @@ export default function CrpfAsiStenoHcMinCompassionateLastDatePage() {
           </p>
         </section>
 
-        <section id="age" className="mt-10 scroll-mt-6" aria-labelledby="age-title">
+        <section id="age" className={CARD} aria-labelledby="age-title">
           <h2 id="age-title" className={H2}>
             Age is counted on the day you apply, not on 7 January
           </h2>
@@ -228,7 +280,7 @@ export default function CrpfAsiStenoHcMinCompassionateLastDatePage() {
           <p className={P}>You need Class 12 (10+2) or equal. A diploma after Class 10 does not count.</p>
         </section>
 
-        <section id="tests" className="mt-10 scroll-mt-6" aria-labelledby="tests-title">
+        <section id="tests" className={CARD} aria-labelledby="tests-title">
           <h2 id="tests-title" className={H2}>
             Running, typing, then a 100-mark paper
           </h2>
@@ -260,7 +312,7 @@ export default function CrpfAsiStenoHcMinCompassionateLastDatePage() {
           </p>
         </section>
 
-        <section id="2024" className="mt-10 scroll-mt-6" aria-labelledby="y2024-title">
+        <section id="2024" className={CARD} aria-labelledby="y2024-title">
           <h2 id="y2024-title" className={H2}>
             In 2024, the HC (Ministerial) drive moved its dates forward
           </h2>
@@ -275,7 +327,7 @@ export default function CrpfAsiStenoHcMinCompassionateLastDatePage() {
           </p>
         </section>
 
-        <section id="date-check" className="mt-10 scroll-mt-6" aria-labelledby="date-check-title">
+        <section id="date-check" className={CARD} aria-labelledby="date-check-title">
           <h2 id="date-check-title" className={H2}>
             Watching rect.crpf.gov.in for a corrigendum to the CRPF compassionate last date
           </h2>
@@ -308,18 +360,9 @@ export default function CrpfAsiStenoHcMinCompassionateLastDatePage() {
             (2) The seat table, where both rows are numbered &quot;01&quot;. (3) Para 4.1: hand in or post the form to
             the unit by 07/01/2027.
           </Shot>
-
-          <h3 className="mt-6 text-lg font-bold text-gray-900">What we checked, and when</h3>
-          <ul className="mt-2 space-y-2 text-sm text-gray-700">
-            {R.changes.map((c) => (
-              <li key={c.date + c.text.slice(0, 16)}>
-                <span className="font-semibold">{formatDate(c.date)}:</span> {c.text}
-              </li>
-            ))}
-          </ul>
         </section>
 
-        <section id="faq" className="mt-10 scroll-mt-6" aria-labelledby="faq-title">
+        <section id="faq" className={CARD} aria-labelledby="faq-title">
           <h2 id="faq-title" className={H2}>
             Where to send it, glasses, diplomas and papers
           </h2>
@@ -352,5 +395,7 @@ export default function CrpfAsiStenoHcMinCompassionateLastDatePage() {
         />
       </div>
     </article>
+    <RelatedAside excludeId={ID} />
+    </>
   );
 }

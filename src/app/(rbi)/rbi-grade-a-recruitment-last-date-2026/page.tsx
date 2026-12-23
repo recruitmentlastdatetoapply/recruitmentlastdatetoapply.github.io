@@ -75,7 +75,6 @@ const MENU: [string, string][] = [
   ['after', 'After the last date'],
   ['open-points', 'Open points'],
   ['next-cycle', 'Next cycle 2027'],
-  ['sources', 'Official sources'],
   ['faq', 'FAQ'],
 ];
 
@@ -227,19 +226,14 @@ export default function RbiGradeALastDatePage() {
         jumpLinks={MENU.map(([id, label]) => ({ id, label }))}
         checkedLine={
           <>
-            {`Advt. No. RBISB/DA/03/2026-27. Last checked ${CHECKED}, ${CHECK_TIME}, by `}
+            {`Advt. No. RBISB/DA/03/2026-27 · Last checked ${CHECKED}, ${CHECK_TIME} by `}
             <Link href={MAINTAINER_URL} className={A}>
               {MAINTAINER}
             </Link>
-            {', against the '}
-            <a href={DOCS.notice} target="_blank" rel="noopener noreferrer" className={A}>
-              RBI notice
+            {' · '}
+            <a href="#sources-trail" className={A}>
+              Official sources &amp; update log ↓
             </a>
-            {' and the '}
-            <a href={DOCS.portal} target="_blank" rel="noopener noreferrer" className={A}>
-              online form
-            </a>
-            .
           </>
         }
       />
@@ -860,7 +854,9 @@ export default function RbiGradeALastDatePage() {
           </ul>
           <p className={P}>
             Questions about the form can go to cgrs.ibps.in. The Board says it will not answer requests for advice about
-            eligibility.
+            eligibility. Day counts, hour counts, GST totals, ages and the count of same-day deadlines on this page are
+            worked out from RBI’s figures. RBI warns that fraudsters send fake job emails from look-alike domains and
+            posts hiring details only on its official website.
           </p>
         </section>
 
@@ -909,41 +905,6 @@ export default function RbiGradeALastDatePage() {
               worked out yet.
             </li>
           </ul>
-        </section>
-
-        <section id="sources" className={CARD} aria-labelledby="sources-title">
-          <h2 id="sources-title" className={H2}>
-            Official Sources for the RBI Grade A Last Date
-          </h2>
-          <ul className={UL}>
-            <li>
-              <Out href={DOCS.notice}>RBI Grade A (General) notice</Out>, Advt. No. RBISB/DA/03/2026-27, dated 4
-              December 2026 (<Out href={DOCS.pdf}>full PDF</Out>)
-            </li>
-            <li>
-              <Out href={DOCS.ap1}>Appendix I: How to Apply</Out>
-            </li>
-            <li>
-              <Out href={DOCS.ap3}>Appendix III: Pre-Examination Training</Out>
-            </li>
-            <li>
-              <Out href={DOCS.portal}>Online form</Out>, with its dates table, “How to Apply”, “Frequently Asked
-              Questions” and “Important Points”
-            </li>
-            <li>
-              <Out href={DOCS.vacancies}>RBI current vacancies page</Out>, where an extension notice would be listed
-            </li>
-            <li>
-              <Out href={DOCS.calendar}>RBI annual recruitment calendar for Class I posts, Panel Year 2027</Out>, as on
-              22 October 2026
-            </li>
-          </ul>
-          <p className={P}>
-            This page is not an RBI publication. Day counts, hour counts, GST totals, ages and the count of same-day
-            deadlines are worked out from RBI’s dates and figures. RBI warns that fraudsters send fake job emails from
-            look-alike domains, and that it posts hiring details only on its official website. Where this page and RBI’s
-            papers differ, RBI’s papers are right.
-          </p>
         </section>
 
         <section id="faq" className={CARD} aria-labelledby="faq-title">

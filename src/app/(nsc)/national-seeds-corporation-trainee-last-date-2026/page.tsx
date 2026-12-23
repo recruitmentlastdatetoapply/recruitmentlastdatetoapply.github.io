@@ -5,8 +5,10 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import Breadcrumb from '@/components/Breadcrumb';
+import CenterpieceSection from '@/components/CenterpieceSection';
+import RelatedAside from '@/components/RelatedAside';
 import LastDateCountdown from '@/components/recruitment/LastDateCountdown';
+import RecruitmentTimelineSvg from '@/components/recruitment/RecruitmentTimelineSvg';
 import KeyDatesTimeline from '@/components/recruitment/KeyDatesTimeline';
 import ApplicationWindowBar from '@/components/recruitment/ApplicationWindowBar';
 import AgeOnCutoff from '@/components/recruitment/AgeOnCutoff';
@@ -23,8 +25,6 @@ const LAST = formatDate(R.end);
 const START = formatDate(R.start);
 const CHECKED = formatDate(R.checkedOn);
 const CHECK_TIME = '1:40 PM IST';
-// Whether the online application link was on the NSC page at the last check. Update after every re-check.
-const FORM_LIVE = false;
 const H1 = 'NSC Trainee Recruitment 2026: Last Date to Apply Online Is 8 January 2027, and Eligibility Is Counted That Day';
 const TITLE = `NSC Trainee Recruitment 2026 Last Date: ${LAST} – Age, 60% Rule, 2024 Applications`;
 const CBT = '2027-02-21';
@@ -54,7 +54,9 @@ const AGE_POSTS = [
 
 const DESCRIPTION = `National Seeds Corporation 2026 (RECTT/2/NSC/2026): apply online ${short(R.start)} to ${weekday(R.end)} ${LAST}. ${TRAINEE_SEATS} Trainee and Diploma Trainee seats; age and 60% marks judged on the last date; CBT tentatively ${formatDate(CBT)}; how many applied in 2024.`;
 
-const H2 = 'text-2xl font-black text-gray-900';
+const WRAP = 'max-w-[1120px] mx-auto px-4 sm:px-5';
+const CARD = 'scroll-mt-[84px] rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-10 sm:py-7';
+const H2 = 'text-2xl sm:text-3xl font-bold text-gray-900';
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -95,63 +97,123 @@ export default function NscTraineeLastDatePage() {
   };
 
   return (
+    <>
     <article
       data-unique-scope={`recruitment:${ID}`}
       data-names="National Seeds Corporation|National Seeds Corporation Limited|NSC|NSCL|Trainee|Trainees"
-      className="max-w-5xl mx-auto px-4 py-5"
+      className="pb-6"
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(toolSchema).replace(/</g, '\\u003c') }} />
-      <Breadcrumb
-        items={[
+
+      <CenterpieceSection
+        breadcrumb={[
           { name: 'Last dates', url: '/' },
           { name: H1, url: PATH },
         ]}
+        h1={H1}
+        centerpieceText={`National Seeds Corporation Limited (NSC) Advt ${R.advtNo} (${TRAINEE_SEATS} Trainee and Diploma Trainee seats among 177 posts) shuts online registration and fees on ${weekday(R.end)}, ${LAST}; clause 19 lists no closing time. Age (18–27 UR), completed degree and 60% marks (55% diploma, no rounding) are all judged on ${LAST}. CBT is tentatively set for ${formatDate(CBT)}.`}
+        figureMedia={
+          <RecruitmentTimelineSvg
+            id={ID}
+            title="NSC Trainee 2026 form window & tentative CBT"
+            start={R.start}
+            end={R.end}
+            endTime={R.endTime ?? undefined}
+            eligibilityOn={R.eligibilityOn}
+            noticeDate={R.noticeDate}
+            note="Age & degree judged on 8 Jan; CBT tentatively 21 Feb 2027."
+          />
+        }
+        figureCaption="NSC Trainee timeline: advertisement uploaded 4 December, form runs 9 December 2026 to 8 January 2027 (same day as the eligibility cut-off), with a tentative CBT on 21 February."
+        factsLabel="NSC Trainee 2026 key facts"
+        facts={[
+          { label: 'Trainee seats', value: `${TRAINEE_SEATS} (of 177 total in Advt)` },
+          { label: 'Form window', value: `${short(R.start)} – ${LAST} (${WINDOW} days)` },
+          {
+            label: 'Closing time',
+            value: (
+              <>
+                <strong>{LAST}</strong> (no hour printed)
+              </>
+            ),
+          },
+          { label: 'Eligibility day', value: `${LAST} (age 18–27 UR & degree)` },
+          { label: 'Fee', value: '₹1,350 (UR/EWS/OBC); ₹500 (reserved)' },
+          { label: 'Tentative CBT', value: `${formatDate(CBT)} (100 Qs, 90 min)` },
+        ]}
+        listTitle="Before finishing the NSC Trainee form"
+        listItems={[
+          <>Ensure your degree is complete by 8 Jan 2027 with unrounded 60% (55% diploma)—final-year students are barred.</>,
+          <>Apply for one post only (clause 7 keeps the latest) and prepare webcam photo, thumb print and English declaration.</>,
+          <>Keep OBC (NCL) or EWS proof dated 1 Apr 2026 or later and upload PDF certificates within 500 KB each.</>,
+          <>Pay a week before 8 Jan to bypass New Year traffic, and confirm your e-Receipt (no edit facility after submit).</>,
+        ]}
+        compactTable={
+          <table className="w-full text-xs border border-gray-200 bg-white">
+            <caption className="caption-top text-left font-semibold text-gray-700 pb-1.5">
+              NSC Trainee 2026 key milestones &amp; bond
+            </caption>
+            <thead className="bg-gray-50">
+              <tr>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Milestone</th>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Date / amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">Advt uploaded</th>
+                <td className="p-2 border-b">{`${formatDate(UPLOADED)} (indiaseeds.com)`}</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">Form &amp; fee close</th>
+                <td className="p-2 border-b font-semibold">{`${LAST} (no hour printed)`}</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">Tentative CBT</th>
+                <td className="p-2 border-b">{`${formatDate(CBT)} (${TO_CBT} days later)`}</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 text-left font-normal">Surety bond (3 yrs)</th>
+                <td className="p-2">₹1.4L (Trainee) / ₹1.7L (Diploma)</td>
+              </tr>
+            </tbody>
+          </table>
+        }
+        jumpLabel="Sections in this NSC Trainee guide"
+        jumpLinks={[
+          { id: 'dates', label: 'Four key dates' },
+          { id: 'eligibility-day', label: '8 Jan cut-off' },
+          { id: 'seats', label: 'Seats vs 2024 apps' },
+          { id: 'cbt', label: 'CBT & syllabus' },
+          { id: 'form', label: 'Fee & uploads' },
+          { id: 'terms', label: 'Stipend & bond' },
+          { id: 'extension', label: 'Past extensions' },
+          { id: 'after', label: '2024 timeline' },
+          { id: 'date-check', label: 'Checking indiaseeds.com' },
+          { id: 'checklist', label: 'Checklist' },
+          { id: 'faq', label: 'FAQ' },
+        ]}
+        checkedLine={
+          <>
+            {`Advt. No. ${R.advtNo} · Last checked ${CHECKED}, ${CHECK_TIME} by `}
+            <Link href={MAINTAINER_URL} className="text-blue-700 underline">
+              {MAINTAINER}
+            </Link>
+            {' · '}
+            <a href="#sources-trail" className="text-blue-700 underline">
+              Official sources &amp; update log ↓
+            </a>
+          </>
+        }
       />
 
-      <header className="mb-4">
-        <p className="text-xs font-bold uppercase tracking-wide text-orange-700">
-          Advt. No. {R.advtNo} · NSC page checked {CHECKED}, {CHECK_TIME}
-        </p>
-        <h1 className="text-[26px] sm:text-4xl font-black text-gray-900 leading-tight mt-1">{H1}</h1>
-        <p className="text-sm text-gray-600 mt-2">
-          <a href={R.noticeUrl} target="_blank" rel="noopener noreferrer" className="text-blue-700 underline">
-            advertisement (29 pages)
-          </a>{' '}
-          ·{' '}
-          <a href={R.sourcePage} target="_blank" rel="noopener noreferrer" className="text-blue-700 underline">
-            NSC current vacancy
-          </a>{' '}
-          · by{' '}
-          <Link href={MAINTAINER_URL} className="text-blue-700 underline">
-            {MAINTAINER}
-          </Link>
-        </p>
-      </header>
+      <div className={`${WRAP} mt-5 space-y-8`}>
+        <div className="lg:[&>section]:grid-cols-1 lg:[&>section>div]:col-span-1">
+          <LastDateCountdown recruitmentId={ID} label="NSC Trainee" />
+        </div>
 
-      <div className="rounded-2xl bg-gray-900 text-white p-4 sm:p-5 mb-5">
-        <p className="text-xs font-bold uppercase tracking-wide text-orange-300">Closing day for NSC’s 2026 Trainee form</p>
-        <p className="text-2xl sm:text-3xl font-black mt-1">
-          {weekday(R.end)}, {LAST}
-        </p>
-        <p className="text-xs text-gray-400 mt-1">From the advertisement’s clause 19, matching the NSC current-vacancy row</p>
-        <ul className="mt-3 space-y-1 text-gray-100 text-base leading-relaxed">
-          <li>
-            The form opens on {weekday(R.start)} {START}.{' '}
-            {FORM_LIVE ? 'The online link is live.' : `On ${short(R.checkedOn)} NSC’s page still said the link “will be Provided soon”.`}
-          </li>
-          <li>Your age and your degree are judged on {short(R.end)} itself, not on an earlier cut-off.</li>
-          <li>
-            {TRAINEE_SEATS} Trainee and Diploma Trainee seats; computer-based test tentatively {weekday(CBT)} {formatDate(CBT)}.
-          </li>
-          <li>NSC prints the day but no hour for the close. Nothing had moved by {CHECKED}, {CHECK_TIME}.</li>
-        </ul>
-      </div>
-
-      <LastDateCountdown recruitmentId={ID} label="NSC Trainee" />
-
-      <div className="max-w-3xl">
         {/* 1 */}
-        <section id="dates" className="mt-10 scroll-mt-6" aria-labelledby="dates-title">
+        <section id="dates" className={CARD} aria-labelledby="dates-title">
           <h2 id="dates-title" className={H2}>
             Four dates on two NSC documents
           </h2>
@@ -190,7 +252,7 @@ export default function NscTraineeLastDatePage() {
         </section>
 
         {/* 2 */}
-        <section id="eligibility-day" className="mt-10 scroll-mt-6" aria-labelledby="elig-title">
+        <section id="eligibility-day" className={CARD} aria-labelledby="elig-title">
           <h2 id="elig-title" className={H2}>
             8 January is also the day your eligibility is measured
           </h2>
@@ -228,7 +290,7 @@ export default function NscTraineeLastDatePage() {
         </section>
 
         {/* 3 */}
-        <section id="seats" className="mt-10 scroll-mt-6" aria-labelledby="seats-title">
+        <section id="seats" className={CARD} aria-labelledby="seats-title">
           <h2 id="seats-title" className={H2}>
             Trainee seats in 2026, and how many applied in 2024
           </h2>
@@ -283,7 +345,7 @@ export default function NscTraineeLastDatePage() {
         </section>
 
         {/* 4 */}
-        <section id="cbt" className="mt-10 scroll-mt-6" aria-labelledby="cbt-title">
+        <section id="cbt" className={CARD} aria-labelledby="cbt-title">
           <h2 id="cbt-title" className={H2}>
             For Trainees the CBT is the whole contest
           </h2>
@@ -308,7 +370,7 @@ export default function NscTraineeLastDatePage() {
         </section>
 
         {/* 5 */}
-        <section id="form" className="mt-10 scroll-mt-6" aria-labelledby="form-title">
+        <section id="form" className={CARD} aria-labelledby="form-title">
           <h2 id="form-title" className={H2}>
             Fee, uploads and the point of no return
           </h2>
@@ -327,7 +389,7 @@ export default function NscTraineeLastDatePage() {
         </section>
 
         {/* 6 */}
-        <section id="terms" className="mt-10 scroll-mt-6" aria-labelledby="terms-title">
+        <section id="terms" className={CARD} aria-labelledby="terms-title">
           <h2 id="terms-title" className={H2}>
             What a Trainee signs up for
           </h2>
@@ -341,7 +403,7 @@ export default function NscTraineeLastDatePage() {
         </section>
 
         {/* 7 */}
-        <section id="extension" className="mt-10 scroll-mt-6" aria-labelledby="ext-title">
+        <section id="extension" className={CARD} aria-labelledby="ext-title">
           <h2 id="ext-title" className={H2}>
             Will NSC extend 8 January? Its last two drives were extended
           </h2>
@@ -372,7 +434,7 @@ export default function NscTraineeLastDatePage() {
         </section>
 
         {/* 8 */}
-        <section id="after" className="mt-10 scroll-mt-6" aria-labelledby="after-title">
+        <section id="after" className={CARD} aria-labelledby="after-title">
           <h2 id="after-title" className={H2}>
             After the last date: the 2024 Trainee timeline
           </h2>
@@ -399,7 +461,7 @@ export default function NscTraineeLastDatePage() {
         </section>
 
         {/* 9 */}
-        <section id="date-check" className="mt-10 scroll-mt-6" aria-labelledby="check-title">
+        <section id="date-check" className={CARD} aria-labelledby="check-title">
           <h2 id="check-title" className={H2}>
             NSC’s past date changes surfaced on the vacancy row: here is that row now
           </h2>
@@ -432,19 +494,10 @@ export default function NscTraineeLastDatePage() {
               {CHECKED}. 1: uploaded 04.12.2026 · 2: the window · 3: where the apply link and any notices will appear.
             </figcaption>
           </figure>
-          <h3 className="text-lg font-black text-gray-900 mt-6">NSC rows opened for this page</h3>
-          <ul className="mt-2 space-y-2 text-sm">
-            {[...R.changes].reverse().map((c) => (
-              <li key={c.text} className="rounded-lg border border-gray-200 bg-white p-3">
-                <span className="font-semibold text-gray-900">{formatDate(c.date)}:</span>{' '}
-                <span className="text-gray-700">{c.text}</span>
-              </li>
-            ))}
-          </ul>
         </section>
 
         {/* 10 */}
-        <section id="checklist" className="mt-10 scroll-mt-6" aria-labelledby="checklist-title">
+        <section id="checklist" className={CARD} aria-labelledby="checklist-title">
           <h2 id="checklist-title" className={H2}>
             NSC Trainee checklist, starting before the form opens
           </h2>
@@ -453,7 +506,7 @@ export default function NscTraineeLastDatePage() {
         </section>
 
         {/* FAQ */}
-        <section id="faq" className="mt-10 scroll-mt-6" aria-labelledby="faq-title">
+        <section id="faq" className={CARD} aria-labelledby="faq-title">
           <h2 id="faq-title" className={H2}>
             Exam-day questions the advertisement answers
           </h2>
@@ -476,9 +529,11 @@ export default function NscTraineeLastDatePage() {
             { label: 'Advertisement RECTT/2/NSC/2024 (PDF)', href: 'https://www.indiaseeds.com/career/2024(2)Rec/RecAdv2024.pdf' },
             { label: '2024 Trainee notices and closure notice (PDFs, linked in the timeline)', href: AFTER_2024[5].href },
           ]}
-          updates={[{ date: R.checkedOn, text: 'Page published before the application window opens.' }]}
+          updates={R.changes}
         />
       </div>
     </article>
+    <RelatedAside excludeId={ID} />
+    </>
   );
 }

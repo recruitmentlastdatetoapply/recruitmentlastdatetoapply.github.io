@@ -4,10 +4,12 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import Breadcrumb from '@/components/Breadcrumb';
+import CenterpieceSection from '@/components/CenterpieceSection';
+import RelatedAside from '@/components/RelatedAside';
 import LastDateCountdown from '@/components/recruitment/LastDateCountdown';
 import AgeOnCutoff from '@/components/recruitment/AgeOnCutoff';
 import PageTrail from '@/components/recruitment/PageTrail';
+import RecruitmentTimelineSvg from '@/components/recruitment/RecruitmentTimelineSvg';
 import { siteConfig, MAINTAINER, MAINTAINER_URL } from '@/lib/config';
 import { RECRUITMENTS, daysBetween, formatDate } from '@/lib/recruitments';
 import { DOCS, FAQ, POSTS, ROLES, ageRow } from './content';
@@ -41,10 +43,12 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 };
 
-const H2 = 'text-2xl font-black text-gray-900';
+const WRAP = 'max-w-[1120px] mx-auto px-4 sm:px-5';
+const CARD = 'scroll-mt-[84px] rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-10 sm:py-7';
+const H2 = 'text-2xl sm:text-3xl font-bold text-gray-900';
 const A = 'text-blue-700 underline';
-const P = 'mt-3 text-gray-800 leading-relaxed';
-const UL = 'mt-2 space-y-1.5 text-gray-800 list-disc pl-5 leading-relaxed';
+const P = 'mt-3 text-gray-800 leading-relaxed max-w-[72ch]';
+const UL = 'mt-2 space-y-1.5 text-gray-800 list-disc pl-5 leading-relaxed max-w-[72ch]';
 
 function Shot({
   src,
@@ -96,60 +100,114 @@ export default function BelUp112LastDatePage() {
   };
 
   return (
-    <article
-      data-unique-scope={`recruitment:${ID}`}
-      data-names="Bharat Electronics Limited|Bharat Electronics|BEL|HLS&SCB|HLS & SCB|NexGen UP 112|UP 112|UP112|Senior Field Operation Engineer|Field Operation Engineer|Project Engineer-I|Sr FOE|FOE|PE-I|भारत इलेक्ट्रॉनिक्स लिमिटेड यूपी 112 फील्ड ऑपरेशन इंजीनियर"
-      className="max-w-5xl mx-auto px-4 py-5"
-    >
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <Breadcrumb
-        items={[
-          { name: 'Home', url: '/' },
-          { name: 'BEL UP 112 recruitment last date', url: PATH },
-        ]}
-      />
+    <>
+      <article
+        data-unique-scope={`recruitment:${ID}`}
+        data-names="Bharat Electronics Limited|Bharat Electronics|BEL|HLS&SCB|HLS & SCB|NexGen UP 112|UP 112|UP112|Senior Field Operation Engineer|Field Operation Engineer|Project Engineer-I|Sr FOE|FOE|PE-I|भारत इलेक्ट्रॉनिक्स लिमिटेड यूपी 112 फील्ड ऑपरेशन इंजीनियर"
+        className="pb-6"
+      >
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
-      <header className="mt-3">
-        <p className="text-xs font-semibold text-gray-500">
-          Advt {R.advtNo} of {formatDate(R.noticeDate!)} · extension seen on BEL&apos;s site {formatDate(R.checkedOn)},
-          2:51 PM IST
-        </p>
-        <h1 className="mt-2 text-3xl sm:text-4xl font-black text-gray-900 leading-tight">{H1}</h1>
-        <p className="mt-3 text-sm text-gray-600">
-          Facts on this page are taken from the{' '}
-          <a href={DOCS.original} target="_blank" rel="noopener noreferrer" className={A}>
-            first BEL advertisement
-          </a>
-          , its{' '}
-          <a href={DOCS.extended} target="_blank" rel="noopener noreferrer" className={A}>
-            extended copy
-          </a>{' '}
-          and the form&apos;s schedule. Checked and written by{' '}
-          <Link href={MAINTAINER_URL} className={A}>
-            {MAINTAINER}
-          </Link>
-          .
-        </p>
-      </header>
+        <CenterpieceSection
+          breadcrumb={[
+            { name: 'Home', url: '/' },
+            { name: 'BEL UP 112 recruitment last date', url: PATH },
+          ]}
+          h1={H1}
+          centerpieceText="Bharat Electronics Limited (BEL) extended Advt 6050/HR/HLS&SCB2026-27 for the NexGen UP 112 project from 9 December to Saturday, 19 December 2026 at 11:59 PM IST. Both registration and SBI Collect payment (₹531 for Sr FOE/FOE, ₹472 for PE-I, SC/ST/PwBD exempt) close together for 23 two-year IT seats in Uttar Pradesh, while age and experience remain locked to 1 November 2026."
+          figureMedia={
+            <RecruitmentTimelineSvg
+              id={ID}
+              title="BEL UP 112 extended window (9 to 19 Dec)"
+              start={R.start}
+              end={R.end}
+              endTime={R.endTime ?? undefined}
+              eligibilityOn={R.eligibilityOn}
+              noticeDate={R.noticeDate}
+              note="Extended +10 days from 9 Dec; age stays fixed on 1 Nov"
+            />
+          }
+          figureCaption="NexGen UP 112 extension timeline: eligibility stays anchored on 1 November 2026 while BEL shifted the 24 November form close from 9 December to Saturday, 19 December at 11:59 PM IST."
+          factsLabel="NexGen UP 112 extension snapshot"
+          facts={[
+            { label: 'Extended deadline', value: <strong>{`${weekday(R.end)}, ${formatDate(R.end)}, 11:59 PM`}</strong> },
+            { label: 'Earlier closing date', value: `${formatDate(OLD_END)} (+${EXTRA} days added)` },
+            { label: 'Total posts', value: `${TOTAL} across 9 IT roles` },
+            { label: 'Age & work cut-off', value: `${formatDate(R.eligibilityOn!)} (unchanged)` },
+            { label: 'Monthly pay', value: `${rs(HELPDESK.pay)} to ${rs(SENIOR.pay)} (fixed)` },
+            { label: 'Selection mix', value: '85% written test, 15% interview' },
+          ]}
+          listTitle="Finish both steps before 19 December closes"
+          listItems={[
+            <>Confirm your degree branch and post-qualification experience as of 1 November 2026 (email rechr4042@bel.co.in if System Admin 5 vs 6 yrs affects you).</>,
+            <>Pay via SBI Collect under BEL code 14842 using the HLS&amp;SCB SBU category matching your post — pay separately if applying twice.</>,
+            <>Upload experience letters (or joining letter, first/latest pay slips and ID) plus the SBI receipt before locking jobapply.in.</>,
+            <>Keep copies ready: once submitted, jobapply.in offers no edit option.</>,
+          ]}
+          compactTable={
+            <table className="w-full text-xs border border-gray-200 bg-white">
+              <caption className="caption-top text-left font-semibold text-gray-700 pb-1.5">
+                UP 112 post-wise fees, age caps &amp; seats
+              </caption>
+              <thead className="bg-gray-50">
+                <tr>
+                  <th scope="col" className="p-2 border-b text-left font-semibold">Post</th>
+                  <th scope="col" className="p-2 border-b text-left font-semibold">Seats / fee (incl. GST)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" className="p-2 border-b text-left font-normal">Sr FOE (max 45, 8 yrs)</th>
+                  <td className="p-2 border-b">{`${POSTS[0].seats} seats · Rs ${withGst(SENIOR.fee)}`}</td>
+                </tr>
+                <tr>
+                  <th scope="row" className="p-2 border-b text-left font-normal">FOE (max 40, 5 yrs)</th>
+                  <td className="p-2 border-b">{`${POSTS[1].seats} seats · Rs ${withGst(SENIOR.fee)}`}</td>
+                </tr>
+                <tr>
+                  <th scope="row" className="p-2 border-b text-left font-normal">PE-I (max 32, 2 yrs)</th>
+                  <td className="p-2 border-b">{`${POSTS[2].seats} seats · Rs ${withGst(HELPDESK.fee)}`}</td>
+                </tr>
+                <tr>
+                  <th scope="row" className="p-2 text-left font-normal">SC / ST / PwBD</th>
+                  <td className="p-2 font-semibold">Exempt (Rs 0)</td>
+                </tr>
+              </tbody>
+            </table>
+          }
+          jumpLabel="In this BEL UP 112 guide"
+          jumpLinks={[
+            { id: 'extension', label: '9 → 19 Dec shift' },
+            { id: 'project', label: 'UP 112 scope' },
+            { id: 'roles', label: '23 IT seats' },
+            { id: 'experience', label: 'Work years' },
+            { id: 'age', label: 'Age on 1 Nov' },
+            { id: 'pay', label: 'Pay & cover' },
+            { id: 'fee', label: 'SBI Collect' },
+            { id: 'selection', label: 'Test & interview' },
+            { id: 'date-check', label: 'Extended PDF' },
+            { id: 'faq', label: 'FAQ' },
+          ]}
+          checkedLine={
+            <>
+              {`Advt ${R.advtNo} · Last checked ${formatDate(R.checkedOn)}, 2:51 PM IST by `}
+              <Link href={MAINTAINER_URL} className={A}>
+                {MAINTAINER}
+              </Link>
+              {' · '}
+              <a href="#sources-trail" className={A}>
+                Official sources &amp; update log ↓
+              </a>
+            </>
+          }
+        />
 
-      <div className="mt-5 rounded-2xl bg-gray-900 text-white p-5 sm:p-6">
-        <p className="text-sm font-semibold text-gray-300">New closing time for the form and the fee</p>
-        <p className="mt-1 text-2xl sm:text-3xl font-black leading-snug">
-          {weekday(R.end)}, {formatDate(R.end)}, 11:59 PM
-        </p>
-        <ul className="mt-3 space-y-1.5 text-sm text-gray-200 list-disc pl-5">
-          <li>{`Old last date: ${weekday(OLD_END)}, ${formatDate(OLD_END)}. It has passed.`}</li>
-          <li>{`The extension adds ${EXTRA} days. The form has been open since ${formatDate(R.start)}.`}</li>
-          <li>{`${TOTAL} posts on a 2-year contract, for the UP 112 project in Uttar Pradesh.`}</li>
-        </ul>
-      </div>
+        <div className={`${WRAP} mt-5 space-y-8`}>
+          <div className="lg:[&>section]:grid-cols-1 lg:[&>section>div]:col-span-1">
+            <LastDateCountdown recruitmentId={ID} label="BEL UP 112 Field Operation Engineer / Project Engineer-I" />
+          </div>
 
-      <div className="mt-5">
-        <LastDateCountdown recruitmentId={ID} label="BEL UP 112 Field Operation Engineer / Project Engineer-I" />
-      </div>
-
-      <div className="max-w-3xl">
-        <section id="extension" className="mt-10 scroll-mt-6" aria-labelledby="extension-title">
+          <section id="extension" className={CARD} aria-labelledby="extension-title">
           <h2 id="extension-title" className={H2}>
             Why the BEL UP 112 recruitment last date moved from 9 to 19 December
           </h2>
@@ -170,7 +228,7 @@ export default function BelUp112LastDatePage() {
           </p>
         </section>
 
-        <section id="project" className="mt-10 scroll-mt-6" aria-labelledby="project-title">
+        <section id="project" className={CARD} aria-labelledby="project-title">
           <h2 id="project-title" className={H2}>
             What UP 112 is, and who BEL wants for it
           </h2>
@@ -186,7 +244,7 @@ export default function BelUp112LastDatePage() {
           </p>
         </section>
 
-        <section id="roles" className="mt-10 scroll-mt-6" aria-labelledby="roles-title">
+        <section id="roles" className={CARD} aria-labelledby="roles-title">
           <h2 id="roles-title" className={H2}>
             {`${TOTAL} seats split over nine IT roles`}
           </h2>
@@ -225,7 +283,7 @@ export default function BelUp112LastDatePage() {
           </p>
         </section>
 
-        <section id="experience" className="mt-10 scroll-mt-6" aria-labelledby="experience-title">
+        <section id="experience" className={CARD} aria-labelledby="experience-title">
           <h2 id="experience-title" className={H2}>
             Years of work after your degree: 8, 5 or 2
           </h2>
@@ -252,7 +310,7 @@ export default function BelUp112LastDatePage() {
           </p>
         </section>
 
-        <section id="age" className="mt-10 scroll-mt-6" aria-labelledby="age-title">
+        <section id="age" className={CARD} aria-labelledby="age-title">
           <h2 id="age-title" className={H2}>
             How old you can be on 1 November 2026: 45, 40 or 32
           </h2>
@@ -272,7 +330,7 @@ export default function BelUp112LastDatePage() {
           </div>
         </section>
 
-        <section id="pay" className="mt-10 scroll-mt-6" aria-labelledby="pay-title">
+        <section id="pay" className={CARD} aria-labelledby="pay-title">
           <h2 id="pay-title" className={H2}>
             Monthly pay from Rs 50,000 to Rs 90,000
           </h2>
@@ -308,7 +366,7 @@ export default function BelUp112LastDatePage() {
           </p>
         </section>
 
-        <section id="fee" className="mt-10 scroll-mt-6" aria-labelledby="fee-title">
+        <section id="fee" className={CARD} aria-labelledby="fee-title">
           <h2 id="fee-title" className={H2}>
             {`Fee: Rs ${withGst(SENIOR.fee)} or Rs ${withGst(HELPDESK.fee)} per post, paid by 19 December`}
           </h2>
@@ -333,7 +391,7 @@ export default function BelUp112LastDatePage() {
           </p>
         </section>
 
-        <section id="selection" className="mt-10 scroll-mt-6" aria-labelledby="selection-title">
+        <section id="selection" className={CARD} aria-labelledby="selection-title">
           <h2 id="selection-title" className={H2}>
             After the BEL UP 112 closing date: a test, then an interview
           </h2>
@@ -356,7 +414,7 @@ export default function BelUp112LastDatePage() {
           </p>
         </section>
 
-        <section id="date-check" className="mt-10 scroll-mt-6" aria-labelledby="date-check-title">
+        <section id="date-check" className={CARD} aria-labelledby="date-check-title">
           <h2 id="date-check-title" className={H2}>
             Where to see the BEL UP112 last date for yourself
           </h2>
@@ -387,18 +445,9 @@ export default function BelUp112LastDatePage() {
             Picture 2, the Schedule of Selection on the form site. (1) Sign-up began 24-Nov-2026. (2) Form and fee close
             19-Dec-2026 at 23:59, marked Extended. (3) No test date yet.
           </Shot>
-
-          <h3 className="mt-6 text-lg font-bold text-gray-900">Dates we read, with times</h3>
-          <ul className="mt-2 space-y-2 text-sm text-gray-700">
-            {R.changes.map((c) => (
-              <li key={c.date + c.text.slice(0, 16)}>
-                <span className="font-semibold">{formatDate(c.date)}:</span> {c.text}
-              </li>
-            ))}
-          </ul>
         </section>
 
-        <section id="faq" className="mt-10 scroll-mt-6" aria-labelledby="faq-title">
+        <section id="faq" className={CARD} aria-labelledby="faq-title">
           <h2 id="faq-title" className={H2}>
             Late starters, two posts, Mechanical degrees and certificates
           </h2>
@@ -427,5 +476,7 @@ export default function BelUp112LastDatePage() {
         />
       </div>
     </article>
+    <RelatedAside excludeId={ID} />
+    </>
   );
 }

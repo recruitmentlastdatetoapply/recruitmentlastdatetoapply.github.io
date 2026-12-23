@@ -4,8 +4,10 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import Breadcrumb from '@/components/Breadcrumb';
+import CenterpieceSection from '@/components/CenterpieceSection';
+import RelatedAside from '@/components/RelatedAside';
 import LastDateCountdown from '@/components/recruitment/LastDateCountdown';
+import RecruitmentTimelineSvg from '@/components/recruitment/RecruitmentTimelineSvg';
 import AgeOnCutoff from '@/components/recruitment/AgeOnCutoff';
 import PageTrail from '@/components/recruitment/PageTrail';
 import { siteConfig, MAINTAINER, MAINTAINER_URL } from '@/lib/config';
@@ -16,7 +18,6 @@ const ID = 'npl-mts-rectt-05-2026';
 const R = RECRUITMENTS.find((x) => x.id === ID)!;
 const PATH = R.pageUrl!;
 const CHECK_TIME = '2:05 PM IST';
-const CORR_DATE = '2026-12-01';
 
 const WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const weekday = (iso: string) => WEEK[new Date(`${iso}T00:00:00Z`).getUTCDay()];
@@ -39,10 +40,12 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 };
 
-const H2 = 'text-2xl font-black text-gray-900';
+const WRAP = 'max-w-[1120px] mx-auto px-4 sm:px-5';
+const CARD = 'scroll-mt-[84px] rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-10 sm:py-7';
+const H2 = 'text-2xl sm:text-3xl font-bold text-gray-900';
 const A = 'text-blue-700 underline';
-const P = 'mt-3 text-gray-800 leading-relaxed';
-const UL = 'mt-2 space-y-1.5 text-gray-800 list-disc pl-5 leading-relaxed';
+const P = 'mt-3 text-gray-800 leading-relaxed max-w-[72ch]';
+const UL = 'mt-2 space-y-1.5 text-gray-800 list-disc pl-5 leading-relaxed max-w-[72ch]';
 
 function Shot({
   src,
@@ -94,67 +97,118 @@ export default function NplMtsLastDatePage() {
   };
 
   return (
+    <>
     <article
       data-unique-scope={`recruitment:${ID}`}
       data-names="CSIR-National Physical Laboratory|CSIR-NPL|National Physical Laboratory|NPL|Multi Tasking Staff|Multi-Tasking Staff|MTS|सीएसआईआर-राष्ट्रीय भौतिक प्रयोगशाला मल्टी टास्किंग स्टाफ"
-      className="max-w-5xl mx-auto px-4 py-5"
+      className="pb-6"
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <Breadcrumb
-        items={[
+
+      <CenterpieceSection
+        breadcrumb={[
           { name: 'Home', url: '/' },
           { name: 'NPL MTS last date', url: PATH },
         ]}
+        h1={H1}
+        centerpieceText={`CSIR-National Physical Laboratory (CSIR-NPL) Multi Tasking Staff recruitment (Advt ${R.advtNo}, ${TOTAL} Level-1 posts, 10th pass) accepts paper forms by post only, arriving in New Delhi by ${weekday(R.end)}, ${formatDate(R.end)} with no hour printed and no extra days for far-flung areas. Age 18–25 is counted that day, with no SC seat and no SC age relaxation. Fee is a Rs 500 demand draft.`}
+        figureMedia={
+          <RecruitmentTimelineSvg
+            id={ID}
+            title="CSIR-NPL MTS 2026 postal receipt window"
+            start={R.start}
+            end={R.end}
+            endTime={R.endTime ?? undefined}
+            eligibilityOn={R.eligibilityOn}
+            noticeDate={R.noticeDate}
+            note="Paper form only; must reach New Delhi by 23 Dec 2026."
+          />
+        }
+        figureCaption="CSIR-NPL MTS timeline: PDF files dated 13 November 2026, with posted envelopes required in New Delhi-110012 by 23 December 2026 (no hour printed; age cut-off same day)."
+        factsLabel="CSIR-NPL MTS 2026 key facts"
+        facts={[
+          { label: 'Vacancies', value: `${TOTAL} (UR 12, OBC 6, ST 4, EWS 3; SC 0)` },
+          {
+            label: 'Receipt deadline',
+            value: (
+              <>
+                <strong>{`${weekday(R.end)}, ${formatDate(R.end)}`}</strong> (no hour)
+              </>
+            ),
+          },
+          { label: 'Mode of applying', value: 'Paper form by post to New Delhi-110012' },
+          { label: 'Qualification & age', value: '10th pass; 18–25 on 23 Dec (no SC +5)' },
+          { label: 'Application fee', value: 'Rs 500 DD (exemptions incl. ESM)' },
+          { label: 'Exam & pay', value: `${QUESTIONS}-Q OMR (${MAX_MARKS} marks); Level 1` },
+        ]}
+        listTitle="Prepare and post before 23 December"
+        listItems={[
+          <>Complete the 5-page form by hand in blue ink; paste and sign one photo on Part I, leave Part II unsigned.</>,
+          <>Enclose self-attested 10th certificate, mark sheets, and category/PwBD/ESM certificates in the notice format.</>,
+          <>Attach a Rs 500 nationalised-bank DD (unless exempt, including ex-servicemen) with name and MTS on the back.</>,
+          <>Write &quot;APPLICATION FOR THE POST OF MTS&quot; on top and post early with tracking to New Delhi-110012.</>,
+        ]}
+        compactTable={
+          <table className="w-full text-xs border border-gray-200 bg-white">
+            <caption className="caption-top text-left font-semibold text-gray-700 pb-1.5">
+              CSIR-NPL MTS 2026 key rules &amp; exam format
+            </caption>
+            <thead className="bg-gray-50">
+              <tr>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Item</th>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Rule</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">Fee corrigendum</th>
+                <td className="p-2 border-b">1 Dec 2026 (adds ex-servicemen)</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">OMR written exam</th>
+                <td className="p-2 border-b">{`${QUESTIONS} Qs, 2 hrs (+3 / −1)`}</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">SC upper age limit</th>
+                <td className="p-2 border-b font-semibold">25 yrs (no SC seat reserved)</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 text-left font-normal">Far-flung areas</th>
+                <td className="p-2">23 Dec 2026 (no extra days)</td>
+              </tr>
+            </tbody>
+          </table>
+        }
+        jumpLabel="In this NPL MTS guide"
+        jumpLinks={[
+          { id: 'by-post', label: 'Postal receipt rule' },
+          { id: 'envelope', label: 'Envelope checklist' },
+          { id: 'age', label: 'Age & no-SC rule' },
+          { id: 'exam', label: 'OMR exam & pay' },
+          { id: 'technician', label: 'Technician 2026 note' },
+          { id: 'date-check', label: 'Checking nplindia.in' },
+          { id: 'faq', label: 'FAQ' },
+        ]}
+        checkedLine={
+          <>
+            {`Advt ${R.advtNo} · Last checked ${formatDate(R.checkedOn)}, ${CHECK_TIME} by `}
+            <Link href={MAINTAINER_URL} className={A}>
+              {MAINTAINER}
+            </Link>
+            {' · '}
+            <a href="#sources-trail" className={A}>
+              Official sources &amp; update log ↓
+            </a>
+          </>
+        }
       />
 
-      <header className="mt-3">
-        <p className="text-xs font-semibold text-gray-500">
-          Advt {R.advtNo} · corrigendum of {formatDate(CORR_DATE)} · nplindia.in Careers opened{' '}
-          {formatDate(R.checkedOn)}, {CHECK_TIME}
-        </p>
-        <h1 className="mt-2 text-3xl sm:text-4xl font-black text-gray-900 leading-tight">{H1}</h1>
-        <p className="mt-3 text-sm text-gray-600">
-          Facts below are from the{' '}
-          <a href={DOCS.advt} target="_blank" rel="noopener noreferrer" className={A}>
-            NPL MTS advertisement
-          </a>
-          , its{' '}
-          <a href={DOCS.form} target="_blank" rel="noopener noreferrer" className={A}>
-            application form
-          </a>{' '}
-          and the{' '}
-          <a href={DOCS.corrigendum} target="_blank" rel="noopener noreferrer" className={A}>
-            1 December corrigendum
-          </a>
-          . Checked and written up by{' '}
-          <Link href={MAINTAINER_URL} className={A}>
-            {MAINTAINER}
-          </Link>
-          .
-        </p>
-      </header>
+      <div className={`${WRAP} mt-5 space-y-8`}>
+        <div className="lg:[&>section]:grid-cols-1 lg:[&>section>div]:col-span-1">
+          <LastDateCountdown recruitmentId={ID} label="CSIR-NPL Multi Tasking Staff (Rectt./05/2026)" />
+        </div>
 
-      <div className="mt-5 rounded-2xl bg-gray-900 text-white p-5 sm:p-6">
-        <p className="text-sm font-semibold text-gray-300">Your envelope must be in NPL&apos;s hands by</p>
-        <p className="mt-1 text-2xl sm:text-3xl font-black leading-snug">
-          {weekday(R.end)}, {formatDate(R.end)}
-        </p>
-        <ul className="mt-3 space-y-1.5 text-sm text-gray-200 list-disc pl-5">
-          <li>
-            NPL takes no online applications for this post. You post a paper form, and the notice gives no hour for that
-            day.
-          </li>
-          <li>Age 18 to 25 on that same day. 10th pass is enough.</li>
-          <li>{`${TOTAL} posts, and none of them is an SC seat.`}</li>
-        </ul>
-      </div>
-
-      <div className="mt-5">
-        <LastDateCountdown recruitmentId={ID} label="CSIR-NPL Multi Tasking Staff (Rectt./05/2026)" />
-      </div>
-
-      <div className="max-w-3xl">
-        <section id="by-post" className="mt-10 scroll-mt-6" aria-labelledby="by-post-title">
+        <section id="by-post" className={CARD} aria-labelledby="by-post-title">
           <h2 id="by-post-title" className={H2}>
             The NPL MTS last date is a receiving date, not a posting date
           </h2>
@@ -177,7 +231,7 @@ export default function NplMtsLastDatePage() {
           </p>
         </section>
 
-        <section id="envelope" className="mt-10 scroll-mt-6" aria-labelledby="envelope-title">
+        <section id="envelope" className={CARD} aria-labelledby="envelope-title">
           <h2 id="envelope-title" className={H2}>
             What goes in the envelope
           </h2>
@@ -193,7 +247,7 @@ export default function NplMtsLastDatePage() {
           </p>
         </section>
 
-        <section id="age" className="mt-10 scroll-mt-6" aria-labelledby="age-title">
+        <section id="age" className={CARD} aria-labelledby="age-title">
           <h2 id="age-title" className={H2}>
             No SC seat among the 25, so SC applicants get no extra age
           </h2>
@@ -239,7 +293,7 @@ export default function NplMtsLastDatePage() {
           </div>
         </section>
 
-        <section id="exam" className="mt-10 scroll-mt-6" aria-labelledby="exam-title">
+        <section id="exam" className={CARD} aria-labelledby="exam-title">
           <h2 id="exam-title" className={H2}>
             {`One OMR paper: ${QUESTIONS} questions in 2 hours, at Class 10 level`}
           </h2>
@@ -263,7 +317,7 @@ export default function NplMtsLastDatePage() {
           </p>
         </section>
 
-        <section id="technician" className="mt-10 scroll-mt-6" aria-labelledby="technician-title">
+        <section id="technician" className={CARD} aria-labelledby="technician-title">
           <h2 id="technician-title" className={H2}>
             What happened to late forms in NPL&apos;s Technician round
           </h2>
@@ -279,7 +333,7 @@ export default function NplMtsLastDatePage() {
           </p>
         </section>
 
-        <section id="date-check" className="mt-10 scroll-mt-6" aria-labelledby="date-check-title">
+        <section id="date-check" className={CARD} aria-labelledby="date-check-title">
           <h2 id="date-check-title" className={H2}>
             NPL puts changes in a new row above the MTS advertisement
           </h2>
@@ -310,18 +364,9 @@ export default function NplMtsLastDatePage() {
             &quot;to reach on or before 23.12.2026&quot;. (2) What to write on the back of the DD, and who is exempt.
             (3) Points d and e: the last date of receipt, and no extra time for far-flung areas.
           </Shot>
-
-          <h3 className="mt-6 text-lg font-bold text-gray-900">Notes from our visit</h3>
-          <ul className="mt-2 space-y-2 text-sm text-gray-700">
-            {R.changes.map((c) => (
-              <li key={c.date + c.text.slice(0, 16)}>
-                <span className="font-semibold">{formatDate(c.date)}:</span> {c.text}
-              </li>
-            ))}
-          </ul>
         </section>
 
-        <section id="faq" className="mt-10 scroll-mt-6" aria-labelledby="faq-title">
+        <section id="faq" className={CARD} aria-labelledby="faq-title">
           <h2 id="faq-title" className={H2}>
             Posting day, SC age, handwriting and government staff
           </h2>
@@ -350,5 +395,7 @@ export default function NplMtsLastDatePage() {
         />
       </div>
     </article>
+    <RelatedAside excludeId={ID} />
+    </>
   );
 }

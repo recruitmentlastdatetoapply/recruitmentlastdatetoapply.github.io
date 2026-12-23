@@ -5,8 +5,10 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import Breadcrumb from '@/components/Breadcrumb';
+import CenterpieceSection from '@/components/CenterpieceSection';
+import RelatedAside from '@/components/RelatedAside';
 import LastDateCountdown from '@/components/recruitment/LastDateCountdown';
+import RecruitmentTimelineSvg from '@/components/recruitment/RecruitmentTimelineSvg';
 import PageTrail from '@/components/recruitment/PageTrail';
 import { siteConfig, MAINTAINER, MAINTAINER_URL } from '@/lib/config';
 import { RECRUITMENTS, addDays, daysBetween, formatDate } from '@/lib/recruitments';
@@ -47,10 +49,12 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 };
 
-const H2 = 'text-2xl font-black text-gray-900';
+const WRAP = 'max-w-[1120px] mx-auto px-4 sm:px-5';
+const CARD = 'scroll-mt-[84px] rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-10 sm:py-7';
+const H2 = 'text-2xl sm:text-3xl font-bold text-gray-900';
 const A = 'text-blue-700 underline';
 const TD = 'px-3 py-2 align-top';
-const P = 'mt-3 text-gray-800 leading-relaxed';
+const P = 'mt-3 text-gray-800 leading-relaxed max-w-[72ch]';
 
 function Picture({
   src,
@@ -102,69 +106,119 @@ export default function MidhaniSrdLastDatePage() {
   };
 
   return (
+    <>
     <article
       data-unique-scope={`recruitment:${ID}`}
       data-names="Mishra Dhatu Nigam Limited|MIDHANI|Midhani|Special Recruitment Drive|SRD|मिधानि भर्ती"
-      className="max-w-5xl mx-auto px-4 py-5"
+      className="pb-6"
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <Breadcrumb
-        items={[
+
+      <CenterpieceSection
+        breadcrumb={[
           { name: 'Home', url: '/' },
           { name: 'MIDHANI recruitment last date', url: PATH },
         ]}
+        h1={H1}
+        centerpieceText={`Mishra Dhatu Nigam Limited (MIDHANI) backlog drive (Advt ${R.advtNo}, ${TOTAL} reserved posts for SC, ST and OBC across 10 roles) takes paper forms only, arriving in Hyderabad by ${weekday(R.end)}, ${formatDate(R.end)} with no hour printed. Post or courier only—hand delivery is refused. Age, degree and experience lock on ${formatDate(R.eligibilityOn!)}, and OBC applicants owe a Rs 500 draft.`}
+        figureMedia={
+          <RecruitmentTimelineSvg
+            id={ID}
+            title="MIDHANI backlog drive postal receipt timeline"
+            start={R.start}
+            end={R.end}
+            endTime={R.endTime ?? undefined}
+            eligibilityOn={R.eligibilityOn}
+            noticeDate={R.noticeDate}
+            note="Paper form only; must reach Hyderabad by 8 Jan 2027."
+          />
+        }
+        figureCaption="MIDHANI SRD timeline: advertisement date and eligibility cut-off both sit on 9 December 2026, with posted envelopes required in Hyderabad by 8 January 2027."
+        factsLabel="MIDHANI backlog drive at a glance"
+        facts={[
+          { label: 'Reserved seats', value: `${TOTAL} (SC ${BY('SC')}, ST ${BY('ST')}, OBC ${BY('OBC')})` },
+          {
+            label: 'Receipt deadline',
+            value: (
+              <>
+                <strong>{`${weekday(R.end)}, ${formatDate(R.end)}`}</strong> (no hour)
+              </>
+            ),
+          },
+          { label: 'Mode of applying', value: 'Post or courier to Hyderabad (no hand)' },
+          { label: 'Eligibility cut-off', value: `${formatDate(R.eligibilityOn!)} (advt date)` },
+          { label: 'Application fee', value: 'Rs 500 DD (OBC; SC/ST/PwBD/ESM free)' },
+          { label: 'Selection stages', value: 'Interview (1–5); written + trade (6–10)' },
+        ]}
+        listTitle="Pack and post before 8 January"
+        listItems={[
+          <>Download the Word (.doc) format from MIDHANI&apos;s careers table and complete it in block letters.</>,
+          <>Enclose Class 10, degree, category and experience copies showing joining date, pay scale and CTC.</>,
+          <>OBC candidates (not PwBD/ESM): attach an original Rs 500 DD favouring Mishra Dhatu Nigam Limited, Hyderabad.</>,
+          <>Write the post name and MDN/HR/E/NE/2/26 on the envelope and dispatch to Kanchanbagh, Hyderabad – 500 058.</>,
+        ]}
+        compactTable={
+          <table className="w-full text-xs border border-gray-200 bg-white">
+            <caption className="caption-top text-left font-semibold text-gray-700 pb-1.5">
+              MIDHANI SRD selection &amp; certificate rules
+            </caption>
+            <thead className="bg-gray-50">
+              <tr>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Group / item</th>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Rule</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">Posts 1–5 (managers)</th>
+                <td className="p-2 border-b">Interview (may add written test)</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">Posts 6, 9 &amp; 10</th>
+                <td className="p-2 border-b">70 written + 15 qual + 15 exp + skill</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">Posts 7 &amp; 8 (trainees)</th>
+                <td className="p-2 border-b">85 written + 15 qual + trade test</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 text-left font-normal">OBC (NCL) certificate</th>
+                <td className="p-2 font-semibold">Issued on or after 1 June 2026</td>
+              </tr>
+            </tbody>
+          </table>
+        }
+        jumpLabel="In this MIDHANI guide"
+        jumpLinks={[
+          { id: 'backlog', label: 'Backlog drive' },
+          { id: 'posts', label: '17 seats & birth dates' },
+          { id: 'reach', label: 'Postal deadline' },
+          { id: 'cutoff', label: '9 Dec cut-off' },
+          { id: 'selection', label: 'Selection process' },
+          { id: 'history', label: 'GM/GGM 2026 drive' },
+          { id: 'date-check', label: 'Careers page check' },
+          { id: 'faq', label: 'FAQ' },
+        ]}
+        checkedLine={
+          <>
+            {`Advt ${R.advtNo} · Last checked ${formatDate(R.checkedOn)}, ${CHECK_TIME} by `}
+            <Link href={MAINTAINER_URL} className={A}>
+              {MAINTAINER}
+            </Link>
+            {' · '}
+            <a href="#sources-trail" className={A}>
+              Official sources &amp; update log ↓
+            </a>
+          </>
+        }
       />
 
-      <header className="mt-3">
-        <p className="text-xs font-semibold text-gray-500">
-          Advt. No {R.advtNo}, dated {formatDate(R.noticeDate!)} · checked the same day, {CHECK_TIME}
-        </p>
-        <h1 className="mt-2 text-3xl sm:text-4xl font-black text-gray-900 leading-tight">{H1}</h1>
-        <p className="mt-3 text-sm text-gray-600">
-          Put together by{' '}
-          <Link href={MAINTAINER_URL} className={A}>
-            {MAINTAINER}
-          </Link>{' '}
-          from MIDHANI&apos;s{' '}
-          <a href={DOCS.advert} target="_blank" rel="noopener noreferrer" className={A}>
-            5-page advertisement
-          </a>
-          , the{' '}
-          <a href={DOCS.form} target="_blank" rel="noopener noreferrer" className={A}>
-            application form
-          </a>{' '}
-          and the{' '}
-          <a href={DOCS.careers} target="_blank" rel="noopener noreferrer" className={A}>
-            careers page
-          </a>
-          .
-        </p>
-      </header>
+      <div className={`${WRAP} mt-5 space-y-8`}>
+        <div className="lg:[&>section]:grid-cols-1 lg:[&>section>div]:col-span-1">
+          <LastDateCountdown recruitmentId={ID} label="MIDHANI SC/ST/OBC backlog drive" />
+        </div>
 
-      <div className="mt-5 rounded-2xl bg-gray-900 text-white p-5 sm:p-6">
-        <p className="text-sm font-semibold text-gray-300">MIDHANI recruitment last date (backlog drive)</p>
-        <p className="mt-1 text-2xl sm:text-3xl font-black leading-snug">
-          {weekday(R.end)}, {formatDate(R.end)}
-        </p>
-        <ul className="mt-3 space-y-1.5 text-sm text-gray-200 list-disc pl-5">
-          <li>
-            This is the day your envelope must <strong>reach</strong> MIDHANI in Hyderabad, not the day you post it. No
-            time is given.
-          </li>
-          <li>There is no online form. Send it by post or courier; hand delivery is refused.</li>
-          <li>
-            {TOTAL} jobs, all kept for SC ({BY('SC')}), ST ({BY('ST')}) and OBC ({BY('OBC')}) candidates. Age and
-            experience are counted on {formatDate(R.eligibilityOn!)}.
-          </li>
-        </ul>
-      </div>
-
-      <div className="mt-5">
-        <LastDateCountdown recruitmentId={ID} label="MIDHANI SC/ST/OBC backlog drive" />
-      </div>
-
-      <div className="max-w-3xl">
-        <section id="backlog" className="mt-10 scroll-mt-6" aria-labelledby="backlog-title">
+        <section id="backlog" className={CARD} aria-labelledby="backlog-title">
           <h2 id="backlog-title" className={H2}>
             A &quot;backlog&quot; drive: seats that stayed empty for SC, ST and OBC
           </h2>
@@ -181,7 +235,7 @@ export default function MidhaniSrdLastDatePage() {
           </p>
         </section>
 
-        <section id="posts" className="mt-10 scroll-mt-6" aria-labelledby="posts-title">
+        <section id="posts" className={CARD} aria-labelledby="posts-title">
           <h2 id="posts-title" className={H2}>
             The {TOTAL} seats, and the earliest birth date each one allows
           </h2>
@@ -238,7 +292,7 @@ export default function MidhaniSrdLastDatePage() {
           </ol>
         </section>
 
-        <section id="reach" className="mt-10 scroll-mt-6" aria-labelledby="reach-title">
+        <section id="reach" className={CARD} aria-labelledby="reach-title">
           <h2 id="reach-title" className={H2}>
             MIDHANI recruitment last date: your envelope has to arrive by 8 January 2027
           </h2>
@@ -278,7 +332,7 @@ export default function MidhaniSrdLastDatePage() {
           </p>
         </section>
 
-        <section id="cutoff" className="mt-10 scroll-mt-6" aria-labelledby="cutoff-title">
+        <section id="cutoff" className={CARD} aria-labelledby="cutoff-title">
           <h2 id="cutoff-title" className={H2}>
             Why 9 December 2026 matters more than the last date for your eligibility
           </h2>
@@ -300,7 +354,7 @@ export default function MidhaniSrdLastDatePage() {
           </ul>
         </section>
 
-        <section id="selection" className="mt-10 scroll-mt-6" aria-labelledby="selection-title">
+        <section id="selection" className={CARD} aria-labelledby="selection-title">
           <h2 id="selection-title" className={H2}>
             Interview for managers, written test and trade test for workers
           </h2>
@@ -321,7 +375,7 @@ export default function MidhaniSrdLastDatePage() {
           </ul>
         </section>
 
-        <section id="history" className="mt-10 scroll-mt-6" aria-labelledby="history-title">
+        <section id="history" className={CARD} aria-labelledby="history-title">
           <h2 id="history-title" className={H2}>
             How MIDHANI ran its last paper-form hiring, for GM and GGM posts
           </h2>
@@ -359,7 +413,7 @@ export default function MidhaniSrdLastDatePage() {
           </p>
         </section>
 
-        <section id="date-check" className="mt-10 scroll-mt-6" aria-labelledby="date-check-title">
+        <section id="date-check" className={CARD} aria-labelledby="date-check-title">
           <h2 id="date-check-title" className={H2}>
             A MIDHANI corrigendum shows up as a new line under the drive&apos;s row
           </h2>
@@ -400,18 +454,9 @@ export default function MidhaniSrdLastDatePage() {
           >
             Picture 3 is page 2 of the notice: (1) and (2) the two clauses that fix 09 Dec 2026 as the eligibility date.
           </Picture>
-
-          <h3 className="mt-6 text-lg font-bold text-gray-900">When this page was checked</h3>
-          <ul className="mt-2 space-y-2 text-sm text-gray-700">
-            {R.changes.map((c) => (
-              <li key={c.date + c.text.slice(0, 16)}>
-                <span className="font-semibold">{formatDate(c.date)}:</span> {c.text}
-              </li>
-            ))}
-          </ul>
         </section>
 
-        <section id="faq" className="mt-10 scroll-mt-6" aria-labelledby="faq-title">
+        <section id="faq" className={CARD} aria-labelledby="faq-title">
           <h2 id="faq-title" className={H2}>
             General category, hand delivery, the demand draft and train fare
           </h2>
@@ -439,5 +484,7 @@ export default function MidhaniSrdLastDatePage() {
         />
       </div>
     </article>
+    <RelatedAside excludeId={ID} />
+    </>
   );
 }

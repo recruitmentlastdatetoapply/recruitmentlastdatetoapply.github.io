@@ -4,11 +4,13 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import Breadcrumb from '@/components/Breadcrumb';
+import CenterpieceSection from '@/components/CenterpieceSection';
+import RelatedAside from '@/components/RelatedAside';
 import LastDateCountdown from '@/components/recruitment/LastDateCountdown';
 import AgeOnCutoff from '@/components/recruitment/AgeOnCutoff';
 import PriorityTracker from '@/components/recruitment/PriorityTracker';
 import PageTrail from '@/components/recruitment/PageTrail';
+import RecruitmentTimelineSvg from '@/components/recruitment/RecruitmentTimelineSvg';
 import { siteConfig, MAINTAINER, MAINTAINER_URL } from '@/lib/config';
 import { RECRUITMENTS, daysBetween, formatDate } from '@/lib/recruitments';
 import {
@@ -64,7 +66,9 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 };
 
-const H2 = 'text-2xl font-black text-gray-900';
+const WRAP = 'max-w-[1120px] mx-auto px-4 sm:px-5';
+const CARD = 'scroll-mt-[84px] rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-10 sm:py-7';
+const H2 = 'text-2xl sm:text-3xl font-bold text-gray-900';
 const LINK = 'text-blue-700 underline';
 const CELL = 'px-3 py-2 align-top';
 
@@ -106,65 +110,117 @@ export default function BankOfBarodaAiEngineerLastDatePage() {
   };
 
   return (
-    <article
-      data-unique-scope={`recruitment:${ID}`}
-      data-names="Bank of Baroda|BOB|BoB|बैंक ऑफ बड़ौदा|Manager – AI Engineer|AI Engineer|Company Secretariat"
-      className="max-w-5xl mx-auto px-4 py-5"
-    >
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(toolSchema).replace(/</g, '\\u003c') }} />
-      <Breadcrumb
-        items={[
-          { name: 'Last dates', url: '/' },
-          { name: H1, url: PATH },
-        ]}
-      />
+    <>
+      <article
+        data-unique-scope={`recruitment:${ID}`}
+        data-names="Bank of Baroda|BOB|BoB|बैंक ऑफ बड़ौदा|Manager – AI Engineer|AI Engineer|Company Secretariat"
+        className="pb-6"
+      >
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(toolSchema).replace(/</g, '\\u003c') }} />
 
-      <header className="mb-4">
-        <p className="text-xs font-bold uppercase tracking-wide text-orange-700">
-          Permanent posts · dated {formatDate(R.noticeDate!)} · {R.advtNo}
-        </p>
-        <h1 className="text-[26px] sm:text-4xl font-black text-gray-900 leading-tight mt-1">{H1}</h1>
-        <p className="text-sm text-gray-600 mt-2">
-          <a href={R.noticeUrl} target="_blank" rel="noopener noreferrer" className={LINK}>
-            Advertisement (18 pages)
-          </a>{' '}
-          ·{' '}
-          <a href={R.applyUrl} target="_blank" rel="noopener noreferrer" className={LINK}>
-            Professional_Recruitment form
-          </a>{' '}
-          · by{' '}
-          <Link href={MAINTAINER_URL} className={LINK}>
-            {MAINTAINER}
-          </Link>
-        </p>
-      </header>
+        <CenterpieceSection
+          breadcrumb={[
+            { name: 'Last dates', url: '/' },
+            { name: H1, url: PATH },
+          ]}
+          h1={H1}
+          centerpieceText="Bank of Baroda closes Advt BOB/HRM/REC/ADVT/2026/22 (103 regular Manager – AI Engineer seats plus 2 unreserved Company Secretariat roles) on Monday, 28 December 2026, with no closing hour printed. Eighteen AI Engineer vacancies carry over from prior drives. Online payment locks the form immediately, and age, degrees and work years freeze on 1 December 2026, a week before opening."
+          figureMedia={
+            <RecruitmentTimelineSvg
+              id={ID}
+              title="BoB Advt 22 (AI Engineer & CS) window"
+              start={R.start}
+              end={R.end}
+              endTime={R.endTime ?? undefined}
+              eligibilityOn={R.eligibilityOn}
+              noticeDate={R.noticeDate}
+              note="No closing hour printed; 18 AI seats carried over"
+            />
+          }
+          figureCaption="Bank of Baroda Advt 2026/22 schedule: eligibility freezes on 1 December 2026, registration opens 8 December, and both form and fee close Monday, 28 December with no hour listed."
+          factsLabel="BoB Advt 2026/22 key facts"
+          facts={[
+            { label: 'Last date (no hour)', value: <strong>{`${wd(R.end)}, ${formatDate(R.end)}`}</strong> },
+            { label: 'Regular posts', value: `${AI_TOTAL} AI Engineer (${CARRIED} unfilled) + 2 CS` },
+            { label: 'Eligibility cut-off', value: formatDate(R.eligibilityOn!) },
+            { label: 'Fee (same sitting)', value: '₹850 (Gen/OBC/EWS) · ₹175 (SC/ST/PwBD/ESM/women)' },
+            { label: 'Service bond cap', value: '₹3 lakh (MMG/S-II) · ₹2 lakh (JMG/S-I)' },
+            { label: 'Portal', value: 'Professional_Recruitment (Regular)' },
+          ]}
+          listTitle="Check before paying on Professional_Recruitment"
+          listItems={[
+            <>Pick &quot;Professional Recruitment-Regular&quot; so you do not land inside the parallel contract portal for Advt 21.</>,
+            <>Confirm your degree branch fits the narrower December AI Engineer list (ECE is dropped) and age is 23–33 on 1 December.</>,
+            <>Prepare scans matching the tracker below before starting, since paying locks every field at once.</>,
+            <>Quote the -08-08 PDF upload in queries and save the e-receipt before closing the tab.</>,
+          ]}
+          compactTable={
+            <table className="w-full text-xs border border-gray-200 bg-white">
+              <caption className="caption-top text-left font-semibold text-gray-700 pb-1.5">
+                Advt 22 post bands &amp; January IT pace
+              </caption>
+              <thead className="bg-gray-50">
+                <tr>
+                  <th scope="col" className="p-2 border-b text-left font-semibold">Post / milestone</th>
+                  <th scope="col" className="p-2 border-b text-left font-semibold">Rule / days</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" className="p-2 border-b text-left font-normal">Manager – AI Engineer</th>
+                  <td className="p-2 border-b">{`${NEW_SEATS} new + ${CARRIED} unfilled · age 23–33`}</td>
+                </tr>
+                <tr>
+                  <th scope="row" className="p-2 border-b text-left font-normal">Officer CS (JMG/S-I)</th>
+                  <td className="p-2 border-b">1 UR · age 24–36 (no relaxation)</td>
+                </tr>
+                <tr>
+                  <th scope="row" className="p-2 border-b text-left font-normal">Manager CS (MMG/S-II)</th>
+                  <td className="p-2 border-b">1 UR · age 25–37 (no relaxation)</td>
+                </tr>
+                <tr>
+                  <th scope="row" className="p-2 text-left font-normal">Jan 2026 close → result</th>
+                  <td className="p-2">{`${TO_RESULT} days (screening in ${TO_SCREEN})`}</td>
+                </tr>
+              </tbody>
+            </table>
+          }
+          jumpLabel="In this BoB AI Engineer guide"
+          jumpLinks={[
+            { id: 'carried-over', label: '18 carried seats' },
+            { id: 'changed', label: 'Jan vs Dec' },
+            { id: 'two-files', label: 'Two PDF uploads' },
+            { id: 'age', label: 'Age on 1 Dec' },
+            { id: 'secretariat', label: 'Company Sec.' },
+            { id: 'extensions', label: '2026 addenda' },
+            { id: 'on-the-site', label: 'Know More proof' },
+            { id: 'before-submit', label: 'Scan checklist' },
+            { id: 'faq', label: 'FAQ' },
+          ]}
+          checkedLine={
+            <>
+              {`${R.advtNo} · Last checked ${formatDate(R.checkedOn)}, ${SITE_READ} by `}
+              <Link href={MAINTAINER_URL} className={LINK}>
+                {MAINTAINER}
+              </Link>
+              {' · '}
+              <a href="#sources-trail" className={LINK}>
+                Official sources &amp; update log ↓
+              </a>
+            </>
+          }
+        />
 
-      <div className="rounded-2xl bg-gray-900 text-white p-4 sm:p-5 mb-5">
-        <p className="text-sm text-orange-300 font-bold">Form and fee, both due</p>
-        <p className="text-2xl sm:text-3xl font-black mt-1">
-          {wd(R.end)}, {formatDate(R.end)}
-        </p>
-        <p className="text-base text-gray-100 mt-1">
-          Page 1 gives the date with no hour, and so does the Know More page. Registration counts only once the fee has gone
-          through, and the form locks the moment you pay.
-        </p>
-        <ul className="mt-3 space-y-1 text-gray-100 text-base leading-relaxed list-disc pl-5">
-          <li>
-            {AI_TOTAL} Manager – AI Engineer seats: {NEW_SEATS} new and {CARRIED} marked unfilled from earlier exercises.
-          </li>
-          <li>The two Company Secretariat posts are unreserved, so no category certificate raises their age limits of 36 and 37.</li>
-          <li>Eligibility, age included, is fixed on {formatDate(R.eligibilityOn!)}, a week before the form opened.</li>
-        </ul>
-      </div>
+        <div className={`${WRAP} mt-5 space-y-8`}>
+          <div className="lg:[&>section]:grid-cols-1 lg:[&>section>div]:col-span-1">
+            <LastDateCountdown recruitmentId={ID} label="Bank of Baroda Advt 22" />
+          </div>
 
-      <LastDateCountdown recruitmentId={ID} label="Bank of Baroda Advt 22" />
-
-      <div className="max-w-3xl">
-        <section id="carried-over" className="mt-10 scroll-mt-6" aria-labelledby="carried-over-title">
+          <section id="carried-over" className={CARD} aria-labelledby="carried-over-title">
           <h2 id="carried-over-title" className={H2}>
             {`The ${CARRIED} leftover seats match January’s reserved AI Engineer seats exactly`}
           </h2>
-          <p className="mt-3 text-gray-800 leading-relaxed">
+          <p className="mt-3 text-gray-800 leading-relaxed max-w-[72ch]">
             Page 2 splits the {AI_TOTAL} into {`${NEW_SEATS} "New Vacancies" and ${CARRIED} "Unfilled Vacancies^"`}, and says only that the unfilled ones come from &quot;the Previous recruitment exercises&quot;. The
             last regular drive for this exact post was{' '}
             <a href={FILES.janAdvt} target="_blank" rel="noopener noreferrer" className={LINK}>
@@ -195,7 +251,7 @@ export default function BankOfBarodaAiEngineerLastDatePage() {
               </tbody>
             </table>
           </div>
-          <p className="mt-3 text-gray-800 leading-relaxed">
+          <p className="mt-3 text-gray-800 leading-relaxed max-w-[72ch]">
             {RESERVED_MATCH ? 'SC, ST, OBC and EWS carry over seat for seat' : 'The reserved columns differ'}; UR carries{' '}
             {UR_GAP} fewer than January offered. The{' '}
             <a href={FILES.janResult} target="_blank" rel="noopener noreferrer" className={LINK}>
@@ -204,7 +260,7 @@ export default function BankOfBarodaAiEngineerLastDatePage() {
             printed {JAN_MANAGER_SELECTED} registration numbers for Manager – AI Engineer. The bank does not say which exercise
             the {CARRIED} come from; the match is our reading of its own two tables.
           </p>
-          <p className="mt-3 text-gray-800 leading-relaxed">
+          <p className="mt-3 text-gray-800 leading-relaxed max-w-[72ch]">
             How long January took, counted from its {formatDate(J.close)} close: {TO_SCREEN} days to the{' '}
             <a href={FILES.janScreening} target="_blank" rel="noopener noreferrer" className={LINK}>
               screening-interview shortlist
@@ -218,7 +274,7 @@ export default function BankOfBarodaAiEngineerLastDatePage() {
           </p>
         </section>
 
-        <section id="changed" className="mt-10 scroll-mt-6" aria-labelledby="changed-title">
+        <section id="changed" className={CARD} aria-labelledby="changed-title">
           <h2 id="changed-title" className={H2}>
             Same post, ten months on: a younger band and a new degree list
           </h2>
@@ -243,13 +299,13 @@ export default function BankOfBarodaAiEngineerLastDatePage() {
               </tbody>
             </table>
           </div>
-          <p className="mt-3 text-gray-800 leading-relaxed">
+          <p className="mt-3 text-gray-800 leading-relaxed max-w-[72ch]">
             The three years still have to be in AI, ML, Gen AI, data science, analytics, NLP, Python or a related field in IT or
             BFSI. Annexure I adds hands-on deployment of LLMs in production and Kubernetes for serving models to the job description.
           </p>
         </section>
 
-        <section id="two-files" className="mt-10 scroll-mt-6" aria-labelledby="two-files-title">
+        <section id="two-files" className={CARD} aria-labelledby="two-files-title">
           <h2 id="two-files-title" className={H2}>
             Two uploads of Advt 22, ten hours apart
           </h2>
@@ -265,18 +321,18 @@ export default function BankOfBarodaAiEngineerLastDatePage() {
               </li>
             ))}
           </ul>
-          <p className="mt-3 text-gray-800 leading-relaxed">
+          <p className="mt-3 text-gray-800 leading-relaxed max-w-[72ch]">
             Read side by side, the two agree on every date, fee and seat. The only addition in the later file is the line under
             the page-2 table explaining the ^ on &quot;Unfilled Vacancies&quot;. If someone forwarded you the -07-26 link, nothing
             you need is missing, but quote -08-08 in any query.
           </p>
         </section>
 
-        <section id="age" className="mt-10 scroll-mt-6" aria-labelledby="age-title">
+        <section id="age" className={CARD} aria-labelledby="age-title">
           <h2 id="age-title" className={H2}>
             Your age on 1 December 2026, post by post
           </h2>
-          <p className="mt-3 text-gray-800 leading-relaxed">
+          <p className="mt-3 text-gray-800 leading-relaxed max-w-[72ch]">
             Para 3.1 gives SC/ST 5 years, OBC 3 and PwBD 10, 13 or 15, then limits all of it to posts with roster points in the
             para-3 table. Only AI Engineer has any. Both Company Secretariat rows show 1 UR seat and zero everywhere else, PwBD
             included.
@@ -292,7 +348,7 @@ export default function BankOfBarodaAiEngineerLastDatePage() {
           </div>
         </section>
 
-        <section id="secretariat" className="mt-10 scroll-mt-6" aria-labelledby="secretariat-title">
+        <section id="secretariat" className={CARD} aria-labelledby="secretariat-title">
           <h2 id="secretariat-title" className={H2}>
             Company Secretariat: one ACS seat at each grade, and a grade typo in Annexure I
           </h2>
@@ -322,18 +378,18 @@ export default function BankOfBarodaAiEngineerLastDatePage() {
               </tbody>
             </table>
           </div>
-          <p className="mt-3 text-gray-800 leading-relaxed">
+          <p className="mt-3 text-gray-800 leading-relaxed max-w-[72ch]">
             A law degree or ICWA is only &quot;preferred&quot;. Annexure I heads the junior role &quot;Officer in Company Secretariat
             (JMG/S-II)&quot;, while the eligibility table, the reservation table and the pay table all say JMG/S-I, so three
             tables outvote one heading.
           </p>
         </section>
 
-        <section id="extensions" className="mt-10 scroll-mt-6" aria-labelledby="extensions-title">
+        <section id="extensions" className={CARD} aria-labelledby="extensions-title">
           <h2 id="extensions-title" className={H2}>
             {MOVED.length} of 2026&apos;s {EARLIER} earlier regular-basis adverts got more days; the January IT one did not
           </h2>
-          <p className="mt-3 text-gray-800 leading-relaxed">
+          <p className="mt-3 text-gray-800 leading-relaxed max-w-[72ch]">
             Each addendum below came as a PDF on that advertisement&apos;s own Know More page and set the new close at
             &quot;23:59 hours&quot;. History only: it says nothing about whether Advt 22 will move.
           </p>
@@ -373,7 +429,7 @@ export default function BankOfBarodaAiEngineerLastDatePage() {
           </div>
         </section>
 
-        <section id="on-the-site" className="mt-10 scroll-mt-6" aria-labelledby="on-the-site-title">
+        <section id="on-the-site" className={CARD} aria-labelledby="on-the-site-title">
           <h2 id="on-the-site-title" className={H2}>
             Confirming 28 December yourself: the Know More page, not the PDF link you were sent
           </h2>
@@ -414,14 +470,14 @@ export default function BankOfBarodaAiEngineerLastDatePage() {
               </figcaption>
             </figure>
           </div>
-          <p className="mt-4 text-gray-800 leading-relaxed">
+          <p className="mt-4 text-gray-800 leading-relaxed max-w-[72ch]">
             To get there: Career → Current Opportunities, the card titled &quot;Recruitment of Professionals on Regular Basis in
             Various Departments: BOB/HRM/REC/ADVT/2026/22&quot;, then Know More. The listing card itself shows only
             &quot;Dated: 08 Dec 2026&quot;. Clause 13 says any addendum or corrigendum will appear only on this website.
           </p>
         </section>
 
-        <section id="before-submit" className="mt-10 scroll-mt-6" aria-labelledby="before-submit-title">
+        <section id="before-submit" className={CARD} aria-labelledby="before-submit-title">
           <h2 id="before-submit-title" className={H2}>
             What to have scanned before the {WINDOW}-day window runs out
           </h2>
@@ -430,7 +486,7 @@ export default function BankOfBarodaAiEngineerLastDatePage() {
           </div>
         </section>
 
-        <section id="faq" className="mt-10 scroll-mt-6" aria-labelledby="faq-title">
+        <section id="faq" className={CARD} aria-labelledby="faq-title">
           <h2 id="faq-title" className={H2}>
             Repeat applicants, lecturers&apos; years, the test and the bond
           </h2>
@@ -458,5 +514,7 @@ export default function BankOfBarodaAiEngineerLastDatePage() {
         />
       </div>
     </article>
+    <RelatedAside excludeId={ID} />
+    </>
   );
 }

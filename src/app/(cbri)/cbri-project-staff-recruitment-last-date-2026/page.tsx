@@ -4,9 +4,11 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import Breadcrumb from '@/components/Breadcrumb';
+import CenterpieceSection from '@/components/CenterpieceSection';
+import RelatedAside from '@/components/RelatedAside';
 import LastDateCountdown from '@/components/recruitment/LastDateCountdown';
 import PageTrail from '@/components/recruitment/PageTrail';
+import RecruitmentTimelineSvg from '@/components/recruitment/RecruitmentTimelineSvg';
 import { siteConfig, MAINTAINER, MAINTAINER_URL } from '@/lib/config';
 import { RECRUITMENTS, daysBetween, formatDate } from '@/lib/recruitments';
 import { DAYS, DOCS, EARLIER, FAQ, LEVELS } from './content';
@@ -34,10 +36,12 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 };
 
-const H2 = 'text-2xl font-black text-gray-900';
+const WRAP = 'max-w-[1120px] mx-auto px-4 sm:px-5';
+const CARD = 'scroll-mt-[84px] rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-10 sm:py-7';
+const H2 = 'text-2xl sm:text-3xl font-bold text-gray-900';
 const A = 'text-blue-700 underline';
-const P = 'mt-3 text-gray-800 leading-relaxed';
-const UL = 'mt-2 space-y-1.5 text-gray-800 list-disc pl-5 leading-relaxed';
+const P = 'mt-3 text-gray-800 leading-relaxed max-w-[72ch]';
+const UL = 'mt-2 space-y-1.5 text-gray-800 list-disc pl-5 leading-relaxed max-w-[72ch]';
 
 function Shot({
   src,
@@ -89,59 +93,104 @@ export default function CbriProjectStaffLastDatePage() {
   };
 
   return (
-    <article
-      data-unique-scope={`recruitment:${ID}`}
-      data-names="CSIR-Central Building Research Institute|Central Building Research Institute|CSIR-CBRI|CBRI|CSIR|Project Staff|Project Associate|Project Assistant|सीएसआईआर-केन्द्रीय भवन अनुसंधान संस्थान"
-      className="max-w-5xl mx-auto px-4 py-5"
-    >
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <Breadcrumb
-        items={[
-          { name: 'Home', url: '/' },
-          { name: 'CBRI project staff last date', url: PATH },
-        ]}
-      />
+    <>
+      <article
+        data-unique-scope={`recruitment:${ID}`}
+        data-names="CSIR-Central Building Research Institute|Central Building Research Institute|CSIR-CBRI|CBRI|CSIR|Project Staff|Project Associate|Project Assistant|सीएसआईआर-केन्द्रीय भवन अनुसंधान संस्थान"
+        className="pb-6"
+      >
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
-      <header className="mt-3">
-        <p className="text-xs font-semibold text-gray-500">
-          {`Advt No. CSIR-CBRI Project Staff-07/2026 · posted ${formatDate(R.start)} · read ${formatDate(R.checkedOn)}`}
-        </p>
-        <h1 className="mt-2 text-3xl sm:text-4xl font-black text-gray-900 leading-tight">{H1}</h1>
-        <p className="mt-3 text-sm text-gray-600">
-          Read page by page from the scanned{' '}
-          <a href={DOCS.advt} target="_blank" rel="noopener noreferrer" className={A}>
-            CBRI advertisement
-          </a>
-          , its{' '}
-          <a href={DOCS.form} target="_blank" rel="noopener noreferrer" className={A}>
-            application form
-          </a>{' '}
-          and CBRI&apos;s six earlier walk-ins this year. Written by{' '}
-          <Link href={MAINTAINER_URL} className={A}>
-            {MAINTAINER}
-          </Link>
-          .
-        </p>
-      </header>
+        <CenterpieceSection
+          breadcrumb={[
+            { name: 'Home', url: '/' },
+            { name: 'CBRI project staff last date', url: PATH },
+          ]}
+          h1={H1}
+          centerpieceText="CSIR-Central Building Research Institute (CBRI), Roorkee wraps up five walk-in interview days for Advt CSIR-CBRI Project Staff-07/2026 on Wednesday, 23 December 2026, with daily reporting between 8:00 and 10:00 AM. There is no advance portal or postal submission; 83 temporary seats across 58 codes (PA-I at ₹18,000 to PS-I at ₹56,000 plus HRA) require turning up on your assigned date."
+          figureMedia={
+            <RecruitmentTimelineSvg
+              id={ID}
+              title="CSIR-CBRI Project Staff-07/2026 walk-ins"
+              start={R.start}
+              end={R.end}
+              endTime={R.endTime ?? undefined}
+              noticeDate={R.noticeDate}
+              note="Walk-ins 16, 17, 21, 22 & 23 Dec; report 8:00–10:00 AM"
+            />
+          }
+          figureCaption="CSIR-CBRI Advt 07/2026 schedule: notice posted 2 December 2026, with post-code-specific walk-ins at Roorkee running from 16 December through Wednesday, 23 December (8:00–10:00 AM reporting)."
+          factsLabel="CBRI Project Staff-07/2026 overview"
+          facts={[
+            { label: 'Final walk-in day', value: <strong>{`${weekday(R.end)}, ${formatDate(R.end)} (codes 054–058)`}</strong> },
+            { label: 'Walk-in dates', value: '16, 17, 21, 22 & 23 December 2026' },
+            { label: 'Daily reporting', value: '8:00 to 10:00 AM at CSIR-CBRI, Roorkee' },
+            { label: 'Seats & codes', value: `${SEATS} temporary seats in 58 post codes` },
+            { label: 'Monthly stipend', value: 'Rs 18,000 to Rs 56,000 + HRA' },
+            { label: 'Age check date', value: 'Your own interview day (years, months, days)' },
+          ]}
+          listTitle="Pack these before travelling to Roorkee"
+          listItems={[
+            <>Confirm your exact post code date — arriving on 23 December only works for Diploma Civil codes 054–058.</>,
+            <>Bring the filled 4-page form with a cross-signed colour photo plus a 1-page A4 bio-data covering all 18 points.</>,
+            <>Carry every original mark sheet and certificate alongside self-attested photocopies and mandatory Aadhaar copy.</>,
+            <>Plan for a possible short MCQ screen before the interview and note that no TA is paid.</>,
+          ]}
+          compactTable={
+            <table className="w-full text-xs border border-gray-200 bg-white">
+              <caption className="caption-top text-left font-semibold text-gray-700 pb-1.5">
+                Walk-in schedule by post code group
+              </caption>
+              <thead className="bg-gray-50">
+                <tr>
+                  <th scope="col" className="p-2 border-b text-left font-semibold">Date (Dec 2026)</th>
+                  <th scope="col" className="p-2 border-b text-left font-semibold">Codes / seats</th>
+                </tr>
+              </thead>
+              <tbody>
+                {DAYS.slice(0, 4).map((d) => (
+                  <tr key={d.date}>
+                    <th scope="row" className="p-2 border-b text-left font-normal">{`${formatDate(d.date).replace(/ \d{4}$/, '')} (${weekday(d.date).slice(0, 3)})`}</th>
+                    <td className="p-2 border-b">{`${d.codes} · ${d.seats} seats`}</td>
+                  </tr>
+                ))}
+                <tr>
+                  <th scope="row" className="p-2 text-left font-normal">{`${formatDate(DAYS[4].date).replace(/ \d{4}$/, '')} (${weekday(DAYS[4].date).slice(0, 3)})`}</th>
+                  <td className="p-2 font-semibold">{`${DAYS[4].codes} · ${DAYS[4].seats} seats`}</td>
+                </tr>
+              </tbody>
+            </table>
+          }
+          jumpLabel="In this CBRI walk-in guide"
+          jumpLinks={[
+            { id: 'your-day', label: '5 walk-in days' },
+            { id: 'levels', label: 'Pay levels' },
+            { id: 'bag', label: 'What to carry' },
+            { id: 'history', label: 'Earlier 2026 drives' },
+            { id: 'slips', label: 'Notice slips' },
+            { id: 'date-check', label: 'cbri.res.in check' },
+            { id: 'faq', label: 'FAQ' },
+          ]}
+          checkedLine={
+            <>
+              {`${R.advtNo} · Last checked ${formatDate(R.checkedOn)}, 3:00 PM IST by `}
+              <Link href={MAINTAINER_URL} className={A}>
+                {MAINTAINER}
+              </Link>
+              {' · '}
+              <a href="#sources-trail" className={A}>
+                Official sources &amp; update log ↓
+              </a>
+            </>
+          }
+        />
 
-      <div className="mt-5 rounded-2xl bg-gray-900 text-white p-5 sm:p-6">
-        <p className="text-sm font-semibold text-gray-300">Last walk-in day at CSIR-CBRI, Roorkee</p>
-        <p className="mt-1 text-2xl sm:text-3xl font-black leading-snug">
-          {weekday(R.end)}, {formatDate(R.end)}, report 8–10 AM
-        </p>
-        <ul className="mt-3 space-y-1.5 text-sm text-gray-200 list-disc pl-5">
-          <li>{`There is nothing to post or upload. You turn up on your post code's day, from ${formatDate(FIRST_DAY)}.`}</li>
-          <li>{`${SEATS} seats in 58 post codes, all temporary project jobs.`}</li>
-          <li>Pay from Rs 18,000 to Rs 56,000 a month, plus HRA (house rent allowance).</li>
-        </ul>
-      </div>
+        <div className={`${WRAP} mt-5 space-y-8`}>
+          <div className="lg:[&>section]:grid-cols-1 lg:[&>section>div]:col-span-1">
+            <LastDateCountdown recruitmentId={ID} label="CSIR-CBRI Project Staff-07/2026 walk-ins" />
+          </div>
 
-      <div className="mt-5">
-        <LastDateCountdown recruitmentId={ID} label="CSIR-CBRI Project Staff-07/2026 walk-ins" />
-      </div>
-
-      <div className="max-w-3xl">
-        <section id="your-day" className="mt-10 scroll-mt-6" aria-labelledby="your-day-title">
+          <section id="your-day" className={CARD} aria-labelledby="your-day-title">
           <h2 id="your-day-title" className={H2}>
             Five walk-in days: the CBRI project staff recruitment last date depends on your post code
           </h2>
@@ -178,7 +227,7 @@ export default function CbriProjectStaffLastDatePage() {
           </p>
         </section>
 
-        <section id="levels" className="mt-10 scroll-mt-6" aria-labelledby="levels-title">
+        <section id="levels" className={CARD} aria-labelledby="levels-title">
           <h2 id="levels-title" className={H2}>
             From PA-I at Rs 18,000 to PS-I at Rs 56,000
           </h2>
@@ -202,7 +251,7 @@ export default function CbriProjectStaffLastDatePage() {
           </p>
         </section>
 
-        <section id="bag" className="mt-10 scroll-mt-6" aria-labelledby="bag-title">
+        <section id="bag" className={CARD} aria-labelledby="bag-title">
           <h2 id="bag-title" className={H2}>
             What to carry into the walk-in at Roorkee
           </h2>
@@ -228,7 +277,7 @@ export default function CbriProjectStaffLastDatePage() {
           </p>
         </section>
 
-        <section id="history" className="mt-10 scroll-mt-6" aria-labelledby="history-title">
+        <section id="history" className={CARD} aria-labelledby="history-title">
           <h2 id="history-title" className={H2}>
             The seventh CBRI project staff walk-in of 2026
           </h2>
@@ -254,7 +303,7 @@ export default function CbriProjectStaffLastDatePage() {
           </p>
         </section>
 
-        <section id="slips" className="mt-10 scroll-mt-6" aria-labelledby="slips-title">
+        <section id="slips" className={CARD} aria-labelledby="slips-title">
           <h2 id="slips-title" className={H2}>
             Three slips in the scanned notice
           </h2>
@@ -272,7 +321,7 @@ export default function CbriProjectStaffLastDatePage() {
           <p className={P}>The pages are also scanned sideways. Turn your phone or rotate the PDF to read them.</p>
         </section>
 
-        <section id="date-check" className="mt-10 scroll-mt-6" aria-labelledby="date-check-title">
+        <section id="date-check" className={CARD} aria-labelledby="date-check-title">
           <h2 id="date-check-title" className={H2}>
             Finding Project Staff-07/2026 and its dates on cbri.res.in
           </h2>
@@ -302,18 +351,9 @@ export default function CbriProjectStaffLastDatePage() {
             Picture 2, advertisement page 5, turned upright. (1) Post code 058, the last row, with
             &quot;23-12-2026&quot;. (2) Instruction 3: report &quot;between 08.00 A.M. to 10.00 A.M.&quot;.
           </Shot>
-
-          <h3 className="mt-6 text-lg font-bold text-gray-900">Reading notes for Advt 07/2026</h3>
-          <ul className="mt-2 space-y-2 text-sm text-gray-700">
-            {R.changes.map((c) => (
-              <li key={c.date + c.text.slice(0, 16)}>
-                <span className="font-semibold">{formatDate(c.date)}:</span> {c.text}
-              </li>
-            ))}
-          </ul>
         </section>
 
-        <section id="faq" className="mt-10 scroll-mt-6" aria-labelledby="faq-title">
+        <section id="faq" className={CARD} aria-labelledby="faq-title">
           <h2 id="faq-title" className={H2}>
             Awaited results, two offers, online requests and CBRI staff
           </h2>
@@ -341,5 +381,7 @@ export default function CbriProjectStaffLastDatePage() {
         />
       </div>
     </article>
+    <RelatedAside excludeId={ID} />
+    </>
   );
 }

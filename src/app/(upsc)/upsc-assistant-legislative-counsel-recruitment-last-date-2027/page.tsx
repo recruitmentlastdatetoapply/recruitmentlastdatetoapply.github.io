@@ -4,8 +4,10 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import Breadcrumb from '@/components/Breadcrumb';
+import CenterpieceSection from '@/components/CenterpieceSection';
+import RelatedAside from '@/components/RelatedAside';
 import LastDateCountdown from '@/components/recruitment/LastDateCountdown';
+import RecruitmentTimelineSvg from '@/components/recruitment/RecruitmentTimelineSvg';
 import AgeOnCutoff from '@/components/recruitment/AgeOnCutoff';
 import PageTrail from '@/components/recruitment/PageTrail';
 import { siteConfig, MAINTAINER, MAINTAINER_URL } from '@/lib/config';
@@ -36,10 +38,12 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 };
 
+const WRAP = 'max-w-[1120px] mx-auto px-4 sm:px-5';
+const CARD = 'scroll-mt-[84px] rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-10 sm:py-7';
 const H2 = 'text-2xl font-black text-gray-900';
 const A = 'text-blue-700 underline';
-const P = 'mt-3 text-gray-800 leading-relaxed';
-const UL = 'mt-2 space-y-1.5 text-gray-800 list-disc pl-5 leading-relaxed';
+const P = 'mt-3 text-gray-800 leading-relaxed max-w-[72ch]';
+const UL = 'mt-2 space-y-1.5 text-gray-800 list-disc pl-5 leading-relaxed max-w-[72ch]';
 
 function Shot({
   src,
@@ -91,59 +95,111 @@ export default function UpscAlcLastDatePage() {
   };
 
   return (
+    <>
     <article
       data-unique-scope={`recruitment:${ID}`}
       data-names="Union Public Service Commission|UPSC|Assistant Legislative Counsel|Indian Legal Service|ILS|Legislative Department|Ministry of Law and Justice|संघ लोक सेवा आयोग सहायक विधायी परामर्शी"
-      className="max-w-5xl mx-auto px-4 py-5"
+      className="pb-6"
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <Breadcrumb
-        items={[
+
+      <CenterpieceSection
+        breadcrumb={[
           { name: 'Home', url: '/' },
           { name: 'UPSC Assistant Legislative Counsel last date', url: PATH },
         ]}
+        h1={H1}
+        centerpieceText={`${weekday(R.end)}, ${formatDate(R.end)}, 6:00 PM IST is the final deadline for UPSC Advertisement No. 15/2026 (Vacancy No. ${NEW.vacancy}, ${SEAT_TOTAL} ILS Grade IV posts in New Delhi). The 6 PM cut-off sits only inside the PDF, not on upsconline.nic.in. Advt. 12/2026 was cancelled, so prior applicants must submit afresh. Age (40 UR) and legal experience count on 1 Jan; fee ₹25 (women/SC/ST/PwBD nil).`}
+        figureMedia={
+          <RecruitmentTimelineSvg
+            id={ID}
+            title="UPSC ALC Advt 15/2026 deadline"
+            start={R.start}
+            end={R.end}
+            endTime={R.endTime ?? undefined}
+            eligibilityOn={R.eligibilityOn}
+            noticeDate={R.noticeDate}
+            note="Re-advertises cancelled 12/2026; 6 PM is PDF-only"
+          />
+        }
+        figureCaption="Advt. 15/2026 was posted 11 December 2026 and runs 20 days from 12 December until 6:00 PM IST on New Year’s Day 2027, which also fixes age and experience."
+        factsLabel="Advt 15/2026 key details"
+        facts={[
+          { label: 'Last date', value: <strong>{`${weekday(R.end)}, ${formatDate(R.end)}, 6:00 PM IST`}</strong> },
+          { label: 'Vacancy No.', value: `${NEW.vacancy} (${SEAT_TOTAL} seats: UR 4, OBC 2, EWS 1, SC 1)` },
+          { label: 'Prior round', value: 'Advt 12/2026 cancelled — reapply afresh' },
+          { label: 'Cut-off date', value: '1 January 2027 (age & experience)' },
+          { label: 'Pay level', value: 'Level 11 (Group A Gazetted, starts ₹67,700)' },
+          { label: 'Application fee', value: '₹25 (women, SC, ST, PwBD exempt)' },
+        ]}
+        listTitle="Reapply cleanly before 6 PM"
+        listItems={[
+          <>Submit afresh under Vacancy No. {NEW.vacancy} even if you paid in Advt. 12/2026.</>,
+          <>Upload live camera photo plus one sheet carrying three black-ink signatures.</>,
+          <>Attach an employer certificate if serving in government on 1 January 2027.</>,
+          <>Recheck every field before locking—no post-submit edits or withdrawals exist.</>,
+        ]}
+        compactTable={
+          <table className="w-full text-xs border border-gray-200 bg-white">
+            <caption className="caption-top text-left font-semibold text-gray-700 pb-1.5">
+              Cancelled 12/2026 vs live 15/2026
+            </caption>
+            <thead className="bg-gray-50">
+              <tr>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Item</th>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Detail</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">Cancelled 12/2026 window</th>
+                <td className="p-2 border-b">{`${formatDate(OLD.opened)} – ${formatDate(OLD.closed)}`}</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">Live 15/2026 window</th>
+                <td className="p-2 border-b font-semibold">{`${formatDate(NEW.opened)} – ${formatDate(NEW.closed)}, 6 PM`}</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">Max age (UR / OBC / SC)</th>
+                <td className="p-2 border-b">40 / 43 / 45 years</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 text-left font-normal">PwBD reserved seat</th>
+                <td className="p-2">1 seat (blindness / low vision)</td>
+              </tr>
+            </tbody>
+          </table>
+        }
+        jumpLinks={[
+          { id: 'second-round', label: 'Cancelled 12/2026' },
+          { id: 'routes', label: '5 experience routes' },
+          { id: 'age', label: 'Age cut-off' },
+          { id: 'post', label: 'Seats & pay' },
+          { id: 'portal', label: 'upsconline steps' },
+          { id: 'selection', label: 'Selection' },
+          { id: 'date-check', label: 'Portal check' },
+          { id: 'faq', label: 'FAQ' },
+        ]}
+        checkedLine={
+          <>
+            {`Advt. No. ${R.advtNo} · Last checked ${formatDate(R.checkedOn)}, 2:27 PM IST by `}
+            <Link href={MAINTAINER_URL} className={A}>
+              {MAINTAINER}
+            </Link>
+            {' · '}
+            <a href="#sources-trail" className={A}>
+              Official sources &amp; update log ↓
+            </a>
+          </>
+        }
       />
 
-      <header className="mt-3">
-        <p className="text-xs font-semibold text-gray-500">
-          {`Advertisement No. 15/2026 · Vacancy No. ${NEW.vacancy} · read ${formatDate(R.checkedOn)}`}
-        </p>
-        <h1 className="mt-2 text-3xl sm:text-4xl font-black text-gray-900 leading-tight">{H1}</h1>
-        <p className="mt-3 text-sm text-gray-600">
-          Drawn from UPSC&apos;s{' '}
-          <a href={DOCS.advt15} target="_blank" rel="noopener noreferrer" className={A}>
-            22-page Advertisement 15/2026
-          </a>
-          , the cancelled{' '}
-          <a href={DOCS.advt12} target="_blank" rel="noopener noreferrer" className={A}>
-            Advertisement 12/2026
-          </a>{' '}
-          and the upsconline notice list. Prepared by{' '}
-          <Link href={MAINTAINER_URL} className={A}>
-            {MAINTAINER}
-          </Link>
-          .
-        </p>
-      </header>
+      <div className={`${WRAP} mt-5 space-y-8`}>
+        <div className="lg:[&>section]:grid-cols-1 lg:[&>section>div]:col-span-1">
+          <LastDateCountdown recruitmentId={ID} label="UPSC Assistant Legislative Counsel (Advt 15/2026)" />
+        </div>
 
-      <div className="mt-5 rounded-2xl bg-gray-900 text-white p-5 sm:p-6">
-        <p className="text-sm font-semibold text-gray-300">upsconline.nic.in stops taking forms at</p>
-        <p className="mt-1 text-2xl sm:text-3xl font-black leading-snug">
-          {weekday(R.end)}, {formatDate(R.end)}, 6:00 PM
-        </p>
-        <ul className="mt-3 space-y-1.5 text-sm text-gray-200 list-disc pl-5">
-          <li>{`${SEAT_TOTAL} seats. Applied under Advt 12/2026? That form no longer counts; apply again.`}</li>
-          <li>Your age and experience are judged on this same day, 1 January 2027.</li>
-          <li>Fee Rs 25, waived for women and for SC, ST and PwBD (para 4).</li>
-        </ul>
-      </div>
-
-      <div className="mt-5">
-        <LastDateCountdown recruitmentId={ID} label="UPSC Assistant Legislative Counsel (Advt 15/2026)" />
-      </div>
-
-      <div className="max-w-3xl">
-        <section id="second-round" className="mt-10 scroll-mt-6" aria-labelledby="second-round-title">
+        <section id="second-round" className={CARD} aria-labelledby="second-round-title">
           <h2 id="second-round-title" className={H2}>
             A second UPSC Assistant Legislative Counsel recruitment last date for the same 8 seats
           </h2>
@@ -171,7 +227,7 @@ export default function UpscAlcLastDatePage() {
           </ul>
         </section>
 
-        <section id="routes" className="mt-10 scroll-mt-6" aria-labelledby="routes-title">
+        <section id="routes" className={CARD} aria-labelledby="routes-title">
           <h2 id="routes-title" className={H2}>
             A law degree plus one of five kinds of experience
           </h2>
@@ -194,7 +250,7 @@ export default function UpscAlcLastDatePage() {
           </p>
         </section>
 
-        <section id="age" className="mt-10 scroll-mt-6" aria-labelledby="age-title">
+        <section id="age" className={CARD} aria-labelledby="age-title">
           <h2 id="age-title" className={H2}>
             Age limit 40, counted on the closing date itself
           </h2>
@@ -219,7 +275,7 @@ export default function UpscAlcLastDatePage() {
           </div>
         </section>
 
-        <section id="post" className="mt-10 scroll-mt-6" aria-labelledby="post-title">
+        <section id="post" className={CARD} aria-labelledby="post-title">
           <h2 id="post-title" className={H2}>
             Seats, pay level and the one PwBD seat
           </h2>
@@ -239,7 +295,7 @@ export default function UpscAlcLastDatePage() {
           </ul>
         </section>
 
-        <section id="portal" className="mt-10 scroll-mt-6" aria-labelledby="portal-title">
+        <section id="portal" className={CARD} aria-labelledby="portal-title">
           <h2 id="portal-title" className={H2}>
             Four cards on upsconline, and no edits after you submit
           </h2>
@@ -261,7 +317,7 @@ export default function UpscAlcLastDatePage() {
           </p>
         </section>
 
-        <section id="selection" className="mt-10 scroll-mt-6" aria-labelledby="selection-title">
+        <section id="selection" className={CARD} aria-labelledby="selection-title">
           <h2 id="selection-title" className={H2}>
             Shortlist, maybe a test, then an interview out of 100
           </h2>
@@ -275,7 +331,7 @@ export default function UpscAlcLastDatePage() {
           </p>
         </section>
 
-        <section id="date-check" className="mt-10 scroll-mt-6" aria-labelledby="date-check-title">
+        <section id="date-check" className={CARD} aria-labelledby="date-check-title">
           <h2 id="date-check-title" className={H2}>
             Where UPSC shows the Assistant Legislative Counsel last date, and where it leaves out the 6 PM
           </h2>
@@ -306,18 +362,9 @@ export default function UpscAlcLastDatePage() {
             Picture 2, Recruitment Notices on upsconline.nic.in. (1) Row 3: 15/2026, Vacancy 26121501212, opened Dec 12,
             2026. (2) &quot;Jan 1, 2027&quot;, with no hour shown.
           </Shot>
-
-          <h3 className="mt-6 text-lg font-bold text-gray-900">How Advt 15/2026 was read for this page</h3>
-          <ul className="mt-2 space-y-2 text-sm text-gray-700">
-            {R.changes.map((c) => (
-              <li key={c.date + c.text.slice(0, 16)}>
-                <span className="font-semibold">{formatDate(c.date)}:</span> {c.text}
-              </li>
-            ))}
-          </ul>
         </section>
 
-        <section id="faq" className="mt-10 scroll-mt-6" aria-labelledby="faq-title">
+        <section id="faq" className={CARD} aria-labelledby="faq-title">
           <h2 id="faq-title" className={H2}>
             Old applicants, young advocates, URN edits and the PwBD seat
           </h2>
@@ -346,5 +393,7 @@ export default function UpscAlcLastDatePage() {
         />
       </div>
     </article>
+    <RelatedAside excludeId={ID} />
+    </>
   );
 }

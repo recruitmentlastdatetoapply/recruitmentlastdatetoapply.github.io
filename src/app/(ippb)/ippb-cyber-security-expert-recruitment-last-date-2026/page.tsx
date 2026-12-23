@@ -5,8 +5,10 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import Breadcrumb from '@/components/Breadcrumb';
+import CenterpieceSection from '@/components/CenterpieceSection';
+import RelatedAside from '@/components/RelatedAside';
 import LastDateCountdown from '@/components/recruitment/LastDateCountdown';
+import RecruitmentTimelineSvg from '@/components/recruitment/RecruitmentTimelineSvg';
 import KeyDatesTimeline from '@/components/recruitment/KeyDatesTimeline';
 import ApplicationWindowBar from '@/components/recruitment/ApplicationWindowBar';
 import AgeOnCutoff from '@/components/recruitment/AgeOnCutoff';
@@ -52,7 +54,10 @@ const AGE_POSTS = [
 
 const DESCRIPTION = `IPPB Cyber Security Expert (Advt. 2026-27/02): apply on the IBPS form by ${weekday(R.end)} ${LAST}, 11:59 PM; print till 9 Jan 2027. ${TOTAL} contract posts; age 25–45 and six years’ experience counted on 1 Oct 2026; interview and CTC negotiation; IPPB’s record of extensions.`;
 
-const H2 = 'text-2xl font-black text-gray-900';
+const WRAP = 'max-w-[1120px] mx-auto px-4 sm:px-5';
+const CARD = 'scroll-mt-[84px] rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-10 sm:py-7';
+const H2 = 'text-2xl sm:text-3xl font-bold text-gray-900';
+const A = 'text-blue-700 underline';
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -93,60 +98,111 @@ export default function IppbCyberSecurityLastDatePage() {
   };
 
   return (
+    <>
     <article
       data-unique-scope={`recruitment:${ID}`}
       data-names="India Post Payments Bank|IPPB|Cyber Security Expert|Cyber Security Experts"
-      className="max-w-5xl mx-auto px-4 py-5"
+      className="pb-6"
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(toolSchema).replace(/</g, '\\u003c') }} />
-      <Breadcrumb
-        items={[
+
+      <CenterpieceSection
+        breadcrumb={[
           { name: 'Last dates', url: '/' },
           { name: H1, url: PATH },
         ]}
+        h1={H1}
+        centerpieceText={`India Post Payments Bank hires ${TOTAL} contractual Cyber Security Experts (${R.advtNo}) via IBPS: 5 UR, 1 OBC and 1 SC. Registration, editing and fee payment shut together on ${weekday(R.end)}, ${LAST}—Christmas Day—at 11:59 PM IST, while printing lasts until 9 January. Fee is ₹1,000 (UR/OBC/EWS) or ₹250 (SC/ST) plus GST. Age 25–45 and six years' experience stop on 1 October 2026.`}
+        figureMedia={
+          <RecruitmentTimelineSvg
+            id={ID}
+            title="IPPB Cyber Security Expert Schedule"
+            start={R.start}
+            end={R.end}
+            endTime={R.endTime ?? undefined}
+            eligibilityOn={R.eligibilityOn}
+            note="Print-only till 9 Jan 2027; interview & CTC negotiation (no test)"
+          />
+        }
+        figureCaption={`Eligibility stopped on ${formatDate(CUTOFF)}—${CUTOFF_BEFORE_ADVT} days before the notice date—while the IBPS form runs ${short(R.start)} through ${LAST} at 11:59 PM IST.`}
+        factsLabel="Cyber Security Expert snapshot"
+        facts={[
+          { label: 'Advt number', value: R.advtNo },
+          { label: 'Vacancies', value: `${TOTAL} contract (5 UR, 1 OBC, 1 SC backlog)` },
+          { label: 'Window closes', value: <strong>{`${weekday(R.end)}, ${LAST}, 11:59 PM IST`}</strong> },
+          { label: 'Print deadline', value: formatDate(R.printEnd!) },
+          { label: 'Application fee', value: '₹1,000 UR/OBC/EWS; ₹250 SC/ST (+ GST)' },
+          { label: 'Age & work cut-off', value: `${formatDate(CUTOFF)} (25–45 yrs, 6 yrs exp)` },
+        ]}
+        listTitle="Avoid holiday trouble on 25 December"
+        listItems={[
+          <>Confirm full-time degree dated on or before 1 Oct 2020 and experience proofs showing annual CTC.</>,
+          <>Copy the Annexure I handwritten declaration yourself in English and enter exact unrounded percentages.</>,
+          <>Verify every field on Preview before pressing COMPLETE REGISTRATION; aim to pay by 20 December.</>,
+          <>Save the e-Receipt and provisional number for shortlist tracking and printouts until 9 January.</>,
+        ]}
+        compactTable={
+          <table className="w-full text-xs border border-gray-200 bg-white">
+            <caption className="caption-top text-left font-semibold text-gray-700 pb-1.5">
+              Cyber Security Expert schedule &amp; interview rules
+            </caption>
+            <thead className="bg-gray-50">
+              <tr>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Milestone / rule</th>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Detail</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">Registration &amp; edits</th>
+                <td className="p-2 border-b font-semibold">{`${START} (10 AM) – ${LAST} (11:59 PM)`}</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">Interview qualifying</th>
+                <td className="p-2 border-b">60 UR/EWS · 55 OBC · 50 SC/ST (of 100)</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 text-left font-normal">Offer-stage CIBIL</th>
+                <td className="p-2">650+ expected, zero active defaults</td>
+              </tr>
+            </tbody>
+          </table>
+        }
+        jumpLabel="Page navigation"
+        jumpLinks={[
+          { id: 'window', label: '25 Dec vs 9 Jan' },
+          { id: 'cut-off', label: '1 Oct cut-off' },
+          { id: 'seats', label: 'Seven seats' },
+          { id: 'profile', label: 'Skills profile' },
+          { id: 'selection', label: 'Interview & CTC' },
+          { id: 'extensions', label: 'Past extensions' },
+          { id: 'after', label: 'After closing' },
+          { id: 'form', label: 'Scans & fee' },
+          { id: 'date-check', label: 'Check IPPB row' },
+          { id: 'checklist', label: 'Checklist' },
+          { id: 'faq', label: 'FAQ' },
+        ]}
+        checkedLine={
+          <>
+            {`Advt ${R.advtNo} · Last checked ${CHECKED}, ${CHECK_TIME} by `}
+            <Link href={MAINTAINER_URL} className={A}>
+              {MAINTAINER}
+            </Link>
+            {' · '}
+            <a href="#sources-trail" className={A}>
+              Official sources &amp; update log ↓
+            </a>
+          </>
+        }
       />
 
-      <header className="mb-4">
-        <p className="text-xs font-bold uppercase tracking-wide text-orange-700">
-          Advt. No. {R.advtNo} · form checked {CHECKED}, {CHECK_TIME}
-        </p>
-        <h1 className="text-[26px] sm:text-4xl font-black text-gray-900 leading-tight mt-1">{H1}</h1>
-        <p className="text-sm text-gray-600 mt-2">
-          <a href={R.noticeUrl} target="_blank" rel="noopener noreferrer" className="text-blue-700 underline">
-            advertisement (20 pages)
-          </a>{' '}
-          ·{' '}
-          <a href={R.applyUrl} target="_blank" rel="noopener noreferrer" className="text-blue-700 underline">
-            IBPS application form
-          </a>{' '}
-          · by{' '}
-          <Link href={MAINTAINER_URL} className="text-blue-700 underline">
-            {MAINTAINER}
-          </Link>
-        </p>
-      </header>
+      <div className={`${WRAP} mt-5 space-y-8`}>
+        <div className="lg:[&>section]:grid-cols-1 lg:[&>section>div]:col-span-1">
+          <LastDateCountdown recruitmentId={ID} label="IPPB Cyber Security Expert" />
+        </div>
 
-      <div className="rounded-2xl bg-gray-900 text-white p-4 sm:p-5 mb-5">
-        <p className="text-xs font-bold uppercase tracking-wide text-orange-300">IBPS form for IPPB shuts</p>
-        <p className="text-2xl sm:text-3xl font-black mt-1">
-          {weekday(R.end)}, {LAST}, 11:59 PM
-        </p>
-        <p className="text-xs text-gray-400 mt-1">Printed in clause 1 and repeated in the Important Events table on the IBPS form</p>
-        <ul className="mt-3 space-y-1 text-gray-100 text-base leading-relaxed">
-          <li>It is Christmas Day, a holiday. Registration, edits and the fee all close at that minute; the print option lasts to 9 Jan 2027.</li>
-          <li>Age (25 to 45) and the six years of cyber security experience are counted on 1 Oct 2026, not on the last date.</li>
-          <li>{TOTAL} contract posts: 5 unreserved, 1 OBC, 1 SC. No written test; screening, interview, then pay is negotiated.</li>
-          <li>
-            IBPS opened registration on {START} at 10 AM. Checked {CHECKED}, {CHECK_TIME}: dates as advertised, nothing extended.
-          </li>
-        </ul>
-      </div>
-
-      <LastDateCountdown recruitmentId={ID} label="IPPB Cyber Security Expert" />
-
-      <div className="max-w-3xl">
         {/* 1 */}
-        <section id="window" className="mt-10 scroll-mt-6" aria-labelledby="window-title">
+        <section id="window" className={CARD} aria-labelledby="window-title">
           <h2 id="window-title" className={H2}>
             What closes on 25 December, and what stays open till 9 January
           </h2>
@@ -189,11 +245,11 @@ export default function IppbCyberSecurityLastDatePage() {
         </section>
 
         {/* 2 */}
-        <section id="cut-off" className="mt-10 scroll-mt-6" aria-labelledby="cutoff-title">
+        <section id="cut-off" className={CARD} aria-labelledby="cutoff-title">
           <h2 id="cutoff-title" className={H2}>
             Experience and age are counted to 1 October 2026
           </h2>
-          <p className="text-gray-700 mt-2">
+          <p className="text-gray-700 mt-2 max-w-[72ch]">
             The cut-off is {CUTOFF_BEFORE_ADVT} days before the advertisement’s own date. Anything you gain after 1 October, a work
             anniversary or a birthday, does not help. <Cl>4.i</Cl>
           </p>
@@ -228,7 +284,7 @@ export default function IppbCyberSecurityLastDatePage() {
         </section>
 
         {/* 3 */}
-        <section id="seats" className="mt-10 scroll-mt-6" aria-labelledby="seats-title">
+        <section id="seats" className={CARD} aria-labelledby="seats-title">
           <h2 id="seats-title" className={H2}>
             Seven seats, two of them carried-over backlog
           </h2>
@@ -250,11 +306,11 @@ export default function IppbCyberSecurityLastDatePage() {
         </section>
 
         {/* 4 */}
-        <section id="profile" className="mt-10 scroll-mt-6" aria-labelledby="profile-title">
+        <section id="profile" className={CARD} aria-labelledby="profile-title">
           <h2 id="profile-title" className={H2}>
             The stack and skills IPPB names in the job profile
           </h2>
-          <p className="text-gray-700 mt-2">
+          <p className="text-gray-700 mt-2 max-w-[72ch]">
             Shortlisting is done on your application alone, so this list is worth matching line by line in the form. The Bank calls
             it indicative, not exhaustive.
           </p>
@@ -272,7 +328,7 @@ export default function IppbCyberSecurityLastDatePage() {
         </section>
 
         {/* 5 */}
-        <section id="selection" className="mt-10 scroll-mt-6" aria-labelledby="selection-title">
+        <section id="selection" className={CARD} aria-labelledby="selection-title">
           <h2 id="selection-title" className={H2}>
             Screening, a 100-mark interview, then a pay negotiation
           </h2>
@@ -296,11 +352,11 @@ export default function IppbCyberSecurityLastDatePage() {
         </section>
 
         {/* 6 */}
-        <section id="extensions" className="mt-10 scroll-mt-6" aria-labelledby="ext-title">
+        <section id="extensions" className={CARD} aria-labelledby="ext-title">
           <h2 id="ext-title" className={H2}>
             IPPB’s extension record: {EXTENDED} of {DRIVES.length} officer drives since January 2025
           </h2>
-          <p className="text-gray-700 mt-2">
+          <p className="text-gray-700 mt-2 max-w-[72ch]">
             Every officer-level drive on IPPB’s current and archived openings pages since January 2025, from the Bank’s own notices.
           </p>
           <div className="mt-4 space-y-2">
@@ -333,7 +389,7 @@ export default function IppbCyberSecurityLastDatePage() {
         </section>
 
         {/* 7 */}
-        <section id="after" className="mt-10 scroll-mt-6" aria-labelledby="after-title">
+        <section id="after" className={CARD} aria-labelledby="after-title">
           <h2 id="after-title" className={H2}>
             After the last date: two recent IPPB drives with interviews
           </h2>
@@ -370,7 +426,7 @@ export default function IppbCyberSecurityLastDatePage() {
         </section>
 
         {/* 8 */}
-        <section id="form" className="mt-10 scroll-mt-6" aria-labelledby="form-title">
+        <section id="form" className={CARD} aria-labelledby="form-title">
           <h2 id="form-title" className={H2}>
             Scans, fee and the e-Receipt
           </h2>
@@ -397,7 +453,7 @@ export default function IppbCyberSecurityLastDatePage() {
         </section>
 
         {/* 9 */}
-        <section id="date-check" className="mt-10 scroll-mt-6" aria-labelledby="check-title">
+        <section id="date-check" className={CARD} aria-labelledby="check-title">
           <h2 id="check-title" className={H2}>
             IPPB puts extension notices inside the drive’s own row
           </h2>
@@ -453,7 +509,7 @@ export default function IppbCyberSecurityLastDatePage() {
         </section>
 
         {/* 10 */}
-        <section id="checklist" className="mt-10 scroll-mt-6" aria-labelledby="checklist-title">
+        <section id="checklist" className={CARD} aria-labelledby="checklist-title">
           <h2 id="checklist-title" className={H2}>
             IPPB Cyber Security Expert checklist
           </h2>
@@ -462,7 +518,7 @@ export default function IppbCyberSecurityLastDatePage() {
         </section>
 
         {/* FAQ */}
-        <section id="faq" className="mt-10 scroll-mt-6" aria-labelledby="faq-title">
+        <section id="faq" className={CARD} aria-labelledby="faq-title">
           <h2 id="faq-title" className={H2}>
             Pay, certifications and other questions on this IPPB drive
           </h2>
@@ -490,5 +546,7 @@ export default function IppbCyberSecurityLastDatePage() {
         />
       </div>
     </article>
+    <RelatedAside excludeId={ID} />
+    </>
   );
 }

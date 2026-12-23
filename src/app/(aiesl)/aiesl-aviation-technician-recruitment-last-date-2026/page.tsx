@@ -5,10 +5,12 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import Breadcrumb from '@/components/Breadcrumb';
+import CenterpieceSection from '@/components/CenterpieceSection';
+import RelatedAside from '@/components/RelatedAside';
 import LastDateCountdown from '@/components/recruitment/LastDateCountdown';
 import AgeOnCutoff from '@/components/recruitment/AgeOnCutoff';
 import PageTrail from '@/components/recruitment/PageTrail';
+import RecruitmentTimelineSvg from '@/components/recruitment/RecruitmentTimelineSvg';
 import { siteConfig, MAINTAINER, MAINTAINER_URL } from '@/lib/config';
 import { RECRUITMENTS, daysBetween, formatDate } from '@/lib/recruitments';
 import { DOCS, EXPERIENCE_RULES, FAQ, FORMS, LEVELS, SEATS, THEN_NOW } from './content';
@@ -38,10 +40,12 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 };
 
-const H2 = 'text-2xl font-black text-gray-900';
+const WRAP = 'max-w-[1120px] mx-auto px-4 sm:px-5';
+const CARD = 'scroll-mt-[84px] rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-10 sm:py-7';
+const H2 = 'text-2xl sm:text-3xl font-bold text-gray-900';
 const A = 'text-blue-700 underline';
-const P = 'mt-3 text-gray-800 leading-relaxed';
-const UL = 'mt-2 space-y-1.5 text-gray-800 list-disc pl-5 leading-relaxed';
+const P = 'mt-3 text-gray-800 leading-relaxed max-w-[72ch]';
+const UL = 'mt-2 space-y-1.5 text-gray-800 list-disc pl-5 leading-relaxed max-w-[72ch]';
 
 function Shot({
   src,
@@ -104,64 +108,111 @@ export default function AieslAviationTechnicianLastDatePage() {
   };
 
   return (
-    <article
-      data-unique-scope={`recruitment:${ID}`}
-      data-names="AI Engineering Services Limited|AI Engineering Services Ltd|AIESL|Junior Aviation Technician|Aviation Technician|Aircraft Technician|एआई इंजीनियरिंग सर्विसेज एविएशन टेक्नीशियन"
-      className="max-w-5xl mx-auto px-4 py-5"
-    >
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <Breadcrumb
-        items={[
-          { name: 'Home', url: '/' },
-          { name: 'AIESL Aviation Technician last date', url: PATH },
-        ]}
-      />
+    <>
+      <article
+        data-unique-scope={`recruitment:${ID}`}
+        data-names="AI Engineering Services Limited|AI Engineering Services Ltd|AIESL|Junior Aviation Technician|Aviation Technician|Aircraft Technician|एआई इंजीनियरिंग सर्विसेज एविएशन टेक्नीशियन"
+        className="pb-6"
+      >
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
-      <header className="mt-3">
-        <p className="text-xs font-semibold text-gray-500">
-          Notice dated {formatDate(R.noticeDate!)} (its reference number is left blank) · careers page opened{' '}
-          {formatDate(R.checkedOn)}, {CHECK_TIME}
-        </p>
-        <h1 className="mt-2 text-3xl sm:text-4xl font-black text-gray-900 leading-tight">{H1}</h1>
-        <p className="mt-3 text-sm text-gray-600">
-          Written by{' '}
-          <Link href={MAINTAINER_URL} className={A}>
-            {MAINTAINER}
-          </Link>{' '}
-          from the{' '}
-          <a href={DOCS.notice} target="_blank" rel="noopener noreferrer" className={A}>
-            13-page AIESL notice
-          </a>{' '}
-          and the{' '}
-          <a href={DOCS.careers} target="_blank" rel="noopener noreferrer" className={A}>
-            AIESL careers table
-          </a>
-          .
-        </p>
-      </header>
+        <CenterpieceSection
+          breadcrumb={[
+            { name: 'Home', url: '/' },
+            { name: 'AIESL Aviation Technician last date', url: PATH },
+          ]}
+          h1={H1}
+          centerpieceText="AI Engineering Services Limited (AIESL) closes its Northern Region technician drive (blank notice ref, dated 2 December 2026) on Friday, 18 December 2026, with no closing hour printed. Sixty Delhi-base seats (27 B1, 28 B2, 5 sheet metal) run via three sign-in Google Forms, not aiesl.in. Non-exempt candidates send ₹1,000 to HDFC Bank, Noida; age and credentials freeze on 1 December 2026."
+          figureMedia={
+            <RecruitmentTimelineSvg
+              id={ID}
+              title="AIESL Northern Region technician timeline"
+              start={R.start}
+              end={R.end}
+              endTime={R.endTime ?? undefined}
+              eligibilityOn={R.eligibilityOn}
+              noticeDate={R.noticeDate}
+              note="Three sign-in Google Forms close 18 Dec; no closing hour printed"
+            />
+          }
+          figureCaption="AIESL Northern Region schedule: eligibility locks on 1 December (a day before the notice), forms open 3 December, and all three Google Forms shut on 18 December with no hour stated."
+          factsLabel="AIESL technician drive at a glance"
+          facts={[
+            { label: 'Last date', value: <strong>{`${weekday(R.end)}, ${formatDate(R.end)} (no hour)`}</strong> },
+            { label: 'Seats (Delhi)', value: `${TOTAL} (B1: 27, B2: 28, sheet metal: 5)` },
+            { label: 'Apply via', value: '3 Google Forms (Google sign-in needed)' },
+            { label: 'Fee (Gen/EWS/OBC)', value: 'Rs 1,000 to HDFC Bank, Noida (not SBI)' },
+            { label: 'Age & paper cut-off', value: formatDate(R.eligibilityOn!) },
+            { label: 'Contract term', value: '5-year fixed term (extendable)' },
+          ]}
+          listTitle="Before sending your AIESL Google Form"
+          listItems={[
+            <>Sign in with a Google account and open Form 1 (B1/B2), Form 2 (sheet metal) or Form 3 (ex-defence).</>,
+            <>Transfer Rs 1,000 to the HDFC Bank Noida collection account (not the 2024 SBI account) and save the UTR.</>,
+            <>Verify age and qualification dates as of 1 December 2026 before uploading papers.</>,
+            <>Keep copies of every response and receipt locally since there is no aiesl.in printout button.</>,
+          ]}
+          compactTable={
+            <table className="w-full text-xs border border-gray-200 bg-white">
+              <caption className="caption-top text-left font-semibold text-gray-700 pb-1.5">
+                AIESL entry grades, age caps &amp; 2024 comparison
+              </caption>
+              <thead className="bg-gray-50">
+                <tr>
+                  <th scope="col" className="p-2 border-b text-left font-semibold">Level / milestone</th>
+                  <th scope="col" className="p-2 border-b text-left font-semibold">Key figure</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" className="p-2 border-b text-left font-normal">Junior Aviation Tech (M0)</th>
+                  <td className="p-2 border-b">Rs 15,000/mo stipend (6 mo); UR up to 30</td>
+                </tr>
+                <tr>
+                  <th scope="row" className="p-2 border-b text-left font-normal">Experienced (M1 or higher)</th>
+                  <td className="p-2 border-b">2+ yrs hands-on; UR up to 35</td>
+                </tr>
+                <tr>
+                  <th scope="row" className="p-2 border-b text-left font-normal">Retired defence personnel</th>
+                  <td className="p-2 border-b">Up to age 45 in every category</td>
+                </tr>
+                <tr>
+                  <th scope="row" className="p-2 text-left font-normal">SC / ST / Ex-servicemen fee</th>
+                  <td className="p-2 font-semibold">Nil (Rs 0)</td>
+                </tr>
+              </tbody>
+            </table>
+          }
+          jumpLabel="In this AIESL guide"
+          jumpLinks={[
+            { id: 'forms', label: 'Three Google Forms' },
+            { id: 'fee', label: 'HDFC fee' },
+            { id: 'levels', label: 'Levels & age' },
+            { id: 'then-now', label: '2024 vs 2026' },
+            { id: 'unclear', label: 'Notice conflicts' },
+            { id: 'date-check', label: 'Careers row check' },
+            { id: 'faq', label: 'FAQ' },
+          ]}
+          checkedLine={
+            <>
+              {`Notice dated ${formatDate(R.noticeDate!)} (blank ref) · Last checked ${formatDate(R.checkedOn)}, ${CHECK_TIME} by `}
+              <Link href={MAINTAINER_URL} className={A}>
+                {MAINTAINER}
+              </Link>
+              {' · '}
+              <a href="#sources-trail" className={A}>
+                Official sources &amp; update log ↓
+              </a>
+            </>
+          }
+        />
 
-      <div className="mt-5 rounded-2xl bg-gray-900 text-white p-5 sm:p-6">
-        <p className="text-sm font-semibold text-gray-300">Apply on or before</p>
-        <p className="mt-1 text-2xl sm:text-3xl font-black leading-snug">
-          {weekday(R.end)}, {formatDate(R.end)}
-        </p>
-        <ul className="mt-3 space-y-1.5 text-sm text-gray-200 list-disc pl-5">
-          <li>
-            The notice gives a day but no hour. You apply on a Google Form, and each form asked us to sign in to Google.
-          </li>
-          <li>Your age and papers are judged as on {formatDate(R.eligibilityOn!)}, not on the last date.</li>
-          <li>
-            {TOTAL} posts at the Delhi base: B1 27, B2 28, sheet metal 5. Fee Rs 1,000, except SC, ST and ex-servicemen.
-          </li>
-        </ul>
-      </div>
+        <div className={`${WRAP} mt-5 space-y-8`}>
+          <div className="lg:[&>section]:grid-cols-1 lg:[&>section>div]:col-span-1">
+            <LastDateCountdown recruitmentId={ID} label="AIESL Aviation Technician (Northern Region)" />
+          </div>
 
-      <div className="mt-5">
-        <LastDateCountdown recruitmentId={ID} label="AIESL Aviation Technician (Northern Region)" />
-      </div>
-
-      <div className="max-w-3xl">
-        <section id="forms" className="mt-10 scroll-mt-6" aria-labelledby="forms-title">
+          <section id="forms" className={CARD} aria-labelledby="forms-title">
           <h2 id="forms-title" className={H2}>
             Three forms, one AIESL Aviation Technician recruitment last date
           </h2>
@@ -189,7 +240,7 @@ export default function AieslAviationTechnicianLastDatePage() {
           </p>
         </section>
 
-        <section id="fee" className="mt-10 scroll-mt-6" aria-labelledby="fee-title">
+        <section id="fee" className={CARD} aria-labelledby="fee-title">
           <h2 id="fee-title" className={H2}>
             Rs 1,000 goes to HDFC Bank this time, not the SBI account of 2024
           </h2>
@@ -205,7 +256,7 @@ export default function AieslAviationTechnicianLastDatePage() {
           </p>
         </section>
 
-        <section id="levels" className="mt-10 scroll-mt-6" aria-labelledby="levels-title">
+        <section id="levels" className={CARD} aria-labelledby="levels-title">
           <h2 id="levels-title" className={H2}>
             Junior, experienced or ex-defence: your level sets your age limit and pay
           </h2>
@@ -261,7 +312,7 @@ export default function AieslAviationTechnicianLastDatePage() {
           </div>
         </section>
 
-        <section id="then-now" className="mt-10 scroll-mt-6" aria-labelledby="then-now-title">
+        <section id="then-now" className={CARD} aria-labelledby="then-now-title">
           <h2 id="then-now-title" className={H2}>
             The February 2024 Northern Region drive beside this one
           </h2>
@@ -296,7 +347,7 @@ export default function AieslAviationTechnicianLastDatePage() {
           </p>
         </section>
 
-        <section id="unclear" className="mt-10 scroll-mt-6" aria-labelledby="unclear-title">
+        <section id="unclear" className={CARD} aria-labelledby="unclear-title">
           <h2 id="unclear-title" className={H2}>
             Before 18 December: three places where the notice argues with itself
           </h2>
@@ -319,7 +370,7 @@ export default function AieslAviationTechnicianLastDatePage() {
           </ul>
         </section>
 
-        <section id="date-check" className="mt-10 scroll-mt-6" aria-labelledby="date-check-title">
+        <section id="date-check" className={CARD} aria-labelledby="date-check-title">
           <h2 id="date-check-title" className={H2}>
             If the AIESL Aviation Technician last date moves, read the row text
           </h2>
@@ -355,18 +406,9 @@ export default function AieslAviationTechnicianLastDatePage() {
             Picture 2, the lower half of notice page 5. (1) The 18 December line. It has no hour. (2) to (4) The three
             form links. They are the same as the buttons in picture 1.
           </Shot>
-
-          <h3 className="mt-6 text-lg font-bold text-gray-900">When we opened aiesl.in/careers</h3>
-          <ul className="mt-2 space-y-2 text-sm text-gray-700">
-            {R.changes.map((c) => (
-              <li key={c.date + c.text.slice(0, 16)}>
-                <span className="font-semibold">{formatDate(c.date)}:</span> {c.text}
-              </li>
-            ))}
-          </ul>
         </section>
 
-        <section id="faq" className="mt-10 scroll-mt-6" aria-labelledby="faq-title">
+        <section id="faq" className={CARD} aria-labelledby="faq-title">
           <h2 id="faq-title" className={H2}>
             Closing hour, Gmail, housing and test fare
           </h2>
@@ -395,5 +437,7 @@ export default function AieslAviationTechnicianLastDatePage() {
         />
       </div>
     </article>
+    <RelatedAside excludeId={ID} />
+    </>
   );
 }

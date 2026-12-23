@@ -4,8 +4,10 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import Breadcrumb from '@/components/Breadcrumb';
+import CenterpieceSection from '@/components/CenterpieceSection';
+import RelatedAside from '@/components/RelatedAside';
 import LastDateCountdown from '@/components/recruitment/LastDateCountdown';
+import RecruitmentTimelineSvg from '@/components/recruitment/RecruitmentTimelineSvg';
 import AgeOnCutoff from '@/components/recruitment/AgeOnCutoff';
 import PriorityTracker from '@/components/recruitment/PriorityTracker';
 import PageTrail from '@/components/recruitment/PageTrail';
@@ -44,7 +46,9 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 };
 
-const H2 = 'text-2xl font-black text-gray-900';
+const WRAP = 'max-w-[1120px] mx-auto px-4 sm:px-5';
+const CARD = 'scroll-mt-[84px] rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-10 sm:py-7';
+const H2 = 'text-2xl sm:text-3xl font-bold text-gray-900';
 const LINK = 'text-blue-700 underline';
 const CELL = 'px-3 py-2 align-top';
 
@@ -85,60 +89,106 @@ export default function EsicImoLastDatePage() {
   };
 
   return (
+    <>
     <article
       data-unique-scope={`recruitment:${ID}`}
       data-names="Employees' State Insurance Corporation|Employees’ State Insurance Corporation|ESI Corporation|ESIC|Insurance Medical Officer Grade-II|Insurance Medical Officers Grade-II|IMO Gr.-II|IMO Gr. II|IMO Grade 2|IMO|ईएसआईसी"
-      className="max-w-5xl mx-auto px-4 py-5"
+      className="pb-6"
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(toolSchema).replace(/</g, '\\u003c') }} />
-      <Breadcrumb
-        items={[
+
+      <CenterpieceSection
+        breadcrumb={[
           { name: 'Last dates', url: '/' },
           { name: H1, url: PATH },
         ]}
+        h1={H1}
+        centerpieceText={`Employees' State Insurance Corporation (${R.advtNo}) invites Speed Post packets from UPSC CMSE-2025 PRATIBHA Setu doctors for ${TOTAL} Insurance Medical Officer Grade-II vacancies, including ${BACKLOG} backlog. Packets must reach New Delhi by ${wd(R.end)}, ${formatDate(R.end)} (8 February remote zones); no hour is printed. ESIC's printout holds ${LIST.names} names, skips any test, and sets age on ${formatDate(R.eligibilityOn!)}.`}
+        figureMedia={
+          <RecruitmentTimelineSvg
+            id={ID}
+            title="ESIC IMO Gr.-II Postal Timeline"
+            start={R.start}
+            end={R.end}
+            endTime={R.endTime ?? undefined}
+            eligibilityOn={R.eligibilityOn}
+            note="8 Feb 2027 for named remote areas; CMSE-2025 merit only"
+          />
+        }
+        figureCaption={`Age caps on ${formatDate(R.eligibilityOn!)}—${daysBetween(R.eligibilityOn!, R.start)} days before upload on ${formatDate(R.start)}—while Speed Post packets must reach ESIC HQ by ${formatDate(R.end)}.`}
+        factsLabel="IMO Grade-II notice summary"
+        facts={[
+          { label: 'Console number', value: R.advtNo },
+          { label: 'Vacancies', value: `${TOTAL} (${FRESH} fresh, ${BACKLOG} backlog)` },
+          { label: 'PRATIBHA Setu PDF', value: `${LIST.names} entries (${SHORT} below seats)` },
+          { label: 'Receipt deadline', value: <strong>{`${wd(R.end)}, ${formatDate(R.end)} (no hour)`}</strong> },
+          { label: 'Remote regions', value: formatDate(FAR_CLOSE) },
+          { label: 'Age cut-off', value: `${formatDate(R.eligibilityOn!)} (max 35 UR)` },
+        ]}
+        listTitle="Send by Speed Post to Panchdeep Bhawan"
+        listItems={[
+          <>Verify your entry on UPSC CMSE-2025 PRATIBHA Setu; list status counts on 1 February 2027.</>,
+          <>Sign the UPSC marks-sharing consent and fill 2025 in the blank exam-year line.</>,
+          <>Paste a self-attested photo (not stapled) and include NMC/state registration, MBBS marksheets and DOB proof.</>,
+          <>Post early—email is barred and ESIC accepts no blame for postal transit delays.</>,
+        ]}
+        compactTable={
+          <table className="w-full text-xs border border-gray-200 bg-white">
+            <caption className="caption-top text-left font-semibold text-gray-700 pb-1.5">
+              Vacancy split &amp; pay scale
+            </caption>
+            <thead className="bg-gray-50">
+              <tr>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Group</th>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Seats / scale</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">UR &amp; EWS seats</th>
+                <td className="p-2 border-b font-semibold">438 UR · 74 EWS (no backlog)</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">SC, ST &amp; OBC seats</th>
+                <td className="p-2 border-b font-semibold">81+48 SC · 49+38 ST · 90+53 OBC</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 text-left font-normal">Pay scale</th>
+                <td className="p-2">Level 10 (₹56,100–1,77,500 + NPA)</td>
+              </tr>
+            </tbody>
+          </table>
+        }
+        jumpLabel="Sections on this page"
+        jumpLinks={[
+          { id: 'seats', label: 'Seats vs list' },
+          { id: 'merit', label: 'CMSE merit rule' },
+          { id: 'dates', label: 'Age & cut-offs' },
+          { id: 'january', label: 'CMSE-2024 round' },
+          { id: 'on-esic', label: 'Check esic.gov.in' },
+          { id: 'envelope', label: 'Speed Post cover' },
+          { id: 'faq', label: 'FAQ' },
+        ]}
+        checkedLine={
+          <>
+            {`${R.advtNo} · Last checked ${formatDate(R.checkedOn)}, ${ROW_READ} by `}
+            <Link href={MAINTAINER_URL} className={LINK}>
+              {MAINTAINER}
+            </Link>
+            {' · '}
+            <a href="#sources-trail" className={LINK}>
+              Official sources &amp; update log ↓
+            </a>
+          </>
+        }
       />
 
-      <header className="mb-4">
-        <p className="text-xs font-bold uppercase tracking-wide text-orange-700">
-          Level 10 · ₹56,100–1,77,500 + NPA · no exam of its own
-        </p>
-        <h1 className="text-[26px] sm:text-4xl font-black text-gray-900 leading-tight mt-1">{H1}</h1>
-        <p className="text-sm text-gray-600 mt-2">
-          <a href={DOCS.advert} target="_blank" rel="noopener noreferrer" className={LINK}>
-            Advertisement (26 pages)
-          </a>{' '}
-          ·{' '}
-          <a href={DOCS.list} target="_blank" rel="noopener noreferrer" className={LINK}>
-            CMSE-2025 list ESIC posted
-          </a>{' '}
-          · by{' '}
-          <Link href={MAINTAINER_URL} className={LINK}>
-            {MAINTAINER}
-          </Link>
-        </p>
-      </header>
+      <div className={`${WRAP} mt-5 space-y-8`}>
+        <div className="lg:[&>section]:grid-cols-1 lg:[&>section>div]:col-span-1">
+          <LastDateCountdown recruitmentId={ID} label="ESIC IMO Gr.-II (CMSE-2025)" />
+        </div>
 
-      <div className="rounded-2xl bg-gray-900 text-white p-4 sm:p-5 mb-5">
-        <p className="text-sm text-orange-300 font-bold">In the Joint Director&apos;s hands by</p>
-        <p className="text-2xl sm:text-3xl font-black mt-1">
-          {wd(R.end)}, {formatDate(R.end)}
-        </p>
-        <p className="text-base text-gray-100 mt-1">
-          This is a paper form sent by Speed Post to Panchdeep Bhawan, New Delhi, and the date is for receipt, not posting.
-          The notice gives no hour.
-        </p>
-        <ul className="mt-3 space-y-1 text-gray-100 text-base leading-relaxed list-disc pl-5">
-          <li>
-            {`${formatDate(FAR_CLOSE)} for applicants living in the North-East, Ladakh, the Andaman & Nicobar Islands, Lakshadweep, Lahaul & Spiti or Pangi.`}
-          </li>
-          <li>Only doctors on UPSC&apos;s CMSE-2025 PRATIBHA Setu list qualify, and rank comes from CMSE marks alone.</li>
-        </ul>
-      </div>
-
-      <LastDateCountdown recruitmentId={ID} label="ESIC IMO Gr.-II (CMSE-2025)" />
-
-      <div className="max-w-3xl">
-        <section id="seats" className="mt-10 scroll-mt-6" aria-labelledby="seats-title">
+        <section id="seats" className={CARD} aria-labelledby="seats-title">
           <h2 id="seats-title" className={H2}>
             {TOTAL} seats, but ESIC&apos;s copy of the list has {LIST.names} names
           </h2>
@@ -172,7 +222,7 @@ export default function EsicImoLastDatePage() {
               </tbody>
             </table>
           </div>
-          <p className="mt-3 text-gray-800 leading-relaxed">
+          <p className="mt-3 text-gray-800 leading-relaxed max-w-[72ch]">
             The candidate list ESIC uploaded alongside is a printout from the PRATIBHA Setu portal dated {LIST.printed}. Its
             last line reads &quot;Showing 1 to {LIST.names} of {LIST.names} entries&quot;, {SHORT} fewer than the seats on
             offer, with the PERCENT column running from {LIST.top} down to {LIST.bottom}. The advertisement counts the list
@@ -180,26 +230,26 @@ export default function EsicImoLastDatePage() {
           </p>
         </section>
 
-        <section id="merit" className="mt-10 scroll-mt-6" aria-labelledby="merit-title">
+        <section id="merit" className={CARD} aria-labelledby="merit-title">
           <h2 id="merit-title" className={H2}>
             No ESIC test: rank is your CMSE-2025 score, released only with your consent
           </h2>
-          <p className="mt-3 text-gray-800 leading-relaxed">
+          <p className="mt-3 text-gray-800 leading-relaxed max-w-[72ch]">
             Clause E: ESIC writes to listed candidates, applicants sign a consent for UPSC to share their CMSE-2025 marks,
             and a merit list is drawn from those marks. A form without the consent is rejected. The printed form leaves the
             exam year blank (&quot;final score in CMSE ____&quot;); write 2025.
           </p>
-          <p className="mt-3 text-gray-800 leading-relaxed">
+          <p className="mt-3 text-gray-800 leading-relaxed max-w-[72ch]">
             You may apply before finishing the compulsory rotating internship, provided it is complete before appointment. A
             recognised MBBS under the Indian Medical Council Act schedules is the only degree asked for.
           </p>
         </section>
 
-        <section id="dates" className="mt-10 scroll-mt-6" aria-labelledby="dates-title">
+        <section id="dates" className={CARD} aria-labelledby="dates-title">
           <h2 id="dates-title" className={H2}>
             Age is fixed on 1 August 2025, and two lines still carry last round&apos;s labels
           </h2>
-          <ul className="mt-3 space-y-2 text-gray-800 leading-relaxed list-disc pl-5">
+          <ul className="mt-3 space-y-2 text-gray-800 leading-relaxed list-disc pl-5 max-w-[72ch]">
             <li>Clause B caps age at 35, counted on 01.08.2025 (the January round used 01.08.2024).</li>
             <li>
               Other eligibility: as on {formatDate(CMSE_CLOSE)}, the CMSE-2025 application close (clause L-2); OBC and EWS
@@ -222,11 +272,11 @@ export default function EsicImoLastDatePage() {
           </div>
         </section>
 
-        <section id="january" className="mt-10 scroll-mt-6" aria-labelledby="january-title">
+        <section id="january" className={CARD} aria-labelledby="january-title">
           <h2 id="january-title" className={H2}>
             The CMSE-2024 round: {JAN.seats} seats, {JAN.names} names, {JAN.dvCalled} called for verification
           </h2>
-          <p className="mt-3 text-gray-800 leading-relaxed">
+          <p className="mt-3 text-gray-800 leading-relaxed max-w-[72ch]">
             ESIC ran this same route ten months ago with the{' '}
             <a href={DOCS.janList} target="_blank" rel="noopener noreferrer" className={LINK}>
               CMSE-2024 list
@@ -243,13 +293,13 @@ export default function EsicImoLastDatePage() {
             of {JAN.dvCalled} candidates ran {formatDate(JAN.dvFrom)}–{formatDate(JAN.dvTo)} in Mayur Vihar, Delhi,{' '}
             {J_TO_DV} days after the close.
           </p>
-          <p className="mt-3 text-gray-800 leading-relaxed">
+          <p className="mt-3 text-gray-800 leading-relaxed max-w-[72ch]">
             This round is almost four times larger in seats ({TOTAL} against {JAN.seats}) and gives {WINDOW} days from upload to
             receipt. What happened last time is a record, not a promise of the same timing.
           </p>
         </section>
 
-        <section id="on-esic" className="mt-10 scroll-mt-6" aria-labelledby="on-esic-title">
+        <section id="on-esic" className={CARD} aria-labelledby="on-esic-title">
           <h2 id="on-esic-title" className={H2}>
             On esic.gov.in/recruitments, row 2 under a Chennai ICMR notice
           </h2>
@@ -295,7 +345,7 @@ export default function EsicImoLastDatePage() {
           </div>
         </section>
 
-        <section id="envelope" className="mt-10 scroll-mt-6" aria-labelledby="envelope-title">
+        <section id="envelope" className={CARD} aria-labelledby="envelope-title">
           <h2 id="envelope-title" className={H2}>
             What goes in the Speed Post cover
           </h2>
@@ -304,7 +354,7 @@ export default function EsicImoLastDatePage() {
           </div>
         </section>
 
-        <section id="faq" className="mt-10 scroll-mt-6" aria-labelledby="faq-title">
+        <section id="faq" className={CARD} aria-labelledby="faq-title">
           <h2 id="faq-title" className={H2}>
             Missing from the list, email, internship and the marks consent
           </h2>
@@ -331,5 +381,7 @@ export default function EsicImoLastDatePage() {
         />
       </div>
     </article>
+    <RelatedAside excludeId={ID} />
+    </>
   );
 }

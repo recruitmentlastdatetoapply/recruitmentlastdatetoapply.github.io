@@ -4,8 +4,10 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import Breadcrumb from '@/components/Breadcrumb';
+import CenterpieceSection from '@/components/CenterpieceSection';
+import RelatedAside from '@/components/RelatedAside';
 import LastDateCountdown from '@/components/recruitment/LastDateCountdown';
+import RecruitmentTimelineSvg from '@/components/recruitment/RecruitmentTimelineSvg';
 import ApplicationWindowBar from '@/components/recruitment/ApplicationWindowBar';
 import AgeOnCutoff from '@/components/recruitment/AgeOnCutoff';
 import PriorityTracker from '@/components/recruitment/PriorityTracker';
@@ -51,7 +53,10 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 };
 
+const WRAP = 'max-w-[1120px] mx-auto px-4 sm:px-5';
+const CARD = 'scroll-mt-[84px] rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-10 sm:py-7';
 const H2 = 'text-2xl font-black text-gray-900';
+const A = 'text-blue-700 underline';
 function S({ children }: { children: React.ReactNode }) {
   return <span className="text-xs text-gray-500">(section {children})</span>;
 }
@@ -83,61 +88,114 @@ export default function RcfUnionisedLastDatePage() {
   };
 
   return (
+    <>
     <article
       data-unique-scope={`recruitment:${ID}`}
       data-names="Rashtriya Chemicals and Fertilizers Limited|Rashtriya Chemicals and Fertilizers|RCF Ltd|RCF|Technician Trainee|Equipment Attendant"
-      className="max-w-5xl mx-auto px-4 py-5"
+      className="pb-6"
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(toolSchema).replace(/</g, '\\u003c') }} />
-      <Breadcrumb
-        items={[
+
+      <CenterpieceSection
+        breadcrumb={[
           { name: 'Last dates', url: '/' },
           { name: H1, url: PATH },
         ]}
+        h1={H1}
+        centerpieceText={`RCF Advt. 15072026 (${SEATS} Technician Trainee and Equipment Attendant Grade II posts after the Fireman withdrawal) closes registration and fee payment on Monday, 21 December 2026, at 5:00 PM IST on the IBPS portal—not 19 December shown on the stale 81-post card. Age, diploma and experience lock on 1 February 2026; UR, EWS and OBC men pay ₹700 plus GST, and printing ends 5 January 2027.`}
+        figureMedia={
+          <RecruitmentTimelineSvg
+            id={ID}
+            title="RCF Advt 15072026 timeline"
+            start={R.start}
+            end={R.end}
+            endTime={R.endTime ?? undefined}
+            eligibilityOn={R.eligibilityOn}
+            noticeDate={R.noticeDate}
+            note="Reckoning 1 Feb; 19 Dec card is stale; print till 5 Jan 2027"
+          />
+        }
+        figureCaption="RCF Advt. 15072026 freezes qualification and age on 1 February 2026, opens the revised 56-post IBPS form on 5 December, and shuts at 5:00 PM IST on 21 December."
+        factsLabel="RCF Advt 15072026 snapshot"
+        facts={[
+          { label: 'Last date', value: <strong>{`${weekday(R.end)}, ${formatDate(R.end)}, 5:00 PM IST`}</strong> },
+          { label: 'Older stale card', value: '19 Dec 2026 (81-post version, no apply link)' },
+          { label: 'Vacancies', value: `${SEATS} (4 post codes; Fireman ${FIREMAN.seats} withdrawn)` },
+          { label: 'Reckoning date', value: `1 February 2026 (${CUTOFF_TO_OPEN} days before open)` },
+          { label: 'Application fee', value: '₹700 + GST/charges (women, SC/ST/PwBD/ESM nil)' },
+          { label: 'Print-only end', value: '5 January 2027, 5:00 PM IST' },
+        ]}
+        listTitle="Before 5:00 PM on 21 December"
+        listItems={[
+          <>Open only the 56-post card on rcfltd.com to launch the live IBPS registration link.</>,
+          <>Confirm diploma, B.Sc or SSC certificates show a Date of Issue on or before 1 February 2026.</>,
+          <>Merge supporting PDFs under 500 KB per tab and capture the live webcam photo.</>,
+          <>Submit, pay ₹700 (if due) before 5:00 PM, and download the printout before 5 January 2027.</>,
+        ]}
+        compactTable={
+          <table className="w-full text-xs border border-gray-200 bg-white">
+            <caption className="caption-top text-left font-semibold text-gray-700 pb-1.5">
+              RCF revised 56-post split (Advt. 15072026)
+            </caption>
+            <thead className="bg-gray-50">
+              <tr>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Post code / role</th>
+                <th scope="col" className="p-2 border-b text-right font-semibold">Seats</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">Technician (Electrical) Trainee</th>
+                <td className="p-2 border-b text-right font-semibold">20</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">Equipment Attendant Grade II</th>
+                <td className="p-2 border-b text-right font-semibold">16</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">Technician (Mechanical) Trainee</th>
+                <td className="p-2 border-b text-right font-semibold">11</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 text-left font-normal">Technician (Instrumentation) Trainee</th>
+                <td className="p-2 text-right font-semibold">9</td>
+              </tr>
+            </tbody>
+          </table>
+        }
+        jumpLinks={[
+          { id: 'two-cards', label: 'Two cards: 19 vs 21' },
+          { id: 'reckoning', label: '1 Feb cut-off' },
+          { id: 'seats', label: '56 seats' },
+          { id: 'hmv', label: 'HMV licence' },
+          { id: 'online-test', label: 'Online test' },
+          { id: 'fee-uploads', label: 'Fee & uploads' },
+          { id: 'card-and-form', label: 'Live screenshots' },
+          { id: 'rcf-2026', label: 'Other 2026 drives' },
+          { id: 'checklist', label: 'Checklist' },
+          { id: 'faq', label: 'FAQ' },
+        ]}
+        checkedLine={
+          <>
+            {`Advt. No. ${R.advtNo} · Last checked ${CHECKED}, ${CARD_TIME}–${FORM_TIME} by `}
+            <Link href={MAINTAINER_URL} className={A}>
+              {MAINTAINER}
+            </Link>
+            {' · '}
+            <a href="#sources-trail" className={A}>
+              Official sources &amp; update log ↓
+            </a>
+          </>
+        }
       />
 
-      <header className="mb-4">
-        <p className="text-xs font-bold uppercase tracking-wide text-orange-700">Unionised category · revised advertisement of 04.12.2026</p>
-        <h1 className="text-[26px] sm:text-4xl font-black text-gray-900 leading-tight mt-1">{H1}</h1>
-        <p className="text-sm text-gray-600 mt-2">
-          <a href={R.noticeUrl} target="_blank" rel="noopener noreferrer" className="text-blue-700 underline">
-            revised advertisement (26 pages)
-          </a>{' '}
-          ·{' '}
-          <a href={R.applyUrl} target="_blank" rel="noopener noreferrer" className="text-blue-700 underline">
-            IBPS form
-          </a>{' '}
-          · by{' '}
-          <Link href={MAINTAINER_URL} className="text-blue-700 underline">
-            {MAINTAINER}
-          </Link>
-        </p>
-      </header>
+      <div className={`${WRAP} mt-5 space-y-8`}>
+        <div className="lg:[&>section]:grid-cols-1 lg:[&>section>div]:col-span-1">
+          <LastDateCountdown recruitmentId={ID} label="RCF Advt 15072026" />
+        </div>
 
-      <div className="rounded-2xl bg-gray-900 text-white p-4 sm:p-5 mb-5">
-        <p className="text-xs font-bold uppercase tracking-wide text-orange-300">Registration and fee for 15072026 stop</p>
-        <p className="text-2xl sm:text-3xl font-black mt-1">
-          {weekday(R.end)}, {formatDate(R.end)}, 5:00 pm
-        </p>
-        <ul className="mt-3 space-y-1 text-gray-100 text-base leading-relaxed">
-          <li>
-            rcfltd.com still carries an older card for the same advertisement that says 19.12.2026. That card predates the Fireman
-            cancellation; the IBPS form says 21/12/2026.
-          </li>
-          <li>
-            Age, diploma and experience are frozen at 1 Feb 2026, a date {CUTOFF_TO_OPEN} days older than the form itself. Final-year
-            students cannot apply.
-          </li>
-          <li>{SEATS} posts remain after Junior Fireman Grade II (25 seats) was withdrawn on 4 Dec.</li>
-          <li>Women pay no fee; the ₹700 charge applies to UR, EWS and OBC men.</li>
-        </ul>
-      </div>
-
-      <LastDateCountdown recruitmentId={ID} label="RCF Advt 15072026" />
-
-      <div className="max-w-3xl">
         {/* 1 */}
-        <section id="two-cards" className="mt-10 scroll-mt-6" aria-labelledby="cards-title">
+        <section id="two-cards" className={CARD} aria-labelledby="cards-title">
           <h2 id="cards-title" className={H2}>
             One advertisement, two cards: 81 posts closing 19 Dec, 56 posts closing 21 Dec
           </h2>
@@ -189,7 +247,7 @@ export default function RcfUnionisedLastDatePage() {
         </section>
 
         {/* 2 */}
-        <section id="reckoning" className="mt-10 scroll-mt-6" aria-labelledby="reck-title">
+        <section id="reckoning" className={CARD} aria-labelledby="reck-title">
           <h2 id="reck-title" className={H2}>
             Everything is measured on 1 February 2026
           </h2>
@@ -227,7 +285,7 @@ export default function RcfUnionisedLastDatePage() {
         </section>
 
         {/* 3 */}
-        <section id="seats" className="mt-10 scroll-mt-6" aria-labelledby="seats-title">
+        <section id="seats" className={CARD} aria-labelledby="seats-title">
           <h2 id="seats-title" className={H2}>
             {SEATS} seats over four post codes
           </h2>
@@ -267,7 +325,7 @@ export default function RcfUnionisedLastDatePage() {
         </section>
 
         {/* 4 */}
-        <section id="hmv" className="mt-10 scroll-mt-6" aria-labelledby="hmv-title">
+        <section id="hmv" className={CARD} aria-labelledby="hmv-title">
           <h2 id="hmv-title" className={H2}>
             Equipment Attendant Grade II needs a live heavy-vehicle licence on skill-test day
           </h2>
@@ -281,7 +339,7 @@ export default function RcfUnionisedLastDatePage() {
         </section>
 
         {/* 5 */}
-        <section id="online-test" className="mt-10 scroll-mt-6" aria-labelledby="test-title">
+        <section id="online-test" className={CARD} aria-labelledby="test-title">
           <h2 id="test-title" className={H2}>
             Merit comes from the online test alone
           </h2>
@@ -306,7 +364,7 @@ export default function RcfUnionisedLastDatePage() {
         </section>
 
         {/* 6 */}
-        <section id="fee-uploads" className="mt-10 scroll-mt-6" aria-labelledby="fee-title">
+        <section id="fee-uploads" className={CARD} aria-labelledby="fee-title">
           <h2 id="fee-title" className={H2}>
             ₹700 unless you are a woman, SC, ST, PwBD or an ex-serviceman
           </h2>
@@ -331,7 +389,7 @@ export default function RcfUnionisedLastDatePage() {
         </section>
 
         {/* 7 */}
-        <section id="card-and-form" className="mt-10 scroll-mt-6" aria-labelledby="cf-title">
+        <section id="card-and-form" className={CARD} aria-labelledby="cf-title">
           <h2 id="cf-title" className={H2}>
             Which card on rcfltd.com to trust, and what the IBPS table adds
           </h2>
@@ -397,22 +455,13 @@ export default function RcfUnionisedLastDatePage() {
               date the advertisement does not print · 5: fee window.
             </figcaption>
           </figure>
-          <h3 className="text-lg font-black text-gray-900 mt-6">Comparisons logged for this page</h3>
-          <ul className="mt-2 space-y-2 text-sm">
-            {[...R.changes].reverse().map((c) => (
-              <li key={c.text} className="rounded-lg border border-gray-200 bg-white p-3">
-                <span className="font-semibold text-gray-900">{formatDate(c.date)}:</span>{' '}
-                <span className="text-gray-700">{c.text}</span>
-              </li>
-            ))}
-          </ul>
           <div className="mt-6">
             <ApplicationWindowBar recruitmentId={ID} />
           </div>
         </section>
 
         {/* 8 */}
-        <section id="rcf-2026" className="mt-10 scroll-mt-6" aria-labelledby="rcf26-title">
+        <section id="rcf-2026" className={CARD} aria-labelledby="rcf26-title">
           <h2 id="rcf26-title" className={H2}>
             RCF’s other recruitment windows in 2026
           </h2>
@@ -434,7 +483,7 @@ export default function RcfUnionisedLastDatePage() {
         </section>
 
         {/* 9 */}
-        <section id="checklist" className="mt-10 scroll-mt-6" aria-labelledby="checklist-title">
+        <section id="checklist" className={CARD} aria-labelledby="checklist-title">
           <h2 id="checklist-title" className={H2}>
             From certificates dated before 1 February to the 5 January printout
           </h2>
@@ -443,7 +492,7 @@ export default function RcfUnionisedLastDatePage() {
         </section>
 
         {/* FAQ */}
-        <section id="faq" className="mt-10 scroll-mt-6" aria-labelledby="faq-title">
+        <section id="faq" className={CARD} aria-labelledby="faq-title">
           <h2 id="faq-title" className={H2}>
             Certificate dates, the odd advertisement number, Marathi papers and the Fireman post
           </h2>
@@ -467,9 +516,14 @@ export default function RcfUnionisedLastDatePage() {
             { label: 'IBPS form and Important Events', href: R.applyUrl! },
             { label: 'RCF HR → Recruitment page', href: R.sourcePage },
           ]}
-          updates={[{ date: R.checkedOn, text: 'Page written two days into the revised window.' }]}
+          updates={[
+            ...R.changes,
+            { date: R.checkedOn, text: 'Page written two days into the revised window.' },
+          ]}
         />
       </div>
     </article>
+    <RelatedAside excludeId={ID} />
+    </>
   );
 }

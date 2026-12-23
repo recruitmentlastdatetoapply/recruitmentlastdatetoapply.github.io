@@ -4,7 +4,8 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import Breadcrumb from '@/components/Breadcrumb';
+import CenterpieceSection from '@/components/CenterpieceSection';
+import RelatedAside from '@/components/RelatedAside';
 import LastDateCountdown from '@/components/recruitment/LastDateCountdown';
 import AgeOnCutoff from '@/components/recruitment/AgeOnCutoff';
 import PageTrail from '@/components/recruitment/PageTrail';
@@ -39,13 +40,13 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 };
 
-const WRAP = 'max-w-[1200px] mx-auto px-4 sm:px-8';
-const CARD = 'scroll-mt-6 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-12 sm:py-8';
+const WRAP = 'max-w-[1120px] mx-auto px-4 sm:px-5';
+const CARD = 'scroll-mt-[84px] rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-10 sm:py-7';
 const H2 = 'text-2xl sm:text-3xl font-bold text-gray-900';
 const H3 = 'mt-6 text-xl font-bold text-gray-900';
 const A = 'text-blue-700 underline';
-const P = 'mt-3 text-gray-800 leading-relaxed';
-const UL = 'mt-3 space-y-1.5 text-gray-800 list-disc pl-5 leading-relaxed';
+const P = 'mt-3 text-gray-800 leading-relaxed max-w-[72ch]';
+const UL = 'mt-3 space-y-1.5 text-gray-800 list-disc pl-5 leading-relaxed max-w-[72ch]';
 const TH = 'p-3 border-b bg-gray-50 text-left font-semibold text-gray-700';
 const TD = 'p-3 border-b border-gray-100 align-top text-gray-800';
 
@@ -119,100 +120,110 @@ export default function GsscMtsLastDatePage() {
   };
 
   return (
+    <>
     <article
       data-unique-scope={`recruitment:${ID}`}
       data-names="Goa Staff Selection Commission|GSSC|Goa|Multi-Tasking Staff|Multi Tasking Staff|MTS|गोंय कर्मचारी निवड आयोग"
-      className="pb-12"
+      className="pb-6"
     >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }}
       />
 
-      <div className="border-b border-gray-200 bg-white">
-        <div className={WRAP}>
-          <Breadcrumb
-            items={[
-              { name: 'Home', url: '/' },
-              { name: 'GSSC MTS recruitment last date', url: PATH },
-            ]}
-          />
-        </div>
-      </div>
-
-      <header className="bg-gradient-to-br from-blue-600 to-blue-900 py-12 text-white sm:py-16">
-        <div className={`${WRAP} text-center`}>
-          <h1 className="text-3xl sm:text-5xl font-extrabold leading-tight">{H1}</h1>
-          <p className="mx-auto mt-5 max-w-[820px] text-lg leading-relaxed text-blue-50">
-            {`Goa Staff Selection Commission (GSSC) Advertisement No. 5 of 2026 fills ${TOTAL} Group C seats, ${MTS} of them Multi-Tasking Staff. The GSSC MTS recruitment last date is ${weekday(R.end)}, ${formatDate(R.end)}. The advert names no hour for closing. Your age, experience and papers are judged on that same day.`}
-          </p>
-          <p className="mt-6">
-            <a
-              href="#dates"
-              className="inline-flex min-h-[48px] items-center rounded-full bg-orange-500 px-7 text-base font-medium text-white hover:bg-orange-600"
-            >
-              Dates and the 21-day window ↓
-            </a>
-          </p>
-          <p className="mx-auto mt-6 max-w-[820px] text-sm text-blue-100">
-            {`Sources opened on ${formatDate(R.checkedOn)}, from ${CHECK_TIME}: the `}
-            <a href={DOCS.advert} target="_blank" rel="noopener noreferrer" className="text-white underline">
-              44-page advert
-            </a>
-            {' and the '}
-            <a href={DOCS.portalList} target="_blank" rel="noopener noreferrer" className="text-white underline">
-              cbes.goa.gov.in
-            </a>
-            {' post pages. Page by '}
-            <Link href={MAINTAINER_URL} className="text-white underline">
+      <CenterpieceSection
+        breadcrumb={[
+          { name: 'Home', url: '/' },
+          { name: 'GSSC MTS recruitment last date', url: PATH },
+        ]}
+        h1={H1}
+        centerpieceText={`Goa Staff Selection Commission's Advertisement No. 5 of 2026 recruits ${TOTAL} Class 10 Group C employees—${MTS} Multi-Tasking Staff alongside 25 other roles—on cbes.goa.gov.in. Portal submission shuts ${weekday(R.end)}, ${formatDate(R.end)}, without a stated hour. Each post demands its own form and fee (Rs 200 UR, Rs 100 OBC/EWS, Rs 50 SC/ST, nil PwD), while age up to 45, work history and papers are judged on 4 January.`}
+        figureMedia={
+          <a
+            href="/images/how-to-check/gssc-advert-windows-2025-2026.png"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block"
+          >
+            <Image
+              src="/images/how-to-check/gssc-advert-windows-2025-2026.png"
+              width={960}
+              height={560}
+              priority
+              alt="Bar chart of how long each GSSC advert stayed open in 2025 and 2026: most for 21 days, No. 3 of 2025 for 26 days, No. 4 of 2026 withdrawn on 9 October, and Advertisement No. 5 open 21 days from 14 December 2026 to 4 January 2027"
+              className="w-full h-auto"
+            />
+          </a>
+        }
+        figureCaption={`Seven of nine GSSC adverts across 2025–2026 stayed open 21 days; No. 4 of 2026 was withdrawn early, and No. 5 runs ${OPEN_DAYS} days from ${formatDate(R.start)} to ${formatDate(R.end)}.`}
+        factsLabel="Advertisement No. 5 highlights"
+        facts={[
+          { label: 'Vacancies', value: `${TOTAL} (${MTS} MTS, ${POSTS.length - 1} other roles)` },
+          { label: 'Portal opens', value: formatDate(R.start) },
+          { label: 'Last date', value: <strong>{`${weekday(R.end)}, ${formatDate(R.end)} (no hour)`}</strong> },
+          { label: 'Age & papers cut-off', value: `${formatDate(R.eligibilityOn!)} (max 45 UR)` },
+          { label: 'Form & fee rule', value: 'Separate form & fee per post (PwD Nil)' },
+          { label: 'Exam schedule', value: 'Not yet posted; notice online & in local daily' },
+        ]}
+        listTitle="Before paying on cbes.goa.gov.in"
+        listItems={[
+          <>Check bracketed department names for duplicate titles: Assistant Cook and Library Attendant.</>,
+          <>Count one year of experience (335 days for apprentices) and 15-year Goa residence up to 4 January.</>,
+          <>Verify every entry before fee payment—no edits are allowed once paid under Instructions 3a.</>,
+          <>Don&apos;t confuse with Advt No. 6 (Food Safety Officer, Vet Asst), which closes 5 January 2027.</>,
+        ]}
+        compactTable={
+          <table className="w-full text-xs border border-gray-200 bg-white">
+            <caption className="caption-top text-left font-semibold text-gray-700 pb-1.5">
+              Key Advertisement No. 5 milestones &amp; fees
+            </caption>
+            <thead className="bg-gray-50">
+              <tr>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Milestone / tier</th>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Date / amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">Advert dated &amp; live</th>
+                <td className="p-2 border-b">{`${formatDate(R.noticeDate!)} (${OPEN_DAYS}-day window)`}</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">Head of Office objection</th>
+                <td className="p-2 border-b">{`${formatDate(HOO_BY)} (30 days post-close)`}</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 text-left font-normal">Fee per post (L1–L3)</th>
+                <td className="p-2 font-semibold">UR Rs 200 · OBC/EWS Rs 100 · SC/ST Rs 50 · PwD Nil</td>
+              </tr>
+            </tbody>
+          </table>
+        }
+        jumpLabel="GSSC sections"
+        jumpLinks={[
+          { id: 'age-day', label: 'Age and papers' },
+          { id: 'posts', label: 'The 26 posts' },
+          { id: 'fee', label: 'Fee per post' },
+          { id: 'record', label: 'Past notices' },
+          { id: 'after', label: 'Tests after 4 Jan' },
+          { id: 'check', label: 'Check the date' },
+          { id: 'faq', label: 'FAQ' },
+        ]}
+        checkedLine={
+          <>
+            {`Advt No. 5 of 2026 · Last checked ${formatDate(R.checkedOn)}, ${CHECK_TIME} by `}
+            <Link href={MAINTAINER_URL} className={A}>
               {MAINTAINER}
             </Link>
-            .
-          </p>
-        </div>
-      </header>
+            {' · '}
+            <a href="#sources-trail" className={A}>
+              Official sources &amp; update log ↓
+            </a>
+          </>
+        }
+      />
 
-      <div className={`${WRAP} mt-8 space-y-8`}>
-        <section id="dates" className={CARD} aria-labelledby="dates-title">
-          <h2 id="dates-title" className={H2}>
-            GSSC MTS recruitment last date and the other dates in Advertisement No. 5
-          </h2>
-          <p className={P}>
-            The advert itself prints only one date: the last one. The start date comes from the post pages on the online
-            portal.
-          </p>
-          <dl className="mt-4 grid grid-cols-1 sm:grid-cols-[17rem_1fr] gap-x-4 gap-y-2 rounded-xl border border-gray-200 bg-white p-4 text-gray-800">
-            <dt className="text-gray-600">Advert dated and uploaded</dt>
-            <dd>{`${weekday(R.noticeDate!)}, ${formatDate(R.noticeDate!)}`}</dd>
-            <dt className="text-gray-600">Start Date of Application (portal)</dt>
-            <dd>{formatDate(R.start)}</dd>
-            <dt className="text-gray-600">Last date to apply and pay</dt>
-            <dd>
-              <strong>{`${weekday(R.end)}, ${formatDate(R.end)}`}</strong> (no hour printed)
-            </dd>
-            <dt className="text-gray-600">Age and eligibility judged on</dt>
-            <dd>
-              <strong>{formatDate(R.eligibilityOn!)}</strong>, the same day (para 9)
-            </dd>
-            <dt className="text-gray-600">Government staff: Head of Office may object until</dt>
-            <dd>{`${formatDate(HOO_BY)}, 30 days after closing (Instructions, 6A)`}</dd>
-            <dt className="text-gray-600">Exam date</dt>
-            <dd>Not given. GSSC will post it online and in a local daily (para 10).</dd>
-          </dl>
-          <p className={P}>
-            {`That makes a ${OPEN_DAYS}-day window, from Monday to Monday. The chart below shows it beside every GSSC advert of 2025 and 2026.`}
-          </p>
-          <Figure
-            src="/images/how-to-check/gssc-advert-windows-2025-2026.png"
-            w={960}
-            h={560}
-            alt="Bar chart of how long each GSSC advert stayed open in 2025 and 2026: most for 21 days, No. 3 of 2025 for 26 days, No. 4 of 2026 withdrawn on 9 October, and Advertisement No. 5 open 21 days from 14 December 2026 to 4 January 2027"
-          >
-            Seven of the nine adverts stayed open exactly 21 days. Advertisement No. 4 of 2026 was withdrawn before its
-            date.
-          </Figure>
-        </section>
-
+      <div className={`${WRAP} mt-5 space-y-8`}>
         <div className="lg:[&>section]:grid-cols-1 lg:[&>section>div]:col-span-1">
           <LastDateCountdown
             recruitmentId={ID}
@@ -220,30 +231,6 @@ export default function GsscMtsLastDatePage() {
             heading="GSSC MTS Last Date Countdown: Days Left to Apply Before 4 January 2027"
           />
         </div>
-
-        <nav
-          aria-label="GSSC Advertisement 5 sections"
-          className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-12"
-        >
-          <p className="text-sm text-gray-600">Jump to</p>
-          <ul className="mt-2 grid grid-cols-1 sm:grid-cols-3 gap-1.5 text-sm">
-            {[
-              ['age-day', 'Age and papers on 4 January'],
-              ['posts', 'The 26 posts'],
-              ['fee', 'One fee per post'],
-              ['record', 'GSSC’s record of changes'],
-              ['after', 'Tests after 4 January'],
-              ['check', 'Check the date yourself'],
-              ['faq', 'Questions'],
-            ].map(([id, t]) => (
-              <li key={id}>
-                <a href={`#${id}`} className={A}>
-                  {t}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
 
         <section id="age-day" className={CARD} aria-labelledby="age-day-title">
           <h2 id="age-day-title" className={H2}>
@@ -527,5 +514,7 @@ export default function GsscMtsLastDatePage() {
         />
       </div>
     </article>
+    <RelatedAside excludeId={ID} />
+    </>
   );
 }

@@ -180,19 +180,14 @@ export default function RlbcauRecruitmentLastDatePage() {
         ]}
         checkedLine={
           <>
-            {`Advt dated ${formatDate(R.noticeDate!)}. Last checked ${formatDate(R.checkedOn)}, 8:31 AM IST, by `}
+            {`Advt dated ${formatDate(R.noticeDate!)} · Last checked ${formatDate(R.checkedOn)}, 8:31 AM IST by `}
             <Link href={MAINTAINER_URL} className={A}>
               {MAINTAINER}
             </Link>
-            {', against the '}
-            <a href={DOCS.advt} target="_blank" rel="noopener noreferrer" className={A}>
-              31-page advertisement
+            {' · '}
+            <a href="#sources-trail" className={A}>
+              Official sources &amp; update log ↓
             </a>
-            {' and the '}
-            <a href={DOCS.list} target="_blank" rel="noopener noreferrer" className={A}>
-              Regular list
-            </a>
-            {' on rlbcau.ac.in.'}
           </>
         }
       />
@@ -405,15 +400,6 @@ export default function RlbcauRecruitmentLastDatePage() {
             Picture 2, the dates box on advt page 1. (1) Online from 18.11.2026 to &quot;24.12.2026 (Till
             05.00PM)&quot;. (2) Printout with documents by &quot;31.12.2026&quot;, with no time.
           </Figure>
-
-          <h3 className="mt-6 text-xl font-semibold text-gray-900">What the RLBCAU files showed, by date</h3>
-          <ul className="mt-2 space-y-2 text-gray-700">
-            {R.changes.map((c) => (
-              <li key={c.date + c.text.slice(0, 16)}>
-                {formatDate(c.date)}: {c.text}
-              </li>
-            ))}
-          </ul>
         </section>
 
         <section id="faq" className={CARD} aria-labelledby="faq-title">

@@ -5,8 +5,10 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import Breadcrumb from '@/components/Breadcrumb';
+import CenterpieceSection from '@/components/CenterpieceSection';
+import RelatedAside from '@/components/RelatedAside';
 import LastDateCountdown from '@/components/recruitment/LastDateCountdown';
+import RecruitmentTimelineSvg from '@/components/recruitment/RecruitmentTimelineSvg';
 import AgeOnCutoff from '@/components/recruitment/AgeOnCutoff';
 import PageTrail from '@/components/recruitment/PageTrail';
 import { siteConfig, MAINTAINER, MAINTAINER_URL } from '@/lib/config';
@@ -44,10 +46,12 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 };
 
-const H2 = 'text-2xl font-black text-gray-900';
+const WRAP = 'max-w-[1120px] mx-auto px-4 sm:px-5';
+const CARD = 'scroll-mt-[84px] rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-10 sm:py-7';
+const H2 = 'text-2xl sm:text-3xl font-bold text-gray-900';
 const A = 'text-blue-700 underline';
 const TD = 'px-3 py-2 align-top';
-const P = 'mt-3 text-gray-800 leading-relaxed';
+const P = 'mt-3 text-gray-800 leading-relaxed max-w-[72ch]';
 
 function Shot({
   src,
@@ -109,66 +113,108 @@ export default function IpaAlhwJeLastDatePage() {
   };
 
   return (
+    <>
     <article
       data-unique-scope={`recruitment:${ID}`}
       data-names="Indian Ports Association|IPA|Andaman Lakshadweep Harbour Works|ALHW|Junior Engineer|JE|एएलएचडब्ल्यू जूनियर इंजीनियर"
-      className="max-w-5xl mx-auto px-4 py-5"
+      className="pb-6"
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <Breadcrumb
-        items={[
+
+      <CenterpieceSection
+        breadcrumb={[
           { name: 'Home', url: '/' },
           { name: 'IPA ALHW Junior Engineer last date', url: PATH },
         ]}
+        h1={H1}
+        centerpieceText={`Indian Ports Association manages recruitment ${R.advtNo} for ${TOTAL} Andaman Lakshadweep Harbour Works Junior Engineers (${CIVIL} Civil, ${MECH} Mechanical) on jobapply.in. Online filing ends ${day(R.end)}, ${formatDate(R.end)}, without a published closing hour—the openings card leaves brackets empty. Age caps at 30 that day. UR pays Rs 400 and OBC/EWS Rs 300; SC, ST and women are exempt in the notice despite guide notes saying Rs 200.`}
+        figureMedia={
+          <RecruitmentTimelineSvg
+            id={ID}
+            title="IPA ALHW Junior Engineer Timeline"
+            start={R.start}
+            end={R.end}
+            endTime={R.endTime ?? undefined}
+            noticeDate={R.noticeDate}
+            note="No closing hour printed; age 30 max counted on 7 Jan 2027"
+          />
+        }
+        figureCaption={`Notice ${R.advtNo} is dated ${formatDate(R.noticeDate!)}, registration runs ${formatDate(R.start)} through ${formatDate(R.end)}, and age is checked on that final day.`}
+        factsLabel="ALHW Junior Engineer overview"
+        facts={[
+          { label: 'Advt number', value: `${R.advtNo} (dated ${formatDate(R.noticeDate!)})` },
+          { label: 'Vacancies', value: `${TOTAL} (${CIVIL} Civil, ${MECH} Mechanical)` },
+          { label: 'Pay level', value: 'Level 6 (Rs 35,400–1,12,400 + island allowances)' },
+          { label: 'Last date', value: <strong>{`${day(R.end)}, ${formatDate(R.end)} (no hour)`}</strong> },
+          { label: 'Age cut-off', value: `${formatDate(R.eligibilityOn!)} (max 30 UR/EWS)` },
+          { label: 'Selection', value: `Single ${CBT_TOTAL}-mark CBT (no interview in notice)` },
+        ]}
+        listTitle="Submit safely before 7 January"
+        listItems={[
+          <>Scan a recent JPG photo and black-ink signature (≤50 KB) plus PDF documents (≤300 KB).</>,
+          <>Check SC/ST/women fee at checkout: if billed Rs 200 instead of nil, contact ipa@jobapply.in first.</>,
+          <>Apply separately with separate fees if entering both JE Civil and JE Mechanical.</>,
+          <>Complete payment during daytime on 7 January—the portal prints no closing hour.</>,
+        ]}
+        compactTable={
+          <table className="w-full text-xs border border-gray-200 bg-white">
+            <caption className="caption-top text-left font-semibold text-gray-700 pb-1.5">
+              Fee discrepancies &amp; CBT qualifying marks
+            </caption>
+            <thead className="bg-gray-50">
+              <tr>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Category / rule</th>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Printed value</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">UR / OBC &amp; EWS fee</th>
+                <td className="p-2 border-b">Rs 400 / Rs 300 (all papers agree)</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">SC, ST &amp; women fee</th>
+                <td className="p-2 border-b font-semibold">No fee (notice) vs Rs 200 (guide/FAQ)</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 text-left font-normal">CBT qualifying bar</th>
+                <td className="p-2">{`${TECH_PASS}/${TECH} technical (60%) · ¼ negative`}</td>
+              </tr>
+            </tbody>
+          </table>
+        }
+        jumpLabel="Sections below"
+        jumpLinks={[
+          { id: 'job', label: 'About ALHW' },
+          { id: 'no-hour', label: 'No closing hour' },
+          { id: 'posts', label: 'Seats by branch' },
+          { id: 'fee', label: 'Fee mismatch' },
+          { id: 'age', label: 'Age on 7 Jan' },
+          { id: 'cbt', label: 'CBT pattern' },
+          { id: 'chennai', label: 'Chennai Port drive' },
+          { id: 'date-check', label: 'Check IPA pages' },
+          { id: 'faq', label: 'FAQ' },
+        ]}
+        checkedLine={
+          <>
+            {`Advt ${R.advtNo} · Last checked ${formatDate(R.checkedOn)}, ${CHECK_TIME} by `}
+            <Link href={MAINTAINER_URL} className={A}>
+              {MAINTAINER}
+            </Link>
+            {' · '}
+            <a href="#sources-trail" className={A}>
+              Official sources &amp; update log ↓
+            </a>
+          </>
+        }
       />
 
-      <header className="mt-3">
-        <p className="text-xs font-semibold text-gray-500">
-          ADVT No. {R.advtNo}, dated {formatDate(R.noticeDate!)} · read on {formatDate(R.checkedOn)}, {CHECK_TIME}
-        </p>
-        <h1 className="mt-2 text-3xl sm:text-4xl font-black text-gray-900 leading-tight">{H1}</h1>
-        <p className="mt-3 text-sm text-gray-600">
-          By{' '}
-          <Link href={MAINTAINER_URL} className={A}>
-            {MAINTAINER}
-          </Link>
-          , after reading the{' '}
-          <a href={DOCS.advert} target="_blank" rel="noopener noreferrer" className={A}>
-            IPA job notice
-          </a>
-          ,{' '}
-          <a href={DOCS.jobPage} target="_blank" rel="noopener noreferrer" className={A}>
-            IPA&apos;s job page
-          </a>{' '}
-          and the{' '}
-          <a href={R.applyUrl} target="_blank" rel="noopener noreferrer" className={A}>
-            online form
-          </a>
-          .
-        </p>
-      </header>
+      <div className={`${WRAP} mt-5 space-y-8`}>
+        <div className="lg:[&>section]:grid-cols-1 lg:[&>section>div]:col-span-1">
+          <LastDateCountdown recruitmentId={ID} label="IPA ALHW Junior Engineer (Civil/Mechanical)" />
+        </div>
 
-      <div className="mt-5 rounded-2xl bg-gray-900 text-white p-5 sm:p-6">
-        <p className="text-sm font-semibold text-gray-300">IPA ALHW Junior Engineer last date to apply</p>
-        <p className="mt-1 text-2xl sm:text-3xl font-black leading-snug">
-          {day(R.end)}, {formatDate(R.end)}
-        </p>
-        <ul className="mt-3 space-y-1.5 text-sm text-gray-200 list-disc pl-5">
-          <li>IPA does not say what time the form closes. Fill it and pay during the day, not late at night.</li>
-          <li>Your age is checked on this same day. For a General seat, the upper age is 30.</li>
-          <li>
-            {TOTAL} jobs: {CIVIL} Junior Engineer (Civil) and {MECH} Junior Engineer (Mechanical), on the Andaman and
-            Lakshadweep islands.
-          </li>
-        </ul>
-      </div>
-
-      <div className="mt-5">
-        <LastDateCountdown recruitmentId={ID} label="IPA ALHW Junior Engineer (Civil/Mechanical)" />
-      </div>
-
-      <div className="max-w-3xl">
-        <section id="job" className="mt-10 scroll-mt-6" aria-labelledby="job-title">
+        <section id="job" className={CARD} aria-labelledby="job-title">
           <h2 id="job-title" className={H2}>
             Who ALHW is, and where its Junior Engineers work
           </h2>
@@ -184,7 +230,7 @@ export default function IpaAlhwJeLastDatePage() {
           </p>
         </section>
 
-        <section id="no-hour" className="mt-10 scroll-mt-6" aria-labelledby="no-hour-title">
+        <section id="no-hour" className={CARD} aria-labelledby="no-hour-title">
           <h2 id="no-hour-title" className={H2}>
             IPA ALHW Junior Engineer last date: 7 January 2027, but with no closing time
           </h2>
@@ -205,7 +251,7 @@ export default function IpaAlhwJeLastDatePage() {
           </p>
         </section>
 
-        <section id="posts" className="mt-10 scroll-mt-6" aria-labelledby="posts-title">
+        <section id="posts" className={CARD} aria-labelledby="posts-title">
           <h2 id="posts-title" className={H2}>
             {CIVIL} Civil and {MECH} Mechanical jobs, split by category
           </h2>
@@ -250,7 +296,7 @@ export default function IpaAlhwJeLastDatePage() {
           </ul>
         </section>
 
-        <section id="fee" className="mt-10 scroll-mt-6" aria-labelledby="fee-title">
+        <section id="fee" className={CARD} aria-labelledby="fee-title">
           <h2 id="fee-title" className={H2}>
             Who pays what: IPA&apos;s three papers give three answers
           </h2>
@@ -295,7 +341,7 @@ export default function IpaAlhwJeLastDatePage() {
           </p>
         </section>
 
-        <section id="age" className="mt-10 scroll-mt-6" aria-labelledby="age-title">
+        <section id="age" className={CARD} aria-labelledby="age-title">
           <h2 id="age-title" className={H2}>
             Your age counts on the closing day, 7 January 2027
           </h2>
@@ -326,7 +372,7 @@ export default function IpaAlhwJeLastDatePage() {
           </div>
         </section>
 
-        <section id="cbt" className="mt-10 scroll-mt-6" aria-labelledby="cbt-title">
+        <section id="cbt" className={CARD} aria-labelledby="cbt-title">
           <h2 id="cbt-title" className={H2}>
             One {CBT_TOTAL}-mark computer test, and no interview in the notice
           </h2>
@@ -368,7 +414,7 @@ export default function IpaAlhwJeLastDatePage() {
           </p>
         </section>
 
-        <section id="chennai" className="mt-10 scroll-mt-6" aria-labelledby="chennai-title">
+        <section id="chennai" className={CARD} aria-labelledby="chennai-title">
           <h2 id="chennai-title" className={H2}>
             What happened in IPA&apos;s last online-test hiring, for Chennai Port
           </h2>
@@ -403,7 +449,7 @@ export default function IpaAlhwJeLastDatePage() {
           </p>
         </section>
 
-        <section id="date-check" className="mt-10 scroll-mt-6" aria-labelledby="date-check-title">
+        <section id="date-check" className={CARD} aria-labelledby="date-check-title">
           <h2 id="date-check-title" className={H2}>
             Where to look if the ALHW JE closing date changes
           </h2>
@@ -444,18 +490,9 @@ export default function IpaAlhwJeLastDatePage() {
             Screenshot 3, page 2 of the job notice: (1) both dates marked &quot;(tentative)&quot;. The job page and the
             schedule have since confirmed them.
           </Shot>
-
-          <h3 className="mt-6 text-lg font-bold text-gray-900">Record of checks</h3>
-          <ul className="mt-2 space-y-2 text-sm text-gray-700">
-            {R.changes.map((c) => (
-              <li key={c.date + c.text.slice(0, 16)}>
-                <span className="font-semibold">{formatDate(c.date)}:</span> {c.text}
-              </li>
-            ))}
-          </ul>
         </section>
 
-        <section id="faq" className="mt-10 scroll-mt-6" aria-labelledby="faq-title">
+        <section id="faq" className={CARD} aria-labelledby="faq-title">
           <h2 id="faq-title" className={H2}>
             Both posts, a B.Tech instead of a diploma, file sizes and island postings
           </h2>
@@ -489,5 +526,7 @@ export default function IpaAlhwJeLastDatePage() {
         />
       </div>
     </article>
+    <RelatedAside excludeId={ID} />
+    </>
   );
 }

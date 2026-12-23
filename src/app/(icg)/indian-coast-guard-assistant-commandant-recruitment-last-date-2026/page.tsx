@@ -4,8 +4,10 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import Breadcrumb from '@/components/Breadcrumb';
+import CenterpieceSection from '@/components/CenterpieceSection';
+import RelatedAside from '@/components/RelatedAside';
 import LastDateCountdown from '@/components/recruitment/LastDateCountdown';
+import RecruitmentTimelineSvg from '@/components/recruitment/RecruitmentTimelineSvg';
 import KeyDatesTimeline from '@/components/recruitment/KeyDatesTimeline';
 import AgeOnCutoff from '@/components/recruitment/AgeOnCutoff';
 import PriorityTracker from '@/components/recruitment/PriorityTracker';
@@ -57,7 +59,10 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 };
 
-const H2 = 'text-2xl font-black text-gray-900';
+const WRAP = 'max-w-[1120px] mx-auto px-4 sm:px-5';
+const CARD = 'scroll-mt-[84px] rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-10 sm:py-7';
+const H2 = 'text-2xl sm:text-3xl font-bold text-gray-900';
+const A = 'text-blue-700 underline';
 function P({ children }: { children: React.ReactNode }) {
   return <span className="text-xs text-gray-500">(para {children})</span>;
 }
@@ -89,62 +94,112 @@ export default function IcgAssistantCommandantLastDatePage() {
   };
 
   return (
+    <>
     <article
       data-unique-scope={`recruitment:${ID}`}
       data-names="Indian Coast Guard|ICG|Assistant Commandant|Assistant Commandants|Asst Comdt|भारतीय तटरक्षक"
-      className="max-w-5xl mx-auto px-4 py-5"
+      className="pb-6"
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(toolSchema).replace(/</g, '\\u003c') }} />
-      <Breadcrumb
-        items={[
+
+      <CenterpieceSection
+        breadcrumb={[
           { name: 'Last dates', url: '/' },
           { name: H1, url: PATH },
         ]}
+        h1={H1}
+        centerpieceText={`Indian Coast Guard recruits ${PA + SSA} Assistant Commandants (${PA} permanent, ${SSA} short-service) for the 2028 course under Employment News notices CBC 10119/11/0003/2627 and 0011/2627. Online filing runs ${formatDate(R.start)}, 11 AM, until ${weekday(R.end)}, ${formatDate(R.end)}, 11:30 PM IST. Fee is ₹550 (SC/ST exempt). Births must fall 2 July 2002–1 July 2006, and Stage-I CGCAT is pencilled for 16 January.`}
+        figureMedia={
+          <RecruitmentTimelineSvg
+            id={ID}
+            title="ICG Assistant Commandant 2028 Timeline"
+            start={R.start}
+            end={R.end}
+            endTime={R.endTime ?? undefined}
+            noticeDate={R.noticeDate}
+            note="Age on 1 Jul 2027; Stage-I 16 Jan 2027; degree proof 31 Oct 2027"
+          />
+        }
+        figureCaption={`Employment News 12–18 December carries both notices; the portal opens ${formatDate(R.start)} at 11 AM and shuts ${formatDate(R.end)} at 11:30 PM IST, ${TO_STAGE1} days before Stage-I.`}
+        factsLabel="CGCAT-2028 course summary"
+        facts={[
+          { label: 'Vacancies', value: `${PA} PA + ${SSA} SSA (${WOMEN} women)` },
+          { label: 'Window opens', value: `${formatDate(R.start)}, 11:00 AM` },
+          { label: 'Closing deadline', value: <strong>{`${weekday(R.end)}, ${formatDate(R.end)}, 11:30 PM IST`}</strong> },
+          { label: 'Exam fee', value: '₹550 (SC and ST exempt)' },
+          { label: 'Age cut-off', value: `1 Jul 2027 (${AGE_AFTER_CLOSE} days after close)` },
+          { label: 'Portal status', value: `Print only as of ${CHECKED}` },
+        ]}
+        listTitle="Ready before the 27 December cutoff"
+        listItems={[
+          <>Watch joinindiancoastguard.cdac.in for the 2028 row; the web version overrides Employment News.</>,
+          <>Prepare JPGs: photo (100–200 KB), signature (80–150 KB) and documents (100 KB–5 MB).</>,
+          <>Check QR/bar-coded OBC (NCL) from 1 Apr 2026 or central EWS certificate dated before closing.</>,
+          <>Complete live webcam match and ₹550 payment before 11:30 PM; final-year degree proof is due 31 Oct 2027.</>,
+        ]}
+        compactTable={
+          <table className="w-full text-xs border border-gray-200 bg-white">
+            <caption className="caption-top text-left font-semibold text-gray-700 pb-1.5">
+              Post-close milestones for the 2028 course
+            </caption>
+            <thead className="bg-gray-50">
+              <tr>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Stage</th>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Schedule</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">Stage-I CGCAT</th>
+                <td className="p-2 border-b font-semibold">{`${formatDate(STAGE1)} (${TO_STAGE1} days post-close)`}</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 border-b text-left font-normal">Stage-II PSB / III FSB</th>
+                <td className="p-2 border-b">Feb 2027 / Mar–Sep 2027</td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 text-left font-normal">Degree proof / training</th>
+                <td className="p-2">{`By ${formatDate(DEGREE_BY)} / Jan 2028`}</td>
+              </tr>
+            </tbody>
+          </table>
+        }
+        jumpLabel="Course sections"
+        jumpLinks={[
+          { id: 'two-lists', label: 'PA & SSA seats' },
+          { id: 'born-between', label: 'Age & degree' },
+          { id: 'vs-2027', label: 'Vs 2027 batch' },
+          { id: 'after-27-dec', label: 'Stages to 2028' },
+          { id: 'uploads', label: 'Uploads & fee' },
+          { id: 'where-it-shows', label: 'Portal check' },
+          { id: 'checklist', label: 'Checklist' },
+          { id: 'faq', label: 'FAQ' },
+        ]}
+        checkedLine={
+          <>
+            {`CBC 10119/11/0003/2627 & 0011/2627 · Last checked ${CHECKED}, ${CHECK_TIME} by `}
+            <Link href={MAINTAINER_URL} className={A}>
+              {MAINTAINER}
+            </Link>
+            {' · '}
+            <a href="#sources-trail" className={A}>
+              Official sources &amp; update log ↓
+            </a>
+          </>
+        }
       />
 
-      <header className="mb-4">
-        <p className="text-xs font-bold uppercase tracking-wide text-orange-700">CGCAT-2028 · Employment News, 12–18 Dec 2026</p>
-        <h1 className="text-[26px] sm:text-4xl font-black text-gray-900 leading-tight mt-1">{H1}</h1>
-        <p className="text-sm text-gray-600 mt-2">
-          <a href={R.sourcePage} target="_blank" rel="noopener noreferrer" className="text-blue-700 underline">
-            ICG officer recruitment portal
-          </a>{' '}
-          · by{' '}
-          <Link href={MAINTAINER_URL} className="text-blue-700 underline">
-            {MAINTAINER}
-          </Link>
-        </p>
-      </header>
+      <div className={`${WRAP} mt-5 space-y-8`}>
+        <div className="lg:[&>section]:grid-cols-1 lg:[&>section>div]:col-span-1">
+          <LastDateCountdown recruitmentId={ID} label="ICG Assistant Commandant 2028" />
+        </div>
 
-      <div className="rounded-2xl bg-gray-900 text-white p-4 sm:p-5 mb-5">
-        <p className="text-xs font-bold uppercase tracking-wide text-orange-300">CGCAT form for the 2028 course shuts</p>
-        <p className="text-2xl sm:text-3xl font-black mt-1">
-          {weekday(R.end)}, {formatDate(R.end)}, 11:30 PM
-        </p>
-        <ul className="mt-3 space-y-1 text-gray-100 text-base leading-relaxed">
-          <li>
-            One form feeds two lists: {PA} permanent commissions and {SSA} short-service ones. Women have {WOMEN} of the {PA + SSA}
-            seats across both.
-          </li>
-          <li>
-            Age is taken on 1 Jul 2027, {AGE_AFTER_CLOSE} days after the form shuts: born 2 Jul 2002 to 1 Jul 2006.
-          </li>
-          <li>The online test is pencilled in for {formatDate(STAGE1)}, just {TO_STAGE1} days later.</li>
-          <li>
-            On {CHECKED} the advertisement existed only in print; ICG’s portal had no 2028 link yet.
-          </li>
-        </ul>
-      </div>
-
-      <LastDateCountdown recruitmentId={ID} label="ICG Assistant Commandant 2028" />
-
-      <div className="max-w-3xl">
         {/* 1 */}
-        <section id="two-lists" className="mt-10 scroll-mt-6" aria-labelledby="lists-title">
+        <section id="two-lists" className={CARD} aria-labelledby="lists-title">
           <h2 id="lists-title" className={H2}>
             {PA} permanent and {SSA} short-service seats from one CGCAT
           </h2>
-          <p className="text-gray-700 mt-2">
+          <p className="text-gray-700 mt-2 max-w-[72ch]">
             ICG printed two advertisements with the same window, test and schedule. They differ in the commission you would hold.
           </p>
           <div className="mt-4 rounded-2xl border border-gray-200 bg-white overflow-hidden">
@@ -187,11 +242,11 @@ export default function IcgAssistantCommandantLastDatePage() {
         </section>
 
         {/* 2 */}
-        <section id="born-between" className="mt-10 scroll-mt-6" aria-labelledby="born-title">
+        <section id="born-between" className={CARD} aria-labelledby="born-title">
           <h2 id="born-title" className={H2}>
             Born 2 July 2002 to 1 July 2006: the age test runs to mid-2027
           </h2>
-          <p className="text-gray-700 mt-2">
+          <p className="text-gray-700 mt-2 max-w-[72ch]">
             Both advertisements set 21 to 25 years on 1 Jul 2027, both dates inclusive. A birthday falling between the closing day and
             July 2027 still counts. <P>2</P>
           </p>
@@ -220,11 +275,11 @@ export default function IcgAssistantCommandantLastDatePage() {
         </section>
 
         {/* 3 */}
-        <section id="vs-2027" className="mt-10 scroll-mt-6" aria-labelledby="vs-title">
+        <section id="vs-2027" className={CARD} aria-labelledby="vs-title">
           <h2 id="vs-title" className={H2}>
             How the 2028 course differs from ICG’s 2027 batch
           </h2>
-          <p className="text-gray-700 mt-2">
+          <p className="text-gray-700 mt-2 max-w-[72ch]">
             The 2027-batch advertisement is still on the CGCAT portal. Read side by side with this year’s:
           </p>
           <div className="mt-4 space-y-2">
@@ -250,7 +305,7 @@ export default function IcgAssistantCommandantLastDatePage() {
         </section>
 
         {/* 4 */}
-        <section id="after-27-dec" className="mt-10 scroll-mt-6" aria-labelledby="after-title">
+        <section id="after-27-dec" className={CARD} aria-labelledby="after-title">
           <h2 id="after-title" className={H2}>
             From the 27 December close to an INA Ezhimala start in January 2028
           </h2>
@@ -284,7 +339,7 @@ export default function IcgAssistantCommandantLastDatePage() {
         </section>
 
         {/* 5 */}
-        <section id="uploads" className="mt-10 scroll-mt-6" aria-labelledby="uploads-title">
+        <section id="uploads" className={CARD} aria-labelledby="uploads-title">
           <h2 id="uploads-title" className={H2}>
             JPG only, and certificates dated no later than 27 December
           </h2>
@@ -308,7 +363,7 @@ export default function IcgAssistantCommandantLastDatePage() {
         </section>
 
         {/* 6 */}
-        <section id="where-it-shows" className="mt-10 scroll-mt-6" aria-labelledby="shows-title">
+        <section id="where-it-shows" className={CARD} aria-labelledby="shows-title">
           <h2 id="shows-title" className={H2}>
             Printed in Employment News, not yet on ICG’s own portal
           </h2>
@@ -371,7 +426,7 @@ export default function IcgAssistantCommandantLastDatePage() {
         </section>
 
         {/* 7 */}
-        <section id="checklist" className="mt-10 scroll-mt-6" aria-labelledby="checklist-title">
+        <section id="checklist" className={CARD} aria-labelledby="checklist-title">
           <h2 id="checklist-title" className={H2}>
             From scans before 14 December to degree proof in October 2027
           </h2>
@@ -382,7 +437,7 @@ export default function IcgAssistantCommandantLastDatePage() {
         </section>
 
         {/* FAQ */}
-        <section id="faq" className="mt-10 scroll-mt-6" aria-labelledby="faq-title">
+        <section id="faq" className={CARD} aria-labelledby="faq-title">
           <h2 id="faq-title" className={H2}>
             Women in Technical, the SSA fallback, glasses and late results
           </h2>
@@ -408,5 +463,7 @@ export default function IcgAssistantCommandantLastDatePage() {
         />
       </div>
     </article>
+    <RelatedAside excludeId={ID} />
+    </>
   );
 }

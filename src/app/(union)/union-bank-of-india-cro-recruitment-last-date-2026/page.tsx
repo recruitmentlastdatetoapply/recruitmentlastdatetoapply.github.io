@@ -5,8 +5,10 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import Breadcrumb from '@/components/Breadcrumb';
+import CenterpieceSection from '@/components/CenterpieceSection';
+import RelatedAside from '@/components/RelatedAside';
 import LastDateCountdown from '@/components/recruitment/LastDateCountdown';
+import RecruitmentTimelineSvg from '@/components/recruitment/RecruitmentTimelineSvg';
 import KeyDatesTimeline from '@/components/recruitment/KeyDatesTimeline';
 import ApplicationWindowBar from '@/components/recruitment/ApplicationWindowBar';
 import PriorityTracker from '@/components/recruitment/PriorityTracker';
@@ -47,7 +49,10 @@ const GAP_RESULT = daysBetween('2022-11-08', '2023-03-28');
 
 const DESCRIPTION = `Union Bank of India Chief Risk Officer (contractual, Mumbai): apply and pay on the ekam portal by 11:59:59 PM on ${weekday(R.end)} ${LAST}. Age ${MIN_AGE}–${MAX_AGE}, certification and experience all judged on ${formatDate(CUT_OFF)}; the bank's CRO notices since 2020; how it compares with UCO Bank's CRO call.`;
 
+const WRAP = 'max-w-[1120px] mx-auto px-4 sm:px-5';
+const CARD = 'scroll-mt-[84px] rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-10 sm:py-7';
 const H2 = 'text-2xl font-black text-gray-900';
+const A = 'text-blue-700 underline';
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -88,59 +93,106 @@ export default function UnionBankCroLastDatePage() {
   };
 
   return (
+    <>
     <article
       data-unique-scope={`recruitment:${ID}`}
       data-names="Union Bank of India|Union Bank|UBI|Chief Risk Officer|Chief Risk Officers|CRO"
-      className="max-w-5xl mx-auto px-4 py-5"
+      className="pb-6"
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(toolSchema).replace(/</g, '\\u003c') }} />
-      <Breadcrumb
-        items={[
+
+      <CenterpieceSection
+        breadcrumb={[
           { name: 'Last dates', url: '/' },
           { name: H1, url: PATH },
         ]}
+        h1={H1}
+        centerpieceText={`Union Bank of India’s contractual Chief Risk Officer opening (one unreserved TEGS-VIII post at Central Office Mumbai, notification dated 30 Nov 2026) closes online applications and payment on ${weekday(R.end)}, ${LAST} at 11:59:59 PM IST on the ekam portal. Age ${MIN_AGE}–${MAX_AGE}, FRM/PRM certification and five-year credit-risk tenure all freeze on 1 December; fees are ₹1,180 incl. GST (SC/ST/PwBD ₹177).`}
+        figureMedia={
+          <RecruitmentTimelineSvg
+            id={ID}
+            title="Union Bank CRO 2026 window"
+            start={R.start}
+            end={R.end}
+            endTime={R.endTime ?? undefined}
+            eligibilityOn={CUT_OFF}
+            noticeDate={R.noticeDate}
+            note="Closes 23:59:59 IST; ekam card counter undercounts days"
+          />
+        }
+        figureCaption="Union Bank dated the notice 30 November 2026, opened the ekam form and fixed eligibility on 1 December, and stops accepting applications at 23:59:59 hrs on 21 December."
+        factsLabel="Union Bank CRO 2026 summary"
+        facts={[
+          { label: 'Exact closing', value: <strong>{`${weekday(R.end)}, ${LAST}, 11:59:59 PM IST`}</strong> },
+          { label: 'Window span', value: `${SPAN} days (1 Dec 00:00:00 to 21 Dec 23:59:59)` },
+          { label: 'Single cut-off', value: '1 December 2026 (age, FRM/PRM, experience)' },
+          { label: 'Age band (UR)', value: `${MIN_AGE} to ${MAX_AGE} (born ${BORN_FROM} – ${BORN_TO})` },
+          { label: 'Application fee', value: '₹1,180 incl. GST (SC/ST/PwBD ₹177)' },
+          { label: 'Term & grade', value: '3 years (+1 +1 to 5), CGM / TEGS-VIII' },
+        ]}
+        listTitle="Before paying on ekam"
+        listItems={[
+          <>Confirm FRM/PRM certificate or result date is on or before 1 December 2026.</>,
+          <>Type name, mobile and email exactly as in service records—sign-up locks them.</>,
+          <>Upload colour photo, signature, CV, qualifications and dated experience letters.</>,
+          <>Ignore ekam’s rounded-down day badge; complete payment before 21 Dec 11:59:59 PM.</>,
+        ]}
+        compactTable={
+          <table className="w-full text-xs border border-gray-200 bg-white">
+            <caption className="caption-top text-left font-semibold text-gray-700 pb-1.5">
+              Union Bank vs UCO Bank CRO (Dec 2026)
+            </caption>
+            <thead className="bg-gray-50">
+              <tr>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Item</th>
+                <th scope="col" className="p-2 border-b text-left font-semibold">Union Bank</th>
+                <th scope="col" className="p-2 border-b text-left font-semibold">UCO Bank</th>
+              </tr>
+            </thead>
+            <tbody>
+              {VS_UCO.slice(0, 4).map((row, i) => (
+                <tr key={row.item}>
+                  <th scope="row" className={`p-2 text-left font-normal ${i < 3 ? 'border-b' : ''}`}>{row.item}</th>
+                  <td className={`p-2 ${i < 3 ? 'border-b' : ''}`}>{row.union}</td>
+                  <td className={`p-2 ${i < 3 ? 'border-b' : ''}`}>{row.uco}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        }
+        jumpLinks={[
+          { id: 'window', label: 'Window & counter' },
+          { id: 'cut-off', label: '1 Dec cut-off' },
+          { id: 'portal', label: 'Portal locks' },
+          { id: 'committee', label: 'Selection' },
+          { id: 'role', label: 'Role & term' },
+          { id: 'history', label: 'Since 2020' },
+          { id: 'vs-uco', label: 'Vs UCO Bank' },
+          { id: 'date-check', label: 'Portal check' },
+          { id: 'checklist', label: 'Checklist' },
+          { id: 'faq', label: 'FAQ' },
+        ]}
+        checkedLine={
+          <>
+            {`${R.advtNo} · Last checked ${CHECKED}, ${CHECK_TIME} by `}
+            <Link href={MAINTAINER_URL} className={A}>
+              {MAINTAINER}
+            </Link>
+            {' · '}
+            <a href="#sources-trail" className={A}>
+              Official sources &amp; update log ↓
+            </a>
+          </>
+        }
       />
 
-      <header className="mb-4">
-        <p className="text-xs font-bold uppercase tracking-wide text-orange-700">
-          Notification dated 30.11.2026 · checked {CHECKED}, {CHECK_TIME}
-        </p>
-        <h1 className="text-[26px] sm:text-4xl font-black text-gray-900 leading-tight mt-1">{H1}</h1>
-        <p className="text-sm text-gray-600 mt-2">
-          <a href={R.noticeUrl} target="_blank" rel="noopener noreferrer" className="text-blue-700 underline">
-            notification (9 pages)
-          </a>{' '}
-          ·{' '}
-          <a href={R.applyUrl} target="_blank" rel="noopener noreferrer" className="text-blue-700 underline">
-            ekam career portal
-          </a>{' '}
-          · by{' '}
-          <Link href={MAINTAINER_URL} className="text-blue-700 underline">
-            {MAINTAINER}
-          </Link>
-        </p>
-      </header>
+      <div className={`${WRAP} mt-5 space-y-8`}>
+        <div className="lg:[&>section]:grid-cols-1 lg:[&>section>div]:col-span-1">
+          <LastDateCountdown recruitmentId={ID} label="Union Bank of India CRO" />
+        </div>
 
-      <div className="rounded-2xl bg-gray-900 text-white p-4 sm:p-5 mb-5">
-        <p className="text-xs font-bold uppercase tracking-wide text-orange-300">Union Bank of India CRO closes</p>
-        <p className="text-2xl sm:text-3xl font-black mt-1">
-          {weekday(R.end)}, {LAST}, 11:59:59 PM
-        </p>
-        <ul className="mt-2 space-y-1 text-gray-100 text-base leading-relaxed">
-          <li>Online application and fee payment, on the ekam portal only.</li>
-          <li>
-            Age {MIN_AGE}–{MAX_AGE}, qualification, certification and experience are all judged as of {formatDate(CUT_OFF)}.
-          </li>
-          <li>One post, unreserved, Central Office Mumbai; three-year contract, up to five.</li>
-          <li>No corrigendum as of {CHECKED}, {CHECK_TIME}.</li>
-        </ul>
-      </div>
-
-      <LastDateCountdown recruitmentId={ID} label="Union Bank of India CRO" />
-
-      <div className="max-w-3xl">
         {/* 1 */}
-        <section id="window" className="mt-10 scroll-mt-6" aria-labelledby="window-title">
+        <section id="window" className={CARD} aria-labelledby="window-title">
           <h2 id="window-title" className={H2}>
             1 to 21 December, ending at 11:59:59 PM
           </h2>
@@ -162,7 +214,7 @@ export default function UnionBankCroLastDatePage() {
         </section>
 
         {/* 2 */}
-        <section id="cut-off" className="mt-10 scroll-mt-6" aria-labelledby="cutoff-title">
+        <section id="cut-off" className={CARD} aria-labelledby="cutoff-title">
           <h2 id="cutoff-title" className={H2}>
             Everything is measured on the opening day, 1 December
           </h2>
@@ -200,7 +252,7 @@ export default function UnionBankCroLastDatePage() {
         </section>
 
         {/* 3 */}
-        <section id="portal" className="mt-10 scroll-mt-6" aria-labelledby="portal-title">
+        <section id="portal" className={CARD} aria-labelledby="portal-title">
           <h2 id="portal-title" className={H2}>
             Locked at sign-up, locked again at payment
           </h2>
@@ -229,7 +281,7 @@ export default function UnionBankCroLastDatePage() {
         </section>
 
         {/* 4 */}
-        <section id="committee" className="mt-10 scroll-mt-6" aria-labelledby="committee-title">
+        <section id="committee" className={CARD} aria-labelledby="committee-title">
           <h2 id="committee-title" className={H2}>
             What decides it: the selection committee and one interview score
           </h2>
@@ -262,7 +314,7 @@ export default function UnionBankCroLastDatePage() {
         </section>
 
         {/* 5 */}
-        <section id="role" className="mt-10 scroll-mt-6" aria-labelledby="role-title">
+        <section id="role" className={CARD} aria-labelledby="role-title">
           <h2 id="role-title" className={H2}>
             The role: CGM rank, reporting to the MD &amp; CEO
           </h2>
@@ -275,7 +327,7 @@ export default function UnionBankCroLastDatePage() {
         </section>
 
         {/* 6 */}
-        <section id="history" className="mt-10 scroll-mt-6" aria-labelledby="history-title">
+        <section id="history" className={CARD} aria-labelledby="history-title">
           <h2 id="history-title" className={H2}>
             Union Bank’s CRO notices since 2020
           </h2>
@@ -321,7 +373,7 @@ export default function UnionBankCroLastDatePage() {
         </section>
 
         {/* 7 */}
-        <section id="vs-uco" className="mt-10 scroll-mt-6" aria-labelledby="vsuco-title">
+        <section id="vs-uco" className={CARD} aria-labelledby="vsuco-title">
           <h2 id="vsuco-title" className={H2}>
             Also applying to UCO Bank’s CRO post?
           </h2>
@@ -365,7 +417,7 @@ export default function UnionBankCroLastDatePage() {
         </section>
 
         {/* 8 */}
-        <section id="date-check" className="mt-10 scroll-mt-6" aria-labelledby="check-title">
+        <section id="date-check" className={CARD} aria-labelledby="check-title">
           <h2 id="check-title" className={H2}>
             Union Bank’s Recruitments page is where an addendum would go
           </h2>
@@ -421,19 +473,10 @@ export default function UnionBankCroLastDatePage() {
             Use the subject “Appointment of Chief Risk Officer on Contractual Basis - Union Bank of India”: the portal warns that
             mail without a proper subject is quarantined, and asks for file-upload problems to be sent there with the file.
           </p>
-          <h3 className="text-lg font-black text-gray-900 mt-6">Check record</h3>
-          <ul className="mt-2 space-y-2 text-sm">
-            {[...R.changes].reverse().map((c) => (
-              <li key={c.text} className="rounded-lg border border-gray-200 bg-white p-3">
-                <span className="font-semibold text-gray-900">{formatDate(c.date)}:</span>{' '}
-                <span className="text-gray-700">{c.text}</span>
-              </li>
-            ))}
-          </ul>
         </section>
 
         {/* 9 */}
-        <section id="checklist" className="mt-10 scroll-mt-6" aria-labelledby="checklist-title">
+        <section id="checklist" className={CARD} aria-labelledby="checklist-title">
           <h2 id="checklist-title" className={H2}>
             Before 21 December: Union Bank CRO checklist
           </h2>
@@ -444,7 +487,7 @@ export default function UnionBankCroLastDatePage() {
         </section>
 
         {/* FAQ */}
-        <section id="faq" className="mt-10 scroll-mt-6" aria-labelledby="faq-title">
+        <section id="faq" className={CARD} aria-labelledby="faq-title">
           <h2 id="faq-title" className={H2}>
             Short answers from the notification
           </h2>
@@ -466,9 +509,11 @@ export default function UnionBankCroLastDatePage() {
             { label: 'ekam career portal', href: R.applyUrl! },
             { label: 'Earlier CRO notices of 2020 and 2022, and the 2023 result (PDFs, linked in the history section)', href: NOTICES[2].href },
           ]}
-          updates={[{ date: R.checkedOn, text: 'Page published.' }]}
+          updates={[...R.changes, { date: R.checkedOn, text: 'Page published.' }]}
         />
       </div>
     </article>
+    <RelatedAside excludeId={ID} />
+    </>
   );
 }
