@@ -124,6 +124,17 @@ const PAGES = [
     priority: '0.9',
   },
   {
+    path: '/rbi-grade-a-syllabus-exam-pattern-2026/',
+    sources: [
+      'src/app/(rbi)/rbi-grade-a-syllabus-exam-pattern-2026/page.tsx',
+      'src/app/(rbi)/rbi-grade-a-syllabus-exam-pattern-2026/content.ts',
+      'src/app/(rbi)/rbi-grade-a-syllabus-exam-pattern-2026/MeritSymmetrySvg.tsx',
+      'src/components/recruitment/PageTrail.tsx',
+    ],
+    changefreq: 'weekly',
+    priority: '0.9',
+  },
+  {
     path: '/union-bank-of-india-cro-recruitment-last-date-2026/',
     sources: [
       'src/app/(union)/union-bank-of-india-cro-recruitment-last-date-2026/page.tsx',
