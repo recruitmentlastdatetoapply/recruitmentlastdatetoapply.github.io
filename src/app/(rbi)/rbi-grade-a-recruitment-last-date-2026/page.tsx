@@ -822,7 +822,12 @@ export default function RbiGradeALastDatePage() {
           </ul>
           <p className={P}>
             Applying in time does not prove you are eligible. RBI lets every candidate who applies with the fee sit the
-            exam, and checks eligibility only at the personal interaction.
+            exam, and checks eligibility only at the personal interaction. Preparing for the 18 January 2027 test? Read
+            our verified{' '}
+            <Link href="/rbi-grade-a-syllabus-exam-pattern-2026/" className={A}>
+              RBI Grade A 2026 syllabus and exam pattern guide
+            </Link>{' '}
+            for Paper-I/II marks, negative marking, and Appendix-II gaps.
           </p>
         </section>
 
