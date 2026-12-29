@@ -611,6 +611,18 @@ const PAGES = [
     changefreq: 'daily',
     priority: '0.9',
   },
+  {
+    path: '/pspcl-clerk-recruitment-last-date-2026/',
+    sources: [
+      'src/app/(pspcl)/pspcl-clerk-recruitment-last-date-2026/page.tsx',
+      'src/app/(pspcl)/pspcl-clerk-recruitment-last-date-2026/content.ts',
+      'src/app/(pspcl)/pspcl-clerk-recruitment-last-date-2026/PspclTimelineSvg.tsx',
+      ...TOOLS,
+      DATA,
+    ],
+    changefreq: 'daily',
+    priority: '0.9',
+  },
   { path: '/about/', sources: ['src/app/about/page.tsx'], changefreq: 'monthly', priority: '0.6' },
   {
     path: '/author/supraja/',
