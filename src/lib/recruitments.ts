@@ -1696,6 +1696,42 @@ export const RECRUITMENTS: Recruitment[] = [
       },
     ],
   },
+  {
+    id: 'pspcl-clerk-cra-319-2026',
+    organisation: 'Punjab State Power Corporation Limited',
+    orgShort: 'PSPCL',
+    orgType: 'PSU',
+    post: 'Clerk (Post Code 11, CLK)',
+    advtNo: 'CRA 319/2026',
+    noticeDate: '2026-12-23',
+    vacancies: 450,
+    qualifications: ['Graduate'],
+    location: 'Punjab',
+    start: '2026-12-29',
+    end: '2027-01-18',
+    endTime: null,
+    feeEnd: '2027-01-23',
+    nextStep: 'Two-part online CBT (Part-I Punjabi qualifying + Part-II 100-MCQ test); exam date TBA on www.pspcl.in.',
+    noticeUrl: 'https://www.pspcl.in',
+    applyUrl: 'https://www.pspcl.in',
+    pageUrl: '/pspcl-clerk-recruitment-last-date-2026/',
+    sourcePage: 'https://www.pspcl.in',
+    shortPost: 'Clerk (450 posts)',
+    eligibilityOn: '2026-01-01',
+    eligibilityNote: 'Age 18–37 is counted on 1 January 2026; qualification and Matric Punjabi run up to 31 January 2027.',
+    checkedOn: '2026-12-29',
+    notes: [
+      'Registration closes 18 January 2027; online fee deposit closes 5 days later on 23 January 2027.',
+      'The 30-page PDF prints no closing hour or timezone on either date.',
+      'Essential qualification and Matric-level Punjabi crucial date is 31 January 2027 (Punjabi locked by Note 5 even if registration extends).',
+    ],
+    changes: [
+      {
+        date: '2026-12-29',
+        text: 'Added on opening day after reading the 30-page official CRA 319/2026 advertisement PDF (metadata created 23 Dec 2026, 07:18 UTC).',
+      },
+    ],
+  },
 ];
 
 export const PENDING_CHECKS: PendingCheck[] = [];
