@@ -1732,6 +1732,41 @@ export const RECRUITMENTS: Recruitment[] = [
       },
     ],
   },
+  {
+    id: 'ntpc-ao-corp-comm-20-26',
+    organisation: 'NTPC Limited',
+    orgShort: 'NTPC',
+    orgType: 'PSU',
+    post: 'Assistant Officer (Corporate Communication), E0 Grade',
+    advtNo: '20/26',
+    noticeDate: '2026-12-22',
+    vacancies: 20,
+    qualifications: ['Postgraduate'],
+    location: 'All India',
+    start: '2026-12-29',
+    end: '2027-01-12',
+    endTime: '18:00',
+    nextStep: 'Multi-stage selection (written test SKT+EAT 85% and interview 15%); dates TBA on careers.ntpc.co.in.',
+    noticeUrl: 'https://careers.ntpc.co.in',
+    applyUrl: 'https://careers.ntpc.co.in',
+    pageUrl: '/ntpc-assistant-officer-corporate-communication-last-date-2027/',
+    sourcePage: 'https://careers.ntpc.co.in',
+    shortPost: 'Assistant Officer (Corp. Comm.)',
+    eligibilityOn: '2027-01-12',
+    eligibilityNote: 'Age (max 29 yrs) and qualification are judged on the last date, 12 January 2027.',
+    checkedOn: '2026-12-29',
+    notes: [
+      'Closes at 6:00 PM on 12 January 2027 (timezone not printed in PDF; read as IST).',
+      'All 8 document groups (including CGPA conversion formula for UG+PG and UDID/OBC-NCL/EWS FY 2026-27) must be uploaded online while applying.',
+      'Offline SBI pay-in-slip (A/C 30987919993, Branch Code 09996) requires entering Journal Number & Branch Code online before 6:00 PM on 12 Jan 2027.',
+    ],
+    changes: [
+      {
+        date: '2026-12-29',
+        text: 'Added on opening day after reading the 1-page rasterized NTPC Advt. No. 20/26 print PDF (20×38 cm) at 250 DPI (embedded title date 22 Dec 2026; metadata created 28 Dec 2026, 06:18 UTC).',
+      },
+    ],
+  },
 ];
 
 export const PENDING_CHECKS: PendingCheck[] = [];
