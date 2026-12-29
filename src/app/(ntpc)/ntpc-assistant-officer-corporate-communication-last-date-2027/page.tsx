@@ -1,5 +1,6 @@
-// NTPC Limited Assistant Officer (Corporate Communication) E0 Grade — Advt. No. 20/26 Plain-English Last Date page.
-// Built with EAV (noun-label tables) + EPV/SPO (simple action sentences) from the 1-page official print PDF (250 DPI).
+// NTPC Limited Assistant Officer (Corporate Communication) E0 Grade — Advt. No. 20/26.
+// Structured around the 300 deadline-focused Entity–Attribute blueprint with EAV (Entity — Attribute) headings.
+// Visually verified at 250 DPI from the 1-page official print PDF (NTPC.pdf, 20x38cm).
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import CenterpieceSection from '@/components/CenterpieceSection';
@@ -11,6 +12,7 @@ import { NtpcTimelineSvg } from './NtpcTimelineSvg';
 import {
   AGE_ROWS,
   CENTERPIECE_TEXT,
+  CERT_CHECK_ROWS,
   DOCUMENT_ROWS,
   FAQ_ITEMS,
   FEE_ROWS,
@@ -18,15 +20,18 @@ import {
   MYTHS_ROWS,
   NOT_IN_PDF,
   PDF_META,
+  PDF_QUIRKS_ROWS,
+  SAFEGUARDS_ROWS,
+  SBI_ROWS,
   WINDOW_ROWS,
 } from './content';
 
 const ID = 'ntpc-ao-corp-comm-20-26';
 const PATH = '/ntpc-assistant-officer-corporate-communication-last-date-2027/';
-const H1 = 'NTPC Assistant Officer (Corp. Comm.) Last Date 2027: 12 Jan, 6 PM';
-const TITLE = 'NTPC Assistant Officer Corp. Comm. Last Date 2027: 12 Jan, 6 PM';
+const H1 = 'NTPC AO (Corp. Comm.) 20/26 — Last Date to Apply: 12 Jan 2027, 6 PM';
+const TITLE = 'NTPC AO Corp. Comm. 20/26 — Last Date: 12 Jan 2027, 6 PM';
 const DESCRIPTION =
-  'NTPC Assistant Officer (Corp. Comm.) Advt. No. 20/26 (20 posts) opened 29 Dec 2026 and closes 12 Jan 2027 at 6:00 PM — not midnight. Plain-English guide to fees (₹500 / ₹0), SBI holiday, 8 uploads, and steps.';
+  'NTPC Assistant Officer (Corp. Comm.) Advt. No. 20/26 (20 posts) opened 29 Dec 2026 and closes 12 Jan 2027 at 6:00 PM. Complete deadline guide covering SBI 2nd Saturday holiday, 8 uploads, age DOB pairs, 15 myth checks, and unstated PDF details.';
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -44,6 +49,7 @@ export const metadata: Metadata = {
 const WRAP = 'max-w-[1120px] mx-auto px-4 sm:px-5';
 const CARD = 'scroll-mt-[84px] rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:px-10 sm:py-7';
 const H2 = 'text-2xl sm:text-3xl font-bold text-gray-900';
+const H3 = 'mt-6 text-xl font-bold text-gray-900';
 const A = 'text-blue-700 underline';
 const P = 'mt-3 text-gray-800 leading-relaxed max-w-[74ch]';
 const UL = 'mt-3 space-y-2 text-gray-800 list-disc pl-5 leading-relaxed max-w-[74ch]';
@@ -56,7 +62,7 @@ function StatusBadge({ status }: { status: string }) {
   const s = status.toUpperCase();
   const cls = s.includes('OPEN')
     ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-    : s.includes('FALSE')
+    : s.includes('FALSE') || s.includes('CLOSED')
       ? 'bg-rose-50 text-rose-800 border-rose-200'
       : 'bg-amber-50 text-amber-800 border-amber-200';
   return (
@@ -157,7 +163,7 @@ export default function NtpcAoCorpCommLastDatePage() {
     <>
       <article
         data-unique-scope={`recruitment:${ID}`}
-        data-names="NTPC|NTPC Limited|Advt. No. 20/26|20/26|Corporate Communication|E0 Grade|IDA|careers.ntpc.co.in|Swavalamban|UDID|SKT|EAT|CAG Branch"
+        data-names="NTPC|NTPC Limited|Advt. No. 20/26|20/26|Corporate Communication|E0 Grade|IDA|careers.ntpc.co.in|Swavalamban|UDID|CAG Branch|30987919993|09996|S.V.D.R. SANKAR"
         className="pb-6"
       >
         <script
@@ -174,58 +180,58 @@ export default function NtpcAoCorpCommLastDatePage() {
           centerpieceText={CENTERPIECE_TEXT}
           figureMedia={<NtpcTimelineSvg />}
           figureCaption="NTPC opens online applications on 29 December 2026 and closes everything — form, fee, SBI bank details, and all 8 document scans — on Tuesday, 12 January 2027, at 6:00 PM."
-          factsLabel="NTPC 20/26 quick facts"
+          factsLabel="NTPC AO 20/26 — Core Deadline Facts"
           facts={[
-            { label: 'Company', value: 'NTPC Limited (Govt. of India Enterprise)' },
+            { label: 'Organisation', value: 'NTPC Limited (Govt. of India Enterprise)' },
             { label: 'Post & grade', value: 'Assistant Officer (Corporate Communication), E0 Grade' },
-            { label: 'Notice number', value: PDF_META.advtNo },
-            { label: 'Total posts', value: '20 (UR 10, EWS 1, OBC 5, SC 3, ST 1; PwBD per rules)' },
+            { label: 'Advertisement no.', value: PDF_META.advtNo },
+            { label: 'Posts covered', value: '20 projected (UR 10, EWS 1, OBC 5, SC 3, ST 1)' },
             { label: 'Form opens', value: '29 December 2026 (Tuesday)' },
             { label: 'Last date & time', value: <strong>12 January 2027, 6:00 PM (Tuesday — not midnight)</strong> },
             { label: 'Opening time / zone', value: 'Not written in PDF — read 6:00 PM as IST' },
-            { label: 'Total days open', value: '15 days (11 weekdays + 4 weekend days)' },
-            { label: 'Age & degree date', value: '12 January 2027 (same as closing date)' },
+            { label: 'Window length', value: '15 days (11 weekdays + 4 weekend days)' },
+            { label: 'Age & degree cut-off', value: '12 January 2027 (single unified date)' },
             { label: 'Application fee', value: '₹500 (Gen/EWS/OBC) · ₹0 (SC/ST/PwBD/XSM/All Women)' },
           ]}
-          listTitle="Finish these 4 checks before 6:00 PM on 12 Jan 2027"
+          listTitle="NTPC AO 20/26 — 4 Pre-Deadline Checks Before 6 PM"
           listItems={[
-            <>Confirm Indian citizenship, age (≤29 yrs General/EWS on <strong>12 January 2027</strong>), and full-time UG + 2-year PG (60% marks; 55% SC/ST/PwBD).</>,
-            <>Scan all <strong>8 document groups</strong> first — including your university CGPA-to-% formula (UG &amp; PG) and FY 2026–27 OBC-NCL / EWS or UDID certificate.</>,
-            <>Pay ₹500 online (Net Banking / Card) — or deposit at SBI early before the <strong>9–10 Jan weekend closure</strong> and type your Journal No. &amp; Branch Code before 6 PM.</>,
-            <>Submit on <Out href={PDF_META.portalUrl}>careers.ntpc.co.in</Out>, save your downloaded application slip, and send nothing by post.</>,
+            <>Confirm Indian nationality, age (≤29 yrs General/EWS on <strong>12 January 2027</strong>), and full-time UG + 2-year PG (60% marks; 55% SC/ST/PwBD).</>,
+            <>Scan all <strong>8 document groups</strong> first — including official CGPA-to-% formula (UG &amp; PG) and FY 2026–27 OBC-NCL / EWS or UDID certificate.</>,
+            <>Pay ₹500 online (Net Banking / Card) — or deposit at SBI early before the <strong>9–10 Jan closure</strong> and enter Journal No. &amp; Branch Code before 6 PM.</>,
+            <>Submit on <Out href={PDF_META.portalUrl}>careers.ntpc.co.in</Out>, download your application slip, and send nothing by post.</>,
           ]}
           compactTable={
             <table className="w-full text-xs border border-gray-200 bg-white">
               <caption className="caption-top text-left font-semibold text-gray-700 pb-1.5">
-                NTPC 20/26 key dates ({PDF_META.checkedDisplay})
+                NTPC AO 20/26 — Milestone Status ({PDF_META.checkedDisplay})
               </caption>
               <thead className="bg-gray-50">
                 <tr>
-                  <th scope="col" className="p-2 border-b text-left font-semibold">Step</th>
+                  <th scope="col" className="p-2 border-b text-left font-semibold">Milestone</th>
                   <th scope="col" className="p-2 border-b text-left font-semibold">Status</th>
                   <th scope="col" className="p-2 border-b text-left font-semibold">Date</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <th scope="row" className="p-2 border-b text-left font-normal">NTPC form opens</th>
+                  <th scope="row" className="p-2 border-b text-left font-normal">Application opens</th>
                   <td className="p-2 border-b"><StatusBadge status="OPEN" /></td>
                   <td className="p-2 border-b">29 Dec 2026 (Tue)</td>
                 </tr>
                 <tr>
-                  <th scope="row" className="p-2 border-b text-left font-normal">SBI 2nd Sat bank holiday</th>
+                  <th scope="row" className="p-2 border-b text-left font-normal">SBI 2nd Sat holiday</th>
                   <td className="p-2 border-b"><StatusBadge status="CLOSED" /></td>
                   <td className="p-2 border-b">9–10 Jan 2027</td>
                 </tr>
                 <tr>
-                  <th scope="row" className="p-2 border-b text-left font-normal">Form, fee &amp; 8 scans close</th>
+                  <th scope="row" className="p-2 border-b text-left font-normal">Safe personal target</th>
                   <td className="p-2 border-b"><StatusBadge status="OPEN" /></td>
-                  <td className="p-2 border-b font-semibold">12 Jan 2027, 6 PM</td>
+                  <td className="p-2 border-b">11 Jan 2027 (Mon)</td>
                 </tr>
                 <tr>
-                  <th scope="row" className="p-2 text-left font-normal">Written test &amp; interview</th>
-                  <td className="p-2"><StatusBadge status="TBA" /></td>
-                  <td className="p-2">Not yet announced</td>
+                  <th scope="row" className="p-2 text-left font-normal">Form, fee &amp; 8 scans lock</th>
+                  <td className="p-2"><StatusBadge status="OPEN" /></td>
+                  <td className="p-2 font-semibold">12 Jan 2027, 6 PM</td>
                 </tr>
               </tbody>
             </table>
@@ -251,52 +257,49 @@ export default function NtpcAoCorpCommLastDatePage() {
             <LastDateCountdown
               recruitmentId={ID}
               label="NTPC Advt. No. 20/26 form"
-              heading="Time Left to Apply for NTPC 20/26 (Closes 12 January 2027 at 6:00 PM)"
+              heading="NTPC AO 20/26 Countdown — Time Left Until 12 Jan 2027, 6:00 PM"
             />
           </div>
 
-          {/* 1. 6:00 PM Closing Deadline */}
+          {/* 1. Closing Date & 6 PM Cutoff */}
           <section id="closing-time" className={CARD} aria-labelledby="closing-title">
             <h2 id="closing-title" className={H2}>
-              NTPC 20/26 Closing Time: 6:00 PM, Not Midnight
+              NTPC AO 20/26 Online Application — Closing Date &amp; 6:00 PM Cutoff
             </h2>
             <p className={P}>
-              <strong>Tuesday, 12 January 2027, at 6:00 PM</strong> is the last date and time to apply online at{' '}
+              <strong>Tuesday, 12 January 2027, at 6:00 PM</strong> is the sole closing deadline at{' '}
               <Out href={PDF_META.portalUrl}>careers.ntpc.co.in</Out>. That is <strong>6 hours before midnight</strong>,
-              so do not wait until 10:00 PM or 11:00 PM.
+              with <strong>no separate fee date</strong>, <strong>no separate upload date</strong>, and{' '}
+              <strong>no late-form grace period</strong>.
             </p>
-            <p className={P}>NTPC puts every task on this one deadline:</p>
             <ul className={UL}>
-              <li>Fill and submit your online form.</li>
-              <li>
-                Pay <strong>₹500</strong> online — or deposit at SBI and <strong>type your Journal Number and Branch
-                Code</strong> into the form.
-              </li>
-              <li>Upload <strong>all 8 document groups</strong>.</li>
-              <li>Meet the <strong>age limit</strong> and <strong>final degree result date</strong>.</li>
+              <li>Fill and submit the online application form.</li>
+              <li>Pay <strong>₹500</strong> online — or complete SBI deposit and type both bank codes inside the form.</li>
+              <li>Upload <strong>all 8 mandatory document groups</strong> (zero postal mail needed).</li>
+              <li>Satisfy the <strong>age limit</strong> and <strong>final degree result date</strong> (0-day buffer).</li>
             </ul>
             <p className={P}>
-              <strong>No extensions yet:</strong> As of {PDF_META.checkedDisplay}, NTPC has issued no extension. Any
-              change will appear only on <Out href={PDF_META.portalUrl}>careers.ntpc.co.in</Out>.
+              <strong>Extension status ({PDF_META.checkedDisplay}):</strong> No extension notice has been issued. Any
+              corrigendum will appear only on <Out href={PDF_META.portalUrl}>careers.ntpc.co.in</Out>.
             </p>
           </section>
 
-          {/* 2. 15-Day Window & 2nd Saturday SBI Warning */}
+          {/* 2. 15-Day Calendar & SBI Banking Days */}
           <section id="window" className={CARD} aria-labelledby="window-title">
             <h2 id="window-title" className={H2}>
-              15-Day NTPC Window &amp; SBI Banking Days
+              NTPC AO 20/26 Application Window — 15 Calendar Days &amp; SBI Banking Calendar
             </h2>
             <p className={P}>
-              You get <strong>15 calendar days</strong> from 29 December 2026 to 12 January 2027 (11 weekdays and 4
-              weekend days):
+              Counting both opening and closing days, candidates get <strong>15 calendar days</strong> spanning
+              December 2026 into January 2027:
             </p>
             <div className={TABLE}>
-              <table className="w-full min-w-[520px] text-sm">
-                <caption className="sr-only">Key calendar dates inside the 15-day NTPC 20/26 window</caption>
+              <table className="w-full min-w-[540px] text-sm">
+                <caption className="sr-only">Calendar breakdown and banking days inside the NTPC 20/26 window</caption>
                 <thead>
                   <tr>
-                    <th scope="col" className={TH}>Check</th>
-                    <th scope="col" className={TH}>Date / Count</th>
+                    <th scope="col" className={TH}>Calendar attribute</th>
+                    <th scope="col" className={TH}>Verified value</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -310,78 +313,91 @@ export default function NtpcAoCorpCommLastDatePage() {
               </table>
             </div>
             <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50/70 p-4 text-sm text-amber-950 max-w-[74ch]">
-              <p className="font-bold">Offline SBI watch-out: 9 January is a 2nd Saturday bank holiday</p>
+              <p className="font-bold">SBI 2nd Saturday Closure — 9 &amp; 10 January 2027</p>
               <p className="mt-1 leading-relaxed">
-                SBI branches are closed on <strong>Saturday, 9 January 2027</strong> (2nd Saturday) and{' '}
-                <strong>Sunday, 10 January 2027</strong>. If you plan to pay at a branch instead of online, finish by{' '}
-                <strong>Friday, 8 January</strong> or <strong>Monday, 11 January</strong> — do not gamble on Tuesday
-                morning.
+                Saturday, <strong>9 January 2027</strong> is the 2nd Saturday bank holiday, and{' '}
+                <strong>10 January</strong> is Sunday. Offline branch deposits close for both days before the final
+                Monday (11 Jan). Use online payment over the weekend, or visit SBI by Friday 8 Jan / Monday 11 Jan.
               </p>
             </div>
           </section>
 
-          {/* 3. Fee & 2 Ways to Pay */}
+          {/* 3. Application Fee & Offline SBI */}
           <section id="fee" className={CARD} aria-labelledby="fee-title">
             <h2 id="fee-title" className={H2}>
-              NTPC 20/26 Fee (₹500) &amp; Two Ways to Pay
+              NTPC AO 20/26 Application Fee — ₹500 Payable, Exempt Groups &amp; Modes
             </h2>
             <p className={P}>
-              <strong>General, EWS, and OBC candidates pay ₹500</strong> (non-refundable).{' '}
-              <strong>SC, ST, PwBD, Ex-Servicemen, and all women pay ₹0.</strong>
+              General, EWS, and OBC non-exempt applicants pay a flat, non-refundable <strong>₹500</strong> (no extra
+              GST printed). Check eligibility and medical norms <strong>before</strong> paying.
             </p>
             <div className={TABLE}>
-              <table className="w-full min-w-[460px] text-sm">
-                <caption className="sr-only">NTPC Advt. No. 20/26 fee by category</caption>
+              <table className="w-full min-w-[560px] text-sm">
+                <caption className="sr-only">NTPC AO 20/26 application fee and exemptions</caption>
                 <thead>
                   <tr>
-                    <th scope="col" className={TH}>Category</th>
-                    <th scope="col" className={TH}>Fee</th>
+                    <th scope="col" className={TH}>Applicant category</th>
+                    <th scope="col" className={TH}>Fee amount</th>
                     <th scope="col" className={TH}>Refundable?</th>
+                    <th scope="col" className={TH}>Listed payment modes</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {FEE_ROWS.map(([cat, fee, ref]) => (
+                  {FEE_ROWS.map(([cat, fee, ref, modes]) => (
                     <tr key={cat}>
                       <th scope="row" className={`${TD} text-left font-semibold`}>{cat}</th>
-                      <td className={`${TD} font-semibold`}>{fee}</td>
+                      <td className={`${TD} font-semibold whitespace-nowrap`}>{fee}</td>
                       <td className={TD}>{ref}</td>
+                      <td className={TD}>{modes}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            <ol className={OL}>
-              <li>
-                <strong>Online (easiest):</strong> Pay with <strong>Net Banking, Debit Card, or Credit Card</strong>{' '}
-                inside the form. (UPI / Google Pay / PhonePe are <strong>not</strong> listed in the PDF.)
-              </li>
-              <li>
-                <strong>Offline SBI branch:</strong> Print the portal’s <strong>pay-in-slip</strong>, deposit ₹500 into{' '}
-                <strong>SBI A/C No. 30987919993 (CAG Branch, New Delhi — Code 09996)</strong>, collect your{' '}
-                <strong>Journal Number and Branch Code</strong>, and type both into your online form{' '}
-                <strong>before 6:00 PM on 12 January 2027</strong>. NTPC is not responsible if money goes to the wrong
-                account.
-              </li>
-            </ol>
+
+            <h3 className={H3}>NTPC AO 20/26 Offline SBI Deposit — Account 30987919993 &amp; Journal Entry</h3>
+            <p className={P}>
+              If you pay offline instead of using Net Banking, Debit Card, or Credit Card (UPI is not listed), finish
+              every step below before <strong>6:00 PM on 12 January 2027</strong>:
+            </p>
+            <div className={TABLE}>
+              <table className="w-full min-w-[540px] text-sm">
+                <caption className="sr-only">Offline SBI pay-in-slip details for NTPC AO 20/26</caption>
+                <thead>
+                  <tr>
+                    <th scope="col" className={TH}>SBI payment attribute</th>
+                    <th scope="col" className={TH}>Official requirement</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {SBI_ROWS.map(([k, v]) => (
+                    <tr key={k}>
+                      <th scope="row" className={`${TD} text-left font-semibold`}>{k}</th>
+                      <td className={TD}>{v}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </section>
 
-          {/* 4. All 8 Documents */}
+          {/* 4. All 8 Document Uploads */}
           <section id="documents" className={CARD} aria-labelledby="documents-title">
             <h2 id="documents-title" className={H2}>
-              All 8 Document Groups to Upload Before 6:00 PM
+              NTPC AO 20/26 Document Uploads — All 8 Mandatory Pre-Deadline Groups
             </h2>
             <p className={P}>
-              Upload <strong>all 8 document groups online while applying</strong>. Incomplete uploads can be rejected.{' '}
-              <strong>Do not send any paper copy by post.</strong>
+              Upload <strong>all 8 document groups online while applying</strong>. Incomplete or insufficient uploads
+              are liable to be rejected. Send <strong>no paper documents by post</strong>.
             </p>
             <div className={TABLE}>
               <table className="w-full min-w-[580px] text-sm">
-                <caption className="sr-only">Eight mandatory upload groups for NTPC Advt. No. 20/26</caption>
+                <caption className="sr-only">Eight mandatory online upload groups for NTPC AO 20/26</caption>
                 <thead>
                   <tr>
                     <th scope="col" className={TH}>#</th>
-                    <th scope="col" className={TH}>Document to upload</th>
-                    <th scope="col" className={TH}>Simple rule</th>
+                    <th scope="col" className={TH}>Document group</th>
+                    <th scope="col" className={TH}>Deadline / format rule</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -395,158 +411,209 @@ export default function NtpcAoCorpCommLastDatePage() {
                 </tbody>
               </table>
             </div>
+
+            <h3 className={H3}>NTPC AO 20/26 Certificate Rules — CGPA Formula, OBC-NCL, EWS &amp; UDID</h3>
+            <div className={TABLE}>
+              <table className="w-full min-w-[540px] text-sm">
+                <caption className="sr-only">Certificate validity and edge-case rules before deadline</caption>
+                <thead>
+                  <tr>
+                    <th scope="col" className={TH}>Document risk / check</th>
+                    <th scope="col" className={TH}>Rule before 12 Jan 2027, 6 PM</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {CERT_CHECK_ROWS.map(([k, v]) => (
+                    <tr key={k}>
+                      <th scope="row" className={`${TD} text-left font-semibold`}>{k}</th>
+                      <td className={TD}>{v}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </section>
 
-          {/* 5. Who Can Apply (3-Check Rule + Age Examples) */}
+          {/* 5. Eligibility Cut-Off & Age Boundary Pairs */}
           <section id="eligibility" className={CARD} aria-labelledby="eligibility-title">
             <h2 id="eligibility-title" className={H2}>
-              NTPC 20/26 Eligibility: 3 Checks on 12 January 2027
+              NTPC AO 20/26 Eligibility Cut-Off — Unified 12 January 2027 Rule
             </h2>
             <p className={P}>
-              NTPC checks your age, degrees, and final marks on <strong>12 January 2027</strong> — the same day the form
-              closes. There is no relaxation on this date:
+              NTPC checks nationality, age, degrees, and final marks strictly on <strong>12 January 2027</strong> — zero
+              relaxation is granted on this date:
             </p>
             <ol className={OL}>
-              <li><strong>Indian citizen only.</strong></li>
+              <li><strong>Indian Nationals only.</strong></li>
               <li>
-                <strong>Degrees (full-time, approved in India):</strong> Bachelor’s in any subject (60%+) plus a 2-year
-                PG Degree or PG Diploma in Corporate Comm., Mass Comm., Media Mgmt., Journalism, Advertising &amp;
-                Comm., or PR (60%+). <strong>SC, ST, and PwBD get 55%</strong> where a seat is listed.
+                <strong>Full-time degrees (India-approved):</strong> Bachelor’s in any subject (≥60%) plus a full-time
+                2-year PG Degree / PG Diploma in Media Management, Mass Communication, Corporate Communication,
+                Journalism, Advertising &amp; Communication, or Public Relations — or a combination (≥60%).{' '}
+                <strong>SC, ST, and PwBD get 55%</strong> where a vacancy is identified (OBC needs 60%).
               </li>
               <li>
-                <strong>Age on 12 January 2027:</strong> Maximum <strong>29 years</strong> (General/EWS). No minimum
-                age is printed.
-                <ul className="mt-2 space-y-1 list-disc pl-5">
-                  <li>
-                    <strong>Born on 12 Jan 1998?</strong> Eligible (29 years).
-                  </li>
-                  <li>
-                    <strong>Born on 11 Jan 1998 (General/EWS)?</strong> Too old (over 29).
-                  </li>
-                </ul>
+                <strong>Final result date:</strong> The date your final result is declared or final marksheet is issued
+                counts as your completion date and must be on or before <strong>12 January 2027</strong>.
               </li>
             </ol>
+
+            <h3 className={H3}>NTPC AO 20/26 Upper Age Limit — Derived Birth-Date Pairs (All 6 Tiers)</h3>
+            <p className={P}>
+              No minimum age or birth-date table is printed in the PDF. The exact-birthday boundary pairs below are
+              worked out directly from the 29-year limit on <strong>12 January 2027</strong> (Ex-Servicemen follow
+              Govt. of India guidelines; relaxations apply only where a vacancy is identified):
+            </p>
             <div className={TABLE}>
-              <table className="w-full min-w-[500px] text-sm">
-                <caption className="p-3 text-left text-xs sm:text-sm text-gray-600">
-                  Maximum age on 12 January 2027 (birth dates worked out from the 29-year rule; PDF prints no DOB table)
-                </caption>
+              <table className="w-full min-w-[560px] text-sm">
+                <caption className="sr-only">Derived eligible and ineligible birth-date pairs for NTPC AO 20/26</caption>
                 <thead>
                   <tr>
                     <th scope="col" className={TH}>Category</th>
                     <th scope="col" className={TH}>Max age</th>
-                    <th scope="col" className={TH}>Eligible birth date</th>
+                    <th scope="col" className={TH}>Earliest eligible DOB</th>
+                    <th scope="col" className={TH}>First ineligible DOB</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {AGE_ROWS.map(([cat, max, dob]) => (
+                  {AGE_ROWS.map(([cat, max, okDob, noDob]) => (
                     <tr key={cat}>
                       <th scope="row" className={`${TD} text-left font-semibold`}>{cat}</th>
                       <td className={`${TD} font-semibold`}>{max}</td>
-                      <td className={TD}>{dob}</td>
+                      <td className={TD}>{okDob}</td>
+                      <td className={TD}>{noDob}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            <p className="mt-3 text-xs text-gray-600 leading-relaxed max-w-[74ch]">
-              Vacancies (20 total, E0 Grade, ₹30,000–₹1,20,000/month): UR 10, EWS 1, OBC 5, SC 3, ST 1 (PwBD per Govt.
-              guidelines). Ex-Servicemen get relaxation per Govt. rules.
-            </p>
           </section>
 
-          {/* 6. 4 Mistakes */}
+          {/* 6. Pre-Submit Locks & 4 Mistakes */}
           <section id="mistakes" className={CARD} aria-labelledby="mistakes-title">
             <h2 id="mistakes-title" className={H2}>
-              4 NTPC Mistakes That Can Cancel Your Form
+              NTPC AO 20/26 Pre-Submit Locks — Irreversible Choices &amp; 4 Mistakes
             </h2>
             <ol className={OL}>
               <li>
-                <strong>Waiting past 6:00 PM on 12 January:</strong> The portal closes at 6 PM, not midnight.
+                <strong>Waiting past 6:00 PM on 12 January:</strong> The portal closes 6 hours before midnight. Aim to
+                finish before <strong>4:00 PM</strong> to avoid final 2-hour rush.
               </li>
               <li>
-                <strong>Skipping the CGPA conversion formula:</strong> If your degree uses GPA/CGPA, upload the
-                university’s official formula while applying.
+                <strong>Missing the university CGPA conversion formula:</strong> Self-calculated percentages do not
+                replace the official formula upload (needed for both UG and PG if GPA-based).
               </li>
               <li>
-                <strong>Paying offline without typing the Journal Number:</strong> A bank deposit alone does not finish
-                your form.
+                <strong>Paying at SBI without typing Journal Number + Branch Code:</strong> Cash deposit alone leaves
+                your form incomplete when the portal shuts at 6:00 PM.
               </li>
               <li>
-                <strong>Picking the wrong category or test centre:</strong> Neither can be changed after you submit.
+                <strong>Locking the wrong category or test centre:</strong> Both lock immediately once filled and cannot
+                be changed later (no benefit of another category allowed).
               </li>
             </ol>
           </section>
 
-          {/* 7. How to Apply in 4 Easy Steps */}
+          {/* 7. 4-Step Workflow */}
           <section id="how-to-apply" className={CARD} aria-labelledby="steps-title">
             <h2 id="steps-title" className={H2}>
-              How to Apply for NTPC 20/26 in 4 Easy Steps
+              NTPC AO 20/26 Filing Workflow — 4 Steps, Slip Download &amp; No-Post Rule
             </h2>
             <ol className={OL}>
               <li>
-                <strong>Check first:</strong> Confirm your age, 60%/55% marks, and medical rules on{' '}
-                <Out href={PDF_META.portalUrl}>careers.ntpc.co.in</Out> before paying.
+                <strong>Check before paying:</strong> Verify age, 60%/55% marks, full text conditions, and detailed
+                medical norms on <Out href={PDF_META.portalUrl}>careers.ntpc.co.in</Out> before paying ₹500.
               </li>
               <li>
-                <strong>Scan all 8 document groups:</strong> Make sure your name and birth date match across Class 10,
-                PAN, and Aadhar.
+                <strong>Prepare all 8 scans &amp; active email:</strong> Confirm identical name and birth date on Class
+                10, PAN, and Aadhar. Use a valid email ID (NTPC is not liable for bounced emails).
               </li>
               <li>
-                <strong>Fill &amp; pay on <Out href={PDF_META.portalUrl}>careers.ntpc.co.in</Out>:</strong> Choose your
-                category and test centre carefully, agree to the terms, and pay <strong>₹500</strong> online (or finish
-                your SBI slip entry before 6 PM).
+                <strong>Fill, upload &amp; pay on <Out href={PDF_META.portalUrl}>careers.ntpc.co.in</Out>:</strong>{' '}
+                Pick your category and test centre carefully, agree to all conditions, and complete online payment (or
+                enter SBI Journal No. + Branch Code) before 6:00 PM.
               </li>
               <li>
-                <strong>Save your application slip:</strong> Download the slip with your unique application number and
-                keep it safe. Send nothing by post.
+                <strong>Download your application slip:</strong> Save the system-generated slip showing your unique
+                application number (plus stamped SBI counterfoil if paid offline). <strong>Send nothing by post.</strong>
               </li>
             </ol>
-            <p className="mt-3 text-xs text-gray-600 leading-relaxed max-w-[74ch]">
-              After closing, NTPC may hold an online test (SKT + EAT, 85% weight) and interview (15% weight). Legal
-              disputes are handled by courts in Delhi only, and the English notice prevails.
-            </p>
           </section>
 
-          {/* 8. Not Printed in the PDF */}
-          <section id="not-printed" className={CARD} aria-labelledby="not-printed-title">
-            <h2 id="not-printed-title" className={H2}>
-              What Is Not Printed in the 1-Page NTPC Sheet
+          {/* 8. Unstated Details & PDF Quirks */}
+          <section id="notice-audit" className={CARD} aria-labelledby="audit-title">
+            <h2 id="audit-title" className={H2}>
+              NTPC AO 20/26 Notice Audit — Unstated Details &amp; Print-Sheet Quirks
             </h2>
+
+            <h3 className={H3}>NTPC AO 20/26 Unstated Details — Hours, UPI, File Caps &amp; Helpline</h3>
             <div className={TABLE}>
-              <table className="w-full min-w-[520px] text-sm">
-                <caption className="sr-only">Details omitted from the 1-page NTPC Advt. No. 20/26 PDF</caption>
+              <table className="w-full min-w-[540px] text-sm">
+                <caption className="sr-only">Items missing or unprinted in the 1-page NTPC 20/26 notice</caption>
                 <thead>
                   <tr>
-                    <th scope="col" className={TH}>Detail</th>
-                    <th scope="col" className={TH}>What to know</th>
+                    <th scope="col" className={TH}>Unstated item</th>
+                    <th scope="col" className={TH}>What to do</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {NOT_IN_PDF.map(([detail, note]) => (
-                    <tr key={detail}>
-                      <th scope="row" className={`${TD} text-left font-semibold`}>{detail}</th>
-                      <td className={TD}>{note}</td>
+                  {NOT_IN_PDF.map(([k, v]) => (
+                    <tr key={k}>
+                      <th scope="row" className={`${TD} text-left font-semibold`}>{k}</th>
+                      <td className={TD}>{v}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
+
+            <h3 className={H3}>NTPC AO 20/26 Drafting Quirks — Verbatim Print-Sheet &amp; File Check</h3>
+            <details className="mt-4 rounded-xl border border-gray-200 bg-gray-50 px-4">
+              <summary className="cursor-pointer py-3 font-semibold text-gray-900 min-h-[44px]">
+                NTPC AO 20/26 Source PDF — Show Technical Fingerprint &amp; Print-Sheet Quirks
+              </summary>
+              <div className="pb-4 overflow-x-auto">
+                <table className="w-full min-w-[540px] text-sm bg-white rounded-lg border border-gray-200">
+                  <caption className="sr-only">Verbatim quirks and metadata from uploaded NTPC.pdf</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col" className={TH}>PDF / drafting item</th>
+                      <th scope="col" className={TH}>Verified observation</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {PDF_QUIRKS_ROWS.map(([k, v]) => (
+                      <tr key={k}>
+                        <th scope="row" className={`${TD} text-left font-semibold`}>{k}</th>
+                        <td className={TD}>{v}</td>
+                      </tr>
+                    ))}
+                    <tr>
+                      <th scope="row" className={`${TD} text-left font-semibold`}>PDF author &amp; producer</th>
+                      <td className={TD}>{`${PDF_META.author} · ${PDF_META.producer} (${PDF_META.pageSize})`}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className={`${TD} text-left font-semibold`}>SHA-256 checksum</th>
+                      <td className={`${TD} break-all font-mono text-xs`}>{PDF_META.sha256}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
           </section>
 
-          {/* 9. Myths vs Facts */}
+          {/* 9. 15 Myths vs Facts */}
           <section id="myths" className={CARD} aria-labelledby="myths-title">
             <h2 id="myths-title" className={H2}>
-              NTPC 20/26 Myths vs Official Facts
+              NTPC AO 20/26 Deadline Claims — 15 Myths vs Official Position
             </h2>
             <div className={TABLE}>
-              <table className="w-full min-w-[540px] text-sm">
-                <caption className="sr-only">Common NTPC Advt. No. 20/26 myths corrected</caption>
+              <table className="w-full min-w-[580px] text-sm">
+                <caption className="sr-only">Fifteen verified deadline claims checked against NTPC Advt. 20/26</caption>
                 <thead>
                   <tr>
-                    <th scope="col" className={TH}>Common belief</th>
+                    <th scope="col" className={TH}>Common claim</th>
                     <th scope="col" className={TH}>Verdict</th>
-                    <th scope="col" className={TH}>Actual rule</th>
+                    <th scope="col" className={TH}>Official NTPC 20/26 rule</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -562,10 +629,36 @@ export default function NtpcAoCorpCommLastDatePage() {
             </div>
           </section>
 
-          {/* 10. Quick Yes / No FAQs */}
+          {/* 10. Legal Safeguards */}
+          <section id="safeguards" className={CARD} aria-labelledby="safeguards-title">
+            <h2 id="safeguards-title" className={H2}>
+              NTPC AO 20/26 Legal Safeguards — Updates, Cancellation &amp; Jurisdiction
+            </h2>
+            <div className={TABLE}>
+              <table className="w-full min-w-[540px] text-sm">
+                <caption className="sr-only">Legal safeguards and update clauses for NTPC Advt. 20/26</caption>
+                <thead>
+                  <tr>
+                    <th scope="col" className={TH}>Clause attribute</th>
+                    <th scope="col" className={TH}>Official position</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {SAFEGUARDS_ROWS.map(([k, v]) => (
+                    <tr key={k}>
+                      <th scope="row" className={`${TD} text-left font-semibold`}>{k}</th>
+                      <td className={TD}>{v}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          {/* 11. EAV-Heading Yes/No FAQs */}
           <section id="faq" className={CARD} aria-labelledby="faq-title">
             <h2 id="faq-title" className={H2}>
-              NTPC 20/26 Quick Yes / No Questions
+              NTPC AO 20/26 Deadline FAQs — Direct Yes / No Answers
             </h2>
             <div className="mt-4 space-y-2">
               {FAQ_ITEMS.map((item) => (
@@ -592,7 +685,7 @@ export default function NtpcAoCorpCommLastDatePage() {
             updates={[
               {
                 date: PDF_META.checkedDate,
-                text: 'Rewritten in plain English with clear Q&A, simple tables, and the 9 January 2027 (2nd Saturday) SBI branch-closure warning. All facts verified visually from the official 1-page Advt. No. 20/26 PDF.',
+                text: 'Expanded with the 300 deadline-focused Entity–Attribute reference (calendar math, 2nd Saturday SBI closure, all 6 DOB boundary pairs, certificate risk checks, 15 myth verdicts, unstated PDF items, and legal safeguards) using Entity — Attribute headings.',
               },
             ]}
           />
