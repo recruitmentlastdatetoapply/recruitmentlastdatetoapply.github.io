@@ -1,6 +1,5 @@
-// PSPCL Clerk CRA 319/2026 (Post Code 11, 450 posts) — Last Date to Apply page (Tier-1 EAV+QPR).
-// Primary source: CRA_319-26_Clerk_advertisement_23.12.26_(website).pdf (30 pages; pp. 1–24 text, pp. 25–30 scanned Normalization Method).
-// Layout matches the site-wide CenterpieceSection + max-w-[1120px] card architecture and Split Role #sources-trail.
+// PSPCL Clerk CRA 319/2026 (Post Code 11, 450 posts) — Plain-English Last Date to Apply page.
+// Built with EAV (noun-label tables) + EPV/SPO (simple action sentences) from the 30-page official PDF.
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import CenterpieceSection from '@/components/CenterpieceSection';
@@ -12,24 +11,22 @@ import { PspclTimelineSvg } from './PspclTimelineSvg';
 import {
   AGE_ROWS,
   CENTERPIECE_TEXT,
-  DEADLINES_TABLE,
   FAQ_ITEMS,
   FEE_ROWS,
-  FOUR_CUTOFFS,
+  FOUR_DATES_ROWS,
   JUMP_LINKS,
-  OPEN_POINTS,
+  NOT_IN_PDF,
+  PART_TWO_SUBJECTS,
   PDF_META,
-  POST_DEADLINE_CLOCKS,
-  REFUTED_CLAIMS,
-  WINDOW_MEASURES,
+  VACANCY_ROWS,
 } from './content';
 
 const ID = 'pspcl-clerk-cra-319-2026';
 const PATH = '/pspcl-clerk-recruitment-last-date-2026/';
-const H1 = 'PSPCL Clerk Last Date to Apply 2026 (CRA 319/2026): 18 Jan 2027 Registration & 23 Jan Fee';
-const TITLE = 'PSPCL Clerk Last Date to Apply 2026: 18 Jan 2027 (CRA 319/2026)';
+const H1 = 'PSPCL Clerk Last Date to Apply 2026: 18 Jan 2027 (Fee Till 23 Jan)';
+const TITLE = 'PSPCL Clerk Last Date to Apply 2026: 18 Jan 2027 (Fee 23 Jan)';
 const DESCRIPTION =
-  'PSPCL Clerk CRA 319/2026 (450 posts) opens 29 Dec 2026. Registration closes 18 Jan 2027 (no time printed), fee closes 23 Jan 2027, qualification/Punjabi runs to 31 Jan 2027, and age counts on 1 Jan 2026.';
+  'PSPCL Clerk CRA 319/2026 (450 posts) opened 29 Dec 2026. Submit your form by 18 Jan 2027 and pay the fee (₹1,416; SC/PwD ₹885) by 23 Jan 2027. Plain-English guide to dates, age, fees, and steps.';
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -51,22 +48,16 @@ const H3 = 'mt-6 text-xl font-bold text-gray-900';
 const A = 'text-blue-700 underline';
 const P = 'mt-3 text-gray-800 leading-relaxed max-w-[74ch]';
 const UL = 'mt-3 space-y-2 text-gray-800 list-disc pl-5 leading-relaxed max-w-[74ch]';
+const OL = 'mt-3 space-y-2.5 text-gray-800 list-decimal pl-5 leading-relaxed max-w-[74ch]';
 const TABLE = 'mt-4 overflow-x-auto rounded-xl border border-gray-200';
 const TH = 'p-3 border-b bg-gray-50 text-left font-semibold text-gray-700';
 const TD = 'p-3 border-b border-gray-100 align-top text-gray-800';
 
 function StatusBadge({ status }: { status: string }) {
-  const s = status.toUpperCase();
-  const cls =
-    s.includes('OPEN')
-      ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-      : s.includes('FIXED')
-        ? 'bg-blue-50 text-blue-800 border-blue-200'
-        : s.includes('REFUTED')
-          ? 'bg-rose-50 text-rose-800 border-rose-200'
-          : s.includes('UNSUPPORTED')
-            ? 'bg-amber-50 text-amber-800 border-amber-200'
-            : 'bg-slate-100 text-slate-700 border-slate-200';
+  const isGreen = status === 'OPEN';
+  const cls = isGreen
+    ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+    : 'bg-blue-50 text-blue-800 border-blue-200';
   return (
     <span className={`inline-block whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold ${cls}`}>
       {status}
@@ -99,7 +90,7 @@ export default function PspclClerkLastDatePage() {
         citation: [
           {
             '@type': 'DigitalDocument',
-            name: `PSPCL ${PDF_META.craNo}: Recruitment of ${PDF_META.vacancies} Vacancies of Clerk (${PDF_META.pages} pp., created 2026-12-23)`,
+            name: `PSPCL ${PDF_META.craNo}: Recruitment of ${PDF_META.vacancies} Vacancies of Clerk (${PDF_META.pages} pages)`,
             url: PDF_META.portalUrl,
             encodingFormat: 'application/pdf',
             publisher: {
@@ -119,7 +110,7 @@ export default function PspclClerkLastDatePage() {
           value: PDF_META.craNo,
         },
         description:
-          'Direct recruitment of 450 Clerks (Post Code 11, CLK) in Punjab State Power Corporation Limited (PSPCL) under CRA 319/2026. Online registration: 29 December 2026 to 18 January 2027 (closing time not printed in PDF). Fee payment deadline: 23 January 2027. Essential qualification and Matric-level Punjabi crucial date: 31 January 2027 (Punjabi locked by Note 5). Age 18–37 years as on 1 January 2026. Application fee: ₹1,416 (₹885 SC/PwD) incl. 18% GST.',
+          'Punjab State Power Corporation Limited (PSPCL) is hiring 450 Clerks (Post Code 11, CRA 319/2026). Online form dates: 29 December 2026 to 18 January 2027 (closing time not printed in the PDF). Fee payment runs until 23 January 2027. Age (18 to 37 years) is checked on 1 January 2026. Degree and 10th-level Punjabi count up to 31 January 2027. Fee: ₹1,416 (SC/PwD ₹885) including 18% GST.',
         datePosted: '2026-12-29',
         validThrough: '2027-01-18',
         employmentType: 'FULL_TIME',
@@ -180,68 +171,68 @@ export default function PspclClerkLastDatePage() {
           h1={H1}
           centerpieceText={CENTERPIECE_TEXT}
           figureMedia={<PspclTimelineSvg />}
-          figureCaption="Timeline of key PSPCL Clerk (CRA 319/2026) dates: age is judged on 1 January 2026, registration runs 29 December 2026 to 18 January 2027, fee payment stays open through 23 January 2027, and qualification/Punjabi eligibility runs to 31 January 2027. Source: PDF pp. 1, 4–5, 14."
-          factsLabel="PSPCL Clerk CRA 319/2026 at a glance"
+          figureCaption="PSPCL Clerk (CRA 319/2026) opens on 29 December 2026, closes registration on 18 January 2027, closes fee payment on 23 January 2027, and counts your degree and Punjabi pass up to 31 January 2027."
+          factsLabel="Quick facts card"
           facts={[
-            { label: 'Post & vacancies', value: 'Clerk (CLK, Code 11) — 450 posts (11 backlog + 439 new; 159 women)' },
-            { label: 'Advertisement no.', value: PDF_META.craNo },
-            { label: 'Portal status', value: <StatusBadge status="OPEN" /> },
-            { label: 'Form opened', value: '29 December 2026 (Tuesday)' },
-            { label: 'Last date to register', value: <><strong>18 January 2027</strong> (Monday · time unstated)</> },
-            { label: 'Last date for fee', value: <><strong>23 January 2027</strong> (Saturday · +5 days)</> },
-            { label: 'Qualification / Punjabi', value: <><strong>31 January 2027</strong> (Note 5 locks Punjabi)</> },
-            { label: 'Age cut-off date', value: '1 January 2026 (18–37 years; 382 days earlier)' },
-            { label: 'Fee (incl. 18% GST)', value: '₹1,416 (most) · ₹885 (SC / PwD) + bank charges' },
-            { label: 'Post-submit edit', value: 'None — category locked permanently after SUBMIT' },
+            { label: 'Company', value: 'Punjab State Power Corporation Limited (PSPCL)' },
+            { label: 'Post & code', value: 'Clerk (CLK), Post Code 11' },
+            { label: 'Notice number', value: PDF_META.craNo },
+            { label: 'Total posts', value: '450 (159 reserved for Punjab women)' },
+            { label: 'Form opens', value: '29 December 2026 (Tuesday)' },
+            { label: 'Last date for form', value: <strong>18 January 2027 (Monday)</strong> },
+            { label: 'Last date for fee', value: <strong>23 January 2027 (Saturday)</strong> },
+            { label: 'Closing time', value: 'Not written in PDF — check www.pspcl.in' },
+            { label: 'Age check date', value: '1 January 2026 (18 to 37 yrs, General)' },
+            { label: 'Fee (incl. 18% GST)', value: '₹1,416 (most) · ₹885 (SC & PwD only)' },
           ]}
-          listTitle="Finish before 18 January 2027"
+          listTitle="Do these 4 things before 18 January 2027"
           listItems={[
-            <>Check age on <strong>1 January 2026</strong> and Punjab domicile status (non-Punjab residents may apply only under Gen - General, 171 posts).</>,
-            <>Scan JPG/JPEG photograph (150×200 px, 20–50 KB) and black-ink signature (140×60 px, 10–20 KB), plus Director Sports, Punjab Gradation Certificate if claiming Sportsperson.</>,
-            <>Fill Step-I in English only on <Out href={PDF_META.portalUrl}>www.pspcl.in</Out>, verify category on Save and Preview, then click SUBMIT.</>,
-            <>Pay immediately via SBI Payment Gateway (₹1,416 or ₹885 + bank charges), confirm Fee Status shows paid, and save the printed form and receipt.</>,
+            <>Check that you were 18–37 years old on <strong>1 January 2026</strong> (extra years apply for SC, BC, PwD, and some categories).</>,
+            <>Keep your photo (150×200 px, 20–50 KB) and black-ink signature (140×60 px, 10–20 KB) ready, plus your Sports certificate if applying under Sports.</>,
+            <>Fill the form in English on <Out href={PDF_META.portalUrl}>www.pspcl.in</Out> and check every box before clicking Submit — you cannot edit later.</>,
+            <>Pay the fee right away, confirm Fee Status says paid, and save a printout of both your form and receipt.</>,
           ]}
           compactTable={
             <table className="w-full text-xs border border-gray-200 bg-white">
               <caption className="caption-top text-left font-semibold text-gray-700 pb-1.5">
-                PSPCL Clerk CRA 319/2026 milestone summary ({PDF_META.checkedDisplay})
+                Key dates at a glance ({PDF_META.checkedDisplay})
               </caption>
               <thead className="bg-gray-50">
                 <tr>
-                  <th scope="col" className="p-2 border-b text-left font-semibold">Milestone</th>
+                  <th scope="col" className="p-2 border-b text-left font-semibold">Step</th>
                   <th scope="col" className="p-2 border-b text-left font-semibold">Status</th>
-                  <th scope="col" className="p-2 border-b text-left font-semibold">Official date</th>
+                  <th scope="col" className="p-2 border-b text-left font-semibold">Date</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <th scope="row" className="p-2 border-b text-left font-normal">Registration opens</th>
+                  <th scope="row" className="p-2 border-b text-left font-normal">Form opens</th>
                   <td className="p-2 border-b"><StatusBadge status="OPEN" /></td>
                   <td className="p-2 border-b">29 Dec 2026 (Tue)</td>
                 </tr>
                 <tr>
-                  <th scope="row" className="p-2 border-b text-left font-normal">Last date to register</th>
+                  <th scope="row" className="p-2 border-b text-left font-normal">Last date to submit form</th>
                   <td className="p-2 border-b"><StatusBadge status="OPEN" /></td>
                   <td className="p-2 border-b font-semibold">18 Jan 2027 (Mon)</td>
                 </tr>
                 <tr>
-                  <th scope="row" className="p-2 border-b text-left font-normal">Last date for fee</th>
+                  <th scope="row" className="p-2 border-b text-left font-normal">Last date to pay fee</th>
                   <td className="p-2 border-b"><StatusBadge status="OPEN" /></td>
                   <td className="p-2 border-b font-semibold">23 Jan 2027 (Sat)</td>
                 </tr>
                 <tr>
-                  <th scope="row" className="p-2 text-left font-normal">Degree &amp; Punjabi date</th>
+                  <th scope="row" className="p-2 text-left font-normal">Degree &amp; Punjabi pass</th>
                   <td className="p-2"><StatusBadge status="FIXED" /></td>
                   <td className="p-2 font-semibold">31 Jan 2027 (Sun)</td>
                 </tr>
               </tbody>
             </table>
           }
-          jumpLabel="In this deadline guide"
+          jumpLabel="Jump to section"
           jumpLinks={JUMP_LINKS}
           checkedLine={
             <>
-              {`${PDF_META.craNo} · Verified against uploaded ${PDF_META.pages}-page PSPCL PDF on ${PDF_META.checkedDisplay} by `}
+              {`${PDF_META.craNo} · Checked against the 30-page PSPCL PDF on ${PDF_META.checkedDisplay} by `}
               <Link href={MAINTAINER_URL} className={A}>
                 {MAINTAINER}
               </Link>
@@ -257,179 +248,154 @@ export default function PspclClerkLastDatePage() {
           <div className="lg:[&>section]:grid-cols-1 lg:[&>section>div]:col-span-1">
             <LastDateCountdown
               recruitmentId={ID}
-              label="PSPCL Clerk CRA 319/2026 online registration"
-              heading="PSPCL Clerk CRA 319/2026 Countdown: Time Left Until 18 January 2027"
+              label="PSPCL Clerk CRA 319/2026 form"
+              heading="Time Left to Submit PSPCL Clerk Form (Closes 18 January 2027)"
             />
           </div>
 
-          {/* 1. Split Deadlines */}
-          <section id="deadlines" className={CARD} aria-labelledby="deadlines-title">
-            <h2 id="deadlines-title" className={H2}>
-              PSPCL Clerk 2026 Split Closing Dates: 18 Jan Registration vs. 23 Jan Fee
+          {/* 1. Last Date — Door 1 / Door 2 */}
+          <section id="last-date" className={CARD} aria-labelledby="last-date-title">
+            <h2 id="last-date-title" className={H2}>
+              What Is the Last Date to Apply for PSPCL Clerk 2026?
             </h2>
             <p className={P}>
-              The <strong>PSPCL Clerk (CRA 319/2026) last date to submit the online application is Monday, 18 January
-              2027</strong>, opening <strong>Tuesday, 29 December 2026</strong> exclusively on{' '}
-              <Out href={PDF_META.portalUrl}>www.pspcl.in</Out> (PDF p. 1, Important Dates). Fee payment runs on a
-              separate five-day trailing window through <strong>Saturday, 23 January 2027</strong>—meaning candidates
-              who complete Step-I registration on or before 18 January may finish Step-II payment until 23 January,
-              whereas <strong>no new registration can start after 18 January 2027</strong>.
+              <strong>Monday, 18 January 2027</strong> is the last date to fill and submit the PSPCL Clerk form online
+              at <Out href={PDF_META.portalUrl}>www.pspcl.in</Out>. Fee payment stays open <strong>5 days longer</strong>,
+              until <strong>Saturday, 23 January 2027</strong>.
             </p>
-            <p className={P}>
-              Two binding rules sit beside those dates: an application without the requisite fee is{' '}
-              <strong>automatically cancelled/rejected</strong> (Note 1(I), p. 1; Cl. 4, p. 6; Cl. 17(n), p. 22), and
-              PSPCL expressly advises paying <strong>at the same time as submitting Step-I</strong> rather than waiting
-              for 23 January (Note 1(II), p. 1; Cl. 4, p. 7).
-            </p>
-            <div className={TABLE}>
-              <table className="w-full min-w-[640px] text-sm">
-                <caption className="p-3 text-left text-xs sm:text-sm text-gray-600">
-                  Verbatim Important Dates table from CRA 319/2026 (PDF p. 1)
-                </caption>
-                <thead>
-                  <tr>
-                    <th scope="col" className={TH}>Activity</th>
-                    <th scope="col" className={TH}>Official date</th>
-                    <th scope="col" className={TH}>Weekday</th>
-                    <th scope="col" className={TH}>Days from 29 Dec</th>
-                    <th scope="col" className={TH}>Closing time printed?</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {DEADLINES_TABLE.map(([act, dt, wk, days, tm]) => (
-                    <tr key={act}>
-                      <th scope="row" className={`${TD} text-left font-semibold`}>{act}</th>
-                      <td className={`${TD} font-semibold`}>{dt}</td>
-                      <td className={TD}>{wk}</td>
-                      <td className={TD}>{days}</td>
-                      <td className={TD}>{tm}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <p className={P}>Think of these as two separate doors:</p>
+            <ul className={UL}>
+              <li>
+                <strong>Door 1 — Fill the form:</strong> Closes on <strong>18 January 2027</strong> (21 days total from
+                29 December, including 3 weekends: 2–3 Jan, 9–10 Jan, and 16–17 Jan). You cannot start a new form after
+                18 January.
+              </li>
+              <li>
+                <strong>Door 2 — Pay the fee:</strong> Closes on <strong>23 January 2027</strong>. Only candidates who
+                already submitted their form by 18 January can pay between 19 and 23 January.
+              </li>
+            </ul>
             <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50/70 p-4 text-sm text-amber-950 max-w-[74ch]">
-              <p className="font-bold">Closing time warning (novalue in PDF)</p>
+              <p className="font-bold">Safety tip: finish by Sunday, 17 January 2027</p>
               <p className="mt-1 leading-relaxed">
-                Although PSPCL writes “last date &amp; time” twice (pp. 1, 7) and “last hour rush” (p. 22),{' '}
-                <strong>none of the 30 pages prints a closing hour (11:59 PM, 5:00 PM, or 6:00 PM) or timezone</strong>.
-                Do not assume midnight—verify the live portal and finish at least one day early.
+                PSPCL rejects every unpaid form automatically, and the PDF does <strong>not</strong> print a closing
+                time (like 5:00 PM or 11:59 PM). Pay your fee the same day you submit, and do not wait for the last day.
               </p>
             </div>
           </section>
 
-          {/* 2. Window Measures */}
-          <section id="window" className={CARD} aria-labelledby="window-title">
-            <h2 id="window-title" className={H2}>
-              PSPCL Clerk 2026 Window Length: 21 Days for Forms, 26 Days for Fees
-            </h2>
-            <p className={P}>
-              Counting both opening and closing dates inclusively, PSPCL provides <strong>21 calendar days for online
-              registration</strong> (29 Dec 2026 to 18 Jan 2027) and <strong>26 calendar days total for fee deposit</strong>{' '}
-              (29 Dec 2026 to 23 Jan 2027). The uploaded PDF’s creation metadata and filename date (
-              <code>23.12.26</code>, <code>2026-12-23T07:18:59Z</code>) fall <strong>6 days before</strong> today’s
-              opening.
-            </p>
-            <div className={TABLE}>
-              <table className="w-full min-w-[540px] text-sm">
-                <caption className="sr-only">Derived window length and weekend measures</caption>
-                <tbody>
-                  {WINDOW_MEASURES.map(([k, v]) => (
-                    <tr key={k}>
-                      <th scope="row" className={`${TD} text-left font-semibold`}>{k}</th>
-                      <td className={TD}>{v}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
-
-          {/* 3. Four Distinct Cut-off Dates */}
+          {/* 2. Four Dates */}
           <section id="four-dates" className={CARD} aria-labelledby="four-dates-title">
             <h2 id="four-dates-title" className={H2}>
-              Four Separate Cut-Off Dates: 1 Jan 2026, 18 Jan, 23 Jan &amp; 31 Jan 2027
+              Four Different Dates PSPCL Uses (Do Not Mix Them Up)
             </h2>
             <p className={P}>
-              Applicants frequently assume every eligibility check in CRA 319/2026 points to 18 January 2027. Instead,
-              PSPCL enforces <strong>four distinct reference dates</strong> alongside an EWS financial-year rule:
+              Many candidates assume every rule checks 18 January 2027. It does not—PSPCL uses{' '}
+              <strong>four separate dates</strong>:
             </p>
             <div className={TABLE}>
-              <table className="w-full min-w-[620px] text-sm">
-                <caption className="sr-only">Comparison of all four crucial dates in CRA 319/2026</caption>
+              <table className="w-full min-w-[560px] text-sm">
+                <caption className="sr-only">Four key dates used by PSPCL Clerk CRA 319/2026</caption>
                 <thead>
                   <tr>
-                    <th scope="col" className={TH}>Eligibility / action item</th>
-                    <th scope="col" className={TH}>Official crucial date</th>
-                    <th scope="col" className={TH}>Gap vs. 18 Jan 2027</th>
-                    <th scope="col" className={TH}>PDF clause</th>
+                    <th scope="col" className={TH}>What PSPCL checks</th>
+                    <th scope="col" className={TH}>Date</th>
+                    <th scope="col" className={TH}>What it means for you</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {FOUR_CUTOFFS.map(([item, dt, gap, cl]) => (
-                    <tr key={item}>
-                      <th scope="row" className={`${TD} text-left font-semibold`}>{item}</th>
-                      <td className={`${TD} font-semibold`}>{dt}</td>
-                      <td className={TD}>{gap}</td>
-                      <td className={TD}>{cl}</td>
+                  {FOUR_DATES_ROWS.map(([what, dt, meaning]) => (
+                    <tr key={what}>
+                      <th scope="row" className={`${TD} text-left font-semibold`}>{what}</th>
+                      <td className={`${TD} font-semibold whitespace-nowrap`}>{dt}</td>
+                      <td className={TD}>{meaning}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            <h3 className={H3}>The 31 January 2027 Qualification Buffer and Note 5 Punjabi Lock</h3>
             <p className={P}>
-              Under Note 3(i) (p. 4), Clause 3.2 (p. 5), and Note 4(ii) (p. 14), candidates must possess their essential
-              qualification (Bachelor’s Degree + 120-hour PC/IT/DTP course or ‘O’ level, unless exempt via a CS/IT
-              degree/PG or one computer semester) and Matric-level Punjabi <em>“upto last date of the month of
-              registration/submission of online application”</em>—which resolves to <strong>Sunday, 31 January 2027</strong>{' '}
-              (13 days after registration closes).
+              <strong>If PSPCL extends the form date later:</strong> Under Note 5 of the notice, even if the form date
+              moves into February 2027, your <strong>Punjabi pass date stays fixed at 31 January 2027</strong>. Note 5
+              names Punjabi specifically, so always read any future notice carefully if your degree result is also late.
+            </p>
+          </section>
+
+          {/* 3. Simple Age Check */}
+          <section id="age" className={CARD} aria-labelledby="age-title">
+            <h2 id="age-title" className={H2}>
+              Simple Age Check: How Old on 1 January 2026?
+            </h2>
+            <p className={P}>
+              You must be <strong>18 to 37 years old on 1 January 2026</strong> (General category). PSPCL checks your
+              age one full year before the form closes—not on 18 January 2027:
             </p>
             <ul className={UL}>
               <li>
-                <strong>Final-year / ‘RESULT AWAITED’ applicants:</strong> Enter <code>RESULT AWAITED</code> in the Year
-                of Passing column (Cl. 15.4.8, p. 19). If certificates are delayed, the <strong>date of declaration of
-                result</strong> counts (Note 4(iii), p. 14)—so results must be declared on or before 31 January 2027.
+                <strong>Born after 1 January 2008?</strong> You are <strong>too young</strong>, even if you turn 18 before
+                18 January 2027.
               </li>
               <li>
-                <strong>Note 5 Extension Lock (PDF p. 14):</strong> If registration is later extended into February 2027
-                or beyond via corrigendum, the crucial date for <strong>knowledge/qualification of Punjabi remains
-                locked to 31 January 2027</strong>. Note 5 does not separately repeat the non-Punjabi degree wording;
-                check any future corrigendum verbatim if affected.
+                <strong>Born on 1 January 1989?</strong> You are <strong>eligible</strong>, even though you are 38 years
+                old when the form closes on 18 January 2027.
+              </li>
+              <li>
+                <strong>Born on 31 December 1988 or earlier (General)?</strong> You are <strong>too old</strong> (over
+                37 on 1 January 2026).
               </li>
             </ul>
+            <div className={TABLE}>
+              <table className="w-full min-w-[460px] text-sm">
+                <caption className="p-3 text-left text-xs sm:text-sm text-gray-600">
+                  Extra age limit by category (Punjab domicile rules apply)
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col" className={TH}>Category</th>
+                    <th scope="col" className={TH}>Maximum age on 1 Jan 2026</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {AGE_ROWS.map(([cat, max]) => (
+                    <tr key={cat}>
+                      <th scope="row" className={`${TD} text-left font-semibold`}>{cat}</th>
+                      <td className={`${TD} font-semibold`}>{max}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </section>
 
-          {/* 4. Fee & SBI Gateway */}
+          {/* 4. Fees */}
           <section id="fee" className={CARD} aria-labelledby="fee-title">
             <h2 id="fee-title" className={H2}>
-              PSPCL Clerk 2026 Application Fee Payable by 23 January 2027
+              How Much Is the PSPCL Clerk Fee?
             </h2>
             <p className={P}>
-              PSPCL collects a non-refundable online application fee plus <strong>18% GST</strong> and applicable bank
-              charges through the <strong>SBI Payment Gateway</strong> (PDF p. 6, Cl. 4; pp. 19–20, Cl. 15.5.2–15.5.3).
-              No separate fee exemption is listed for Women, EWS, BC, or Ex-Servicemen applicants:
+              PSPCL charges <strong>₹1,416</strong> for most applicants and <strong>₹885</strong> for SC and PwD
+              applicants (both include 18% GST). Any extra bank charges are paid by you:
             </p>
             <div className={TABLE}>
-              <table className="w-full min-w-[620px] text-sm">
-                <caption className="sr-only">PSPCL Clerk CRA 319/2026 application fees with 18% GST</caption>
+              <table className="w-full min-w-[540px] text-sm">
+                <caption className="sr-only">PSPCL Clerk fee amounts including GST</caption>
                 <thead>
                   <tr>
                     <th scope="col" className={TH}>Category</th>
                     <th scope="col" className={TH}>Base fee</th>
-                    <th scope="col" className={TH}>GST @ 18%</th>
-                    <th scope="col" className={TH}>Total payable</th>
-                    <th scope="col" className={TH}>Mode &amp; gateway</th>
+                    <th scope="col" className={TH}>18% GST</th>
+                    <th scope="col" className={TH}>You pay</th>
+                    <th scope="col" className={TH}>Refundable?</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {FEE_ROWS.map(([cat, base, gst, total, mode]) => (
+                  {FEE_ROWS.map(([cat, base, gst, total, ref]) => (
                     <tr key={cat}>
                       <th scope="row" className={`${TD} text-left font-semibold`}>{cat}</th>
                       <td className={TD}>{base}</td>
                       <td className={TD}>{gst}</td>
                       <td className={`${TD} font-semibold`}>{total}</td>
-                      <td className={TD}>{mode}</td>
+                      <td className={TD}>{ref}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -437,240 +403,240 @@ export default function PspclClerkLastDatePage() {
             </div>
             <ul className={UL}>
               <li>
-                <strong>Payment modes listed (Cl. 15.5.3, p. 20):</strong> Internet Banking, Credit Card, and Debit
-                Card only. <strong>UPI and mobile wallets are not listed</strong> in the PDF.
+                Pay <strong>online only</strong> through the <strong>SBI Payment Gateway</strong> using Net Banking,
+                Debit Card, or Credit Card.
               </li>
               <li>
-                <strong>No refunds or transfers:</strong> Fees paid on an earlier duplicate Application Number cannot be
-                adjusted or refunded (Cl. 4, p. 6; Cl. 17(b), p. 21).
+                <strong>UPI / Google Pay / PhonePe are not listed</strong> in the PDF, so keep a card or net banking
+                ready.
               </li>
-              <li>
-                <strong>Receipt check:</strong> Save the Payment Receipt (“Subject to Realization”) and log back in
-                under REGISTERED APPLICANT to verify Fee Status shows <strong>paid</strong> (Cl. 15.5.4 &amp; 15.6.2,
-                p. 20).
-              </li>
+              <li>If you apply twice, fees paid on the first form cannot move to the second form.</li>
             </ul>
           </section>
 
-          {/* 5. Age Cut-off */}
-          <section id="age" className={CARD} aria-labelledby="age-title">
-            <h2 id="age-title" className={H2}>
-              Age Cut-Off Date for CRA 319/2026: 1 January 2026 (382 Days Earlier)
+          {/* 5. Who Can Apply */}
+          <section id="who-can-apply" className={CARD} aria-labelledby="apply-elig-title">
+            <h2 id="apply-elig-title" className={H2}>
+              Who Can Apply? (Simple 3-Check Rule)
             </h2>
             <p className={P}>
-              Under Punjab Govt. Notification G.S.R.20/Const./Art.309/Amd.(10)/2010 dated 24 May 2010, PSPCL sets the
-              Clerk age bracket at <strong>18 to 37 years as on 1 January 2026</strong>—a full <strong>382 days (1 year,
-              17 days)</strong> before registration closes on 18 January 2027 (PDF p. 5, Cl. 3.3). Because the PDF prints
-              no birth-date boundaries, the table below applies the standard exact-birthday reading:
+              You qualify for PSPCL Clerk if you have <strong>all three</strong> of these by{' '}
+              <strong>31 January 2027</strong>:
             </p>
-            <div className={TABLE}>
-              <table className="w-full min-w-[580px] text-sm">
-                <caption className="sr-only">Category-wise age relaxation and derived birth-date bounds</caption>
-                <thead>
-                  <tr>
-                    <th scope="col" className={TH}>Category (PDF pp. 5–6)</th>
-                    <th scope="col" className={TH}>Upper-age limit / relaxation</th>
-                    <th scope="col" className={TH}>Derived DOB range (exact birthday)</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {AGE_ROWS.map(([cat, lim, dob]) => (
-                    <tr key={cat}>
-                      <th scope="row" className={`${TD} text-left font-semibold`}>{cat}</th>
-                      <td className={TD}>{lim}</td>
-                      <td className={TD}>{dob}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <p className={P}>
-              Two edge cases stand out: candidates born <strong>2 January 2008 to 18 January 2009</strong> turn 18
-              before closing yet remain ineligible (under 18 on 1 January 2026), whereas a candidate born{' '}
-              <strong>1 January 1989</strong> turned 37 on 1 January 2026 and qualifies despite being{' '}
-              <strong>38 years, 17 days old</strong> on 18 January 2027. Note (d) covers widows, legally
-              separated/divorced women, court-maintenance recipients, women deserted over two years, women whose husbands
-              remarried, and wives of serving or disabled military personnel.
-            </p>
-          </section>
-
-          {/* 6. Uploads & No-Edit Traps */}
-          <section id="traps" className={CARD} aria-labelledby="traps-title">
-            <h2 id="traps-title" className={H2}>
-              Uploads, Certificates, and No-Edit-Window Traps
-            </h2>
-            <ul className={UL}>
+            <ol className={OL}>
               <li>
-                <strong>No post-submit edit window (Cl. 15.4.5–15.4.6, p. 18):</strong> Use Save Draft to adjust entries
-                before submitting and verify everything on Save and Preview. Once you click <strong>SUBMIT</strong>, no
-                further edits are allowed.
+                <strong>A Bachelor’s Degree</strong> in any subject from a recognized university. Final-year students
+                can write <code>RESULT AWAITED</code> if their final result is declared by 31 January 2027.
               </li>
               <li>
-                <strong>Permanent category lock (Note 2(iii) p. 3; Cl. 5.1 p. 7):</strong> Category and sub-category
-                cannot be changed later; selecting the wrong category triggers rejection without notice.
+                <strong>Computer knowledge:</strong> a 120-hour PC/IT/DTP course (Govt.-recognized or ISO 9001
+                institute) OR a DOEACC ‘O’ level certificate. You do <strong>not</strong> need this certificate if you
+                hold a Computer/IT degree or studied a computer subject in even one semester.
               </li>
               <li>
-                <strong>Sports Gradation Certificate — online upload required (Cl. 5.7.2–5.7.3, p. 10):</strong> Only a
-                certificate issued by <strong>Director Sports, Punjab</strong> is valid, and offline submission is not
-                accepted—upload it while applying by 18 January 2027.
-              </li>
-              <li>
-                <strong>Other reservation certificates (Cl. 5.6, 5.8, pp. 9–11):</strong> Checked in original at
-                document checking (EWS requires FY 2025-26 income, valid FY 2026-27, family income under ₹8.00 lacs/yr;
-                SC/BC, XSM Self/Dependent from District Sainik Welfare Officer, permanent PwD from Civil Surgeon Punjab,
-                and FF from Deputy Commissioner).
-              </li>
-              <li>
-                <strong>Non-Punjab domicile restriction (Cl. 5, p. 7):</strong> Every reserved category—including women
-                reservation (159 of 450 posts, 35.33%)—requires Punjab domicile. Outside-state candidates may apply only
-                under <strong>Gen - General (171 posts)</strong> and still need Matric-level Punjabi.
-              </li>
-              <li>
-                <strong>File upload specs (Cl. 15.4.10, p. 19):</strong> Recent colour photograph (150×200 px, 20–50 KB
-                JPG/JPEG) and self-signed black-ink signature on white paper (140×60 px, 10–20 KB JPG/JPEG). Note the
-                literal PDF typo “<code>and (EC in PDF format</code>” (unclosed parenthesis)—check the live upload form
-                rather than guessing what it refers to.
-              </li>
-              <li>
-                <strong>Duplicate forms &amp; missing email copy (pp. 20–21):</strong> Only the latest Application
-                Number counts; PSPCL emails no copy of your final form, so save the PDF printout and receipt manually.
-              </li>
-            </ul>
-          </section>
-
-          {/* 7. Steps & Helpdesk */}
-          <section id="steps" className={CARD} aria-labelledby="steps-title">
-            <h2 id="steps-title" className={H2}>
-              Three-Step Submission Checklist &amp; Helpdesk Contact
-            </h2>
-            <p className={P}>
-              Submit <strong>online in English only</strong> via <Out href={PDF_META.portalUrl}>www.pspcl.in</Out>{' '}
-              (Recruitment → Recruitment of Clerks in PSPCL against CRA 319/2026; PDF pp. 18–20, Cl. 15.2–15.6):
-            </p>
-            <ol className="mt-4 list-decimal pl-5 space-y-2.5 text-gray-800 leading-relaxed max-w-[74ch]">
-              <li>
-                <strong>Step-I — Register &amp; submit (by 18 Jan 2027):</strong> Click NEW REGISTRATION, enter post,
-                name and DoB, verify both email and mobile OTPs, upload photo/signature (and Sports Gradation Certificate
-                if applicable), review via Save and Preview, accept T&amp;Cs, and click SUBMIT. Save the Registration
-                Number received by SMS.
-              </li>
-              <li>
-                <strong>Step-II — Pay fee (immediately; max 23 Jan 2027):</strong> Click Pay Fee to use the SBI
-                Payment Gateway (Internet Banking / Credit Card / Debit Card). Save the transaction number and print the
-                Payment Receipt (“Subject to Realization”).
-              </li>
-              <li>
-                <strong>Step-III — Verify Fee Status &amp; print:</strong> Log back in via REGISTERED APPLICANT, confirm
-                Fee Status reads <strong>paid</strong>, and click PRINT APPLICATION FORM. Keep both copies for document
-                checking.
+                <strong>10th-level (Matric) Punjabi</strong> passed. Candidates from outside Punjab must also have
+                passed Punjabi, and they can apply under <strong>General (171 posts)</strong> only.
               </li>
             </ol>
             <p className={P}>
-              <strong>Helpdesk &amp; in-person fallback (Cl. 17(o)–(p), p. 23):</strong> Email{' '}
-              <a href={`mailto:${PDF_META.helpdeskEmail}`} className={A}>
-                {PDF_META.helpdeskEmail}
-              </a>{' '}
-              quoting your Registration Number. Candidates unable to register online may visit the O/o Dy.
-              Secy./Recruitment, PSPCL, PSEB Head Office, The Mall, Patiala.
+              <strong>EWS certificate rule:</strong> If you apply under EWS (Punjab domicile, family income below ₹8
+              lakh/year), your certificate must show income for <strong>2025–26</strong> and be valid for{' '}
+              <strong>2026–27</strong>. Apply right away if you do not have it yet.
             </p>
           </section>
 
-          {/* 8. After the Last Date */}
-          <section id="after" className={CARD} aria-labelledby="after-title">
-            <h2 id="after-title" className={H2}>
-              After the Last Date: Exam, Document Checking &amp; Joining Clocks
+          {/* 6. 4 Mistakes */}
+          <section id="mistakes" className={CARD} aria-labelledby="mistakes-title">
+            <h2 id="mistakes-title" className={H2}>
+              4 Mistakes That Can Reject Your Form
+            </h2>
+            <ol className={OL}>
+              <li>
+                <strong>Clicking Submit with a spelling error:</strong> PSPCL gives <strong>no edit window</strong>{' '}
+                after Submit. Always check everything using <strong>Save Draft</strong> and{' '}
+                <strong>Save and Preview</strong> first.
+              </li>
+              <li>
+                <strong>Picking the wrong category:</strong> You can never change your category later. A wrong category
+                gets rejected without notice.
+              </li>
+              <li>
+                <strong>Forgetting to upload the Sports certificate:</strong> Sportsperson candidates must upload the{' '}
+                <strong>Director Sports, Punjab</strong> Gradation Certificate online while applying. PSPCL will not
+                accept it later offline.
+              </li>
+              <li>
+                <strong>Waiting for an email copy:</strong> PSPCL does <strong>not</strong> email your submitted form.
+                Check that Fee Status says paid, then save and print the form and receipt yourself.
+              </li>
+            </ol>
+          </section>
+
+          {/* 7. How to Apply */}
+          <section id="how-to-apply" className={CARD} aria-labelledby="steps-title">
+            <h2 id="steps-title" className={H2}>
+              How to Apply Online in 4 Easy Steps (English Only)
+            </h2>
+            <ol className={OL}>
+              <li>
+                <strong>Register on <Out href={PDF_META.portalUrl}>www.pspcl.in</Out>:</strong> Click Recruitment →
+                Recruitment of Clerks (CRA 319/2026) → <strong>NEW REGISTRATION</strong>, then verify both your email
+                and mobile OTPs.
+              </li>
+              <li>
+                <strong>Upload photo &amp; signature:</strong> Both must be JPG/JPEG. <strong>Photo:</strong> 150×200
+                px, 20–50 KB (recent colour). <strong>Signature:</strong> 140×60 px, 10–20 KB (black ink on white paper,
+                signed by you). Upload your Sports certificate too if claiming Sports quota.
+              </li>
+              <li>
+                <strong>Check and click Submit:</strong> Fill everything in English, inspect every box in Save and
+                Preview, tick the declaration, and click <strong>SUBMIT</strong>. Write down the Registration Number
+                sent by SMS.
+              </li>
+              <li>
+                <strong>Pay and print:</strong> Click <strong>Pay Fee</strong> (SBI Payment Gateway), save your
+                payment receipt, log back in to confirm Fee Status says <strong>paid</strong>, and print your final
+                form.
+              </li>
+            </ol>
+            <p className={P}>
+              <strong>Need help?</strong> Email{' '}
+              <a href={`mailto:${PDF_META.helpdeskEmail}`} className={A}>
+                {PDF_META.helpdeskEmail}
+              </a>{' '}
+              with your Registration Number, or visit the Recruitment Office at PSEB Head Office, The Mall, Patiala.
+              (Also check the live upload screen carefully — one line on page 19 of the PDF contains a printing typo:{' '}
+              <code>and (EC in PDF format</code>.)
+            </p>
+          </section>
+
+          {/* 8. 450 Vacancies Breakdown */}
+          <section id="vacancies" className={CARD} aria-labelledby="vacancies-title">
+            <h2 id="vacancies-title" className={H2}>
+              PSPCL Clerk 450 Vacancies by Category
             </h2>
             <p className={P}>
-              PSPCL has not yet announced the two-part CBT exam date (tentative centres in Punjab/Chandigarh; no centre
-              change allowed, Cl. 7(a), pp. 12–13). Once announced, the notice enforces these timelines:
+              Out of <strong>450 total posts</strong> (439 new + 11 backlog), <strong>159 posts</strong> are reserved
+              for Punjab women and <strong>171 posts</strong> sit in General (open to all states if you passed 10th
+              Punjabi). Expand the table below to check your exact group:
             </p>
-            <div className={TABLE}>
-              <table className="w-full min-w-[620px] text-sm">
-                <caption className="sr-only">Post-deadline timelines in CRA 319/2026</caption>
+            <details className="mt-4 rounded-xl border border-gray-200 bg-gray-50 px-4">
+              <summary className="cursor-pointer py-3 font-semibold text-gray-900 min-h-[44px]">
+                Show all 17 category rows (450 posts total)
+              </summary>
+              <div className="pb-4 overflow-x-auto">
+                <table className="w-full min-w-[540px] text-sm bg-white rounded-lg border border-gray-200">
+                  <caption className="sr-only">Category-wise breakup of 450 PSPCL Clerk posts</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col" className={TH}>Category</th>
+                      <th scope="col" className={TH}>Backlog</th>
+                      <th scope="col" className={TH}>New</th>
+                      <th scope="col" className={TH}>Total</th>
+                      <th scope="col" className={TH}>Women</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {VACANCY_ROWS.map(([cat, back, nw, tot, wm], i) => {
+                      const isTotal = i === VACANCY_ROWS.length - 1;
+                      return (
+                        <tr key={cat} className={isTotal ? 'bg-slate-50 font-semibold' : ''}>
+                          <th scope="row" className={`${TD} text-left ${isTotal ? 'font-bold' : 'font-semibold'}`}>
+                            {cat}
+                          </th>
+                          <td className={TD}>{back}</td>
+                          <td className={TD}>{nw}</td>
+                          <td className={TD}>{tot}</td>
+                          <td className={TD}>{wm}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          </section>
+
+          {/* 9. After Applying + What's Missing */}
+          <section id="after" className={CARD} aria-labelledby="after-title">
+            <h2 id="after-title" className={H2}>
+              What Happens After You Apply (Exam, Pay &amp; Joining)
+            </h2>
+            <ul className={UL}>
+              <li>
+                <strong>Online test (2 parts, 3 hours total):</strong> Part-I has <strong>50 Punjabi MCQs</strong> (25
+                to pass, <strong>no negative marking</strong>). Part-II has <strong>100 MCQs</strong> (1 mark each,{' '}
+                <strong>−0.25 wrong answer</strong>, bilingual English/Punjabi). Pass marks in Part-II: 45% General, 35%
+                Reserve. Older candidate ranks higher if marks tie.
+              </li>
+              <li>
+                <strong>Admit card:</strong> First copy (without exam city) comes <strong>1–2 weeks</strong> before the
+                exam. Final copy (with centre) comes at least <strong>3 days</strong> before the exam.
+              </li>
+              <li>
+                <strong>Document checking:</strong> Bring originals plus 1 self-attested photocopy (originals come back
+                the same day). Missing your first date gives 1 final chance; nobody can go in your place.
+              </li>
+              <li>
+                <strong>Joining &amp; salary:</strong> Selected Clerks get <strong>21 days</strong> to join (plus 1
+                final notice of up to 21 more days), earn <strong>₹19,900/month</strong> minimum admissible pay during
+                3-year probation (no DA/increments), and must pass <strong>30 w.p.m. typing</strong> in English and
+                Punjabi during probation.
+              </li>
+            </ul>
+
+            <div className={`${TABLE} mt-5`}>
+              <table className="w-full min-w-[460px] text-sm">
+                <caption className="p-3 text-left text-xs sm:text-sm text-gray-600">
+                  Part-II subjects (100 questions total)
+                </caption>
                 <thead>
                   <tr>
-                    <th scope="col" className={TH}>Stage / event</th>
-                    <th scope="col" className={TH}>Official rule / timeline</th>
-                    <th scope="col" className={TH}>PDF source</th>
+                    <th scope="col" className={TH}>Subject</th>
+                    <th scope="col" className={TH}>Questions</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {POST_DEADLINE_CLOCKS.map(([st, rule, src]) => (
-                    <tr key={st}>
-                      <th scope="row" className={`${TD} text-left font-semibold`}>{st}</th>
-                      <td className={TD}>{rule}</td>
-                      <td className={TD}>{src}</td>
+                  {PART_TWO_SUBJECTS.map(([sub, qs]) => (
+                    <tr key={sub}>
+                      <th scope="row" className={`${TD} text-left font-semibold`}>{sub}</th>
+                      <td className={TD}>{qs}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            <p className="mt-3 text-xs text-gray-600 leading-relaxed max-w-[74ch]">
-              Corrigenda and updates appear exclusively on <Out href={PDF_META.portalUrl}>www.pspcl.in</Out>; legal
-              jurisdiction rests solely with the <strong>Local Courts at Patiala</strong> (Cl. 17(r)–(s), p. 23).
-            </p>
-          </section>
 
-          {/* 9. Open Points & Refuted Claims */}
-          <section id="open-points" className={CARD} aria-labelledby="open-title">
-            <h2 id="open-title" className={H2}>
-              Open Points Left Unstated &amp; Refuted Deadline Assumptions
-            </h2>
-            <h3 className={H3}>Unspecified Details in the 30-Page PDF</h3>
+            <h3 className={H3}>Details Not Printed in the 30-Page PSPCL PDF</h3>
             <div className={TABLE}>
-              <table className="w-full min-w-[600px] text-sm">
-                <caption className="sr-only">Items absent or pending in CRA 319/2026 PDF</caption>
+              <table className="w-full min-w-[520px] text-sm">
+                <caption className="sr-only">Items missing from the PSPCL Clerk PDF</caption>
                 <thead>
                   <tr>
-                    <th scope="col" className={TH}>Unspecified item</th>
-                    <th scope="col" className={TH}>Tag</th>
-                    <th scope="col" className={TH}>Observed status in PDF</th>
+                    <th scope="col" className={TH}>Detail</th>
+                    <th scope="col" className={TH}>What to know</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {OPEN_POINTS.map(([item, tag, note]) => (
-                    <tr key={item}>
-                      <th scope="row" className={`${TD} text-left font-semibold`}>{item}</th>
-                      <td className={TD}>
-                        <code className="rounded bg-gray-100 px-1.5 py-0.5 text-xs font-semibold text-gray-700">
-                          {tag}
-                        </code>
-                      </td>
+                  {NOT_IN_PDF.map(([detail, note]) => (
+                    <tr key={detail}>
+                      <th scope="row" className={`${TD} text-left font-semibold`}>{detail}</th>
                       <td className={TD}>{note}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-
-            <h3 className={H3}>Common Assumptions Clarified</h3>
-            <div className={TABLE}>
-              <table className="w-full min-w-[600px] text-sm">
-                <caption className="sr-only">Refuted or unsupported deadline assumptions</caption>
-                <thead>
-                  <tr>
-                    <th scope="col" className={TH}>Assumption / claim</th>
-                    <th scope="col" className={TH}>Verdict</th>
-                    <th scope="col" className={TH}>Verified CRA 319/2026 rule</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {REFUTED_CLAIMS.map(([claim, verdict, truth]) => (
-                    <tr key={claim}>
-                      <th scope="row" className={`${TD} text-left font-semibold`}>{claim}</th>
-                      <td className={TD}><StatusBadge status={verdict} /></td>
-                      <td className={TD}>{truth}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <p className="mt-3 text-xs text-gray-600 leading-relaxed max-w-[74ch]">
+              Any updates or date changes will appear only on <Out href={PDF_META.portalUrl}>www.pspcl.in</Out>. Legal
+              disputes are handled by Local Courts at Patiala only.
+            </p>
           </section>
 
-          {/* 10. FAQ */}
+          {/* 10. Quick Yes / No FAQs */}
           <section id="faq" className={CARD} aria-labelledby="faq-title">
             <h2 id="faq-title" className={H2}>
-              PSPCL Clerk CRA 319/2026 Last Date FAQ
+              PSPCL Clerk 2026 Quick Yes / No FAQs
             </h2>
             <div className="mt-4 space-y-2">
               {FAQ_ITEMS.map((item) => (
@@ -686,7 +652,7 @@ export default function PspclClerkLastDatePage() {
             organisation="Punjab State Power Corporation Limited"
             sources={[
               {
-                label: `PSPCL ${PDF_META.craNo} official portal (30-page advertisement PDF)`,
+                label: `PSPCL ${PDF_META.craNo} official website (30-page Clerk notice PDF)`,
                 href: PDF_META.portalUrl,
               },
               {
@@ -697,7 +663,7 @@ export default function PspclClerkLastDatePage() {
             updates={[
               {
                 date: PDF_META.checkedDate,
-                text: `Published on opening day from verbatim audit of uploaded ${PDF_META.pages}-page CRA 319/2026 PDF (metadata created ${PDF_META.createdUtc}; SHA-256 ${PDF_META.sha256.slice(0, 12)}…; pp. 25–30 scanned Normalization Method). Next review triggers: 18 Jan 2027 (remove JobPosting, close registration), 23 Jan 2027 (close fee), and 31 Jan 2027 (qualification/Punjabi date).`,
+                text: 'Rewritten in clear plain English using simple Q&A and tables so every date, fee, and rule is easy to follow. All facts match the 30-page official CRA 319/2026 PDF.',
               },
             ]}
           />

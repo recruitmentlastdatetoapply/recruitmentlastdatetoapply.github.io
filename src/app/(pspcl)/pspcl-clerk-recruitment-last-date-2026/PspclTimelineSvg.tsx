@@ -5,12 +5,12 @@
 
 export function PspclTimelineSvg() {
   const milestones = [
-    { x: 52, date: '01 Jan 2026', label: 'Age cut-off', sub: '382 days earlier', color: '#d97706' },
-    { x: 168, date: '23 Dec 2026', label: 'PDF created', sub: 'Metadata date', color: '#64748b' },
-    { x: 268, date: '29 Dec 2026', label: 'Opens today', sub: 'Form & fee start', color: '#15803d' },
-    { x: 374, date: '18 Jan 2027', label: 'Reg closes', sub: '21 days incl.', color: '#dc2626' },
-    { x: 454, date: '23 Jan 2027', label: 'Fee closes', sub: '+5 days gap', color: '#b45309' },
-    { x: 528, date: '31 Jan 2027', label: 'Qual / Punjabi', sub: 'Note 5 lock', color: '#1d4ed8' },
+    { x: 52, date: '01 Jan 2026', label: 'Age check', sub: '382 days earlier', color: '#d97706' },
+    { x: 168, date: '23 Dec 2026', label: 'PDF saved', sub: 'File date', color: '#64748b' },
+    { x: 268, date: '29 Dec 2026', label: 'Form opens', sub: 'Form & fee start', color: '#15803d' },
+    { x: 374, date: '18 Jan 2027', label: 'Form closes', sub: '21 days total', color: '#dc2626' },
+    { x: 454, date: '23 Jan 2027', label: 'Fee closes', sub: '5 extra days', color: '#b45309' },
+    { x: 528, date: '31 Jan 2027', label: 'Degree/Punjabi', sub: 'Fixed date', color: '#1d4ed8' },
   ];
 
   return (
