@@ -1767,6 +1767,42 @@ export const RECRUITMENTS: Recruitment[] = [
       },
     ],
   },
+  {
+    id: 'oicl-ao-2026',
+    organisation: 'The Oriental Insurance Company Limited',
+    orgShort: 'OICL',
+    orgType: 'PSU',
+    post: 'Administrative Officer (Scale-I — Generalist & Specialist)',
+    advtNo: 'OICL/RECRT/DR-AO 2026',
+    noticeDate: '2026-12-29',
+    vacancies: 596,
+    qualifications: ['Graduate', 'Postgraduate', 'Engineering', 'Professional'],
+    location: 'All India',
+    start: '2026-12-29',
+    end: '2027-01-12',
+    endTime: null,
+    feeEnd: '2027-01-12',
+    nextStep: 'Tentative Prelims (Tier I) on 25 January 2027 and Mains (Tier II) on 7 March 2027.',
+    noticeUrl: 'https://www.orientalinsurance.org.in',
+    applyUrl: 'https://www.orientalinsurance.org.in',
+    pageUrl: '/oicl-ao-recruitment-2026/',
+    sourcePage: 'https://www.orientalinsurance.org.in',
+    shortPost: 'AO Scale-I (596 posts)',
+    eligibilityOn: '2026-11-30',
+    eligibilityNote: 'Age (21–30 yrs) and educational qualifications are judged on 30 November 2026 (ignore 30.11.2025 typo on p. 13).',
+    checkedOn: '2026-12-30',
+    notes: [
+      'Online registration runs 29 December 2026 to 12 January 2027; online fee payment runs 29 Dec 2026 (6:30 PM) to midnight of 12 Jan 2027 (ignore the 12.01.2026 year typo on p. 19).',
+      '596 Scale-I posts across 14 streams (200 Generalist + 396 Specialist); apply for one discipline only.',
+      'Requires scanned photo/signature/thumb/handwritten declaration plus live webcam or mobile QR photo capture.',
+    ],
+    changes: [
+      {
+        date: '2026-12-30',
+        text: 'Added after reading all 27 pages of the official OICL/RECRT/DR-AO 2026 PDF (dated 29 Dec 2026; SHA-256 8d2403555c77…). Audited 9 print-sheet contradictions and missing annexures.',
+      },
+    ],
+  },
 ];
 
 export const PENDING_CHECKS: PendingCheck[] = [];
