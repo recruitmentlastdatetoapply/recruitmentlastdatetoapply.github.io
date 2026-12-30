@@ -1805,7 +1805,16 @@ export const RECRUITMENTS: Recruitment[] = [
   },
 ];
 
-export const PENDING_CHECKS: PendingCheck[] = [];
+export const PENDING_CHECKS: PendingCheck[] = [
+  {
+    id: 'lic-hfl-junior-assistant-2026',
+    organisation: 'LIC Housing Finance Limited',
+    title: 'Junior Assistant Recruitment 2026 (16 city-wise posts, notice dated 23 Dec 2026)',
+    officialPage: 'https://www.lichousing.com',
+    foundOn: '2026-12-30',
+    note: 'Official 5-page PDF omits online start date, last date, closing time, fee amount, and reservation split. Verify live dates on www.lichousing.com before adding to active deadlines.',
+  },
+];
 
 // ---------------------------------------------
 // Date helpers (IST)
