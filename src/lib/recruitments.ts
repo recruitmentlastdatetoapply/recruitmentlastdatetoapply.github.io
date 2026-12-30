@@ -1803,6 +1803,42 @@ export const RECRUITMENTS: Recruitment[] = [
       },
     ],
   },
+  {
+    id: 'uiic-assistant-2026',
+    organisation: 'United India Insurance Company Limited',
+    orgShort: 'UIIC',
+    orgType: 'PSU',
+    post: 'Assistant (Clerical Cadre)',
+    advtNo: 'HO:HRM:REC:ASST:1:2026',
+    noticeDate: '2026-12-24',
+    vacancies: 400,
+    qualifications: ['Graduate'],
+    location: 'All India',
+    start: '2026-12-26',
+    end: '2027-01-14',
+    endTime: null,
+    feeEnd: '2027-01-14',
+    nextStep: 'Tentative Tier-I Prelims on 20 February 2027 (call letters ~7 days prior); Tier-II Mains & RLT TBA.',
+    noticeUrl: 'https://uiic.co.in',
+    applyUrl: 'https://uiic.co.in',
+    pageUrl: '/uiic-assistant-recruitment-2026/',
+    sourcePage: 'https://uiic.co.in',
+    shortPost: 'Assistant (400 posts)',
+    eligibilityOn: '2026-11-30',
+    eligibilityNote: 'Age (21–30 yrs; born 30.11.1996–30.11.2005) and graduation are judged on 30 November 2026.',
+    checkedOn: '2026-12-30',
+    notes: [
+      'Registration and fee payment run 26 December 2026 to 14 January 2027 (no closing hour or timezone printed in PDF).',
+      'Fee is ₹1,000 + GST (others) and ₹250 + GST (SC/ST/PwBD/permanent UIIC staff); GST percentage is not printed.',
+      'Selection is Tier-I Prelims, Tier-II Mains (200 Q / 250 marks, −0.3125 negative marking), and qualifying Regional Language Test — no interview.',
+    ],
+    changes: [
+      {
+        date: '2026-12-30',
+        text: 'Added after reading all 24 pages of the official HO:HRM:REC:ASST:1:2026 PDF (dated 24 Dec 2026; SHA-256 047aa56781a0…). Flagged missing closing hour, omitted signature pixel/KB caps, and declaration ink discrepancy.',
+      },
+    ],
+  },
 ];
 
 export const PENDING_CHECKS: PendingCheck[] = [
