@@ -1839,6 +1839,42 @@ export const RECRUITMENTS: Recruitment[] = [
       },
     ],
   },
+  {
+    id: 'nabfid-senior-analyst-2026',
+    organisation: 'National Bank for Financing Infrastructure and Development',
+    orgShort: 'NaBFID',
+    orgType: 'Bank',
+    post: 'Officers (Senior Analyst Grade) — Full Term (Regular Basis), 8 Streams',
+    advtNo: 'NaBFID/REC/SNA/2026-27/01',
+    noticeDate: '2026-12-31',
+    vacancies: 19,
+    qualifications: ['Postgraduate', 'Engineering', 'Professional'],
+    location: 'All India',
+    start: '2026-12-31',
+    end: '2027-01-21',
+    endTime: null,
+    feeEnd: '2027-01-21',
+    nextStep: 'Tentative Online Exam in February/March 2027 (call letters 10 days prior); Mumbai-only interviews (30% weightage).',
+    noticeUrl: 'https://nabfid.org/careers',
+    applyUrl: 'https://nabfid.org/careers',
+    pageUrl: '/nabfid-senior-analyst-recruitment-2026/',
+    sourcePage: 'https://nabfid.org/careers',
+    shortPost: 'Senior Analyst (19 posts)',
+    eligibilityOn: '2026-11-30',
+    eligibilityNote: 'Age (21–40 yrs; born 01.12.1986–30.11.2005) and regular full-time degree cut-off is 30 Nov 2026; 4+ yrs experience required.',
+    checkedOn: '2026-12-31',
+    notes: [
+      'Registration and fee payment run 31 December 2026 to 21 January 2027 (22 days; no closing hour or timezone printed in PDF).',
+      'Fee is ₹800 + applicable taxes (GEN/EWS/OBC) and ₹100 + taxes (SC/ST/PwBD); UPI accepted; GST % not printed.',
+      'Online Exam (50 Q / 100 marks, −0.50 negative marking, 70% weight) + Mumbai Interview (30% weight); fixed pay approx. ₹27.00 lakh/yr + up to 20% variable.',
+    ],
+    changes: [
+      {
+        date: '2026-12-31',
+        text: 'Added after reading all 20 pages of the official NaBFID/REC/SNA/2026-27/01 PDF (dated 31 Dec 2026; SHA-256 8875c3a59d31…) and inspecting pp. 1, 3, and 20 visually.',
+      },
+    ],
+  },
 ];
 
 export const PENDING_CHECKS: PendingCheck[] = [
