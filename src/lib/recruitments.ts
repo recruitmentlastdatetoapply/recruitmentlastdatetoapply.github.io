@@ -1875,6 +1875,41 @@ export const RECRUITMENTS: Recruitment[] = [
       },
     ],
   },
+  {
+    id: 'rrc-ser-act-apprentice-2026-27',
+    organisation: 'Railway Recruitment Cell, South Eastern Railway',
+    orgShort: 'RRC SER',
+    orgType: 'Railways',
+    post: 'Act Apprentices — 3,565 training slots across 34 units (2026-27)',
+    advtNo: 'SER/P-HQ/RRC/PERS/ACT APPRENTICES/2026-27',
+    noticeDate: '2026-12-30',
+    vacancies: 3565,
+    qualifications: ['10th'],
+    location: 'West Bengal, Jharkhand & Odisha (SER)',
+    start: '2026-12-30',
+    end: '2027-01-29',
+    endTime: '23:59',
+    nextStep: 'Trade-wise merit list from Class 10 marks only, then Document Verification for 1.5× slots (~5,348) and medical check; dates TBA.',
+    noticeUrl: 'https://www.rrcser.co.in',
+    applyUrl: 'https://www.rrcser.co.in',
+    pageUrl: '/rrc-ser-act-apprentice-recruitment-2026-27/',
+    sourcePage: 'https://www.rrcser.co.in',
+    shortPost: 'Act Apprentices (3,565 slots)',
+    eligibilityOn: '2027-01-01',
+    eligibilityNote: 'Age 15 completed to under 24 completed on 1 Jan 2027 (born 02.01.2003–01.01.2012); Class 10 (50%+) + NCVT/SCVT ITI.',
+    checkedOn: '2026-12-31',
+    notes: [
+      'Closes 29 January 2027 at 23:59 Hrs (timezone not printed; IST implied). Fee ₹100 (SC/ST/PwD/Women ₹0); UPI accepted.',
+      'Merit uses Class 10 marks only (no exam, ITI pass-only). Distinct from Eastern Railway (RRC/ER, rrcer.org).',
+      'Unit 18 (ROU) and Unit 29 (P.Way/KGP) contain ST ±1 print errors (3,565 unit totals vs 3,564 category sum vs 3,566 raw rows); PwD totals 142 (4% rounded) despite Cl. 4.8 saying 3%.',
+    ],
+    changes: [
+      {
+        date: '2026-12-31',
+        text: 'Added after auditing all 20 pages (34 units, 178 trade rows, and 7 image-only annexures on pp. 14–20; SHA-256 e86ab26cefa3…). Flagged Unit 18/29 math errors, 3% vs 4% PwD mismatch, and unreferenced EWS/EBC forms.',
+      },
+    ],
+  },
 ];
 
 export const PENDING_CHECKS: PendingCheck[] = [
